@@ -1,0 +1,147 @@
+{
+  "package_name": "KUHP RAG Snapshot v2",
+  "format_version": 2,
+  "status": "rag_ready_snapshot",
+  "snapshot_date": "2026-12-15",
+  "legal_currentness_note": "Snapshot 2026-12-15 consolidates KUHP changes in UU No. 1 Tahun 2026, three final MK decisions that affect KUHP provisions, and two repeals. Pasal 240, Penjelasan Pasal 240, and Pasal 241 are retained only as source text and explicitly marked as having no binding force. The snapshot is not a complete corpus of all Indonesian criminal law.",
+  "scope": {
+    "included_law": "UU No. 1 Tahun 2023 tentang KUHP",
+    "amendment_law": "UU No. 1 Tahun 2026 tentang Penyesuaian Pidana; only provisions that amend the KUHP",
+    "excluded_material": [
+      "other laws changed by UU No. 1 Tahun 2026",
+      "regional regulations",
+      "implementing regulations",
+      "other criminal statutes",
+      "case law beyond the three reviewed final MK decisions; pending matters are recorded separately in legal_watchlist"
+    ],
+    "effective_from": "2026-01-02",
+    "snapshot_date": "2026-12-15"
+  },
+  "sources": [
+    {
+      "id": "UU-1-2023",
+      "title": "Undang-Undang Nomor 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana",
+      "sha256": "975fc86cfa63204ee21810cb7a99918c3a16b5fd47e58dadd9562c5ff3f1dfa0",
+      "pdf_pages": 345,
+      "official_url": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023"
+    },
+    {
+      "id": "UU-1-2026",
+      "title": "Undang-Undang Nomor 1 Tahun 2026 tentang Penyesuaian Pidana",
+      "sha256": "30093fb70627df6a22327bb58a959502634d4efc110cd931291dd135b6eef389",
+      "pdf_pages": 260,
+      "official_url": "https://peraturan.bpk.go.id/Details/337869/uu-no-1-tahun-2026"
+    },
+    {
+      "id": "MK-275-PUU-XXIII-2025",
+      "decision_date": "2026-08-12",
+      "official_urls": [
+        "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023",
+        "https://www.mkri.id/perkara/persidangan/putusan?search=275%2FPUU-XXIII%2F2025",
+        "https://www.mkri.id/berita/delik-penghinaan-presiden-hanya-dapat-dituntut-berdasarkan-aduan-presiden-wapres-25579"
+      ]
+    },
+    {
+      "id": "MK-27-PUU-XXIV-2026",
+      "decision_date": "2026-08-12",
+      "official_urls": [
+        "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023",
+        "https://www.mkri.id/berita/ancaman-pidana-penggunaan-lambang-negara-untuk-keperluan-tertentu-tanpa-hak-inkonstitusional-25581"
+      ]
+    },
+    {
+      "id": "MK-282-PUU-XXIII-2025",
+      "decision_date": "2026-08-28",
+      "official_urls": [
+        "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023",
+        "https://www.mkri.id/perkara/persidangan/putusan?search=282%2FPUU-XXIII%2F2025",
+        "https://s.mkri.id/public/content/persidangan/putusan/putusan_mkri_14867_1787904875.pdf"
+      ]
+    }
+  ],
+  "legal_watchlist": [
+    {
+      "case_number": "439/PUU-XXIV/2026",
+      "topic": "Penjelasan Pasal 2 ayat (1), Pasal 2 ayat (2), Pasal 2 ayat (3), dan Penjelasan Pasal 2 ayat (3) UU 1/2023",
+      "status_as_of_snapshot": "sidang pendahuluan/perbaikan permohonan dilaporkan pada 2026-12-14; belum ada putusan final yang tercatat pada sumber yang diperiksa",
+      "checked_on": "2026-12-15",
+      "official_urls": [
+        "https://www.mkri.id/berita/pemohon-uji-aturan-peradilan-adat-pertegas-kerugian-konstitusional-26342"
+      ]
+    }
+  ],
+  "input_sha256": {
+    "source_manifest.json": "8a187a622f492cbd0d073528fac90a0d51bcb64c48f42b9f32f473b747de74f1",
+    "audit/recuration_v2/manifest.json": "6f5764aabf7fb336469ddbe555c4879e15525b5b578e6d88406a1116274d3c4f",
+    "audit/recuration_v2/scope_manifest_v2.json": "537dc9733af6cdb3548e28babec9286e806817b7af186815fbd51e668aca4aa3",
+    "audit/recuration_v2/validation.json": "6c5395572feba13ec0b5cf487dfdb8da4c8e95cbffaaf4d8fd22a628ba6e153c",
+    "data/curated/normative_units.jsonl": "a8c7a6818f98c147b6be2d99399b55a5697e446389dbcc5357742d70bd1a83b3",
+    "data/curated/explanations.jsonl": "84bc23550c884f9a5def52b095bf2fa629947440366a9fa663e1748d0ca9a539",
+    "data/curated/amendments_2026.jsonl": "18bdb20428fcc9a473878004942d0dacbed58c3ce77d0caa6ab5cd7d1472b6c4",
+    "data/curated/explanation_changes_2026.jsonl": "c335fc243a44726de5a52c16679778c0499ba1279c9bda0dfac3b0018c442a0c",
+    "audit/recuration_v2/recurated_normative_units_v2.jsonl": "79a587c2d8cee739f05e74af4269db0f3c6be74ab960f60baf9fb1943cffd7f0",
+    "audit/recuration_v2/normative_review_evidence_v2.jsonl": "eaea8b5e89b6be2c16f47e25c93af05ab7234baecfc242874c09ebee57a3eaaa",
+    "audit/recuration_v2/recurated_explanations.jsonl": "0f587477ffabe799314217421f46c9305887f414c47e6f2d90ef97f2d550ee31",
+    "audit/recuration_v2/source_review_evidence.jsonl": "99cb33f22471f07c0ffad17fa2aa12fd8baf5a6eebe6280cac93e3eff0d986de",
+    "audit/recuration_v2/recurated_amendments_2026.jsonl": "75bddc4c4e609202d7e91e3071f693168466048f87d91fe59691fd0de21809de",
+    "audit/recuration_v2/amendment_text_review_evidence_v2.jsonl": "4e65d65f03c64d7c676d534a86d7f5807d8b9000e7c13870a760bb3270a1083c",
+    "audit/full_corpus_v1/source_reviews.jsonl": "bfbaf62c34059ec739679fdca82cf0ddc24a7586839405c4ccccd1d220fbcf0c",
+    "audit/full_corpus_v1/source_review_retractions.jsonl": "10a7c4618753657df7b58290b08b4dd952110487259b6d18df8c469280a5b8de",
+    "audit/reviews.jsonl": "ba24993a75e6e90119a22cf8734bdae04f69c5422c47136f9503c82bdc74d161",
+    "audit/full_corpus_v1/primary_pages.jsonl": "b6e846be3b9ef4df749ac19995eaaf7628ee05dd8264ac1ca3c0d4e3c5da85b7",
+    "audit/recuration_v2/evidence_images/UU-1-2023-p345-180dpi.png": "8447f182dcb2052eadb8a5c658106c60de330ce5dddc3884bbe3805dec3889f4",
+    "audit/recuration_v2/evidence_images/UU-1-2023-p166-300dpi.png": "97c00f95e719c911cf41292efd6e4aec8cd75300ce805d05b1b44c83568e792e",
+    "audit/recuration_v2/evidence_images/UU-1-2023-p167-300dpi.png": "c57a4d6581457cc95113e9b1fd536899569f3a3fbd732f31d4a4c96cc38dd96f",
+    "audit/recuration_v2/rag_snapshot_v2/manual_visual_corrections.jsonl": "a75290165df6fb2b985ee659994b4041f4c8ff021b3d1312027fbec2524d899f",
+    "audit/recuration_v2/rag_snapshot_v2/manual_visual_checks.jsonl": "e821cf804491c4c4c2bcafb686e3fb6a003c8285dd79ddafd9fb74ca50ed0482"
+  },
+  "output_files": [
+    "current_articles.jsonl",
+    "current_explanations.jsonl",
+    "legal_effects.jsonl",
+    "chunks.jsonl"
+  ],
+  "output_sha256": {
+    "current_articles.jsonl": "a81dc49c655454db4f9c414c0ae7d71c978df331438215a6705155439ce454c8",
+    "current_explanations.jsonl": "1d45de94b2392a5997a234cbacf65b889b5401c051a8f9a5d6f7da264174ed25",
+    "legal_effects.jsonl": "e7d9462741fca2bab40ea0be0097b07f635297fc711a66f1114a1f253861efdf",
+    "chunks.jsonl": "472a45b62382e7d57ac747139c5402fc933b3474b520eeeb18abccfb9100b40a"
+  },
+  "amendment_counts": {
+    "verified_amendment_items": 55,
+    "full_article_texts": 49,
+    "existing_articles_replaced": 48,
+    "inserted_articles": 1,
+    "repealed_articles": 2,
+    "explanation_replacements": 4
+  },
+  "counts": {
+    "source_article_targets": 624,
+    "current_articles": 623,
+    "current_explanations": 937,
+    "legal_effects": 5,
+    "retrieval_chunks": 1928,
+    "v2_scope_targets": 1759,
+    "articles_without_binding_force": 2,
+    "explanations_without_binding_force": 5
+  },
+  "chunking": {
+    "strategy": "One chunk per numbered Ayat; very long Ayat split at printed letter clauses with exact source offsets. Full article text is in current_articles.jsonl.",
+    "max_source_excerpt_characters": 2341,
+    "text_normalization": "Trim line edges and collapse horizontal whitespace only; preserve labels and line breaks. A visually evidenced, append-only correction overlay is recorded separately; no generative rewriting."
+  },
+  "verification": {
+    "included_record_statuses": [
+      "verified_source"
+    ],
+    "machine_agreement_records": 0,
+    "additional_manual_visual_checks": 4,
+    "manual_visual_corrections": 1,
+    "independent_second_reviewer_recorded": false,
+    "unresolved_or_needs_review_records_in_package": 0
+  },
+  "scripts": {
+    "builder": "scripts/build_rag_snapshot_v2.mjs",
+    "validator": "scripts/validate_rag_snapshot_v2.mjs"
+  }
+}

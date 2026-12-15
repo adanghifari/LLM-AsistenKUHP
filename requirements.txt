@@ -1,0 +1,14 @@
+# Install a CUDA-enabled PyTorch build first using https://pytorch.org/get-started/locally/
+accelerate
+bitsandbytes
+datasets
+gradio
+matplotlib
+pandas
+peft
+pymupdf
+pypdf
+rank-bm25
+sentence-transformers
+transformers
+trl

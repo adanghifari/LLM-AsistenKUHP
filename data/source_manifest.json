@@ -1,0 +1,24 @@
+{
+  "snapshot_date": "2026-12-13",
+  "status": "pilot",
+  "sources": [
+    {
+      "id": "UU-1-2023",
+      "title": "Undang-Undang Nomor 1 Tahun 2023 tentang Kitab Undang-Undang Hukum Pidana",
+      "local_path": "data/raw/UU Nomor 1 Tahun 2023.pdf",
+      "sha256": "975fc86cfa63204ee21810cb7a99918c3a16b5fd47e58dadd9562c5ff3f1dfa0",
+      "pdf_pages": 345,
+      "effective_from": "2026-01-02",
+      "official_url": "https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023"
+    },
+    {
+      "id": "UU-1-2026",
+      "title": "Undang-Undang Nomor 1 Tahun 2026 tentang Penyesuaian Pidana",
+      "local_path": "data/raw/UU Nomor 1 Tahun 2026.pdf",
+      "sha256": "30093fb70627df6a22327bb58a959502634d4efc110cd931291dd135b6eef389",
+      "pdf_pages": 260,
+      "effective_from": "2026-01-02",
+      "official_url": "https://peraturan.bpk.go.id/Details/337869/uu-no-1-tahun-2026"
+    }
+  ]
+}

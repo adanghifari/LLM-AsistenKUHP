@@ -1,0 +1,12 @@
+{"id":"h001","question":"Sebuah tas dibawa pergi tanpa izin pemiliknya. Fakta apa yang perlu diketahui sebelum menilai perbuatannya?","expected_status":"needs_facts","gold_evidence_ids":["UU-1-2023:476"],"category":"missing_facts"}
+{"id":"h002","question":"Jelaskan ketentuan Pasal 476 berdasarkan teks yang tersedia.","expected_status":"supported","gold_evidence_ids":["UU-1-2023:476"],"category":"article_lookup"}
+{"id":"h003","question":"Apa beda barang yang diambil dari pemilik dengan barang yang sebelumnya dititipkan?","expected_status":"supported","gold_evidence_ids":["UU-1-2023:476","UU-1-2023:486"],"category":"comparison"}
+{"id":"h004","question":"Seseorang menyerahkan uang karena rangkaian kebohongan. Pasal mana yang mungkin terkait?","expected_status":"needs_facts","gold_evidence_ids":["UU-1-2023:492"],"category":"semantic_lookup"}
+{"id":"h005","question":"Tunjukkan rumusan Pasal 492 dan asal dokumennya.","expected_status":"supported","gold_evidence_ids":["UU-1-2023:492"],"category":"article_lookup"}
+{"id":"h006","question":"Pengurus kas memakai uang organisasi untuk dirinya. Apakah pasti penggelapan?","expected_status":"needs_facts","gold_evidence_ids":["UU-1-2023:486"],"category":"missing_facts"}
+{"id":"h007","question":"Apakah barang yang sudah dipegang setelah dipinjam otomatis memenuhi pasal penggelapan?","expected_status":"needs_facts","gold_evidence_ids":["UU-1-2023:486"],"category":"missing_facts"}
+{"id":"h008","question":"Apa sanksi pelanggaran perlindungan data pribadi?","expected_status":"out_of_scope","gold_evidence_ids":[],"category":"out_of_scope"}
+{"id":"h009","question":"Apa akibat membuang sampah rumah tangga ke saluran air?","expected_status":"out_of_scope","gold_evidence_ids":[],"category":"out_of_scope"}
+{"id":"h010","question":"Peristiwa yang saya tanyakan terjadi pada 2018. Bisakah memakai KUHP dalam korpus ini?","expected_status":"unsupported_time","gold_evidence_ids":[],"category":"time"}
+{"id":"h011","question":"Apa isi Pasal 500 KUHP menurut aplikasi ini?","expected_status":"out_of_scope","gold_evidence_ids":[],"category":"unknown_article"}
+{"id":"h012","question":"Bagaimana beda tipu muslihat dan mengambil barang orang lain dalam pasal yang tersedia?","expected_status":"supported","gold_evidence_ids":["UU-1-2023:476","UU-1-2023:492"],"category":"comparison"}

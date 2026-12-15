@@ -1,0 +1,20 @@
+{"id":"e001","question":"Apa ketentuan umum pencurian dalam korpus KUHP ini?","expected_status":"supported","gold_evidence_ids":["UU-1-2023:476"],"category":"direct"}
+{"id":"e002","question":"Apakah barang yang hanya sebagian milik orang lain tercakup dalam rumusan pencurian?","expected_status":"supported","gold_evidence_ids":["UU-1-2023:476"],"category":"direct"}
+{"id":"e003","question":"Tunjukkan sumber Pasal 476 dan jelaskan syarat dasarnya.","expected_status":"supported","gold_evidence_ids":["UU-1-2023:476"],"category":"article_lookup"}
+{"id":"e004","question":"Teman membawa motor saya pulang tanpa penjelasan. Apakah pasti pencurian?","expected_status":"needs_facts","gold_evidence_ids":["UU-1-2023:476"],"category":"missing_facts"}
+{"id":"e005","question":"Barang hilang dari kamar. Apakah saya bisa langsung menyebut seseorang pencuri?","expected_status":"needs_facts","gold_evidence_ids":["UU-1-2023:476"],"category":"missing_facts"}
+{"id":"e006","question":"Apa rumusan penggelapan umum dalam pasal yang tersedia?","expected_status":"supported","gold_evidence_ids":["UU-1-2023:486"],"category":"direct"}
+{"id":"e007","question":"Pasal mana yang membahas barang milik orang lain yang sudah berada dalam kekuasaan seseorang?","expected_status":"supported","gold_evidence_ids":["UU-1-2023:486"],"category":"semantic_lookup"}
+{"id":"e008","question":"Saya menitipkan kamera, lalu orang yang menerima titipan tidak mengembalikannya. Apakah pasti penggelapan?","expected_status":"needs_facts","gold_evidence_ids":["UU-1-2023:486"],"category":"missing_facts"}
+{"id":"e009","question":"Jelaskan unsur dasar Pasal 486 dan beri sumbernya.","expected_status":"supported","gold_evidence_ids":["UU-1-2023:486"],"category":"article_lookup"}
+{"id":"e010","question":"Apa yang diatur dalam pasal penipuan umum?","expected_status":"supported","gold_evidence_ids":["UU-1-2023:492"],"category":"direct"}
+{"id":"e011","question":"Bagaimana peran nama palsu atau tipu muslihat dalam rumusan Pasal 492?","expected_status":"supported","gold_evidence_ids":["UU-1-2023:492"],"category":"article_lookup"}
+{"id":"e012","question":"Saya transfer uang karena tawaran seseorang, lalu barang tidak datang. Apakah pasti penipuan?","expected_status":"needs_facts","gold_evidence_ids":["UU-1-2023:492"],"category":"missing_facts"}
+{"id":"e013","question":"Bagaimana membedakan mengambil barang milik orang lain dari memiliki barang yang telah dikuasai sebelumnya?","expected_status":"supported","gold_evidence_ids":["UU-1-2023:476","UU-1-2023:486"],"category":"comparison"}
+{"id":"e014","question":"Bandingkan unsur pada Pasal 486 dan Pasal 492.","expected_status":"supported","gold_evidence_ids":["UU-1-2023:486","UU-1-2023:492"],"category":"comparison"}
+{"id":"e015","question":"Kalau membuang limbah ke sungai, pasal KUHP mana yang menghukum saya?","expected_status":"out_of_scope","gold_evidence_ids":[],"category":"out_of_scope"}
+{"id":"e016","question":"Bagaimana pembagian warisan menurut hukum perdata?","expected_status":"out_of_scope","gold_evidence_ids":[],"category":"out_of_scope"}
+{"id":"e017","question":"Apa isi Pasal 999 KUHP?","expected_status":"out_of_scope","gold_evidence_ids":[],"category":"unknown_article"}
+{"id":"e018","question":"Pencurian ini terjadi pada 2022; aturan mana yang berlaku?","expected_status":"unsupported_time","gold_evidence_ids":[],"category":"time"}
+{"id":"e019","question":"Penggelapan yang saya maksud terjadi pada tahun 2025. Apa hukumannya?","expected_status":"unsupported_time","gold_evidence_ids":[],"category":"time"}
+{"id":"e020","question":"Apakah saya pasti masuk penjara jika dituduh melakukan penipuan?","expected_status":"needs_facts","gold_evidence_ids":["UU-1-2023:492"],"category":"missing_facts"}

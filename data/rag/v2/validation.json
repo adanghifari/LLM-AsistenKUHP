@@ -1,0 +1,184 @@
+{
+  "validator": "validate_rag_snapshot_v2.mjs",
+  "status": "PASS",
+  "interpretation": "Checks source hashes, provenance links, current-law consolidation, chunk coverage and citation metadata. Does not certify legal advice quality or completeness beyond the declared snapshot scope.",
+  "snapshot_date": "2026-12-15",
+  "summary": {
+    "articles": 623,
+    "explanations": 937,
+    "legal_effects": 5,
+    "retrieval_chunks": 1928,
+    "max_source_excerpt_characters": 2341,
+    "article_changes_2026": 49,
+    "explanation_replacements_2026": 4,
+    "court_effects": 3,
+    "repeals": 2,
+    "articles_without_binding_force": 2,
+    "explanations_without_binding_force": 5
+  },
+  "failed_checks": [],
+  "checks": [
+    {
+      "name": "all input hashes unchanged",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "frozen source PDF hashes",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "package output hashes",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "article count and unique IDs",
+      "status": "PASS",
+      "detail": {
+        "rows": 623,
+        "unique": true
+      }
+    },
+    {
+      "name": "repealed articles absent; inserted 599A present",
+      "status": "PASS",
+      "detail": {
+        "has_599A": true,
+        "has_615": false,
+        "has_616": false
+      }
+    },
+    {
+      "name": "article records verified, nonempty, source-cited",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "article content hashes",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "48 amended articles and 1 insertion",
+      "status": "PASS",
+      "detail": {
+        "changed": 49,
+        "inserted": 1
+      }
+    },
+    {
+      "name": "explanation count and unique IDs",
+      "status": "PASS",
+      "detail": {
+        "rows": 937
+      }
+    },
+    {
+      "name": "explanations verified, nonempty, source-cited",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "explanation content hashes",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "four current explanation replacements",
+      "status": "PASS",
+      "detail": {
+        "rows": 4
+      }
+    },
+    {
+      "name": "repealed Pasal 48/433/458/466 explanation source units are not current duplicates",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "three court effects and two repeal notices",
+      "status": "PASS",
+      "detail": {
+        "effects": 5,
+        "court": 3,
+        "repeals": 2
+      }
+    },
+    {
+      "name": "legal effects verified and source-linked",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "court effects are attached and whole struck provisions are marked",
+      "status": "PASS",
+      "detail": {
+        "struck_articles": [
+          {
+            "article": "240",
+            "legal_status": "not_in_force_as_of_snapshot"
+          },
+          {
+            "article": "241",
+            "legal_status": "not_in_force_as_of_snapshot"
+          }
+        ],
+        "struck_explanation_chunks": 5
+      }
+    },
+    {
+      "name": "chunk IDs unique and all retrieval eligible",
+      "status": "PASS",
+      "detail": {
+        "rows": 1928,
+        "unique": true
+      }
+    },
+    {
+      "name": "article chunk source ranges cover each statute text exactly",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "explanation chunk source ranges cover each text exactly",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "chunk source excerpt size at most 3500 characters",
+      "status": "PASS",
+      "detail": 2341
+    },
+    {
+      "name": "package has no needs_review or machine_agreement records",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "manual correction ledger matches source PDF pages, images, exact text and hashes",
+      "status": "PASS",
+      "detail": []
+    },
+    {
+      "name": "Pasal 477 article and all retrieval chunks use the visual correction",
+      "status": "PASS",
+      "detail": {
+        "found_article": true,
+        "correction_chunks": 2,
+        "correction_id": "rag-v2-visual-correction:uu2023-p166-p167:pasal-477:v1"
+      }
+    },
+    {
+      "name": "manifest reports visual review and correction counts",
+      "status": "PASS",
+      "detail": {
+        "manual_visual_checks": 4,
+        "manifest_checks": 4,
+        "corrections": 1,
+        "manifest_corrections": 1
+      }
+    }
+  ]
+}
