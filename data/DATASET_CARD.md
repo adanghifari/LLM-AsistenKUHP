@@ -27,4 +27,4 @@ Dataset Q&A fine-tuning final belum dibuat. Folder data/sft/final/v1/ hanya beri
 - Dua pasal dan lima unit Penjelasan Pasal 240 ditandai tidak mempunyai kekuatan hukum mengikat sesuai catatan paket.
 - Tinjau README paket, manifest, validation, dan skema pada data/rag/v2/ sebelum memakai atau memperbarui snapshot.
 
-Panduan status dan urutan proyek ada di PRE_FINETUNING_READINESS.md.
+Panduan status dan urutan proyek ada di docs/PRE_FINETUNING_READINESS.md.

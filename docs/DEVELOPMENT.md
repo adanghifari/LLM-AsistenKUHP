@@ -1,0 +1,152 @@
+# Panduan pengembangan dan operasi lokal
+
+**Status:** panduan operasi website lokal yang telah dibangun dan diuji (`web/`, `src/kuhp_assistant/web/`, `web/dist/`), lengkap dengan langkah demo, bukti screenshot, dan troubleshooting.
+
+**Pembaruan:** 16 Desember 2026.
+
+**Acuan:** [ARCHITECTURE.md](ARCHITECTURE.md), [TESTING.md](TESTING.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [SECURITY.md](SECURITY.md), [AUDIT.md](AUDIT.md).
+
+## 1. Lingkungan teruji dan persiapan clone
+
+Lingkungan yang telah diuji pada checkout sekarang:
+- **Python:** `.venv` dengan `Python 3.12.13` (`uv venv --python 3.12 .venv`), dependensi runtime dikunci di `requirements.lock` (99 paket, termasuk `torch 2.9.0+cu129`, `transformers==5.27.1`, `bitsandbytes==0.51.0`, `fastapi`, `uvicorn`, `sentence-transformers`, `rank-bm25`).
+- **Node / Frontend:** `Node 24.18.0` (tercatat di `.node-version`), `web/package-lock.json` (`React 19`, `Vite 8.4.4`, `TypeScript`, `CSS Modules`, `@fontsource/inter` lokal bebas CDN).
+- **Bobot lokal (tidak masuk Git):**
+  - `.models/multilingual-e5-small` revisi `614241f622f53c4eeff9890bdc4f31cfecc418b3` (CPU secara default untuk menghemat VRAM).
+  - `.models/Qwen3-4B` revisi `1cfa9a7208912126459214e8b04321603b3df60c` (NF4 4-bit + double quant pada GPU).
+
+Persiapan ulang dari root repo (PowerShell):
+
+~~~powershell
+# 1. Masuk ke root repo, buat virtualenv & pasang dependensi Python yang dikunci (CUDA cu129)
+cd LLM-AsistenKUHP
+uv venv --python 3.12 .venv
+uv pip install --python .venv\Scripts\python.exe --extra-index-url https://download.pytorch.org/whl/cu129 --index-strategy unsafe-best-match -r requirements.lock
+$env:HF_HOME = (Join-Path (Get-Location) '.hf-cache')
+
+# 2. Unduh bobot lokal yang diperlukan (tambahkan HF_HUB_DISABLE_XET=1 di Windows bila unduhan shard besar terhenti)
+hf download intfloat/multilingual-e5-small --revision 614241f622f53c4eeff9890bdc4f31cfecc418b3 --local-dir .models/multilingual-e5-small
+hf download Qwen/Qwen3-4B --revision 1cfa9a7208912126459214e8b04321603b3df60c --local-dir .models/Qwen3-4B
+
+# 3. Pasang & bangun frontend produksi ke web/dist/
+npm --prefix web ci
+npm --prefix web run typecheck
+npm --prefix web run lint
+npm --prefix web run build
+~~~
+
+Dataset dan indeks RAG v2 sudah dibundel di `data/rag/v2/`; jangan membangun ulang indeks atau memodifikasi korpus untuk demo.
+
+**Entry point legacy yang tetap dipertahankan selama migrasi:**
+
+~~~powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe app.py --source-only
+.\.venv\Scripts\python.exe scripts/ask_rag_v2.py "Apa isi Pasal 492?"
+~~~
+
+Jangan menjalankan Gradio bermodel dan website bermodel secara bersamaan pada GPU 6 GB.
+
+## 2. Konfigurasi runtime website
+
+Konfigurasi diimplementasikan oleh [WebConfig](../src/kuhp_assistant/web/config.py) dan CLI [__main__.py](../src/kuhp_assistant/web/__main__.py):
+
+| Pengaturan | Default / perilaku terimplementasi |
+| --- | --- |
+| `KUHP_RAG_DATASET_DIR` | `data/rag/v2` |
+| `KUHP_RAG_INDEX_DIR` | `data/rag/v2/index` |
+| `KUHP_EMBED_MODEL` | `.models/multilingual-e5-small` |
+| `KUHP_EMBED_DEVICE` | `cpu` (menghemat VRAM untuk `Qwen3-4B`) |
+| `KUHP_CHAT_DB` | `var/chat.sqlite3` (diselesaikan relatif terhadap root repo) |
+| `--model` | `.models/Qwen3-4B` (wajib direktori lokal valid) |
+| `--adapter` | Tidak ada default (`None`); mode `finetuned` nonaktif kecuali path adapter valid disertakan |
+| `--source-only` | Tidak memuat LLM; hanya mengaktifkan mode `source_only` (kandidat sumber) |
+| `--dev` | Mengaktifkan `/api/docs`, `/api/openapi.json`, dan tambahan origin `http://127.0.0.1:5173` (proxy Vite); **jangan dipakai untuk demo** |
+| `--port` | `8000` (bind tetap ke loopback `127.0.0.1`) |
+
+Server tidak mengunduh model otomatis saat start dan tidak membuka bind `0.0.0.0`. Batas timeout satu turn adalah `180 s` dengan slot worker tunggal.
+
+## 3. Langkah menjalankan website, mode development, dan pengujian
+
+**A. Demo satu origin (hasil build `web/dist/` disajikan langsung oleh backend):**
+
+1. Mode `source_only` (ringan, retrieval nyata tanpa LLM — `ready` pada UI hanya menampilkan kandidat sumber):
+
+~~~powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m kuhp_assistant.web --source-only --port 8000
+~~~
+
+2. Mode model lokal `base` (`Qwen/Qwen3-4B` NF4 4-bit + `source_only`; tunggu ±41 s cold start hingga `GET /api/v1/health` melaporkan `ready: true`):
+
+~~~powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m kuhp_assistant.web --port 8000
+~~~
+
+3. Buka **`http://127.0.0.1:8000/`** di browser. Jangan gunakan `localhost` jika header `Host` browser mengirim nama host non-kanonis; akses wajib melalui `127.0.0.1:8000`.
+4. Untuk menguji tanpa mencampur riwayat di `var/chat.sqlite3`, tetapkan database sementara sebelum menjalankan server:
+
+~~~powershell
+$env:KUHP_CHAT_DB = "var/demo_sandbox.sqlite3"
+~~~
+
+**B. Mode development frontend (`Vite` hot-reload):**
+
+Terminal 1 (backend `--dev`):
+
+~~~powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m kuhp_assistant.web --source-only --dev --port 8000
+~~~
+
+Terminal 2 (frontend `web/` — mengikat `127.0.0.1:5173` strictPort dan mem-proxy `/api` ke `127.0.0.1:8000`):
+
+~~~powershell
+npm --prefix web run dev
+~~~
+
+**C. Pengujian otomatis (semua menggunakan DB sementara, tidak menyentuh `var/chat.sqlite3`):**
+
+~~~powershell
+npm --prefix web run typecheck
+npm --prefix web run lint
+npm --prefix web run build
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+~~~
+
+## 4. Bukti tangkapan layar antarmuka demo
+
+Tangkapan layar aktual (dibersihkan dari data pribadi) tersimpan di [audit/ui_evidence/](../audit/ui_evidence/01-empty-1440-light.png):
+
+| Berkas | Cakupan tampilan yang diverifikasi |
+| --- | --- |
+| [01-empty-1440-light.png](../audit/ui_evidence/01-empty-1440-light.png) | Layar kosong terpusat `1440 px` (terang), chip saran prompt, search-pill kaca, header `64 px`. |
+| [02-source-only-1440-light.png](../audit/ui_evidence/02-source-only-1440-light.png) | Percakapan mode `source_only` nyata pada tema terang. |
+| [03-source-only-1440-dark.png](../audit/ui_evidence/03-source-only-1440-dark.png) | Percakapan mode `source_only` nyata pada tema gelap. |
+| [04-mobile-390-drawer-dark.png](../audit/ui_evidence/04-mobile-390-drawer-dark.png) | Drawer riwayat seluler `390 px` (tema gelap, `inert` pada latar belakang). |
+| [05-mobile-390-chat-dark.png](../audit/ui_evidence/05-mobile-390-chat-dark.png) | Tampilan chat & composer seluler `390 px` tanpa scroll horizontal. |
+| [06-zoom-200-light.png](../audit/ui_evidence/06-zoom-200-light.png) | Uji zoom browser `200%` (`720x450` @ 2x) pada tema terang. |
+| [07-rich-sources-effects-light.png](../audit/ui_evidence/07-rich-sources-effects-light.png) | Detail sumber lengkap (`legal_status`, `pdf_pages`, `related_legal_effects`, tautan `https://`). |
+| [08-live-qwen3-base-light.png](../audit/ui_evidence/08-live-qwen3-base-light.png) | Demo langsung model `Qwen/Qwen3-4B` (`base`) tema terang + dialog `Pengaturan & Info`. |
+| [09-final-acceptance-dark.png](../audit/ui_evidence/09-final-acceptance-dark.png) | Uji penerimaan akhir pasca-hardening: multi-turn `base` + follow-up + sumber diperluas + tema gelap. |
+
+## 5. Troubleshooting
+
+| Gejala | Tindakan |
+| --- | --- |
+| Import `kuhp_assistant` atau paket gagal | Pastikan menjalankan `.\.venv\Scripts\python.exe` dan `$env:PYTHONPATH = "src"`. Periksa `requirements.lock` tanpa memasang paket acak. |
+| Embedding/bobot tidak ada (`ready=false`, `model=error`/`retrieval=error`) | Unduh model ke `.models/` sesuai revisi di Bagian 1 (tambahkan `HF_HUB_DISABLE_XET=1` di Windows bila unduhan shard besar terhenti); mode `--source-only` tetap membutuhkan `.models/multilingual-e5-small`. |
+| Hash snapshot/indeks tidak cocok | Loader sengaja menolak indeks rusak tanpa membangun ulang. Periksa kembali file di `data/rag/v2/` atau salin ulang dari arsip dataset bersih. |
+| Model OOM pada GPU | Tutup proses bermodel lain dan aplikasi GPU berat (pada RTX 4050 6 GB dengan desktop Windows, `Qwen3-4B` 4-bit memuncak ~`5,57 GiB` total sistem); jalankan `--source-only` jika VRAM bebas < 4 GB. |
+| UI terbuka tetapi kirim nonaktif | Klik `Segarkan status` atau buka `GET /api/v1/health`; tunggu proses loading (`base` ±41 s), atau periksa `components.retrieval` / `components.model`. |
+| Aset build tidak ada atau muncul pesan statis | Jalankan `npm --prefix web run build` agar `web/dist/` terisi; backend tidak melayani file sumber di luar `web/dist/`. |
+| HTTP 403 (`forbidden_host` / `forbidden_origin`) | Buka tepat di `http://127.0.0.1:8000` (bukan `localhost` atau IP lain). Gunakan `--dev` hanya saat memakai server dev Vite `127.0.0.1:5173`. |
+| Turn `pending` setelah koneksi/refresh | Muat ulang `?chat=<id>` agar polling pulih otomatis. Jika server baru dimulai ulang paksa, turn `pending` lama otomatis ditandai `failed/interrupted` dan dapat dikirim ulang. |
+| Chrome DevTools / Playwright gagal terhubung saat audit | Subagen Chrome DevTools membutuhkan Chrome berjalan dengan `--remote-debugging` aktif; sebagai alternatif otomatis headless terisolasi, gunakan Chromium biner Playwright yang tersedia di cache pengguna. |
+| DB terkunci / `database="error"` | Pastikan hanya satu proses `kuhp_assistant.web` berjalan. Jangan menghapus file `.sqlite3` atau `-wal`/`-shm` saat server aktif. |
+
+## 6. Data lokal dan penutupan
+
+Hentikan server (`Ctrl+C` dan tunggu worker selesai) sebelum memindahkan, membackup, atau mereset database. Gunakan backup WAL SQLite konsisten, bukan menyalin paksa file saat server hidup. Untuk mereset riwayat pengujian, hentikan server terlebih dahulu, pastikan path absolut `KUHP_CHAT_DB` (`var/chat.sqlite3` beserta `-wal`/`-shm`) sudah tepat, lalu hapus hanya file database uji tersebut. Penghapusan satu percakapan harian dilakukan melalui tombol hapus + dialog konfirmasi di sidebar UI.

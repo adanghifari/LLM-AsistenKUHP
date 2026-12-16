@@ -10,4 +10,4 @@ Folder ini menyimpan ringkasan audit historis yang memberi konteks atas persiapa
 | full_corpus_v1/visual_review_v3/reviews.jsonl | Catatan temuan visual untuk rentang yang ditinjau | Tidak mengubah ledger atau status; tidak menyertakan gambar bukti |
 | scope_expansion/RETRIEVAL_PROBE.md | Probe E5-only: 8 pertanyaan dalam snapshot dan 5 luar cakupan | Diagnostik kecil; bukan benchmark atau threshold produksi |
 
-Dataset runtime yang digunakan aplikasi adalah snapshot dan indeks di ../data/rag/v2/. Untuk status aktif proyek, gunakan ../README.md, ../PRD.md, dan ../PRE_FINETUNING_READINESS.md.
+Dataset runtime yang digunakan aplikasi adalah snapshot dan indeks di ../data/rag/v2/. Untuk status aktif proyek, gunakan ../README.md, ../docs/PRD.md, dan ../docs/PRE_FINETUNING_READINESS.md.

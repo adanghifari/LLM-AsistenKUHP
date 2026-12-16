@@ -1,0 +1,272 @@
+.inner {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 24px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.emptyNotice {
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-reading-card);
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.userRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.userBubble {
+  max-width: min(82%, 580px);
+  padding: 12px 18px;
+  border-radius: 20px;
+  background-color: var(--bg-reading-card);
+  border: 1px solid var(--border-hairline);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.userFailedNote {
+  padding: 5px 10px;
+  border-radius: var(--radius-xs);
+  background-color: var(--status-error-bg);
+  color: var(--status-error-text);
+  font-size: 13px;
+}
+
+.assistantTurn {
+  padding: 4px 0 24px;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.assistantTurn:last-child {
+  border-bottom: none;
+}
+
+.statusBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.statusSupported {
+  background-color: var(--status-supported-bg);
+  color: var(--status-supported-text);
+}
+
+.statusWarn {
+  background-color: var(--status-warn-bg);
+  color: var(--status-warn-text);
+}
+
+.statusMuted {
+  background-color: var(--status-muted-bg);
+  color: var(--status-muted-text);
+}
+
+.statusError {
+  background-color: var(--status-error-bg);
+  color: var(--status-error-text);
+}
+
+.metaText {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-caption);
+}
+
+.callout {
+  padding: 10px 14px;
+  border-left: 2px solid var(--border-hairline);
+  background-color: var(--bg-reading-card);
+  border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+  color: var(--text-secondary);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.summaryText {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.sectionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sectionBody {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.58;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.factList {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.actionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.actionButton {
+  position: relative;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-full);
+  border: none;
+  background-color: var(--glass-chip-bg);
+  box-shadow: var(--glass-chip-shadow);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.actionButton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--glass-rim-gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.actionButton:hover {
+  background-color: var(--glass-chip-hover);
+}
+
+.actionButton:active {
+  transform: translateY(0.5px);
+}
+
+.chevron {
+  display: inline-flex;
+  transition: transform 160ms ease;
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+.copyErrorNote {
+  font-size: 13px;
+  color: var(--status-error-text);
+}
+
+.pendingPill {
+  position: relative;
+  align-self: flex-start;
+  padding: 10px 16px;
+  border-radius: var(--radius-full);
+  border: none;
+  background-color: var(--glass-lens-bg);
+  -webkit-backdrop-filter: var(--glass-lens-filter);
+  backdrop-filter: var(--glass-lens-filter);
+  box-shadow: var(--glass-chip-shadow);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.pendingPill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.25px;
+  border-radius: inherit;
+  background: var(--glass-rim-gradient);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 767px) {
+  .inner {
+    padding: 16px 16px 32px;
+  }
+
+  .userBubble {
+    max-width: 90%;
+  }
+}

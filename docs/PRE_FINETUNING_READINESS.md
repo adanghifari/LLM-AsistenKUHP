@@ -4,7 +4,7 @@ Status per 16 Desember 2026: Dataset RAG KUHP snapshot v2 dan indeksnya sudah di
 
 Dataset Q&A fine-tuning final sengaja belum dibuat di data/sft/final/v1/. Folder itu hanya berisi README placeholder; belum ada contoh Q&A atau berkas train/validation/test. Data pilot lama telah dihapus karena tidak digunakan.
 
-Rujukan utama: PRD.md, data/rag/v2/README.md, README.md.
+Rujukan utama: [PRD.md](PRD.md), [data/rag/v2/README.md](../data/rag/v2/README.md), [README.md](../README.md).
 
 ## Dua jenis data
 

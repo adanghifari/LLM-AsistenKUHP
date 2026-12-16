@@ -4,15 +4,15 @@
 
 Paket memuat 623 record pasal, 937 penjelasan, 5 efek hukum, dan 1.928 chunk. Validator berstatus `PASS`; 1.759 target scope v2 tercatat `verified_source`. Review masih single-pass dan snapshot bukan seluruh hukum pidana Indonesia.
 
-Gunakan [README paket](data/rag/v2/README.md), [manifest](data/rag/v2/manifest.json), [hasil validator](data/rag/v2/validation.json), dan [skema](data/rag/v2/SCHEMA.md). Indeks aplikasi ada di `data/rag/v2/index/` dan cocok dengan hash korpus. PDF, bukti visual, dan ledger audit rinci tetap di repo dataset asal untuk audit atau rebuild, bukan dependensi runtime.
+Gunakan [README paket](../data/rag/v2/README.md), [manifest](../data/rag/v2/manifest.json), [hasil validator](../data/rag/v2/validation.json), dan [skema](../data/rag/v2/SCHEMA.md). Indeks aplikasi ada di `data/rag/v2/index/` dan cocok dengan hash korpus. PDF, bukti visual, dan ledger audit rinci tetap di repo dataset asal untuk audit atau rebuild, bukan dependensi runtime.
 
 ## Alur aktif saat ini
 
 Nama untuk pengguna dan dokumentasi adalah **Dataset RAG KUHP**; v2 tetap penanda versi teknis snapshot di path. Snapshot dan indeks runtime dibundel di data/rag/v2/.
 
-Alurnya: sumber resmi → ekstraksi dan pemetaan → verifikasi/provenance → snapshot RAG dan indeks → retrieval saat pertanyaan masuk. Ini berbeda dari dataset Q&A fine-tuning. Dataset Q&A final di data/sft/final/v1/ sengaja masih kosong; urutan kerja aktif ada di PRE_FINETUNING_READINESS.md.
+Alurnya: sumber resmi → ekstraksi dan pemetaan → verifikasi/provenance → snapshot RAG dan indeks → retrieval saat pertanyaan masuk. Ini berbeda dari dataset Q&A fine-tuning. Dataset Q&A final di `data/sft/final/v1/` sengaja masih kosong; urutan kerja aktif ada di [PRE_FINETUNING_READINESS.md](PRE_FINETUNING_READINESS.md).
 
-Bagian 1–7 di bawah adalah catatan historis rencana ekstraksi sebelum konsolidasi snapshot selesai, bukan daftar tugas aktif. Untuk status proyek LLM gunakan README.md, PRD.md, dan PRE_FINETUNING_READINESS.md.
+Bagian 1–7 di bawah adalah catatan historis rencana ekstraksi sebelum konsolidasi snapshot selesai, bukan daftar tugas aktif. Untuk status proyek LLM gunakan [README.md](../README.md), [PRD.md](PRD.md), dan [PRE_FINETUNING_READINESS.md](PRE_FINETUNING_READINESS.md).
 
 
 ## 1. Hasil yang ingin dicapai

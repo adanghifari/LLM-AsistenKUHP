@@ -110,6 +110,7 @@ class SnapshotCorpus:
     snapshot_date: str
     chunks_sha256: str
     evidence: tuple[Evidence, ...]
+    effective_from: str = "2026-01-02"
 
 
 def load_snapshot(directory: Path | None = None) -> SnapshotCorpus:
@@ -189,9 +190,13 @@ def load_snapshot(directory: Path | None = None) -> SnapshotCorpus:
             related_effects=tuple(related),
         ))
 
+    scope = manifest.get("scope") or {}
+    effective_from = str(scope.get("effective_from") or "2026-01-02")
+
     return SnapshotCorpus(
         directory=directory,
         snapshot_date=str(manifest["snapshot_date"]),
         chunks_sha256=chunks_hash,
         evidence=tuple(evidence),
+        effective_from=effective_from,
     )
