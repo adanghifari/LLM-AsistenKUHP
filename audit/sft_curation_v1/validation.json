@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "training_ready": false,
+  "checked_at": "2026-12-16",
+  "source_qna_records": 2012,
+  "candidate_records": 1308,
+  "candidate_by_split": {
+    "test": 131,
+    "train": 1046,
+    "valid": 131
+  },
+  "candidate_by_answer_type": {
+    "subunit": 989,
+    "full_article": 319
+  },
+  "unique_articles_by_split": {
+    "test": 45,
+    "train": 424,
+    "valid": 55
+  },
+  "excluded_records": 704,
+  "excluded_reason_counts": {
+    "no_single_verified_scope_compatible_chunk": 288,
+    "over_trainer_token_budget": 109,
+    "runtime_guard_cross_article_reference": 275,
+    "runtime_guard_money": 12,
+    "special_or_non_direct_question": 9,
+    "runtime_guard_numeric_duration": 8,
+    "subunit_scope_boundary_unproven": 3
+  },
+  "behavior_drafts": 8,
+  "review_worklist_records": 1308,
+  "review_worklist_by_session": {
+    "session_01": 327,
+    "session_02": 327,
+    "session_03": 327,
+    "session_04": 327
+  },
+  "behavior_drafts_by_status": {
+    "needs_facts": 4,
+    "out_of_scope": 4
+  },
+  "behavior_validation_errors": 0,
+  "runtime_validated_candidates": 1308,
+  "source_text_exact_candidates": 1308,
+  "assistant_mask_empty_candidates": 0,
+  "token_count": {
+    "max_observed": 1024,
+    "max_candidate_budget": 1024,
+    "trainer_max_length": 1024,
+    "records_measured": 1308,
+    "measurement": "Pinned local Qwen3-4B tokenizer and installed TRL training template; model weights were not loaded."
+  },
+  "provenance": {
+    "source_qna_sha256": "b283de67bbe16e6d1f5a1e4de6aefadc92fbc245620b7bfa3726644aa5fafe23",
+    "rag_chunks_sha256": "472a45b62382e7d57ac747139c5402fc933b3474b520eeeb18abccfb9100b40a",
+    "candidate_manifest_sha256": "3fae601cde4a1526fc429604fa8fbf0a96cd4c1c4552d2f2b7515da3de9fd191"
+  },
+  "errors": [],
+  "warnings": [],
+  "limitations": [
+    "Machine validation does not replace the required human review of every final training example.",
+    "All split records are supported direct statute-lookup examples; they do not yet teach needs_facts or out_of_scope behavior.",
+    "The eight behavior drafts are not in train/validation/test and require legal/source review.",
+    "The SFT test split is not the independent before/after evaluation benchmark."
+  ]
+}

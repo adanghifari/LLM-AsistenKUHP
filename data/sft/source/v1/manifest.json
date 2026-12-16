@@ -1,0 +1,38 @@
+{
+  "dataset_id": "kuhp_qna_2012",
+  "version": "source-v1",
+  "status": "source_candidate_not_training_ready",
+  "training_ready": false,
+  "record_count": 2012,
+  "schema": [
+    "question",
+    "answer"
+  ],
+  "source_repository": "https://github.com/adanghifari/KUHP_RAG_Dataset.git",
+  "source_repository_head": "118a561d29f7b640f2e0f6ba317eb3b8efa969dfe",
+  "source_file_added_in_commit": "1c02a89e998581c9c5181d4bf8d84239f1fe1981",
+  "source_path": "data/qna/qna_kuhp_2012.jsonl",
+  "source_sha256": "b283de67bbe16e6d1f5a1e4de6aefadc92fbc245620b7bfa3726644aa5fafe23",
+  "snapshot_date": "2026-12-15",
+  "rag_snapshot_path": "data/rag/v2/",
+  "rag_chunks_sha256": "472a45b62382e7d57ac747139c5402fc933b3474b520eeeb18abccfb9100b40a",
+  "notes": [
+    "The upstream filename is preserved; its 2012 suffix is the row count in this file, not the governing law year.",
+    "Do not pass this file directly to the training script.",
+    "This imported snapshot includes five source-checked corrections (rows 1682-1685 and 1954), documented in source_revision_report; source repository working tree is modified and not committed."
+  ],
+  "validation_script": "scripts/validate_qna_source.py",
+  "validation_report": "audit/qna_import/validation.json",
+  "source_repository_worktree_status": "modified_uncommitted",
+  "source_revision_date": "2026-12-16",
+  "source_revision_report": "audit/qna_import/source_revisions_2026-12-16.md",
+  "source_revision_rows": [
+    1682,
+    1683,
+    1684,
+    1685,
+    1954
+  ],
+  "source_repository_revision_report": "audit/qna_source_revisions/2026-12-16/REVISION_REPORT.md",
+  "source_repository_corrections_log": "audit/qna_source_revisions/2026-12-16/corrections.jsonl"
+}

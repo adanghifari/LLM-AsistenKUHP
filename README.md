@@ -6,8 +6,8 @@ Proyek tugas besar fine-tuning Local LLM untuk membangun asisten informasi KUHP 
 
 - **Dataset RAG KUHP:** snapshot v2 dan indeks retrieval tersedia di data/rag/v2/. Paket berisi 623 record pasal, 937 record penjelasan, 5 efek hukum, dan 1.928 chunk. Validator paket sumber berstatus PASS. Review sumber tercatat single-pass; snapshot bukan seluruh hukum pidana Indonesia.
 - **Backbone:** bobot Qwen3-4B revision 1cfa9a7208912126459214e8b04321603b3df60c sudah diunduh lokal dan hash shard telah diperiksa. Model belum dimuat. Bobot E5 untuk retrieval perlu diunduh pada clone baru.
-- **Dataset Q&A fine-tuning final:** sengaja belum dibuat. data/sft/final/v1/ hanya berisi README placeholder; belum ada contoh Q&A atau berkas train/validation/test.
-- **Data Q&A pilot lama:** dihapus atas keputusan tim karena tidak digunakan. Repo ini tidak menyertakan contoh Q&A fine-tuning.
+- **Dataset Q&A SFT:** sumber 2.012 contoh ada di data/sft/source/v1/. Semua 1.308 contoh yang lolos filter sudah disiapkan sebagai kandidat di data/sft/candidate/v1/ (1.046/131/131, tanpa kebocoran antar-pasal) dan validator mesin PASS. Semuanya tetap menunggu review manusia; delapan draf perilaku terpisah. data/sft/final/v1/ masih kosong dan training belum dilakukan.
+- **Data Q&A pilot lama:** dihapus karena tidak digunakan. File baru dari repo dataset ditempatkan sebagai sumber kandidat mentah, bukan dataset fine-tuning final.
 - **Artefak prototipe lama:** delapan pasal curated dan 33 kandidat ekstraksi masih ada untuk jalur/script lama; itu bukan snapshot RAG aktif. Benchmark lama 12 pertanyaan hanya diagnostik, bukan set evaluasi final.
 - **Aplikasi dan eksperimen:** aplikasi belum dijalankan, baseline belum direkam, fine-tuning belum dilakukan, dan hasil perbandingan belum tersedia.
 
@@ -37,7 +37,7 @@ flowchart TD
     L --> M
 ~~~
 
-Dataset RAG dan dataset Q&A mempunyai fungsi berbeda. Dataset RAG memasok sumber hukum ketika menjawab. Dataset Q&A kelak melatih perilaku model: mengikuti format, menggunakan bukti, meminta fakta yang kurang, dan menahan kesimpulan yang tidak didukung. PDF atau seluruh pasal tidak langsung dipakai untuk melatih bobot model.
+Dataset RAG memasok sumber hukum saat asisten menjawab. File Q&A mentah yang diimpor belum menjadi dataset training karena belum memiliki konteks retrieval dan ID bukti. Setelah dikurasi menjadi final, Q&A akan melatih perilaku model: mengikuti format, menggunakan bukti, meminta fakta yang kurang, dan menahan kesimpulan yang tidak didukung. PDF atau seluruh pasal tidak langsung dipakai untuk melatih bobot model.
 
 ## Batas asisten
 
@@ -48,7 +48,9 @@ Cakupan demo adalah seluruh materi yang tersedia di Dataset RAG KUHP snapshot v2
 ~~~
 app.py                         UI Gradio lokal
 data/rag/v2/                   Dataset RAG KUHP, validasi, skema, dan indeks
-data/sft/final/v1/             placeholder petunjuk; belum ada data Q&A
+data/sft/source/v1/            sumber kandidat Q&A mentah (2.012 baris)
+data/sft/candidate/v1/         semua 1.308 kandidat lolos filter; menunggu review
+data/sft/final/v1/              placeholder; hanya untuk data disetujui reviewer
 data/eval/                     benchmark lama/diagnostik; belum menjadi set final
 src/kuhp_assistant/             retrieval, validasi jawaban, dan integrasi model
 scripts/                        ekstraksi pilot, retrieval, evaluasi, dan training
@@ -58,7 +60,7 @@ dataset_readiness_update/       salinan petunjuk repo dataset, ditandai arsip
 audit/                          laporan diagnostik historis dan ringkasan visual terpilih
 ~~~
 
-data/DATASET_CARD.md adalah kartu ringkas Dataset RAG KUHP. Data Q&A fine-tuning belum disiapkan.
+data/DATASET_CARD.md adalah kartu ringkas Dataset RAG KUHP. Kandidat Q&A SFT sudah disiapkan di data/sft/candidate/v1/, tetapi belum disetujui untuk training.
 
 ## Model dan library yang direncanakan
 
@@ -99,7 +101,7 @@ Kedua versi harus menerima benchmark, konteks hasil retrieval, prompt, dan param
 
 1. Selaraskan evaluator dengan SnapshotAssistant dan siapkan benchmark baru yang independen, tersebar pada berbagai bagian/topik snapshot serta mencakup pertanyaan luar cakupan.
 2. Bekukan benchmark, lalu rekam baseline Qwen3-4B + RAG.
-3. Setelah baseline tersimpan, buat dan review dataset Q&A final; sampai tahap itu folder final tetap kosong.
+3. Review semua kandidat SFT di data/sft/candidate/v1/; gunakan semua contoh yang lolos filter, tanpa kuota 300. Folder final tetap kosong sampai setiap contoh disetujui dan lolos validator final.
 4. Validasi skema, sumber, bukti, split, dan duplikasi; kunci konfigurasi serta lakukan smoke test training hanya setelah ada instruksi.
 5. Fine-tune QLoRA, simpan adapter/log/kurva loss, lalu evaluasi dengan benchmark dan konteks yang sama.
 6. Lengkapi demo lokal dan tutorial replikasi, termasuk ilustrasi, screenshot, penanganan error, serta kontribusi empat anggota.

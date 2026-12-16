@@ -124,7 +124,7 @@ Nama berkas dapat disesuaikan bila implementasi membutuhkan, tetapi pemisahan ar
 5. **Gerbang jawaban:** hanya `review_status=verified` dan versi yang jelas yang boleh dimuat aplikasi. Baris `needs_review`, `conflict`, `quarantined`, dan `needs_status_review` ditahan.
 6. **Laporan jujur:** hasil audit menyebut jumlah lulus, gagal, dan belum diperiksa. Bila ada celah, nyatakan cakupan yang belum siap alih-alih mengklaim lengkap.
 
-Setelah gerbang ini lulus, lanjutkan tugas berikutnya: merancang Q&A yang bervariasi, mengaitkan setiap jawaban dengan ID pasal yang sudah lolos, memisahkan train/valid/test, dan menyiapkan set evaluasi baru yang tidak digunakan untuk menyetel retrieval. Jumlah sekitar 300 contoh dalam `PRD.md` adalah target internal, bukan syarat jumlah dari panduan dosen.
+Setelah gerbang Dataset RAG lulus, lanjutkan ke kurasi Q&A SFT dan benchmark evaluasi yang terpisah. Saat ini 1.308 dari 2.012 Q&A sumber lolos filter mesin dan sudah dipasangkan dengan bukti; gunakan semua yang layak, tanpa batas 300. Kandidat masih perlu review manusia sebelum dipromosikan ke dataset final. Lihat PRE_FINETUNING_READINESS.md.
 
 ## 8. Status instruksi lama
 

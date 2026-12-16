@@ -1,0 +1,69 @@
+{
+  "result": "PASS_WITH_WARNINGS",
+  "training_ready": false,
+  "source_file": "data/sft/source/v1/qna_kuhp_2012.jsonl",
+  "source_sha256": "b283de67bbe16e6d1f5a1e4de6aefadc92fbc245620b7bfa3726644aa5fafe23",
+  "snapshot_date": "2026-12-15",
+  "snapshot_chunks_sha256": "472a45b62382e7d57ac747139c5402fc933b3474b520eeeb18abccfb9100b40a",
+  "record_count": 2012,
+  "jsonl_errors": 0,
+  "duplicate_questions": 0,
+  "empty_questions": 0,
+  "empty_answers": 0,
+  "schema_fields": [
+    "answer",
+    "question"
+  ],
+  "full_article_rows": 621,
+  "full_article_exact_matches": 621,
+  "subunit_rows": 1382,
+  "subunit_parent_text_matches": 1382,
+  "subunit_single_chunk_matches": 1378,
+  "subunit_chunk_mapping_exceptions": [
+    {
+      "row": 1540,
+      "article": "422",
+      "question": "Apa bunyi ketentuan Pasal 422 ayat (2) KUHP?"
+    },
+    {
+      "row": 1796,
+      "article": "577",
+      "question": "Apa bunyi ketentuan Pasal 577 ayat (2) KUHP?"
+    },
+    {
+      "row": 1797,
+      "article": "577",
+      "question": "Apa bunyi ketentuan Pasal 577 ayat (3) KUHP?"
+    },
+    {
+      "row": 1908,
+      "article": "622",
+      "question": "Apa bunyi ketentuan Pasal 622 ayat (1) KUHP?"
+    }
+  ],
+  "special_status_or_effect_rows": 9,
+  "special_effect_mapping_counts": {
+    "legal-effect:mk-282-puu-xxiii-2025:pasal-240-241": 3,
+    "legal-effect:repeal:pasal-615": 2,
+    "legal-effect:repeal:pasal-616": 2,
+    "legal-effect:mk-275-puu-xxiii-2025:pasal-220-ayat-1": 1,
+    "legal-effect:mk-27-puu-xxiv-2026:pasal-237-huruf-c": 1
+  },
+  "article_status_counts_for_direct_questions": {
+    "in_force_as_of_snapshot": 2003
+  },
+  "nonoperative_direct_question_rows": [],
+  "missing_or_mismatched_parent_records": [],
+  "context_field_present": false,
+  "evidence_ids_field_present": false,
+  "split_field_present": false,
+  "reviewer_field_present": false,
+  "explicit_answerability_labels_present": false,
+  "errors": [],
+  "warnings": [
+    "Subunit answers without one exact containing retrieval chunk need multi-chunk/context resolution before SFT conversion.",
+    "The raw Q&A has no reviewer metadata, evidence IDs, retrieved context, or split.",
+    "The examples primarily ask for verbatim provisions; the source does not cover out-of-snapshot or needs-facts behavior.",
+    "This report checks structure and text alignment, not legal interpretation, answer quality, or human review."
+  ]
+}

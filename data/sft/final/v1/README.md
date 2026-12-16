@@ -1,7 +1,7 @@
-# Dataset Q&A fine-tuning final — belum dibuat
+# Dataset Q&A fine-tuning final — menunggu review
 
-Status: kosong dengan sengaja. Folder ini hanya berisi petunjuk, belum memuat contoh Q&A atau berkas train/validation/test.
+Folder ini sengaja belum berisi train.jsonl, valid.jsonl, atau test.jsonl. Training script hanya boleh menerima data final yang sudah disetujui manusia dan lolos validator.
 
-Dataset kelak disusun dari pertanyaan sintetis, konteks dan ID bukti pada snapshot Dataset RAG KUHP, serta jawaban yang direview manusia. Format, label, split, validasi, dan urutan kerja dijelaskan di PRE_FINETUNING_READINESS.md.
+Kandidat lengkap yang lolos filter mesin tersedia di data/sft/candidate/v1/: 1.308 contoh, seluruhnya masuk split train/valid/test, dengan semua contoh dari pasal yang sama berada pada split yang sama. Validasi mesin PASS; ini belum menyatakan persetujuan manusia. Ada 8 draf perilaku tambahan yang terpisah dan belum disetujui. Lihat audit/sft_curation_v1/REPORT.md.
 
-Data Q&A pilot lama telah dihapus karena tidak digunakan; folder ini bukan dataset final. Jangan mulai training sampai file final tersedia, lolos review/validator, dan ada instruksi untuk memulai.
+Sebelum promosi: review setiap contoh terhadap sumber dan bukti, catat keputusan/reviewer, perbaiki atau keluarkan contoh bermasalah, review draf perilaku, lalu jalankan validator final. Jangan menyalin candidate ke folder ini secara otomatis. Ikuti PRE_FINETUNING_READINESS.md.

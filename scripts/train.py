@@ -31,7 +31,7 @@ def main() -> None:
     parser.add_argument("--valid", type=Path, default=FINAL_SFT / "valid.jsonl")
     parser.add_argument("--output", type=Path, default=ROOT / "checkpoints" / "kuhp-sft-final-v1")
     parser.add_argument("--epochs", type=float, default=2.0)
-    parser.add_argument("--max-length", type=int, default=768)
+    parser.add_argument("--max-length", type=int, default=1024)
     parser.add_argument("--max-steps", type=int, default=-1, help="Use 2 for a quick end-to-end smoke run")
     args = parser.parse_args()
 

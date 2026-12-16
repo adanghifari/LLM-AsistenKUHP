@@ -1,0 +1,80 @@
+{
+  "dataset_id": "kuhp_sft_candidate_v1",
+  "status": "candidate_pending_human_review",
+  "training_ready": false,
+  "raw_qna_records": 2012,
+  "eligible_one_chunk_runtime_compatible_records": 1308,
+  "selected_records": 1308,
+  "selected_by_split": {
+    "train": 1046,
+    "valid": 131,
+    "test": 131
+  },
+  "unique_articles_by_split": {
+    "train": 424,
+    "valid": 55,
+    "test": 45
+  },
+  "unique_article_groups_total": 524,
+  "question_type_counts": {
+    "subunit": 989,
+    "full_article": 319
+  },
+  "answerability_counts": {
+    "supported": 1308
+  },
+  "behavior_examples_pending_review": 8,
+  "behavior_examples_in_splits": 0,
+  "excluded_reason_counts": {
+    "no_single_verified_scope_compatible_chunk": 288,
+    "over_trainer_token_budget": 109,
+    "runtime_guard_cross_article_reference": 275,
+    "runtime_guard_money": 12,
+    "special_or_non_direct_question": 9,
+    "runtime_guard_numeric_duration": 8,
+    "subunit_scope_boundary_unproven": 3
+  },
+  "non_selected_valid_examples": 0,
+  "tokenizer": {
+    "id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "trl_version": "1.20.0",
+    "transformers_version": "5.27.1",
+    "training_template_sha256": "1907918feb7afcf18fac8db1a419985b4773ac434e353cfae91b1949dcbf592b",
+    "assistant_only_loss_supported": true,
+    "assistant_end_token_trained": true
+  },
+  "token_budget": {
+    "trainer_max_length": 1024,
+    "candidate_selection_max_length": 1024,
+    "selected_max_token_count": 1024,
+    "measurement": "Qwen3-4B local tokenizer + installed TRL training chat template; no model weights loaded"
+  },
+  "provenance": {
+    "source_qna_path": "data/sft/source/v1/qna_kuhp_2012.jsonl",
+    "source_qna_sha256": "b283de67bbe16e6d1f5a1e4de6aefadc92fbc245620b7bfa3726644aa5fafe23",
+    "source_qna_manifest_path": "data/sft/source/v1/manifest.json",
+    "snapshot_date": "2026-12-15",
+    "snapshot_chunks_sha256": "472a45b62382e7d57ac747139c5402fc933b3474b520eeeb18abccfb9100b40a",
+    "source_repository_head": "118a561d29f7b640f2e0f6ba317eb3b8efa969dfe",
+    "source_repository_worktree_status": "modified_uncommitted"
+  },
+  "split_policy": "grouped by source_article with deterministic subset-sum holdouts; no article appears in more than one split; target proportions approximately 80/10/10",
+  "selection_policy": [
+    "source answer body must match the current snapshot article text",
+    "one verified, retrieval-eligible, in-force evidence chunk must contain the complete answer body",
+    "question locator must fit the evidence locator or a broader article-level citation",
+    "answer must pass the runtime output validator",
+    "complete templated sequence must fit the trainer max_length of 1024 tokens without truncation",
+    "no model-generated answers are used"
+  ],
+  "limitations": [
+    "All split examples are supported direct statute-lookup examples; the raw source has no needs_facts/out_of_scope examples.",
+    "Eight authored behavior examples are separate review drafts and are not included in train/valid/test.",
+    "Article groups are indivisible; holdout proportions can differ slightly from 80/10/10 when a group is larger than the remaining target.",
+    "The candidate is not human-approved and is not trainable until each selected example is reviewed and approved.",
+    "SFT test split is not a substitute for the separate independent A/B evaluation benchmark."
+  ]
+}

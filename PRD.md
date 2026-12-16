@@ -1,7 +1,7 @@
 # PRD — Asisten Hukum KUHP Lokal
 
-**Status:** Persiapan implementasi; korpus RAG v2 dan indeks tersedia, kode aplikasi Gradio dan integrasi snapshot tersedia tetapi belum diuji end-to-end, dataset SFT final belum disiapkan
-**Versi:** 0.3
+**Status:** Persiapan implementasi; Dataset RAG KUHP v2 tersedia; kandidat SFT 1.308 contoh sudah dikurasi dan lolos validasi mesin, tetapi masih menunggu review manusia; dataset final belum dipromosikan, aplikasi belum diuji end-to-end, dan fine-tuning belum dijalankan
+**Versi:** 0.6
 **Pembaruan:** 16 Desember 2026
 **Pemilik:** Kelompok tugas besar (4 anggota)
 
@@ -35,7 +35,7 @@ Panduan meminta dataset memenuhi kebutuhan jumlah untuk kasus, tetapi tidak meny
 - Scope recuration v2 mencatat 1.759 target verified_source dan nol needs_review dalam scope tersebut. Ini status sumber/pemetaan, bukan verifikasi otomatis untuk jawaban Q&A fine-tuning. Pemeriksaan sumber snapshot masih single-pass; pemeriksa independen kedua belum tercatat.
 - Audit full_corpus_v1 tetap rag_acceptance: NOT_PASSED dengan 177 needs_review dan 12 hold untuk scope historisnya. Jangan campur angka audit tersebut dengan snapshot RAG v2.
 - Indeks BM25 + intfloat/multilingual-e5-small dibundel pada `data/rag/v2/index/`. Smoke retrieval sebelumnya sudah dicatat, tetapi benchmark retrieval independen belum selesai.
-- Dataset Q&A SFT final sengaja belum dibuat; folder data/sft/final/v1/ hanya berisi README placeholder. Data Q&A pilot yang lama telah dihapus karena tidak digunakan; tidak ada Q&A fine-tuning aktif.
+- Sumber Q&A 2.012 contoh sudah diimpor dan lima koreksi sumber diterapkan (baris 1682–1685 dan 1954; hash salinan b283de67…5afe23). Dari sumber itu, 1.308 contoh lolos filter ketat dan semuanya dipakai sebagai kandidat: 1.046 train, 131 validasi, 131 test, dikelompokkan per pasal tanpa tumpang tindih pasal. Seluruh 1.308 lulus validator mesin yang mencocokkan ulang teks ke sumber/snapshot, bukti, schema runtime, dan tokenizer (maksimum 1.024 token, sesuai batas trainer). Status semua contoh pending_human_review; delapan draf perilaku tersimpan terpisah. Dataset final data/sft/final/v1/ masih kosong dan training belum dilakukan. Rincian: data/sft/candidate/v1/ dan audit/sft_curation_v1/REPORT.md.
 - Benchmark lama berisi 12 pertanyaan yang sudah dipakai untuk diagnosis; bukan test set final yang belum tersentuh. Evaluator masih memakai korpus pilot, sedangkan aplikasi default memakai SnapshotAssistant.
 - UI Gradio dan jalur integrasi model tersedia dalam kode (app.py dan src/), tetapi belum dijalankan end-to-end. Training dan perbandingan base/adaptor belum dilakukan. Lihat [PRE_FINETUNING_READINESS.md](PRE_FINETUNING_READINESS.md) untuk gerbang persiapan terbaru.
 
@@ -155,8 +155,8 @@ Latih **perilaku menjawab dengan konteks**: bahasa Indonesia yang jelas, mengiku
 
 ### Rencana isi dan kualitas
 
-- Target awal sekitar **300 contoh terkurasi** (sekitar 240 latih, 30 validasi, 30 uji). Jumlah akhir mengikuti kualitas dan kapasitas tim.
-- Jenis contoh mencakup topik yang tersebar pada seluruh snapshot KUHP, pencarian nomor pasal, perbandingan, skenario dengan fakta kurang, pertanyaan di luar snapshot, dan periode hukum yang tidak didukung.
+- Seleksi tidak dibatasi pada target 300. Gunakan seluruh contoh sumber yang lolos filter kebenaran teks, bukti, runtime, dan batas token. Snapshot kandidat saat ini memakai semua 1.308 contoh yang memenuhi filter. Jumlah akhir tetap ditentukan oleh kelayakan dan hasil review manusia, bukan kuota angka.
+- Sumber 2.012 Q&A ada di data/sft/source/v1/; kandidat yang lolos filter ada di data/sft/candidate/v1/. Semua 1.308 kandidat berisi konteks dan evidence_ids serta sesuai format runtime. Delapan draf needs_facts/out_of_scope dipisahkan untuk review dan belum masuk split. Lihat laporan kurasi; semua contoh final tetap harus ditinjau manusia.
 - Setiap contoh memuat `id`, `messages` atau `question/context/answer`, `evidence_ids`, `topic`, `answerability`, `source_version`, `split`, dan `reviewed_by`.
 - Draf dapat dibuat dari template atau dibantu model, tetapi **semua contoh final harus diperiksa terhadap sumber oleh anggota tim**. Catat jumlah yang dibuat, ditolak, diperbaiki, dan alasan penolakannya.
 - Hilangkan duplikat dan parafrasa yang terlalu mirip lintas split. Dataset evaluasi akhir ditulis terpisah dan tidak digunakan untuk memilih checkpoint berdasarkan isi jawabannya.
@@ -225,13 +225,13 @@ Urutan berikut adalah checklist aktif dan harus konsisten dengan PRE_FINETUNING_
 
 1. **Evaluator dan benchmark.** Selaraskan evaluator dengan SnapshotAssistant dan buat benchmark independen yang mencakup ragam materi di seluruh snapshot serta pertanyaan di luar cakupannya.
 2. **Baseline.** Jalankan Qwen3-4B dasar + snapshot RAG v2 pada benchmark beku. Simpan jawaban, konteks/ID bukti, prompt, konfigurasi, revision, dan latensi sebelum fine-tuning.
-3. **Dataset Q&A final.** Setelah baseline tersimpan, susun data berkonteks, review setiap jawaban, deduplikasi, kelompokkan parafrasa sebelum split, dan validasi. Dataset final saat ini sengaja kosong; target sekitar 300 contoh (240/30/30) hanya target internal.
+3. **Review dan promosi Dataset Q&A.** Kandidat berbasis semua contoh sumber yang lolos sudah tersedia di data/sft/candidate/v1/. Review setiap contoh dari sumber ke bukti dan keluaran target; catat keputusan, koreksi, serta reviewer. Review delapan draf perilaku dan tambahkan cakupan yang dibutuhkan. Jangan mengubah status menjadi final atau menyalin ke data/sft/final/v1/ sampai review, deduplikasi/kelompok topik, split, serta validator final selesai. Tidak ada batas kuota 300; gunakan semua contoh yang terbukti layak.
 4. **Gerbang training.** Pastikan skema, bukti, status versi, split, dan hash lulus; kunci lingkungan dan lakukan smoke test satu batch hanya setelah dataset lolos dan ada instruksi untuk memulai training.
 5. **Fine-tuning.** Jalankan QLoRA pada dataset final yang disetujui. Simpan konfigurasi, seed, log train/validation, adapter, dan kurva loss.
 6. **Perbandingan.** Evaluasi model ber-adapter pada benchmark, snapshot, retrieval/context, prompt, dan parameter generasi yang sama dengan baseline. Laporkan hasil baik maupun tidak membaik.
 7. **Demo dan tutorial.** Integrasikan aplikasi lokal, dokumentasikan langkah replikasi, screenshot/ilustrasi, penanganan error, dan kontribusi empat anggota.
 
-Data Q&A pilot lama telah dihapus; dataset final tetap kosong dan benchmark baru belum dibuat. Tidak ada model yang dimuat, aplikasi yang dijalankan, atau training yang dilakukan dalam pembaruan dokumentasi ini.
+Kandidat SFT 1.308 contoh sudah dikurasi dan divalidasi mesin; semua contoh masih pending_human_review, delapan draf perilaku terpisah, dan data/sft/final/v1/ tetap kosong. Benchmark baru belum dibuat. Tidak ada model yang dimuat, aplikasi yang dijalankan, atau training yang dilakukan dalam pembaruan ini.
 
 Detail gerbang dan status terkini ada di PRE_FINETUNING_READINESS.md.
 
