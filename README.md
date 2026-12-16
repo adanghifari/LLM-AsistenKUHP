@@ -20,8 +20,12 @@ flowchart TD
     A["PDF UU 1/2023 dan UU 1/2026"] --> B["Ekstraksi, pemetaan, dan verifikasi sumber"]
     B --> C["Dataset RAG KUHP + indeks"]
     C --> D["Pertanyaan pengguna"]
-    D --> E["Retrieval pasal dan konteks"]
-    E --> F["Qwen3-4B menyusun jawaban bersumber"]
+    D --> E["Retrieval seluruh snapshot"]
+    E --> F["Qwen3-4B menilai relevansi bukti"]
+    F -->|Bukti tidak cukup/relevan| N["Jawaban keterbatasan"]
+    F -->|Bukti mendukung| O["Validasi status dan sitasi"]
+    O -->|Gagal| N
+    O -->|Lulus| P["Jawaban dengan sumber"]
 
     C --> G["Bekukan benchmark independen"]
     G --> H["Baseline Qwen3-4B + RAG"]
@@ -37,7 +41,7 @@ Dataset RAG dan dataset Q&A mempunyai fungsi berbeda. Dataset RAG memasok sumber
 
 ## Batas asisten
 
-Versi demo diarahkan pada pencarian pasal dan pemahaman awal tentang pencurian, penggelapan, serta penipuan/perbuatan curang. Pertanyaan yang memerlukan aturan di luar snapshot—misalnya aturan lingkungan untuk membuang sampah ke sungai—harus dijawab sebagai keterbatasan, bukan ditebak. Sistem memberi informasi, bukan memutus kesalahan atau menggantikan nasihat ahli hukum. Batas rinci ada di PRD.md.
+Cakupan demo adalah seluruh materi yang tersedia di Dataset RAG KUHP snapshot v2. Sistem mencari bukti di seluruh snapshot dan hanya menjawab jika bukti cukup relevan. Aturan di luar snapshot—misalnya aturan lingkungan untuk membuang sampah ke sungai—harus dijelaskan sebagai keterbatasan, bukan ditebak. Sistem memberi informasi, bukan memutus kesalahan atau menggantikan nasihat ahli hukum. Batas rinci ada di PRD.md.
 
 ## Struktur utama
 
@@ -93,7 +97,7 @@ Kedua versi harus menerima benchmark, konteks hasil retrieval, prompt, dan param
 
 ## Langkah kerja aktif
 
-1. Selaraskan evaluator dengan SnapshotAssistant dan siapkan benchmark baru yang independen.
+1. Selaraskan evaluator dengan SnapshotAssistant dan siapkan benchmark baru yang independen, tersebar pada berbagai bagian/topik snapshot serta mencakup pertanyaan luar cakupan.
 2. Bekukan benchmark, lalu rekam baseline Qwen3-4B + RAG.
 3. Setelah baseline tersimpan, buat dan review dataset Q&A final; sampai tahap itu folder final tetap kosong.
 4. Validasi skema, sumber, bukti, split, dan duplikasi; kunci konfigurasi serta lakukan smoke test training hanya setelah ada instruksi.

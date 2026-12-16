@@ -91,13 +91,14 @@ def main() -> None:
     with gr.Blocks(title="Asisten Hukum KUHP Lokal") as demo:
         corpus_label = "korpus pilot lama" if args.pilot_corpus else "KUHP Snapshot v2"
         intro = (
-            "Snapshot memuat KUHP dan perubahan yang tercakup sampai tanggal snapshot, dengan metadata "
-            "status hukum serta catatan putusan. Pertanyaan kasus diarahkan pada pencurian, penggelapan, "
-            "dan penipuan; nomor pasal dapat dicari di seluruh snapshot."
-            if not args.pilot_corpus else "Korpus pilot lama: pencurian, penggelapan, dan penipuan."
+            "Snapshot memuat materi dalam Dataset RAG KUHP sampai tanggal snapshot, termasuk metadata status hukum "
+            "dan catatan efek yang dicatat. Pertanyaan topik apa pun dalam snapshot dapat dicari; model hanya menjawab "
+            "jika bukti cukup relevan. Jika bukti tidak mendukung atau aturan berada di luar snapshot, sistem menyatakan "
+            "keterbatasannya."
+            if not args.pilot_corpus else "Korpus pilot lama hanya mencakup pencurian, penggelapan, dan penipuan."
         )
         gr.Markdown(f"# Asisten Hukum KUHP Lokal\nSumber: {corpus_label}. {intro} Snapshot bertanggal {assistant.date}.")
-        question = gr.Textbox(label="Pertanyaan", placeholder="Contoh: Apa beda pencurian dan penggelapan?")
+        question = gr.Textbox(label="Pertanyaan", placeholder="Contoh: Apa aturan KUHP tentang pembunuhan?")
         mode = gr.Radio(modes, value=modes[-1], label="Mode model")
         button = gr.Button("Cari jawaban")
         output = gr.Markdown(label="Jawaban dan sumber")
@@ -105,10 +106,10 @@ def main() -> None:
         question.submit(respond, inputs=[question, mode], outputs=output)
         gr.Examples(
             examples=[
-                ["Apa beda pencurian dan penggelapan?"],
+                ["Apa aturan KUHP tentang pembunuhan?"],
                 ["Apa isi Pasal 492?"],
                 ["Kalau saya membuang sampah di sungai, kena apa?"],
-                ["Pencurian terjadi tahun 2024; aturan mana yang berlaku?"],
+                ["Kejadian tahun 2024; aturan KUHP mana yang berlaku?"],
             ],
             inputs=question,
         )

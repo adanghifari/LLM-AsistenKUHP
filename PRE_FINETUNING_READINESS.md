@@ -1,6 +1,6 @@
 # Kesiapan sebelum fine-tuning
 
-Status per 16 Desember 2026: Dataset RAG KUHP snapshot v2 dan indeksnya sudah dibundel. Qwen3-4B sudah diunduh dan hash shard diperiksa. Model belum dimuat, aplikasi belum dijalankan, dan training belum dilakukan.
+Status per 16 Desember 2026: Dataset RAG KUHP snapshot v2 dan indeksnya sudah dibundel. Qwen3-4B sudah diunduh dan hash shard diperiksa. Qwen3-4B belum dimuat, aplikasi belum dijalankan, dan training belum dilakukan.
 
 Dataset Q&A fine-tuning final sengaja belum dibuat di data/sft/final/v1/. Folder itu hanya berisi README placeholder; belum ada contoh Q&A atau berkas train/validation/test. Data pilot lama telah dihapus karena tidak digunakan.
 
@@ -20,8 +20,13 @@ Target sekitar 300 contoh (240/30/30) adalah rencana internal PRD, bukan syarat 
 - Indeks cocok dengan hash chunk. Bobot E5 tidak masuk Git dan harus diunduh pada clone baru.
 - Qwen3-4B revision 1cfa9a7208912126459214e8b04321603b3df60c tersedia lokal. Kelayakan QLoRA 4-bit pada VRAM 8 GB belum dibuktikan.
 - Data Q&A pilot lama telah dihapus. Tidak ada data latih, validasi, atau uji SFT di repo saat ini.
-- Benchmark lama berisi 12 pertanyaan dan sudah dipakai untuk diagnosis. Evaluator lama memakai korpus pilot, sedangkan aplikasi default memakai SnapshotAssistant. Benchmark tersebut bukan test set final yang belum tersentuh.
+- Retrieval default sudah diperluas ke seluruh chunk snapshot. Probe E5-only diagnostik menunjukkan skor query dalam dan luar cakupan berdekatan; belum ada benchmark untuk menilai relevansi/abstention. Rincian probe ada di audit/scope_expansion/RETRIEVAL_PROBE.md.
+- Benchmark lama berisi 12 pertanyaan yang sudah dipakai untuk diagnosis. Evaluator lama memakai korpus pilot, sedangkan aplikasi default memakai SnapshotAssistant. Benchmark tersebut bukan test set final yang belum tersentuh.
 - scripts/plot_training.py dapat membuat grafik train/validation loss setelah training kelak.
+
+### Catatan perluasan retrieval
+
+Probe diagnostik kecil memakai 8 pertanyaan tentang materi dalam snapshot dan 5 pertanyaan di luar snapshot. Skor cosine E5 tertinggi untuk contoh dalam snapshot berkisar 0,8523–0,8913; contoh luar snapshot mencapai 0,8484. Selisih pada sampel ini terlalu tipis dan jumlah contoh terlalu kecil untuk menetapkan ambang produksi. Skor embedding tidak dipakai sendirian untuk memutuskan cakupan; benchmark independen dan penilaian relevansi bukti tetap diperlukan. Probe ini bukan benchmark dan tidak menjalankan Qwen atau aplikasi.
 
 ## Urutan kerja aktif
 
@@ -29,7 +34,7 @@ Target sekitar 300 contoh (240/30/30) adalah rencana internal PRD, bukan syarat 
 
 - Selaraskan evaluator agar dapat menjalankan SnapshotAssistant, baseline tanpa adapter, dan adapter hasil fine-tuning.
 - Gunakan 12 pertanyaan lama hanya sebagai referensi diagnostik.
-- Buat benchmark baru yang terpisah dari SFT: pertanyaan, status jawaban yang diharapkan, bukti emas, cakupan, dan waktu hukum harus ditinjau.
+- Buat benchmark baru yang terpisah dari SFT dan mewakili berbagai bagian/topik dalam seluruh snapshot, termasuk rujukan pasal, pertanyaan bahasa awam, kasus ambigu, sumber tidak relevan, materi di luar snapshot, dan tanggal kejadian yang tidak didukung.
 - Bekukan benchmark dan catat versi/hash sebelum dipakai membandingkan model.
 
 ### 2. Rekam baseline sebelum training
@@ -38,7 +43,7 @@ Jalankan nanti Qwen3-4B dasar + RAG v2 pada benchmark beku. Simpan pertanyaan, k
 
 ### 3. Buat Dataset Q&A final
 
-Folder data/sft/final/v1/ belum berisi data Q&A sampai tugas ini dimulai. Kelak buat train/validation/test dan manifest. Cakupan contoh: penjelasan pasal, perbandingan, kasus dengan fakta kurang, luar cakupan, periode hukum yang tidak didukung, dan efek perubahan/putusan yang ada dalam snapshot.
+Folder data/sft/final/v1/ belum berisi data Q&A sampai tugas ini dimulai. Kelak buat train/validation/test dan manifest. Cakupan contoh perlu mewakili berbagai bagian/topik KUHP dalam snapshot, pertanyaan langsung dan bahasa awam, perbandingan konsep, kasus dengan fakta kurang, luar snapshot, periode yang tidak didukung, serta efek perubahan/putusan. Setiap jawaban harus mengacu pada record yang relevan.
 
 Setiap contoh final perlu memuat ID, pesan system/user/assistant, konteks yang diberikan, evidence_ids, label status, topik, versi/hash snapshot, split, reviewer, dan catatan koreksi. Gunakan skenario sintetis, bukan identitas/perkara nyata.
 

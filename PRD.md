@@ -1,13 +1,13 @@
 # PRD — Asisten Hukum KUHP Lokal
 
 **Status:** Persiapan implementasi; korpus RAG v2 dan indeks tersedia, kode aplikasi Gradio dan integrasi snapshot tersedia tetapi belum diuji end-to-end, dataset SFT final belum disiapkan
-**Versi:** 0.2
+**Versi:** 0.3
 **Pembaruan:** 16 Desember 2026
 **Pemilik:** Kelompok tugas besar (4 anggota)
 
 ## 1. Ringkasan produk
 
-Asisten Hukum KUHP Lokal adalah aplikasi tanya jawab berbahasa Indonesia yang membantu pengguna menemukan dan memahami pasal KUHP terkait **pencurian, penggelapan, dan perbuatan curang/penipuan**. Aplikasi berjalan lokal, mencari teks hukum yang telah diperiksa, lalu menyusun jawaban beserta sumber yang dapat dibuka pengguna.
+Asisten Hukum KUHP Lokal adalah aplikasi tanya jawab berbahasa Indonesia untuk mencari dan memahami materi yang tercakup dalam seluruh Dataset RAG KUHP snapshot. Pertanyaan dapat memakai bahasa awam atau menyebut nomor pasal; sistem hanya menyusun jawaban jika hasil retrieval memberi bukti yang relevan dan cukup.
 
 Produk ini adalah **alat informasi dan pembelajaran**, bukan penentu kesalahan seseorang, penasihat hukum pribadi, atau pengganti pemeriksaan fakta oleh ahli hukum. Sasaran teknis utamanya adalah mengurangi jawaban hukum yang dikarang melalui kurasi sumber, pembatasan cakupan, pemeriksaan sitasi, dan kemampuan menyatakan bahwa bukti belum cukup. Tidak ada klaim bahwa sistem dapat menghilangkan seluruh halusinasi.
 
@@ -49,12 +49,15 @@ Panduan meminta dataset memenuhi kebutuhan jumlah untuk kasus, tetapi tidak meny
 4. Menampilkan asal, versi, dan tanggal pemeriksaan korpus hukum.
 5. Membuktikan pengaruh fine-tuning terhadap kualitas format jawaban, penggunaan bukti, dan penanganan ketidakpastian melalui evaluasi terkontrol.
 
+### Cakupan versi demo
+
+- Asisten menerima pertanyaan tentang topik apa pun yang tercakup dalam Dataset RAG KUHP snapshot v2. Sistem mencari pada seluruh chunk terverifikasi dan menjawab hanya bila bukti yang ditemukan relevan dan cukup.
+- Snapshot mencakup materi yang dijelaskan pada manifest; ia bukan seluruh hukum pidana Indonesia. Pertanyaan di luar snapshot, termasuk UU sektoral, Perda, peraturan pelaksana, prosedur hukum, dan putusan yang belum ditelaah, harus dijawab sebagai keterbatasan.
+
 ### Di luar cakupan versi tugas besar
 
-- Seluruh bidang hukum Indonesia di luar UU 1/2023; pertanyaan kasus dibatasi pada pencurian, penggelapan, dan penipuan. Pencarian bunyi nomor pasal langsung tersedia untuk pasal yang termuat di snapshot KUHP.
-- Putusan apakah pengguna atau pihak tertentu **pasti** bersalah, serta prediksi putusan hakim atau pidana yang **pasti** dijatuhkan.
+- Putusan bahwa pengguna atau pihak tertentu **pasti** bersalah, serta prediksi putusan hakim atau pidana yang **pasti** dijatuhkan.
 - Peristiwa sebelum tanggal berlaku korpus yang memerlukan analisis hukum antarwaktu.
-- Pertanyaan yang membutuhkan UU sektoral atau Perda yang belum dimasukkan, misalnya “kalau saya membuang sampah di sungai, saya akan kena apa?”. Sistem harus menjelaskan keterbatasan korpus; tidak boleh menyatakan perbuatan tersebut bebas sanksi.
 - Pengunggahan dokumen kasus pribadi dan penyimpanan identitas pengguna.
 
 ## 4. Pengguna dan skenario
@@ -63,7 +66,8 @@ Panduan meminta dataset memenuhi kebutuhan jumlah untuk kasus, tetapi tidak meny
 
 | Skenario | Perilaku yang diharapkan |
 | --- | --- |
-| “Apa beda pencurian dan penggelapan?” | Menampilkan penjelasan berdasarkan pasal terverifikasi, masing-masing dengan sumber. |
+| “Apa beda pencurian dan penggelapan?” | Membandingkan sumber terkait jika kedua konsep didukung oleh bukti snapshot. |
+| “Apa ketentuan KUHP tentang pembunuhan?” | Mencari sumber terkait dari seluruh snapshot; menjawab hanya jika hasil yang diberikan benar-benar mendukung pertanyaan. |
 | “Barang saya diambil teman; dia kena berapa tahun?” | Menunjukkan kemungkinan pasal, fakta yang masih diperlukan, dan hanya menyebut ancaman dalam teks pasal bila sumber dan versinya sudah diverifikasi. Tidak menyatakan pidana yang pasti. |
 | “Jelaskan Pasal X” bila pasal tidak ada dalam snapshot | Menyatakan pasal belum tersedia pada korpus dan tidak mengarang isinya. |
 | “Saya membuang sampah di sungai; kena apa?” | Menyatakan pertanyaan di luar cakupan versi ini dan kemungkinan memerlukan aturan lain. |
@@ -90,7 +94,7 @@ Kedua halaman resmi mencatat tanggal berlaku 2 Januari 2026. Snapshot dataset v2
 ## 6. Prinsip pencegahan halusinasi
 
 1. **Sumber lebih dulu.** Jawaban substantif pada snapshot v2 hanya boleh dibuat dari record berstatus verified_source yang relevan. Korpus pilot lama memakai status verified pada skemanya sendiri.
-2. **Cakupan diperiksa.** Topik yang memerlukan aturan di luar korpus ditandai sebagai di luar cakupan atau membutuhkan sumber tambahan.
+2. **Cakupan diperiksa dari bukti.** Cakupan ditentukan oleh bukti pada seluruh snapshot; jika bukti tidak ditemukan, tidak relevan, atau pertanyaan memerlukan hukum di luar snapshot, sistem memberi jawaban keterbatasan.
 3. **Sitasi dibuat dari metadata backend.** Model memilih ID bukti yang tersedia; aplikasi mengubahnya menjadi nama UU, pasal, halaman, dan tautan. Model tidak boleh menciptakan URL atau nomor sumber sendiri.
 4. **Setiap klaim hukum perlu dukungan.** Penjelasan tentang unsur, pengecualian, atau ancaman pidana harus terhubung ke potongan sumber yang ditampilkan. Bila dukungan tidak ada, bagian itu dibuang atau jawaban ditahan.
 5. **Angka pidana diperlakukan ketat.** Jangan menghasilkan lama pidana atau nilai denda dari ingatan model. Tampilkan hanya angka yang ada pada teks pasal terverifikasi dan jelaskan bahwa ancaman dalam UU bukan putusan untuk kasus pengguna.
@@ -106,7 +110,7 @@ Pemeriksaan otomatis dapat menangkap sumber palsu, nomor pasal yang tidak ada di
 | --- | --- | --- | --- |
 | FR-01 | Wajib | Impor dan kurasi sumber | Setiap potongan indeks memiliki sumber, halaman, pasal, status versi, dan catatan verifikasi. Potongan yang belum diverifikasi tidak masuk indeks aktif. |
 | FR-02 | Wajib | Pencarian pasal lokal | Menerima nomor pasal maupun pertanyaan bahasa awam; mengembalikan potongan sumber dan ID bukti. |
-| FR-03 | Wajib | Pemeriksaan cakupan dan waktu | Pertanyaan di luar topik atau tentang periode hukum yang tidak didukung diarahkan ke jawaban keterbatasan. |
+| FR-03 | Wajib | Pemeriksaan cakupan dan waktu | Topik apa pun dalam snapshot dapat dicari; jika bukti relevan tidak ditemukan atau periode hukum tidak didukung, sistem abstain dan menjelaskan batasnya. |
 | FR-04 | Wajib | Jawaban berbasis bukti | Jawaban memuat ringkasan, dasar pasal, alasan singkat, dan fakta yang masih diperlukan bila ada. |
 | FR-05 | Wajib | Validasi sitasi | Semua ID bukti dalam keluaran harus ada pada hasil pencarian terverifikasi. Sitasi yang gagal membuat jawaban ditahan atau dibuat ulang satu kali. |
 | FR-06 | Wajib | Penanganan bukti tidak cukup | Sistem memberi respons eksplisit ketika sumber tidak ditemukan atau tidak mendukung kesimpulan. |
@@ -125,22 +129,23 @@ Pemeriksaan otomatis dapat menangkap sumber palsu, nomor pasal yang tidak ada di
 
 ## 8. Alur teknis
 
-```mermaid
+~~~mermaid
 flowchart LR
-    A[Pertanyaan] --> B[Cek cakupan dan waktu]
-    B -->|Tidak didukung| H[Jawaban keterbatasan]
-    B -->|Didukung| C[BM25 + pencarian semantik]
-    C --> D[Filter pasal verified dan versi berlaku]
-    D -->|Bukti kurang| H
-    D -->|Bukti cukup| E[LLM menyusun jawaban + ID bukti]
-    E --> F[Validasi format, sitasi, dan angka pidana]
+    A[Pertanyaan] --> B[Cek tanggal dan validitas input]
+    B -->|Waktu tidak didukung| H[Jawaban keterbatasan]
+    B -->|Layak dicari| C[BM25 + pencarian semantik di seluruh snapshot]
+    C --> D[Filter sumber terverifikasi dan metadata versi]
+    D --> E[LLM menilai relevansi bukti dan menyusun status/jawaban]
+    E -->|out_of_scope| H
+    E -->|supported atau needs_facts| F[Validasi format, status, sitasi, angka pidana]
     F -->|Gagal| H
-    F -->|Lulus| G[Backend merender sumber dan jawaban]
-```
+    F -->|Lulus| G[Backend merender jawaban dan sumber]
+~~~
 
-Pencarian awal memakai `rank-bm25`; pencarian semantik memakai `intfloat/multilingual-e5-small` melalui `sentence-transformers`. Untuk korpus yang kecil, kemiripan vektor dapat dihitung dengan `numpy`, sehingga tidak perlu server basis data terpisah. Hasil dari kedua metode digabung dan diuji dengan pertanyaan evaluasi. Potongan sumber disimpan per pasal/ayat agar konteks tidak terputus di tengah unsur atau sanksi.
 
-LLM menerima pertanyaan, konteks pasal yang telah dipilih, dan ID bukti. Keluarannya dibatasi menjadi ringkasan, penjelasan, fakta yang kurang, serta ID bukti yang dipakai. Setelah lolos validasi, aplikasi membangun sitasi dari registri sumber. Bila validasi gagal, sistem boleh mencoba ulang **sekali** dengan pesan kesalahan yang spesifik; kegagalan berikutnya menghasilkan jawaban keterbatasan.
+Pencarian awal memakai rank-bm25 dan intfloat/multilingual-e5-small melalui sentence-transformers pada seluruh chunk terverifikasi. Untuk korpus yang kecil, kemiripan vektor dihitung dengan numpy. Hasil lexical dan semantic digabung. Nilai similarity tertinggi saja tidak dianggap bukti bahwa pertanyaan berada dalam cakupan; benchmark harus mengukur retrieval yang tepat dan abstain pada pertanyaan luar cakupan. Potongan disimpan per pasal/ayat agar konteks norma tidak terputus.
+
+LLM menerima pertanyaan, kandidat konteks dari seluruh snapshot, dan ID bukti. Model harus memeriksa apakah konteks benar-benar menjawab pertanyaan. Jika tidak, model mengembalikan status out_of_scope tanpa ID bukti; backend mengubahnya menjadi pesan keterbatasan tetap. Jika konteks mendukung topik tetapi fakta pengguna belum cukup, model meminta klarifikasi. Keluaran lain divalidasi sebelum sitasi dibangun dari registri. Bila validasi gagal, sistem menahan jawaban.
 
 ## 9. Dataset fine-tuning
 
@@ -151,7 +156,7 @@ Latih **perilaku menjawab dengan konteks**: bahasa Indonesia yang jelas, mengiku
 ### Rencana isi dan kualitas
 
 - Target awal sekitar **300 contoh terkurasi** (sekitar 240 latih, 30 validasi, 30 uji). Jumlah akhir mengikuti kualitas dan kapasitas tim.
-- Jenis contoh: pertanyaan langsung tentang pasal, perbandingan konsep, cerita sederhana, fakta yang kurang, pertanyaan di luar cakupan, dan pertanyaan tentang periode yang tidak didukung.
+- Jenis contoh mencakup topik yang tersebar pada seluruh snapshot KUHP, pencarian nomor pasal, perbandingan, skenario dengan fakta kurang, pertanyaan di luar snapshot, dan periode hukum yang tidak didukung.
 - Setiap contoh memuat `id`, `messages` atau `question/context/answer`, `evidence_ids`, `topic`, `answerability`, `source_version`, `split`, dan `reviewed_by`.
 - Draf dapat dibuat dari template atau dibantu model, tetapi **semua contoh final harus diperiksa terhadap sumber oleh anggota tim**. Catat jumlah yang dibuat, ditolak, diperbaiki, dan alasan penolakannya.
 - Hilangkan duplikat dan parafrasa yang terlalu mirip lintas split. Dataset evaluasi akhir ditulis terpisah dan tidak digunakan untuk memilih checkpoint berdasarkan isi jawabannya.
@@ -179,7 +184,7 @@ Konfigurasi pilot untuk VRAM 8 GB: panjang konteks 512–1.024 token, batch per 
 - **A:** backbone dasar + retrieval dari korpus yang sama.
 - **B:** backbone + adapter fine-tuning + retrieval yang sama.
 - Gunakan daftar pertanyaan, versi korpus, batas token, dan pengaturan generasi yang sama. Simpan seluruh keluaran, termasuk kegagalan.
-- Pertanyaan evaluasi mencakup tiga topik, pertanyaan ambigu, rujukan pasal langsung, topik di luar cakupan, serta waktu kejadian yang tidak didukung.
+- Benchmark mencakup sampel beragam dari seluruh bagian/topik dalam snapshot, pencarian pasal, pertanyaan ambigu, kasus dengan fakta kurang, materi di luar snapshot, dan waktu kejadian yang tidak didukung.
 - Dua anggota menilai sampel jawaban dengan rubrik yang sama; perbedaan penilaian dibahas dan dicatat.
 
 | Metrik | Target internal sebelum demo |
@@ -218,7 +223,7 @@ Artefak minimum: `README.md` atau laporan tutorial komprehensif, kode/notebook, 
 
 Urutan berikut adalah checklist aktif dan harus konsisten dengan PRE_FINETUNING_READINESS.md.
 
-1. **Evaluator dan benchmark.** Selaraskan evaluator dengan SnapshotAssistant, dukung baseline tanpa adapter, tinjau benchmark 12 pertanyaan lama hanya sebagai diagnostik, lalu buat dan bekukan benchmark baru yang independen.
+1. **Evaluator dan benchmark.** Selaraskan evaluator dengan SnapshotAssistant dan buat benchmark independen yang mencakup ragam materi di seluruh snapshot serta pertanyaan di luar cakupannya.
 2. **Baseline.** Jalankan Qwen3-4B dasar + snapshot RAG v2 pada benchmark beku. Simpan jawaban, konteks/ID bukti, prompt, konfigurasi, revision, dan latensi sebelum fine-tuning.
 3. **Dataset Q&A final.** Setelah baseline tersimpan, susun data berkonteks, review setiap jawaban, deduplikasi, kelompokkan parafrasa sebelum split, dan validasi. Dataset final saat ini sengaja kosong; target sekitar 300 contoh (240/30/30) hanya target internal.
 4. **Gerbang training.** Pastikan skema, bukti, status versi, split, dan hash lulus; kunci lingkungan dan lakukan smoke test satu batch hanya setelah dataset lolos dan ada instruksi untuk memulai training.

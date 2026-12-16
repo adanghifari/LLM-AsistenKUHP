@@ -14,29 +14,6 @@ from sentence_transformers import SentenceTransformer
 from .rag_snapshot import Evidence, SnapshotCorpus, index_dir, sha256_file
 
 
-TOPIC_ARTICLES = {
-    "pencurian": ("476", "477", "478", "479"),
-    "penggelapan": ("486", "487"),
-    "penipuan": ("492", "493", "494", "495"),
-}
-TOPIC_PATTERNS = {
-    "pencurian": re.compile(
-        r"\b(?:pencurian|pencuri|mencuri|dicuri|curi|mengambil|diambil)\b", re.IGNORECASE
-    ),
-    "penggelapan": re.compile(
-        r"\b(?:penggelapan|menggelapkan|digelapkan|titip|dititipkan|meminjam|menguasai|dikuasai)\b",
-        re.IGNORECASE,
-    ),
-    "penipuan": re.compile(
-        r"\b(?:penipuan|penipu|menipu|ditipu|tipu|muslihat|bohong|palsu)\b", re.IGNORECASE
-    ),
-}
-
-
-def query_topics(question: str) -> tuple[str, ...]:
-    return tuple(topic for topic, pattern in TOPIC_PATTERNS.items() if pattern.search(question))
-
-
 def tokenize(text: str) -> list[str]:
     return re.findall(r"[a-z0-9]+", text.casefold())
 
@@ -102,11 +79,8 @@ class HybridRetriever:
                     return exact[:count]
             return explicit[:count]
 
-        topics = query_topics(question)
-        scoped_articles = {article for topic in topics for article in TOPIC_ARTICLES[topic]}
-        candidates = [idx for idx, item in enumerate(self.evidence) if item.article in scoped_articles]
-        if not candidates:
-            return []
+        # Search every verified snapshot chunk; the evidence gate classifies relevance later.
+        candidates = range(len(self.evidence))
         lexical = np.asarray(self.bm25.get_scores(tokenize(question)), dtype=np.float32)
         query_vector = self.model.encode(
             [f"query: {question}"], normalize_embeddings=True, convert_to_numpy=True, show_progress_bar=False
@@ -122,25 +96,12 @@ class HybridRetriever:
             fused[idx] += 1.0 / (rank_constant + rank)
         order = sorted(candidates, key=lambda idx: -fused[idx])
 
-        # For named topics, include the verified general offense article first.
         selected: list[Evidence] = []
-        for topic in topics:
-            primary = TOPIC_ARTICLES[topic][0]
-            matches = [
-                item for item in self.evidence
-                if item.article == primary and item.record_type == "statute_article"
-            ]
-            if matches:
-                selected.append(matches[0])
 
         # Keep adjacent ayat useful while avoiding a result list dominated by one article.
         per_article: dict[str, int] = {}
-        for item in selected:
-            per_article[item.article] = per_article.get(item.article, 0) + 1
         for idx in order:
             item = self.evidence[int(idx)]
-            if item in selected:
-                continue
             key = item.article or item.id
             if per_article.get(key, 0) >= 2:
                 continue

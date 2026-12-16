@@ -6,11 +6,8 @@ import re
 from pathlib import Path
 
 from .engine import SYSTEM_PROMPT, Answer, parse_json, unsupported, validate_model_output
-from .hybrid_retrieval import HybridRetriever, query_topics
+from .hybrid_retrieval import HybridRetriever
 from .rag_snapshot import index_dir, load_snapshot, snapshot_dir
-
-
-EXPLICIT_ARTICLE = re.compile(r"\bpasal\s+\d{1,3}\s*[a-z]?\b", re.IGNORECASE)
 
 
 class SnapshotAssistant:
@@ -33,19 +30,18 @@ class SnapshotAssistant:
         if len(question) > 1000:
             return unsupported("Pertanyaan terlalu panjang untuk diproses.", "invalid_input", self.date, mode)
 
-        years = [int(value) for value in re.findall(r"\b(?:19|20)\d{2}\b", question)]
-        if any(year < 2026 for year in years) or re.search(r"\b2026[-/]01[-/]0?1\b", question):
+        old_event_years = re.findall(
+            r"\b(?:terjadi|kejadian|peristiwa|dilakukan|pada tahun|tanggal kejadian|waktu kejadian)\b[^.?!]{0,80}\b((?:19|20)\d{2})\b",
+            question.casefold(),
+        )
+        old_event_years += re.findall(
+            r"\b((?:19|20)\d{2})\b[^.?!]{0,60}\b(?:terjadi|kejadian|peristiwa|dilakukan)\b",
+            question.casefold(),
+        )
+        if any(int(year) < 2026 for year in old_event_years) or re.search(r"\b2026[-/]01[-/]0?1\b", question):
             return unsupported(
                 "Snapshot ini belum cukup untuk menetapkan hukum yang berlaku sebelum 2 Januari 2026.",
                 "unsupported_time", self.date, mode,
-            )
-
-        if not EXPLICIT_ARTICLE.search(question) and not query_topics(question):
-            return unsupported(
-                "Pertanyaan ini tampaknya di luar cakupan demo. Korpus berisi KUHP, tetapi demo diarahkan pada "
-                "pencurian, penggelapan, penipuan, atau nomor pasal yang disebut langsung; aturan sektoral lain "
-                "mungkin diperlukan.",
-                "out_of_scope", self.date, mode,
             )
 
         evidence = self.retriever.search(question)
@@ -57,8 +53,7 @@ class SnapshotAssistant:
         if self.generator is None:
             return Answer(
                 "source_only",
-                "Saya menemukan sumber KUHP yang mungkin relevan. Teks di bawah adalah sumber yang perlu dibaca; "
-                "cerita singkat belum cukup untuk memastikan penerapan pasal pada seseorang.",
+                "Pencarian menghasilkan kandidat sumber dari seluruh snapshot KUHP. Mode ini belum menilai apakah kandidat tersebut benar-benar menjawab pertanyaan; periksa kecocokannya sebelum menggunakannya.",
                 "Mode ini menampilkan bukti dan belum menjalankan LLM.",
                 [], evidence, self.date, "source_only",
             )
@@ -68,11 +63,16 @@ class SnapshotAssistant:
         try:
             raw = self.generator(SYSTEM_PROMPT, user_prompt, mode)
             value = validate_model_output(parse_json(raw), evidence)
+            if value["status"] == "out_of_scope":
+                return unsupported(
+                    "Saya belum menemukan bukti dalam Dataset RAG KUHP snapshot ini yang cukup relevan untuk menjawab pertanyaan.",
+                    "out_of_scope", self.date, mode,
+                )
             scenario_like = bool(re.search(
                 r"\b(?:saya|teman|dia|mereka|seseorang|korban|pelaku|kejadian|kalau|jika)\b",
                 question.casefold(),
             ))
-            if scenario_like and value["status"] != "needs_facts":
+            if scenario_like and value["status"] not in {"needs_facts", "out_of_scope"}:
                 raise ValueError("Individual scenario was answered without clarifying facts")
         except (ValueError, KeyError, TypeError, RuntimeError):
             return Answer(
