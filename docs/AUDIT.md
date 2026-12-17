@@ -357,3 +357,18 @@ Generasi pertama model kini menilai maksud dari pesan dan konteks aktif sekaligu
 | Browser E2E, benchmark chat-v8, fine-tuning | **NOT_RUN** | Smoke dilakukan langsung melalui `ChatEngine`, bukan submit via browser. Tidak menjalankan benchmark baru, training, atau perubahan dataset. |
 
 **Batas yang tersisa:** perbaikan percakapan natural dan query retrieval tidak mengajari Qwen3-4B untuk selalu merangkum setiap unsur delik. Keluaran `supported` masih memerlukan evaluasi semantik terpisah; status sumber dan lolos validator mekanis bukan pengganti penilaian hukum. Fine-tuning belum dilakukan, sesuai batas tahap proyek saat ini.
+
+## 23. Penyiapan tunnel demo ngrok
+
+**Tanggal:** 17 Desember 2026. **Status:** tunnel sementara aktif tanpa Basic Auth sesuai permintaan pengguna; URL tidak disimpan dalam repository.
+
+`scripts/start_ngrok_web.ps1 -NoAuth` memerlukan backend aktif pada loopback, menonaktifkan Basic Auth, tetap membatasi 600 request/menit per IP, mengubah Host/Origin ke nilai lokal yang diizinkan, mematikan inspector lokal, serta menghapus file policy sementara setelah ngrok berhenti. Backend memakai database demo terpisah; siapa pun yang memiliki URL dapat mengubah riwayat bersama dan memakai satu slot inferensi.
+
+| Pemeriksaan | Status | Bukti dan batas |
+| --- | --- | --- |
+| CLI ngrok | **PASS** | Ngrok `3.39.10` terhubung dan melaporkan status `online` pada region Asia Pacific. Token dipakai sebagai environment variable proses saja, tidak disimpan ke konfigurasi atau repository. |
+| Backend dan endpoint | **PASS** | Backend base Qwen3-4B berjalan di `127.0.0.1:8001` dengan DB terpisah `var/ngrok_demo.sqlite3`; endpoint health melaporkan `ready=true`. Port `8000` gagal bind dengan WinError 10048, sehingga demo dipindah ke `8001`. |
+| Policy dan URL forwarding | **PASS TERBATAS** | Ngrok menerima Traffic Policy tanpa Basic Auth, batas 600 request/menit/IP, rewrite Host/Origin loopback, dan inspector lokal nonaktif. URL forwarding ditampilkan oleh agent dan tidak dicatat di repository. |
+| Akses publik tanpa login | **PASS** | Domain `ngrok-free.dev` dari API agent terselesaikan DNS. GET root tanpa header Authorization memperoleh HTTP 200 dan `text/html`. |
+
+**Batas:** tanpa Basic Auth siapa pun yang mendapat URL dapat melihat/menghapus percakapan demo dan menggunakan slot inferensi. Tidak ada akun atau isolasi per pengguna. Ngrok mengakhiri TLS di edge; gunakan data sintetis dan pastikan Full Capture akun ngrok nonaktif. Tool Context7 tidak tersedia pada sesi ini; sintaks mengacu pada dokumentasi resmi ngrok yang diperiksa melalui web.

@@ -14,7 +14,9 @@ Aset yang dilindungi: isi chat, riwayat, korpus/metadata terverifikasi, file mod
 
 Pengguna/administrator OS dan proses lokal dengan akses file berada dalam batas kepercayaan. Produk v1 tidak memiliki akun, enkripsi database, autentikasi jaringan, atau isolasi antarbrowser. Semua browser yang dapat mengakses backend lokal melihat riwayat yang sama. Loopback dan pembatasan browser tidak melindungi dari malware/proses lokal atau pengguna akun OS yang sama.
 
-Penggunaan LAN/internet memerlukan desain autentikasi, transport, isolasi data dan pembatasan beban baru. Jangan mengubah bind menjadi 0.0.0.0 untuk demo v1.
+Penggunaan LAN/internet memerlukan autentikasi, transport, isolasi data dan pembatasan beban. `scripts/start_ngrok_web.ps1` memakai HTTPS di ngrok, batas request per IP, dan meneruskan ke backend loopback dengan `Host`/`Origin` kanonis. Basic Auth aktif secara default. Mode `-NoAuth` membuka URL langsung kepada siapa pun yang memilikinya; semua pengunjung dapat melihat dan mengubah riwayat SQLite demo yang sama serta memakai satu slot inferensi. Jangan mengubah bind menjadi 0.0.0.0. Untuk demo tanpa login, gunakan database demo khusus dan skenario sintetis, lalu hentikan tunnel setelah sesi berbagi selesai.
+
+Request melewati edge ngrok yang mengakhiri TLS. Skrip mematikan inspector lokal ngrok karena antarmuka itu dapat menampilkan payload request/response. Inspector cloud secara default menyimpan metadata; jika Full Capture akun aktif, konten body dapat ikut tersimpan di ngrok. Pastikan Full Capture nonaktif dan jangan gunakan percakapan yang memuat data pribadi atau perkara nyata.
 
 ## 2. Akses HTTP dan file
 

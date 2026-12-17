@@ -116,7 +116,38 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ~~~
 
-## 4. Bukti tangkapan layar antarmuka demo
+## 4. Akses demo sementara melalui ngrok
+
+Untuk membagikan demo melalui ngrok, tunnel HTTPS meneruskan request ke backend yang tetap terikat pada `127.0.0.1`. Backend harus sudah berjalan di port yang dipilih. Skrip memakai Basic Auth secara default dan mempertahankan pembatasan 600 request/menit per IP.
+
+1. Autentikasi ngrok satu kali pada terminal lokal memakai token dari dashboard akun. Jangan masukkan token ke repository atau kirim melalui chat:
+
+~~~powershell
+ngrok config add-authtoken YOUR_AUTHTOKEN
+~~~
+
+2. Jalankan website seperti biasa. Untuk memisahkan riwayat demo dari riwayat lokal utama, gunakan database demo khusus sebelum memulai backend:
+
+~~~powershell
+$env:KUHP_CHAT_DB = "var/ngrok_demo.sqlite3"
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m kuhp_assistant.web --port 8001
+~~~
+
+Pilih `--source-only` bila demo tidak perlu jawaban dari LLM. Database ini tetap dipakai bersama oleh seluruh pengunjung tunnel.
+Jika port 8000 sedang dipakai atau tidak dapat di-bind, gunakan `--port 8001` pada backend dan jalankan skrip dengan `-Port 8001`.
+
+3. Di terminal kedua, untuk membuka demo langsung tanpa prompt login, jalankan:
+
+~~~powershell
+.\scripts\start_ngrok_web.ps1 -Port 8001 -NoAuth
+~~~
+
+Mode `-NoAuth` memberi akses kepada siapa pun yang memperoleh URL; semua pengunjung dapat melihat, menambah, dan menghapus percakapan dalam database demo bersama. Skrip tetap membatasi laju berdasarkan IP dan mengubah `Host`/`Origin` menjadi origin loopback yang diterima aplikasi. Pemeriksaan `Sec-Fetch-Site` diteruskan. Inspector HTTP lokal ngrok dimatikan agar isi request tidak tertangkap di `localhost:4040`. Tanpa `-NoAuth`, skrip meminta username dan password Basic Auth.
+
+Ngrok mengakhiri TLS di edge dan meneruskan request melalui layanan ngrok. Gunakan hanya contoh sintetis; pengunjung berbagi satu slot inferensi. Traffic Inspector cloud ngrok menyimpan metadata request secara default; pastikan Full Capture akun tidak aktif karena opsi itu dapat menyimpan body request/response. Hentikan tunnel dengan `Ctrl+C` setelah demo.
+
+## 5. Bukti tangkapan layar antarmuka demo
 
 Tangkapan layar aktual (dibersihkan dari data pribadi) tersimpan di [audit/ui_evidence/](../audit/ui_evidence/01-empty-1440-light.png). Screenshot di bawah membuktikan keadaan antarmuka dan alur yang diuji saat itu; screenshot tersebut bukan bukti submit browser untuk routing `chat-v8`, yang belum dijalankan ulang.
 
@@ -132,7 +163,7 @@ Tangkapan layar aktual (dibersihkan dari data pribadi) tersimpan di [audit/ui_ev
 | [08-live-qwen3-base-light.png](../audit/ui_evidence/08-live-qwen3-base-light.png) | Demo langsung model `Qwen/Qwen3-4B` (`base`) tema terang + dialog `Pengaturan & Info`. |
 | [09-final-acceptance-dark.png](../audit/ui_evidence/09-final-acceptance-dark.png) | Uji penerimaan akhir pasca-hardening: multi-turn `base` + follow-up + sumber diperluas + tema gelap. |
 
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 | Gejala | Tindakan |
 | --- | --- |
@@ -147,6 +178,6 @@ Tangkapan layar aktual (dibersihkan dari data pribadi) tersimpan di [audit/ui_ev
 | Chrome DevTools / Playwright gagal terhubung saat audit | Subagen Chrome DevTools membutuhkan Chrome berjalan dengan `--remote-debugging` aktif; sebagai alternatif otomatis headless terisolasi, gunakan Chromium biner Playwright yang tersedia di cache pengguna. |
 | DB terkunci / `database="error"` | Pastikan hanya satu proses `kuhp_assistant.web` berjalan. Jangan menghapus file `.sqlite3` atau `-wal`/`-shm` saat server aktif. |
 
-## 6. Data lokal dan penutupan
+## 7. Data lokal dan penutupan
 
 Hentikan server (`Ctrl+C` dan tunggu worker selesai) sebelum memindahkan, membackup, atau mereset database. Gunakan backup WAL SQLite konsisten, bukan menyalin paksa file saat server hidup. Untuk mereset riwayat pengujian, hentikan server terlebih dahulu, pastikan path absolut `KUHP_CHAT_DB` (`var/chat.sqlite3` beserta `-wal`/`-shm`) sudah tepat, lalu hapus hanya file database uji tersebut. Penghapusan satu percakapan harian dilakukan melalui tombol hapus + dialog konfirmasi di sidebar UI.
