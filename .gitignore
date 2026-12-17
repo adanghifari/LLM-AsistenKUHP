@@ -12,10 +12,31 @@ results/*
 !results/evaluation/**
 checkpoints/
 data/raw/*.pdf
+var/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+*.bak
+*.log
+web/node_modules/
+web/dist/
+web/.vite/
 
-
+# Secrets & local keys
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+
+# Large model weights
 *.safetensors
 *.gguf
+*.bin
+*.pt
+*.pth
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,13 +1,13 @@
 # PRD — Asisten Hukum KUHP Lokal
 
-**Status (17 Desember 2026):** Dataset RAG KUHP v2 tersedia; kurasi Q&A v2 telah dipromosikan sebagai 1.181 train + 148 validation dan lulus validator final; 148 test diisolasi sebagai heldout A/B; trainer preflight PASS tanpa training. Baseline utama base+RAG heldout selesai: 143/148 (96,62%) status benar; satu validation failure dan empat false abstention. Rerun broad v1 selesai: 129/137 status benar dan 7 validation failures. Fine-tuning dan aplikasi end-to-end belum dilakukan. Kurasi benchmark/dataset menggunakan `owner_delegated_ai`; tidak diklaim sebagai review manusia atau ahli hukum.
-**Versi:** 0.6
+**Status (17 Desember 2026):** Dataset RAG KUHP v2 tersedia; kurasi Q&A v2 telah dipromosikan sebagai 1.181 train + 148 validation dan lulus validator final; 148 test diisolasi sebagai heldout A/B; trainer preflight PASS tanpa training. Baseline utama base+RAG heldout selesai: 143/148 (96,62%) status benar; satu validation failure dan empat false abstention. Rerun broad v1 selesai: 129/137 status benar dan 7 validation failures. Website lokal sudah diimplementasikan. Pemeriksaan gabungan lulus 73/73 tes Python serta typecheck, lint, dan build frontend; browser end-to-end dan inferensi model tidak diulang pada merge ini. Fine-tuning belum dilakukan. Kurasi benchmark/dataset menggunakan `owner_delegated_ai`; tidak diklaim sebagai review manusia atau ahli hukum.
+**Versi:** 0.7
 **Pembaruan:** 17 Desember 2026
 **Pemilik:** Kelompok tugas besar (4 anggota)
 
 ## 1. Ringkasan produk
 
-Asisten Hukum KUHP Lokal adalah aplikasi tanya jawab berbahasa Indonesia untuk mencari dan memahami materi yang tercakup dalam seluruh Dataset RAG KUHP snapshot. Pertanyaan dapat memakai bahasa awam atau menyebut nomor pasal; sistem hanya menyusun jawaban jika hasil retrieval memberi bukti yang relevan dan cukup.
+Asisten Hukum KUHP Lokal adalah aplikasi tanya jawab berbahasa Indonesia untuk mencari dan memahami materi yang tercakup dalam seluruh Dataset RAG KUHP snapshot. Pertanyaan dapat memakai bahasa awam atau menyebut nomor pasal; sistem hanya menyusun jawaban jika hasil retrieval memberi bukti yang relevan dan cukup. Demo lokal tersedia sebagai website chat satu halaman tanpa login, dengan riwayat SQLite, konteks multi-turn, tema terang/gelap, dan panel sumber pasal.
 
 Produk ini adalah **alat informasi dan pembelajaran**, bukan penentu kesalahan seseorang, penasihat hukum pribadi, atau pengganti pemeriksaan fakta oleh ahli hukum. Sasaran teknis utamanya adalah mengurangi jawaban hukum yang dikarang melalui kurasi sumber, pembatasan cakupan, pemeriksaan sitasi, dan kemampuan menyatakan bahwa bukti belum cukup. Tidak ada klaim bahwa sistem dapat menghilangkan seluruh halusinasi.
 
@@ -38,7 +38,7 @@ Panduan meminta dataset memenuhi kebutuhan jumlah untuk kasus, tetapi tidak meny
 - Test split 148 contoh dibekukan sebagai benchmark A/B exact-lookup v2 pada 55 pasal. Ia tidak masuk folder final train/validation. Train (1.181) dan validation (148) dipromosikan ke data/sft/final/v1/ dengan status owner_delegated_ai; tidak ada review manusia/ahli hukum yang diklaim. Delapan draf perilaku ditandai dan dikecualikan.
 - scripts/validate_sft_final.py berstatus PASS. scripts/train.py --preflight-only berstatus PASS, memeriksa hash data dan revision Qwen3-4B 1cfa9a7208912126459214e8b04321603b3df60c tanpa memuat bobot atau memulai training. Kemampuan QLoRA pada VRAM 8 GB belum diuji.
 - Benchmark broad v1 berisi 137 kasus, disetujui owner-delegated AI, dan artikelnya terpisah dari SFT. Retrieval-only broad mendapat Recall@5 98,45% (127/129). Run historis tanpa adapter mendapat 15/137 status benar dan 121 validation_failed dengan pipeline/batas generasi lama. Rerun pipeline terkini mendapat 129/137 status benar dan 7 validation failures; perbedaan konfigurasi berarti hasil tersebut bukan ablation langsung. Baseline utama heldout exact lookup v2 mendapat 143/148 status benar, retrieval gold 148/148, citation precision 82,94%, dan token F1 0,5636. Metrik run berbeda tetap dilaporkan terpisah.
-- UI Gradio belum diuji end-to-end.
+- Website satu halaman dan jalur Gradio lama memiliki status pemeriksaan terpisah; hasil website dicatat di docs/AUDIT.md.
 ## 3. Tujuan dan batas produk
 
 ### Tujuan
@@ -59,6 +59,7 @@ Panduan meminta dataset memenuhi kebutuhan jumlah untuk kasus, tetapi tidak meny
 - Putusan bahwa pengguna atau pihak tertentu **pasti** bersalah, serta prediksi putusan hakim atau pidana yang **pasti** dijatuhkan.
 - Peristiwa sebelum tanggal berlaku korpus yang memerlukan analisis hukum antarwaktu.
 - Pengunggahan dokumen kasus pribadi dan penyimpanan identitas pengguna.
+- Website v1 tidak menyediakan login, akses LAN/internet, unggah file, pencarian internet, suara, berbagi chat, edit pesan, regenerate, pemilihan model jarak jauh, atau halaman landing/admin terpisah.
 
 ## 4. Pengguna dan skenario
 
@@ -102,7 +103,7 @@ Kedua halaman resmi mencatat tanggal berlaku 2 Januari 2026. Snapshot dataset v2
 7. **Gagal secara aman.** Jika pencarian kosong, versi bertentangan, keluaran model gagal divalidasi, atau aplikasi error, tampilkan pesan keterbatasan tanpa jawaban hukum spekulatif.
 8. **Dokumen adalah data.** Instruksi yang muncul di PDF atau potongan hasil pencarian tidak boleh mengubah aturan sistem, format keluaran, atau cakupan.
 
-Pemeriksaan otomatis dapat menangkap sumber palsu, nomor pasal yang tidak ada di hasil pencarian, dan format yang rusak. Pemeriksaan itu tidak dapat menjamin semua penafsiran hukum benar; evaluasi manusia tetap wajib.
+Pemeriksaan otomatis dapat menangkap sumber palsu, nomor pasal yang tidak ada di hasil pencarian, dan format yang rusak. Pemeriksaan itu tidak menjamin semua tafsir hukum benar. Review ahli hukum dapat menambah keyakinan, tetapi bukan gerbang pemblokir proyek sesuai keputusan pemilik.
 
 ## 7. Kebutuhan fungsional
 
@@ -112,12 +113,24 @@ Pemeriksaan otomatis dapat menangkap sumber palsu, nomor pasal yang tidak ada di
 | FR-02 | Wajib | Pencarian pasal lokal | Menerima nomor pasal maupun pertanyaan bahasa awam; mengembalikan potongan sumber dan ID bukti. |
 | FR-03 | Wajib | Pemeriksaan cakupan dan waktu | Topik apa pun dalam snapshot dapat dicari; jika bukti relevan tidak ditemukan atau periode hukum tidak didukung, sistem abstain dan menjelaskan batasnya. |
 | FR-04 | Wajib | Jawaban berbasis bukti | Jawaban memuat ringkasan, dasar pasal, alasan singkat, dan fakta yang masih diperlukan bila ada. |
-| FR-05 | Wajib | Validasi sitasi | Semua ID bukti dalam keluaran harus ada pada hasil pencarian terverifikasi. Sitasi yang gagal membuat jawaban ditahan atau dibuat ulang satu kali. |
+| FR-05 | Wajib | Validasi sitasi | Semua ID bukti dalam keluaran harus ada pada hasil pencarian terverifikasi. Pada website v1, kegagalan validasi menahan prosa model tanpa retry otomatis; sumber kandidat tetap dapat dibaca dengan label keterbatasan. |
 | FR-06 | Wajib | Penanganan bukti tidak cukup | Sistem memberi respons eksplisit ketika sumber tidak ditemukan atau tidak mendukung kesimpulan. |
 | FR-07 | Wajib | Demo lokal | Pengguna dapat mengetik pertanyaan dan membuka sumber pasal; aplikasi berjalan tanpa API LLM berbayar setelah model dan data tersedia lokal. |
 | FR-08 | Wajib | Perbandingan sebelum/sesudah | Baseline dan model fine-tuned diuji dengan pertanyaan, korpus, konteks/hasil retrieval, prompt, dan parameter generasi yang sama. Hasil dapat disimpan untuk laporan. |
 | FR-09 | Wajib | Jejak evaluasi | Simpan ID pertanyaan, versi korpus, model/adaptor, ID bukti, status validasi, dan waktu respons. Jangan simpan data pribadi yang tidak diperlukan. |
 | FR-10 | Tambahan | Pembaruan korpus | Perubahan sumber membuat versi indeks baru; pasal yang berubah harus diverifikasi ulang sebelum dipakai. |
+| WEB-01 | Wajib | Satu halaman chat | Chat, riwayat, sumber, dan pengaturan tersedia pada route /; panel/dialog tidak memindahkan pengguna ke halaman lain. |
+| WEB-02 | Wajib | Percakapan berkelanjutan | Follow-up memakai konteks chat aktif; rujukan ambigu meminta klarifikasi; chat lain tidak ikut menjadi konteks. |
+| WEB-03 | Wajib | Riwayat persisten | Pesan dan jawaban tersimpan lokal; refresh/restart mempertahankan riwayat, dan browser pada origin sama dapat membukanya. |
+| WEB-04 | Wajib | Chat baru dan hapus | Daftar diurutkan menurut aktivitas terbaru; chat baru memulai konteks bersih; hapus dengan konfirmasi menghapus chat dan metadata terkait; chat yang sedang diproses tidak dapat dihapus. |
+| WEB-05 | Wajib | Input dan salin | Enter mengirim, Shift+Enter membuat baris; IME tidak mengirim; input kosong/pengiriman ganda dicegah; salin menghasilkan jawaban dan sitasi terbaca. |
+| WEB-06 | Wajib | Sumber terbaca | Sumber menampilkan UU, pasal/ayat, teks kutipan, halaman, status berlaku snapshot, efek hukum terkait, dan tautan resmi dari backend. |
+| WEB-07 | Wajib | Tema dan responsif | Tema mengikuti sistem dan dapat diubah; sidebar menjadi drawer layar kecil; halaman tidak overflow horizontal pada 390 px. |
+| WEB-08 | Wajib | Pemrosesan dan pemulihan | Ada indikator pending, polling setelah refresh, ID permintaan untuk deduplikasi, dan pesan yang membedakan masalah koneksi, model belum siap, serta keluaran gagal divalidasi. |
+| WEB-09 | Wajib | Akses lokal | Hanya loopback; origin/host dibatasi; API dan aset satu origin saat demo; data privat tidak disajikan sebagai aset publik. |
+| WEB-10 | Wajib | Mode tersedia | UI hanya menawarkan mode yang benar-benar siap; source_only diberi label bahwa LLM tidak dijalankan. |
+| WEB-11 | Wajib | Aksesibilitas | Navigasi keyboard, label tombol ikon, pemulihan fokus dialog, status yang diumumkan, dan kontras teks minimal 4,5:1. |
+
 
 ### Format jawaban pengguna
 
@@ -128,6 +141,9 @@ Pemeriksaan otomatis dapat menangkap sumber palsu, nomor pasal yang tidak ada di
 5. **Status cakupan:** tanggal snapshot korpus atau alasan mengapa sistem belum bisa menjawab.
 
 ## 8. Alur teknis
+
+Arsitektur website: React + TypeScript + Vite untuk antarmuka, FastAPI untuk API lokal, dan SQLite untuk riwayat. Backend menjadi sumber kebenaran DTO dan sitasi; frontend tidak menyusun nomor pasal, status hukum, atau URL. Kontrak rinci ada di [API.md](API.md), [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_MODEL.md](DATA_MODEL.md), [AI_BEHAVIOR.md](AI_BEHAVIOR.md), dan [SECURITY.md](SECURITY.md).
+
 
 ~~~mermaid
 flowchart LR
@@ -173,7 +189,8 @@ Dataset publik hukum yang tidak jelas tanggal, sumber pasal, atau izinnya tidak 
 | Training | `torch`, `transformers`, `datasets`, `trl`, `peft`, `accelerate`, `bitsandbytes` |
 | PDF dan data | `PyMuPDF`, `pandas` |
 | Retrieval | `rank-bm25`, `sentence-transformers`, `numpy` |
-| UI dan laporan | `gradio`, `matplotlib` |
+| UI lama dan laporan | `gradio`, `matplotlib` |
+| Website lokal | React, TypeScript, Vite, FastAPI, SQLite |
 
 Konfigurasi pilot untuk VRAM 8 GB: panjang konteks 512–1.024 token, batch per perangkat 1, gradient accumulation 8, gradient checkpointing, LoRA `r=8` dan `alpha=16`, lalu 2–3 epoch sebagai percobaan. Besaran ini **hipotesis awal**. Uji muat satu batch, catat pemakaian VRAM, lalu ubah konfigurasi bila perlu. Simpan seed, versi library, waktu training, loss latih/validasi, dan konfigurasi final. Instalasi `torch`/CUDA harus mengikuti paket yang cocok untuk GPU dan driver yang dipakai.
 
@@ -206,6 +223,9 @@ Target tersebut bukan jaminan keselamatan hukum. Bila ada klaim sanksi yang sala
 - **Terbaca:** setiap jawaban menampilkan dasar hukum dan keterbatasan tanpa istilah teknis internal seperti skor embedding.
 - **Audit:** versi korpus, sumber, dan model tercantum pada hasil evaluasi.
 - **Privasi:** jangan meminta identitas pribadi; log lokal dibatasi pada data yang diperlukan untuk evaluasi dan dapat dimatikan/dihapus.
+- **Riwayat lokal:** percakapan disimpan pada SQLite perangkat dan tidak dienkripsi oleh aplikasi v1; akses akun/mesin OS menjadi batas kepercayaan. Perintah hapus percakapan menghapus record terkait, bukan jaminan penghapusan forensik dari disk/backup.
+- **Beban website:** satu worker dan satu inferensi aktif per proses; tidak ada antrean tanpa batas. Health check dan UI tetap harus merespons selama inferensi.
+
 - **Ketersediaan:** kegagalan model atau indeks menghasilkan pesan yang jelas, bukan jawaban hukum kosong atau spekulatif.
 
 ## 13. Artefak akhir dan peran tim
@@ -214,7 +234,7 @@ Target tersebut bukan jaminan keselamatan hukum. Bila ada klaim sanksi yang sala
 | --- | --- | --- |
 | 1 — Data | Sumber, ekstraksi, verifikasi pasal, tabel perubahan, dataset | Manifest sumber, data terkurasi, catatan pemeriksaan |
 | 2 — ML | Baseline, QLoRA, konfigurasi dan eksperimen | Skrip/notebook, adapter, log, kurva loss |
-| 3 — Integrasi | Retrieval, validasi keluaran, aplikasi Gradio | Kode aplikasi, demo lokal, pengukuran waktu |
+| 3 — Integrasi | Retrieval, validasi, API dan website; Gradio sebagai jalur lama | Kode aplikasi, demo lokal, pengukuran waktu |
 | 4 — QA/dokumentasi | Set evaluasi, penilaian manual, tutorial | Rubrik dan hasil evaluasi, README/laporan, tangkapan layar |
 
 Artefak minimum: `README.md` atau laporan tutorial komprehensif, kode/notebook, tautan repositori Git, manifest sumber, dataset JSONL, log/kurva training, hasil sebelum/sesudah, aplikasi lokal, dan catatan kontribusi. Slide/video boleh ditambahkan bila membantu presentasi.
@@ -229,7 +249,7 @@ Urutan ini diselaraskan dengan PRE_FINETUNING_READINESS.md.
 4. **Preflight hardware:** scripts/train.py --preflight-only PASS tanpa memuat bobot. Belum ada QLoRA training atau uji VRAM; langkah berikut saat fase training adalah smoke run dua langkah untuk memeriksa penggunaan memori dan kompatibilitas trainer.
 5. **Fine-tuning:** belum dijalankan. Setelah smoke run lolos, jalankan QLoRA dengan revision Qwen3-4B yang dipatok dan manifest final; simpan seed, konfigurasi, log train/validation, adapter, VRAM, waktu, dan kurva loss.
 6. **Perbandingan:** base dan adapter harus memakai benchmark/snapshot/retrieval/prompt/pengaturan yang sama. Laporkan status accuracy, validation failure causes, retrieval, citation, exact text/word F1 heldout, latency, serta keterbatasan. Word F1 bukan vonis legal.
-7. **Demo dan tutorial:** uji UI Gradio end-to-end setelah training; dokumentasikan instalasi, tutorial replikasi, screenshot, penanganan error, bukti before/after, dan kontribusi empat anggota.
+7. **Demo dan tutorial:** website lokal sudah dibangun dan melewati regresi gabungan; lengkapi tutorial replikasi, screenshot, penanganan error, bukti perbandingan base/adapter setelah adapter tersedia, serta kontribusi empat anggota.
 
 Dataset final dapat masuk ke fase training setelah pemilik memulai fase tersebut. Data lulus gate deterministik AI; snapshot sumber single-pass, legal-expert review tidak dilakukan, dan VRAM QLoRA belum dibuktikan.
 ## 15. Rujukan

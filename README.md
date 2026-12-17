@@ -1,6 +1,14 @@
 # Asisten Hukum KUHP Lokal
 
-Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan local LLM, Dataset RAG KUHP, dan evaluasi sebelum/sesudah fine-tuning.
+Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan local LLM, Dataset RAG KUHP, evaluasi sebelum/sesudah fine-tuning, dan website chat satu halaman lokal.
+
+## Dokumentasi utama
+
+- [PRD dan batas produk](docs/PRD.md)
+- [Panduan pengembangan dan demo website](docs/DEVELOPMENT.md)
+- [Arsitektur](docs/ARCHITECTURE.md) · [kontrak API](docs/API.md) · [model data](docs/DATA_MODEL.md)
+- [Audit website](docs/AUDIT.md) · [prosedur pengujian](docs/TESTING.md)
+- [Kesiapan fine-tuning](docs/PRE_FINETUNING_READINESS.md) · [riwayat Dataset RAG](docs/RAG_DATASET.md)
 
 ## Status proyek — 17 Desember 2026
 
@@ -11,6 +19,7 @@ Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan l
 - **Pemisahan evaluasi:** 148 contoh test diubah menjadi benchmark A/B data/eval/benchmark_v2_sft_holdout.jsonl; 55 artikel test tidak muncul di train/validasi. Benchmark broad v1 memiliki 137 kasus dari 95 pasal dan tidak overlap dengan semua split SFT.
 - **Baseline utama sebelum fine-tuning:** Qwen3-4B base + RAG meraih 143/148 (96,62%) status benar pada heldout; retrieval gold 148/148, satu validation failure, empat jawaban keliru abstain sebagai `out_of_scope`. Rincian, hash, sitasi, token F1, latency, dan batas interpretasi ada di `results/evaluation/benchmark_v2_sft_holdout_baseline_report.md`.
 - **Benchmark broad:** versi v1 berisi 137 kasus untuk cakupan perilaku tambahan. Run historis mencatat 15/137 status benar dan 121 validation_failed dengan pipeline/batas 320 token lama; rerun pipeline terkini mencatat 129/137 status benar dan 7 validation_failed. Karena konfigurasi/prompt berbeda, ini bukan ablation langsung dan bukan angka utama A/B.
+- **Website lokal:** frontend React/Vite dan backend FastAPI/SQLite ikut digabung. Pada working tree gabungan, 73/73 tes Python serta typecheck, lint, dan build frontend lulus. Browser end-to-end dan inferensi Qwen tidak diulang pada merge ini; bukti lama dan batas snapshotnya ada di [docs/AUDIT.md](docs/AUDIT.md).
 - **Fine-tuning:** belum dijalankan. scripts/train.py --preflight-only PASS; langkah itu memeriksa data dan revision model tanpa memuat bobot atau memulai training. Kelayakan QLoRA pada VRAM 8 GB masih perlu dibuktikan saat smoke run training.
 
 Bobot model dan PDF sumber tidak masuk Git. Dataset dan indeks RAG sudah dibundel; clone repo ini tidak membutuhkan clone repo dataset tambahan.
@@ -40,24 +49,26 @@ Dataset RAG memasok sumber hukum saat menjawab. Dataset SFT melatih perilaku kel
 
 ## Batas asisten
 
-Demo hanya mencakup materi yang tersedia di Dataset RAG KUHP snapshot v2. Sistem mencari bukti di seluruh snapshot dan menahan jawaban bila bukti tidak cukup. Topik di luar snapshot tidak boleh ditebak. Sistem memberi informasi, bukan menetapkan kesalahan atau menggantikan nasihat ahli hukum. Rincian dan batas tanggal ada di PRD.md.
+Demo hanya mencakup materi yang tersedia di Dataset RAG KUHP snapshot v2. Sistem mencari bukti di seluruh snapshot dan menahan jawaban bila bukti tidak cukup. Topik di luar snapshot tidak boleh ditebak. Sistem memberi informasi, bukan menetapkan kesalahan atau menggantikan nasihat ahli hukum. Rincian dan batas tanggal ada di [docs/PRD.md](docs/PRD.md).
 
 ## Struktur utama
 
 ~~~
-app.py                            UI Gradio lokal
+app.py                            UI Gradio lokal (jalur lama)
 data/rag/v2/                      Dataset RAG KUHP aktif dan indeks
 data/sft/source/v1/               Q&A asal 2.012 baris dan provenance
 data/sft/candidate/v1/            kandidat lama, disimpan sebagai arsip
 data/sft/candidate/v2/            hasil kurasi terhadap snapshot RAG aktif
 data/sft/final/v1/                train/validation siap untuk tahap training
 data/eval/                        broad benchmark v1 dan heldout exact-lookup v2
-src/kuhp_assistant/               retrieval, prompt, validasi, integrasi model
+src/kuhp_assistant/               retrieval, prompt, validasi, model, dan backend web
+web/                               frontend chat React + TypeScript + Vite
+docs/                              PRD, arsitektur, keamanan, demo, audit, kesiapan ML
 scripts/                           build/validate dataset, evaluasi, preflight, training
 audit/sft_curation_v2/            report, ledger pengecualian, validasi, iterasi
-PRE_FINETUNING_READINESS.md        status dan gerbang pra-finetuning
-PRD.md                             kebutuhan dan batas produk
-RAG_DATASET.md                     konteks persiapan Dataset RAG
+docs/PRE_FINETUNING_READINESS.md        status dan gerbang pra-finetuning
+docs/PRD.md                             kebutuhan dan batas produk
+docs/RAG_DATASET.md                     konteks persiapan Dataset RAG
 ~~~
 
 ## Model dan library
@@ -65,7 +76,8 @@ RAG_DATASET.md                     konteks persiapan Dataset RAG
 - Backbone lokal: Qwen3-4B, revision dipatok pada manifest.
 - Retrieval: BM25 + intfloat/multilingual-e5-small + NumPy.
 - Fine-tuning yang direncanakan: QLoRA NF4 melalui PyTorch, Transformers, Datasets, TRL, PEFT, Accelerate, dan bitsandbytes.
-- UI/grafik: Gradio dan Matplotlib.
+- UI lama dan grafik: Gradio dan Matplotlib.
+- Website lokal: React, TypeScript, Vite, FastAPI, dan SQLite.
 
 ## Persiapan clone
 
@@ -85,6 +97,29 @@ hf download Qwen/Qwen3-4B --revision 1cfa9a7208912126459214e8b04321603b3df60c --
 ~~~
 
 Data dan indeks RAG sudah dibundel, jadi tidak perlu membangun ulang indeks untuk demo.
+
+## Menjalankan website lokal
+
+Build frontend dan jalankan backend dari root repository:
+
+~~~powershell
+npm --prefix web ci
+npm --prefix web run typecheck
+npm --prefix web run lint
+npm --prefix web run build
+
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m kuhp_assistant.web --source-only --port 8000
+~~~
+
+Untuk mode dengan backbone Qwen3-4B lokal tanpa adapter fine-tuned, jalankan backend tanpa flag --source-only:
+
+~~~powershell
+$env:PYTHONPATH = "src"
+.\.venv\Scripts\python.exe -m kuhp_assistant.web --port 8000
+~~~
+
+Buka http://127.0.0.1:8000/. Langkah setup lengkap, konfigurasi, troubleshooting, dan batas demo ada di [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Jalur Gradio lama tetap tersedia melalui app.py.
 
 ## Evaluasi A/B
 
@@ -109,4 +144,4 @@ Setelah adapter tersedia, evaluator menerima argumen --adapter dengan path folde
 4. Smoke run QLoRA dua langkah perlu mengukur VRAM serta memastikan trainer berjalan. Fine-tuning penuh belum dijalankan.
 5. Setelah training, evaluasi base dan adapter pada benchmark yang sama, lalu catat konfigurasi, log, kurva loss, metrik, dan keterbatasan.
 
-Lihat PRE_FINETUNING_READINESS.md untuk checklist, perintah, hasil aktual, dan batas yang tersisa. Rencana tugas besar ada di PRD.md.
+Lihat docs/PRE_FINETUNING_READINESS.md untuk checklist, perintah, hasil aktual, dan batas yang tersisa. Rencana tugas besar ada di docs/PRD.md.

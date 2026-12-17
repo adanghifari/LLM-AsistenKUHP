@@ -1,0 +1,145 @@
+.panel {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  padding: 20px 24px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-reading-card);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.citationTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.012em;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.metaLine {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text-caption);
+  overflow-wrap: anywhere;
+}
+
+.effectNote {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--status-warn-text);
+  overflow-wrap: anywhere;
+}
+
+.legalBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.legalInForce {
+  background-color: var(--status-supported-bg);
+  color: var(--status-supported-text);
+}
+
+.legalNotInForce {
+  background-color: var(--status-error-bg);
+  color: var(--status-error-text);
+}
+
+.legalOperative {
+  background-color: var(--status-warn-bg);
+  color: var(--status-warn-text);
+}
+
+.quote {
+  margin: 4px 0 0;
+  padding: 2px 0 2px 14px;
+  border-left: 2px solid var(--border-hairline);
+  font-size: 15px;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.effectSection {
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.effectHeading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.effectText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.urlRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 4px;
+  font-size: 13px;
+}
+
+.urlLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-primary);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.externalNote {
+  font-size: 12px;
+  color: var(--text-caption);
+}
+
+@media (max-width: 767px) {
+  .card {
+    padding: 16px;
+  }
+}

@@ -6,7 +6,7 @@
 
 ## Ringkasan isi
 
-Snapshot memuat 623 record pasal, 937 record penjelasan, 5 efek hukum, dan 1.928 chunk retrieval. Validator paket sumber mencatat PASS. Seluruh 1.759 target dalam scope v2 tercatat verified_source.
+Snapshot memuat 623 record pasal, 937 record penjelasan, 5 efek hukum, dan 1.929 chunk retrieval. Hash chunks aktif: 701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe. Validator paket sumber mencatat PASS. Seluruh 1.759 target dalam scope v2 tercatat verified_source.
 
 ## Sumber dan provenance
 
@@ -18,7 +18,7 @@ Di luar paket RAG ini masih ada berkas prototipe lama (8 pasal curated, 33 kandi
 
 Dataset dipakai aplikasi untuk mencari pasal dan menyediakan bukti kepada model saat menjawab. Isinya bukan dataset Q&A untuk fine-tuning dan tidak melatih bobot model.
 
-Dataset Q&A fine-tuning final belum dibuat. Folder data/sft/final/v1/ hanya berisi README petunjuk, tanpa contoh atau split.
+Dataset Q&A final tersedia untuk tahap training: 1.181 train dan 148 validation. Heldout 148 kasus tetap pada benchmark A/B dan tidak ada test.jsonl di folder trainer. Kurasi memakai owner_delegated_ai; bukan review manusia/ahli hukum. Training belum dijalankan.
 
 ## Batas dan penggunaan
 
@@ -27,4 +27,4 @@ Dataset Q&A fine-tuning final belum dibuat. Folder data/sft/final/v1/ hanya beri
 - Dua pasal dan lima unit Penjelasan Pasal 240 ditandai tidak mempunyai kekuatan hukum mengikat sesuai catatan paket.
 - Tinjau README paket, manifest, validation, dan skema pada data/rag/v2/ sebelum memakai atau memperbarui snapshot.
 
-Panduan status dan urutan proyek ada di PRE_FINETUNING_READINESS.md.
+Panduan status dan urutan proyek ada di ../docs/PRE_FINETUNING_READINESS.md.

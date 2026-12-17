@@ -2,7 +2,9 @@
 accelerate
 bitsandbytes
 datasets
+fastapi
 gradio
+httpx
 matplotlib
 pandas
 peft
@@ -12,3 +14,4 @@ rank-bm25
 sentence-transformers
 transformers
 trl
+uvicorn[standard]

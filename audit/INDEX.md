@@ -18,4 +18,4 @@ Folder ini menyimpan ringkasan audit historis yang memberi konteks atas persiapa
 | sft_curation_v1/excluded_source_rows.jsonl | Ledger pengecualian tingkat baris | Untuk audit keputusan filter; bukan penolakan manual |
 | sft_curation_v1/review_batches/README.md | Panduan review empat sesi | Empat sesi @327 kandidat; belum ditugaskan dan belum direview |
 
-Dataset runtime yang digunakan aplikasi adalah snapshot dan indeks di ../data/rag/v2/. Untuk status aktif proyek, gunakan ../README.md, ../PRD.md, dan ../PRE_FINETUNING_READINESS.md.
+Dataset runtime yang digunakan aplikasi adalah snapshot dan indeks di ../data/rag/v2/. Untuk status aktif proyek, gunakan ../README.md, ../docs/PRD.md, dan ../docs/PRE_FINETUNING_READINESS.md.

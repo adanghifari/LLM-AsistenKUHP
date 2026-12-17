@@ -4,15 +4,15 @@
 
 Paket memuat 623 record pasal, 937 penjelasan, 5 efek hukum, dan 1.929 chunk. Hash chunks.jsonl: 701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe. Overlay koreksi sumber Pasal 474 di repo dataset asal belum di-commit saat paket ini dibangun. Validator berstatus `PASS`; 1.759 target scope v2 tercatat `verified_source`. Review masih single-pass dan snapshot bukan seluruh hukum pidana Indonesia.
 
-Gunakan [README paket](data/rag/v2/README.md), [manifest](data/rag/v2/manifest.json), [hasil validator](data/rag/v2/validation.json), dan [skema](data/rag/v2/SCHEMA.md). Indeks aplikasi ada di `data/rag/v2/index/` dan cocok dengan hash korpus. PDF, bukti visual, dan ledger audit rinci tetap di repo dataset asal untuk audit atau rebuild, bukan dependensi runtime.
+Gunakan [README paket](../data/rag/v2/README.md), [manifest](../data/rag/v2/manifest.json), [hasil validator](../data/rag/v2/validation.json), dan [skema](../data/rag/v2/SCHEMA.md). Indeks aplikasi ada di `data/rag/v2/index/` dan cocok dengan hash korpus. PDF, bukti visual, dan ledger audit rinci tetap di repo dataset asal untuk audit atau rebuild, bukan dependensi runtime.
 
 ## Alur aktif saat ini
 
 Nama untuk pengguna dan dokumentasi adalah **Dataset RAG KUHP**; v2 tetap penanda versi teknis snapshot di path. Snapshot dan indeks runtime dibundel di data/rag/v2/.
 
-Alurnya: sumber resmi → ekstraksi dan pemetaan → verifikasi/provenance → snapshot RAG dan indeks → retrieval saat pertanyaan masuk. Ini berbeda dari dataset Q&A fine-tuning. Dataset Q&A final di data/sft/final/v1/ sengaja masih kosong; urutan kerja aktif ada di PRE_FINETUNING_READINESS.md.
+Dataset Q&A final kini berisi 1.181 train dan 148 validation; heldout 148 tetap berada di benchmark A/B. Urutan kerja aktif ada di [PRE_FINETUNING_READINESS.md](PRE_FINETUNING_READINESS.md).
 
-Bagian 1–7 di bawah adalah catatan historis rencana ekstraksi sebelum konsolidasi snapshot selesai, bukan daftar tugas aktif. Untuk status proyek LLM gunakan README.md, PRD.md, dan PRE_FINETUNING_READINESS.md.
+Bagian 1–7 di bawah adalah catatan historis rencana ekstraksi sebelum konsolidasi snapshot selesai, bukan daftar tugas aktif. Untuk status proyek LLM gunakan [README.md](../README.md), [PRD.md](PRD.md), dan [PRE_FINETUNING_READINESS.md](PRE_FINETUNING_READINESS.md).
 
 
 ## 1. Hasil yang ingin dicapai
@@ -124,7 +124,7 @@ Nama berkas dapat disesuaikan bila implementasi membutuhkan, tetapi pemisahan ar
 5. **Gerbang jawaban:** hanya `review_status=verified` dan versi yang jelas yang boleh dimuat aplikasi. Baris `needs_review`, `conflict`, `quarantined`, dan `needs_status_review` ditahan.
 6. **Laporan jujur:** hasil audit menyebut jumlah lulus, gagal, dan belum diperiksa. Bila ada celah, nyatakan cakupan yang belum siap alih-alih mengklaim lengkap.
 
-Setelah gerbang Dataset RAG lulus, lanjutkan ke kurasi Q&A SFT dan benchmark evaluasi yang terpisah. Saat ini 1.308 dari 2.012 Q&A sumber lolos filter mesin dan sudah dipasangkan dengan bukti; gunakan semua yang layak, tanpa batas 300. Kandidat masih perlu review manusia sebelum dipromosikan ke dataset final. Lihat PRE_FINETUNING_READINESS.md.
+Catatan historis: paragraf ini mencatat keadaan sebelum kurasi SFT v2 selesai dan sudah tidak menjadi status aktif. Saat ini 1.181 train + 148 validation telah dipromosikan setelah validasi deterministik dengan owner-delegated AI; 148 test dipisahkan untuk A/B. Ini bukan klaim review manusia/ahli hukum. Lihat [kesiapan fine-tuning](PRE_FINETUNING_READINESS.md).
 
 ## 8. Status instruksi lama
 
