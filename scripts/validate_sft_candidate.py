@@ -5,6 +5,7 @@ import collections
 import hashlib
 import json
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -20,8 +21,8 @@ from trl.chat_template_utils import get_training_chat_template
 SOURCE = ROOT / "data/sft/source/v1/qna_kuhp_2012.jsonl"
 SOURCE_MANIFEST = ROOT / "data/sft/source/v1/manifest.json"
 SNAPSHOT_DIR = ROOT / "data/rag/v2"
-CANDIDATE_DIR = ROOT / "data/sft/candidate/v1"
-AUDIT_DIR = ROOT / "audit/sft_curation_v1"
+CANDIDATE_DIR = ROOT / "data/sft/candidate/v2"
+AUDIT_DIR = ROOT / "audit/sft_curation_v2"
 SELECTION_REPORT = AUDIT_DIR / "selection_report.json"
 EXCLUDED_ROWS = AUDIT_DIR / "excluded_source_rows.jsonl"
 TOKENIZER_DIR = ROOT / ".models/Qwen3-4B"
@@ -91,8 +92,6 @@ def main() -> int:
     source_rows = read_jsonl(SOURCE)
     snapshot = load_snapshot(SNAPSHOT_DIR)
     snapshot_manifest = read_json(SNAPSHOT_DIR / "manifest.json")
-    if snapshot.chunks_sha256 != source_manifest.get("rag_chunks_sha256"):
-        fail("RAG chunks hash differs from Q&A import manifest")
     if snapshot_manifest.get("snapshot_date") != source_manifest.get("snapshot_date"):
         fail("RAG snapshot date differs from Q&A import manifest")
 
@@ -108,13 +107,17 @@ def main() -> int:
         fail("Candidate manifest differs from selection report")
     if manifest.get("training_ready") is not False:
         fail("Candidate manifest incorrectly marks dataset training-ready")
-    if manifest.get("status") != "candidate_pending_human_review":
+    if manifest.get("status") != "candidate_pending_validation":
         fail("Unexpected candidate status")
     provenance = manifest.get("provenance", {})
     if provenance.get("source_qna_sha256") != source_hash:
         fail("Candidate manifest source hash mismatch")
+    if provenance.get("source_import_snapshot_chunks_sha256") != source_manifest.get("rag_chunks_sha256"):
+        fail("Candidate manifest does not preserve the imported Q&A snapshot provenance")
     if provenance.get("snapshot_chunks_sha256") != snapshot.chunks_sha256:
-        fail("Candidate manifest snapshot hash mismatch")
+        fail("Candidate manifest active snapshot hash mismatch")
+    if provenance.get("snapshot_manifest_sha256") != sha256_file(SNAPSHOT_DIR / "manifest.json"):
+        fail("Candidate manifest active snapshot manifest hash mismatch")
     if provenance.get("snapshot_date") != snapshot.snapshot_date:
         fail("Candidate manifest snapshot date mismatch")
 
@@ -137,8 +140,8 @@ def main() -> int:
             try:
                 if row.get("split") != split:
                     fail(f"{split}:{line_number}: embedded split label mismatch")
-                if row.get("review_status") != "pending_human_review" or row.get("reviewed_by") is not None:
-                    fail(f"{split}:{line_number}: human-review gate is missing or falsely completed")
+                if row.get("review_status") != "marked" or row.get("reviewed_by") is not None:
+                    fail(f"{split}:{line_number}: candidate must remain marked until full validation and promotion")
                 if row.get("source_qna_sha256") != source_hash:
                     fail(f"{split}:{line_number}: source hash mismatch")
                 if row.get("snapshot_chunks_sha256") != snapshot.chunks_sha256:
@@ -286,13 +289,13 @@ def main() -> int:
     if seen_source_rows & {row.get("source_qna_row") for row in excluded}:
         fail("A selected source row also appears in excluded ledger")
 
-    behavior = read_jsonl(CANDIDATE_DIR / "behavior_examples_pending_review.jsonl")
+    behavior = read_jsonl(CANDIDATE_DIR / "behavior_examples_marked_excluded.jsonl")
     behavior_status_counts = collections.Counter(row.get("answerability") for row in behavior)
     behavior_errors = 0
     for line_number, row in enumerate(behavior, 1):
         try:
-            if row.get("review_status") != "pending_human_review" or row.get("reviewed_by") is not None:
-                fail(f"behavior:{line_number}: behavior draft review metadata is incorrect")
+            if row.get("review_status") != "marked" or row.get("reviewed_by") is not None:
+                fail(f"behavior:{line_number}: behavior draft must remain marked and excluded")
             if row.get("split") is not None or row.get("source_qna_row") is not None:
                 fail(f"behavior:{line_number}: behavior draft was incorrectly assigned to a split/source row")
             if row.get("snapshot_chunks_sha256") != snapshot.chunks_sha256:
@@ -327,63 +330,29 @@ def main() -> int:
             behavior_errors += 1
             fail(f"behavior:{line_number}: {type(exc).__name__}: {exc}")
 
-    if len(behavior) != manifest.get("behavior_examples_pending_review"):
+    if len(behavior) != manifest.get("behavior_examples_marked"):
         fail("Behavior draft count differs from candidate manifest")
     if manifest.get("behavior_examples_in_splits") != 0:
         fail("Behavior drafts must remain outside the splits")
 
-    review_batch_dir = AUDIT_DIR / "review_batches"
-    review_batch_manifest = read_json(review_batch_dir / "manifest.json")
-    review_candidate_ids: set[str] = set()
-    review_articles: dict[str, str] = {}
-    review_session_counts: dict[str, int] = {}
-    candidate_by_id = {
-        row["id"]: row
-        for split in split_rows.values()
-        for row in split
+    benchmark_cases = read_jsonl(ROOT / "data/eval/benchmark_v1_frozen.jsonl")
+    benchmark_articles = {
+        str(evidence_by_id[evidence_id].article).upper()
+        for case in benchmark_cases
+        for evidence_id in case.get("gold_evidence_ids", [])
+        if evidence_id in evidence_by_id and evidence_by_id[evidence_id].article
     }
-    for session in review_batch_manifest.get("sessions", []):
-        session_name = session.get("session", "")
-        batch_rows = read_jsonl(review_batch_dir / f"{session_name}.jsonl")
-        review_session_counts[session_name] = len(batch_rows)
-        if len(batch_rows) != session.get("record_count"):
-            fail(f"{session_name}: worklist count differs from manifest")
-        for task in batch_rows:
-            candidate_id = task.get("candidate_id")
-            candidate = candidate_by_id.get(candidate_id)
-            if candidate is None:
-                fail(f"{session_name}: worklist references unknown candidate {candidate_id}")
-                continue
-            if candidate_id in review_candidate_ids:
-                fail(f"Candidate appears in more than one review worklist: {candidate_id}")
-            review_candidate_ids.add(candidate_id)
-            if task.get("source_qna_row") != candidate.get("source_qna_row") or task.get("question") != candidate.get("question"):
-                fail(f"{session_name}: worklist fields differ from candidate {candidate_id}")
-            if task.get("split") != candidate.get("split") or task.get("evidence_ids") != candidate.get("evidence_ids"):
-                fail(f"{session_name}: worklist split/evidence mismatch for {candidate_id}")
-            if task.get("review_status") != "pending_human_review":
-                fail(f"{session_name}: candidate not marked pending in worklist {candidate_id}")
-            article = str(candidate["source_article"])
-            if article in review_articles and review_articles[article] != session_name:
-                fail(f"Article {article} is assigned to multiple human-review sessions")
-            review_articles[article] = session_name
-    expected_candidate_ids = set(candidate_by_id)
-    if review_candidate_ids != expected_candidate_ids:
-        fail("Four review worklists do not cover every candidate exactly once")
-    if review_batch_manifest.get("candidate_records") != len(expected_candidate_ids):
-        fail("Review worklist manifest candidate count mismatch")
-    if len(review_batch_manifest.get("sessions", [])) != 4:
-        fail("Expected exactly four human-review sessions")
-
-    final_dir = ROOT / "data/sft/final/v1"
-    final_data = [final_dir / f"{name}.jsonl" for name in ("train", "valid", "test")]
-    if any(path.exists() for path in final_data):
-        fail("Final SFT folder contains data despite pending human review gate")
+    candidate_articles = set().union(*article_sets.values()) if article_sets else set()
+    benchmark_article_overlap = candidate_articles & benchmark_articles
+    if benchmark_article_overlap:
+        fail(f"SFT candidate overlaps frozen benchmark articles: {sorted(benchmark_article_overlap)}")
+    if manifest.get("benchmark_v1_reserved_articles") != len(benchmark_articles):
+        fail("Manifest benchmark article reservation count mismatch")
 
     report = {
         "status": "PASS" if not errors else "FAIL",
         "training_ready": False,
-        "checked_at": "2026-12-16",
+        "checked_at": datetime.now(timezone.utc).isoformat(),
         "source_qna_records": len(source_rows),
         "candidate_records": len(seen_source_rows),
         "candidate_by_split": observed_counts,
@@ -392,8 +361,8 @@ def main() -> int:
         "excluded_records": len(excluded),
         "excluded_reason_counts": dict(excluded_counts),
         "behavior_drafts": len(behavior),
-        "review_worklist_records": len(review_candidate_ids),
-        "review_worklist_by_session": review_session_counts,
+        "benchmark_v1_reserved_articles": len(benchmark_articles),
+        "candidate_benchmark_article_overlap": sorted(benchmark_article_overlap),
         "behavior_drafts_by_status": dict(behavior_status_counts),
         "behavior_validation_errors": behavior_errors,
         "runtime_validated_candidates": runtime_validated,
@@ -414,10 +383,10 @@ def main() -> int:
         "errors": errors,
         "warnings": warnings,
         "limitations": [
-            "Machine validation does not replace the required human review of every final training example.",
-            "All split records are supported direct statute-lookup examples; they do not yet teach needs_facts or out_of_scope behavior.",
-            "The eight behavior drafts are not in train/validation/test and require legal/source review.",
-            "The SFT test split is not the independent before/after evaluation benchmark.",
+            "Validation is deterministic source/evidence/schema/tokenizer verification, not a legal-expert opinion or human review.",
+            "All selected split records teach supported direct statute lookup; they do not teach broad reasoning or every needs_facts/out_of_scope behavior.",
+            "Eight AI-authored behavior drafts are marked and excluded from every split.",
+            "The SFT test split remains held out from training/validation and is reserved for a separate exact-lookup benchmark.",
         ],
     }
     return finish(report, {"manifest": manifest, "source_rows": len(source_rows)})

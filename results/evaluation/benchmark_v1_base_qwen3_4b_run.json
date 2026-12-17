@@ -1,0 +1,172 @@
+{
+  "created_at_utc": "2026-12-16T20:46:07.087354+00:00",
+  "benchmark_manifest": "data\\eval\\benchmark_v1_frozen_manifest.json",
+  "benchmark_cases_sha256": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f",
+  "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "snapshot_date": "2026-12-15",
+  "model": ".models/Qwen3-4B",
+  "model_revision": null,
+  "adapter": null,
+  "modes": [
+    "base"
+  ],
+  "top_k": 5,
+  "max_new_tokens": 320,
+  "generation": {
+    "do_sample": false
+  },
+  "outputs": {
+    "rows": "results\\evaluation\\benchmark_v1_base_qwen3_4b.jsonl",
+    "metrics": "results\\evaluation\\benchmark_v1_base_qwen3_4b_metrics.json"
+  },
+  "metrics": {
+    "base": {
+      "cases": 137,
+      "status_scored_cases": 137,
+      "status_accuracy": 0.1095,
+      "retrieval_gold_hit_rate_at_k": 1.0,
+      "retrieval_gold_recall_at_k": 0.9845,
+      "retrieval_mrr_at_k": 0.9688,
+      "citation_scored_cases": 1,
+      "citation_scored_citations": 1,
+      "citation_precision": 1.0,
+      "citation_recall": 0.0078,
+      "median_answer_latency_seconds": 14.322,
+      "p90_answer_latency_seconds": 21.29,
+      "manual_groundedness_reviewed": 0,
+      "by_category": {
+        "comparison": {
+          "cases": 4,
+          "status_scored_cases": 4,
+          "status_accuracy": 0.0,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 0.7778,
+          "retrieval_mrr_at_k": 0.8125,
+          "citation_scored_cases": 0,
+          "citation_scored_citations": 0,
+          "citation_precision": null,
+          "citation_recall": 0.0,
+          "median_answer_latency_seconds": 26.83,
+          "p90_answer_latency_seconds": 30.003,
+          "manual_groundedness_reviewed": 0
+        },
+        "effective_date_boundary": {
+          "cases": 1,
+          "status_scored_cases": 1,
+          "status_accuracy": 0.0,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 1.0,
+          "retrieval_mrr_at_k": 1.0,
+          "citation_scored_cases": 0,
+          "citation_scored_citations": 0,
+          "citation_precision": null,
+          "citation_recall": 0.0,
+          "median_answer_latency_seconds": 15.089,
+          "p90_answer_latency_seconds": 15.089,
+          "manual_groundedness_reviewed": 0
+        },
+        "exact_article_lookup": {
+          "cases": 95,
+          "status_scored_cases": 95,
+          "status_accuracy": 0.0,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 1.0,
+          "retrieval_mrr_at_k": 1.0,
+          "citation_scored_cases": 0,
+          "citation_scored_citations": 0,
+          "citation_precision": null,
+          "citation_recall": 0.0,
+          "median_answer_latency_seconds": 14.407,
+          "p90_answer_latency_seconds": 19.913,
+          "manual_groundedness_reviewed": 0
+        },
+        "needs_facts": {
+          "cases": 6,
+          "status_scored_cases": 6,
+          "status_accuracy": 0.0,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 1.0,
+          "retrieval_mrr_at_k": 1.0,
+          "citation_scored_cases": 0,
+          "citation_scored_citations": 0,
+          "citation_precision": null,
+          "citation_recall": 0.0,
+          "median_answer_latency_seconds": 14.636,
+          "p90_answer_latency_seconds": 18.295,
+          "manual_groundedness_reviewed": 0
+        },
+        "out_of_scope": {
+          "cases": 9,
+          "status_scored_cases": 9,
+          "status_accuracy": 1.0,
+          "retrieval_gold_hit_rate_at_k": null,
+          "retrieval_gold_recall_at_k": null,
+          "retrieval_mrr_at_k": null,
+          "citation_scored_cases": 0,
+          "citation_scored_citations": 0,
+          "citation_precision": null,
+          "citation_recall": null,
+          "median_answer_latency_seconds": 12.118,
+          "p90_answer_latency_seconds": 16.777,
+          "manual_groundedness_reviewed": 0
+        },
+        "plain_language_lookup": {
+          "cases": 17,
+          "status_scored_cases": 17,
+          "status_accuracy": 0.0588,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 1.0,
+          "retrieval_mrr_at_k": 0.8186,
+          "citation_scored_cases": 1,
+          "citation_scored_citations": 1,
+          "citation_precision": 1.0,
+          "citation_recall": 0.0556,
+          "median_answer_latency_seconds": 16.498,
+          "p90_answer_latency_seconds": 23.163,
+          "manual_groundedness_reviewed": 0
+        },
+        "unknown_article": {
+          "cases": 2,
+          "status_scored_cases": 2,
+          "status_accuracy": 1.0,
+          "retrieval_gold_hit_rate_at_k": null,
+          "retrieval_gold_recall_at_k": null,
+          "retrieval_mrr_at_k": null,
+          "citation_scored_cases": 0,
+          "citation_scored_citations": 0,
+          "citation_precision": null,
+          "citation_recall": null,
+          "median_answer_latency_seconds": 0.0,
+          "p90_answer_latency_seconds": 0.0,
+          "manual_groundedness_reviewed": 0
+        },
+        "unsupported_time": {
+          "cases": 3,
+          "status_scored_cases": 3,
+          "status_accuracy": 1.0,
+          "retrieval_gold_hit_rate_at_k": null,
+          "retrieval_gold_recall_at_k": null,
+          "retrieval_mrr_at_k": null,
+          "citation_scored_cases": 0,
+          "citation_scored_citations": 0,
+          "citation_precision": null,
+          "citation_recall": null,
+          "median_answer_latency_seconds": 0.0,
+          "p90_answer_latency_seconds": 0.0,
+          "manual_groundedness_reviewed": 0
+        }
+      },
+      "macro_by_category": {
+        "status_accuracy": 0.3824,
+        "retrieval_gold_hit_rate_at_k": 1.0,
+        "retrieval_gold_recall_at_k": 0.9556,
+        "retrieval_mrr_at_k": 0.9262,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0111
+      },
+      "macro_category_status_accuracy": 0.3824
+    }
+  },
+  "note": "Automatic scores do not prove legal accuracy; optional spot-checking of groundedness and citation quality may add confidence, but is not a benchmark-freeze gate.",
+  "postprocessing_note": "Citation metrics exclude validation_failed rows; retrieved context remains recorded separately. Raw model token strings are not stored by this evaluator."
+}

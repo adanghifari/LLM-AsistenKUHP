@@ -7,7 +7,7 @@
     "articles": 623,
     "explanations": 937,
     "legal_effects": 5,
-    "retrieval_chunks": 1928,
+    "retrieval_chunks": 1929,
     "max_source_excerpt_characters": 2341,
     "article_changes_2026": 49,
     "explanation_replacements_2026": 4,
@@ -132,7 +132,7 @@
       "name": "chunk IDs unique and all retrieval eligible",
       "status": "PASS",
       "detail": {
-        "rows": 1928,
+        "rows": 1929,
         "unique": true
       }
     },
@@ -157,27 +157,52 @@
       "detail": null
     },
     {
+      "name": "manual correction ledger contains expected append-only targets",
+      "status": "PASS",
+      "detail": {
+        "targets": [
+          "UU-1-2023:pasal-477",
+          "UU-1-2023:pasal-474"
+        ],
+        "expected": [
+          "UU-1-2023:pasal-474",
+          "UU-1-2023:pasal-477"
+        ]
+      }
+    },
+    {
       "name": "manual correction ledger matches source PDF pages, images, exact text and hashes",
       "status": "PASS",
       "detail": []
     },
     {
-      "name": "Pasal 477 article and all retrieval chunks use the visual correction",
+      "name": "Pasal 474 article and retrieval chunks use the visual correction",
+      "status": "PASS",
+      "detail": {
+        "found_article": true,
+        "correction_chunks": 3,
+        "correction_id": "rag-v2-visual-correction:uu2023-p165-p166:pasal-474:v1",
+        "corrected_text": true
+      }
+    },
+    {
+      "name": "Pasal 477 article and retrieval chunks use the visual correction",
       "status": "PASS",
       "detail": {
         "found_article": true,
         "correction_chunks": 2,
-        "correction_id": "rag-v2-visual-correction:uu2023-p166-p167:pasal-477:v1"
+        "correction_id": "rag-v2-visual-correction:uu2023-p166-p167:pasal-477:v1",
+        "corrected_text": true
       }
     },
     {
       "name": "manifest reports visual review and correction counts",
       "status": "PASS",
       "detail": {
-        "manual_visual_checks": 4,
-        "manifest_checks": 4,
-        "corrections": 1,
-        "manifest_corrections": 1
+        "manual_visual_checks": 5,
+        "manifest_checks": 5,
+        "corrections": 2,
+        "manifest_corrections": 2
       }
     }
   ]

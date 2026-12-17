@@ -90,10 +90,11 @@
     "audit/reviews.jsonl": "ba24993a75e6e90119a22cf8734bdae04f69c5422c47136f9503c82bdc74d161",
     "audit/full_corpus_v1/primary_pages.jsonl": "b6e846be3b9ef4df749ac19995eaaf7628ee05dd8264ac1ca3c0d4e3c5da85b7",
     "audit/recuration_v2/evidence_images/UU-1-2023-p345-180dpi.png": "8447f182dcb2052eadb8a5c658106c60de330ce5dddc3884bbe3805dec3889f4",
+    "audit/full_corpus_v1/drafts/session_02_evidence/UU-1-2023-p165-200dpi.png": "d754d4083038ff13dd306aeedeabd9d03fbe3742a1fadf03e3aea16c05afd343",
     "audit/recuration_v2/evidence_images/UU-1-2023-p166-300dpi.png": "97c00f95e719c911cf41292efd6e4aec8cd75300ce805d05b1b44c83568e792e",
     "audit/recuration_v2/evidence_images/UU-1-2023-p167-300dpi.png": "c57a4d6581457cc95113e9b1fd536899569f3a3fbd732f31d4a4c96cc38dd96f",
-    "audit/recuration_v2/rag_snapshot_v2/manual_visual_corrections.jsonl": "a75290165df6fb2b985ee659994b4041f4c8ff021b3d1312027fbec2524d899f",
-    "audit/recuration_v2/rag_snapshot_v2/manual_visual_checks.jsonl": "e821cf804491c4c4c2bcafb686e3fb6a003c8285dd79ddafd9fb74ca50ed0482"
+    "audit/recuration_v2/rag_snapshot_v2/manual_visual_corrections.jsonl": "65b055a1c3f45fa57736c07c2f4bf84bbc7bd9a6855c43bd6c2c1ed324edbe1f",
+    "audit/recuration_v2/rag_snapshot_v2/manual_visual_checks.jsonl": "ffbb72eb5182f18163c90074eea5586ac4c21c4256ac21b064c55174048d1ff2"
   },
   "output_files": [
     "current_articles.jsonl",
@@ -102,10 +103,10 @@
     "chunks.jsonl"
   ],
   "output_sha256": {
-    "current_articles.jsonl": "a81dc49c655454db4f9c414c0ae7d71c978df331438215a6705155439ce454c8",
+    "current_articles.jsonl": "2e67ce30f3ea2d50165ed2147ec4aac4073fd7920635c51fef686009d80fd292",
     "current_explanations.jsonl": "1d45de94b2392a5997a234cbacf65b889b5401c051a8f9a5d6f7da264174ed25",
     "legal_effects.jsonl": "e7d9462741fca2bab40ea0be0097b07f635297fc711a66f1114a1f253861efdf",
-    "chunks.jsonl": "472a45b62382e7d57ac747139c5402fc933b3474b520eeeb18abccfb9100b40a"
+    "chunks.jsonl": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe"
   },
   "amendment_counts": {
     "verified_amendment_items": 55,
@@ -120,7 +121,7 @@
     "current_articles": 623,
     "current_explanations": 937,
     "legal_effects": 5,
-    "retrieval_chunks": 1928,
+    "retrieval_chunks": 1929,
     "v2_scope_targets": 1759,
     "articles_without_binding_force": 2,
     "explanations_without_binding_force": 5
@@ -135,8 +136,8 @@
       "verified_source"
     ],
     "machine_agreement_records": 0,
-    "additional_manual_visual_checks": 4,
-    "manual_visual_corrections": 1,
+    "additional_manual_visual_checks": 5,
+    "manual_visual_corrections": 2,
     "independent_second_reviewer_recorded": false,
     "unresolved_or_needs_review_records_in_package": 0
   },

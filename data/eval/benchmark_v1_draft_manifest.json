@@ -1,0 +1,77 @@
+{
+  "benchmark_id": "kuhp_rag_independent_v1",
+  "status": "marked_archive",
+  "created_on": "2026-12-17",
+  "cases_file": "benchmark_v1_draft.jsonl",
+  "cases_sha256": "a3d6ecc02c0c8774c358014373e1521322f8af105474d0e30fcbab8f884979e1",
+  "case_count": 137,
+  "category_counts": {
+    "comparison": 4,
+    "effective_date_boundary": 1,
+    "exact_article_lookup": 95,
+    "needs_facts": 6,
+    "out_of_scope": 9,
+    "plain_language_lookup": 17,
+    "unknown_article": 2,
+    "unsupported_time": 3
+  },
+  "corpus_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "snapshot_date": "2026-12-15",
+  "sft_candidate_manifest_sha256": "3fae601cde4a1526fc429604fa8fbf0a96cd4c1c4552d2f2b7515da3de9fd191",
+  "sft_candidate_rows": 1308,
+  "sft_candidate_article_count": 524,
+  "positive_case_article_count": 95,
+  "positive_case_article_overlap_with_sft": 0,
+  "manual_case_file": "benchmark_v1_manual_cases.jsonl",
+  "manual_case_file_sha256": "ce35ee21868e24b5138783a5d8d2ae8bf43d439c35ed2ce5a25ec6ba7bac4492",
+  "source_quality_screen": {
+    "method": "Conservative text-pattern flags for obvious page-number/OCR artifacts in exact-lookup source chunks.",
+    "excluded_chunks": [
+      {
+        "article": "447",
+        "chunk_id": "rag-v2:article:447:ayat-1:part-1",
+        "flags": [
+          "malformed_ayat_marker"
+        ]
+      },
+      {
+        "article": "479",
+        "chunk_id": "rag-v2:article:479:ayat-1:part-1",
+        "flags": [
+          "page_number_artifact",
+          "known_ocr_token",
+          "malformed_ayat_marker"
+        ]
+      },
+      {
+        "article": "479",
+        "chunk_id": "rag-v2:article:479:ayat-3:part-2",
+        "flags": [
+          "malformed_ayat_marker"
+        ]
+      },
+      {
+        "article": "582",
+        "chunk_id": "rag-v2:article:582:body:part-1",
+        "flags": [
+          "page_number_artifact",
+          "known_ocr_token"
+        ]
+      }
+    ],
+    "limitations": "Heuristic only; it does not verify the PDF image or prove the remaining source text is error-free. Excluded source chunks and the RAG corpus were not edited."
+  },
+  "positive_case_scope": "Deterministic exact lookups for clean in-force statute chunks outside current SFT candidate articles, plus manually authored paraphrase, comparison, needs-facts, boundary, and abstention cases.",
+  "limitations": [
+    "This is a draft, not a frozen benchmark or a claim of complete evaluation coverage.",
+    "Exact-lookup cases remain the largest category; report per-category metrics and do not rely on one overall score.",
+    "Rows are marked in the source draft; human review is optional under owner delegation. Manual reference points are not legal advice or certified answer keys.",
+    "Benchmark source independence is article-level against the current SFT candidate, not a claim that question types are unseen.",
+    "Re-check article overlap against the final approved SFT set before training; reserve these benchmark articles from training or revise the benchmark and hash."
+  ],
+  "review_gate": "Source draft rows are marked archive labels; use a separate frozen copy for evaluation after human approval or owner-delegated AI pre-review.",
+  "review_status_counts": {
+    "marked": 137
+  },
+  "archive_status": "marked_non_blocking"
+}

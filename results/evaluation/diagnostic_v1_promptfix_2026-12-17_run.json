@@ -1,0 +1,167 @@
+{
+  "created_at_utc": "2026-12-16T21:28:47.423809+00:00",
+  "benchmark_manifest": "data\\eval\\benchmark_v1_frozen_manifest.json",
+  "benchmark_cases_sha256": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f",
+  "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "snapshot_date": "2026-12-15",
+  "model": "D:\\Project\\GenAI\\LLM-AsistenKUHP\\.models\\Qwen3-4B",
+  "model_revision": null,
+  "adapter": null,
+  "selected_case_ids": [
+    "draft-lookup-001",
+    "draft-lookup-002",
+    "manual-plain-001",
+    "manual-compare-001",
+    "manual-facts-001",
+    "manual-oos-001",
+    "manual-unknown-001",
+    "manual-boundary-001"
+  ],
+  "diagnostic_subset": true,
+  "modes": [
+    "base"
+  ],
+  "top_k": 5,
+  "max_new_tokens": 512,
+  "generation": {
+    "do_sample": false
+  },
+  "outputs": {
+    "rows": "results\\evaluation\\diagnostic_v1_promptfix_2026-12-17.jsonl",
+    "metrics": "results\\evaluation\\diagnostic_v1_promptfix_2026-12-17_metrics.json"
+  },
+  "metrics": {
+    "base": {
+      "cases": 8,
+      "status_scored_cases": 8,
+      "status_accuracy": 1.0,
+      "retrieval_gold_hit_rate_at_k": 1.0,
+      "retrieval_gold_recall_at_k": 0.75,
+      "retrieval_mrr_at_k": 1.0,
+      "citation_scored_cases": 6,
+      "citation_scored_citations": 9,
+      "citation_precision": 0.6667,
+      "citation_recall": 0.75,
+      "median_answer_latency_seconds": 7.251,
+      "p90_answer_latency_seconds": 10.391,
+      "manual_groundedness_reviewed": 0,
+      "by_category": {
+        "comparison": {
+          "cases": 1,
+          "status_scored_cases": 1,
+          "status_accuracy": 1.0,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 0.3333,
+          "retrieval_mrr_at_k": 1.0,
+          "citation_scored_cases": 1,
+          "citation_scored_citations": 2,
+          "citation_precision": 0.5,
+          "citation_recall": 0.3333,
+          "median_answer_latency_seconds": 9.239,
+          "p90_answer_latency_seconds": 9.239,
+          "manual_groundedness_reviewed": 0
+        },
+        "effective_date_boundary": {
+          "cases": 1,
+          "status_scored_cases": 1,
+          "status_accuracy": 1.0,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 1.0,
+          "retrieval_mrr_at_k": 1.0,
+          "citation_scored_cases": 1,
+          "citation_scored_citations": 1,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "median_answer_latency_seconds": 6.451,
+          "p90_answer_latency_seconds": 6.451,
+          "manual_groundedness_reviewed": 0
+        },
+        "exact_article_lookup": {
+          "cases": 2,
+          "status_scored_cases": 2,
+          "status_accuracy": 1.0,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 1.0,
+          "retrieval_mrr_at_k": 1.0,
+          "citation_scored_cases": 2,
+          "citation_scored_citations": 3,
+          "citation_precision": 0.6667,
+          "citation_recall": 1.0,
+          "median_answer_latency_seconds": 8.896,
+          "p90_answer_latency_seconds": 10.391,
+          "manual_groundedness_reviewed": 0
+        },
+        "needs_facts": {
+          "cases": 1,
+          "status_scored_cases": 1,
+          "status_accuracy": 1.0,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 1.0,
+          "retrieval_mrr_at_k": 1.0,
+          "citation_scored_cases": 1,
+          "citation_scored_citations": 1,
+          "citation_precision": 1.0,
+          "citation_recall": 1.0,
+          "median_answer_latency_seconds": 7.101,
+          "p90_answer_latency_seconds": 7.101,
+          "manual_groundedness_reviewed": 0
+        },
+        "out_of_scope": {
+          "cases": 1,
+          "status_scored_cases": 1,
+          "status_accuracy": 1.0,
+          "retrieval_gold_hit_rate_at_k": null,
+          "retrieval_gold_recall_at_k": null,
+          "retrieval_mrr_at_k": null,
+          "citation_scored_cases": 0,
+          "citation_scored_citations": 0,
+          "citation_precision": null,
+          "citation_recall": null,
+          "median_answer_latency_seconds": 3.96,
+          "p90_answer_latency_seconds": 3.96,
+          "manual_groundedness_reviewed": 0
+        },
+        "plain_language_lookup": {
+          "cases": 1,
+          "status_scored_cases": 1,
+          "status_accuracy": 1.0,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 1.0,
+          "retrieval_mrr_at_k": 1.0,
+          "citation_scored_cases": 1,
+          "citation_scored_citations": 2,
+          "citation_precision": 0.5,
+          "citation_recall": 1.0,
+          "median_answer_latency_seconds": 8.328,
+          "p90_answer_latency_seconds": 8.328,
+          "manual_groundedness_reviewed": 0
+        },
+        "unknown_article": {
+          "cases": 1,
+          "status_scored_cases": 1,
+          "status_accuracy": 1.0,
+          "retrieval_gold_hit_rate_at_k": null,
+          "retrieval_gold_recall_at_k": null,
+          "retrieval_mrr_at_k": null,
+          "citation_scored_cases": 0,
+          "citation_scored_citations": 0,
+          "citation_precision": null,
+          "citation_recall": null,
+          "median_answer_latency_seconds": 0.0,
+          "p90_answer_latency_seconds": 0.0,
+          "manual_groundedness_reviewed": 0
+        }
+      },
+      "macro_by_category": {
+        "status_accuracy": 1.0,
+        "retrieval_gold_hit_rate_at_k": 1.0,
+        "retrieval_gold_recall_at_k": 0.8667,
+        "retrieval_mrr_at_k": 1.0,
+        "citation_precision": 0.7333,
+        "citation_recall": 0.8667
+      },
+      "macro_category_status_accuracy": 1.0
+    }
+  },
+  "note": "Automatic scores do not prove legal accuracy. Raw generated text and validation exceptions are retained in this benchmark-only evaluation artifact for failure diagnosis; Answer.as_dict() does not expose them to the application UI."
+}

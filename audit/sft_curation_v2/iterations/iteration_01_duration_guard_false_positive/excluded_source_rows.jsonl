@@ -1,0 +1,1001 @@
+{"source_qna_row":1,"question":"Apa isi Pasal 1 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":2,"question":"Apa isi Pasal 2 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":3,"question":"Apa isi Pasal 3 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":5,"question":"Apa isi Pasal 5 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":8,"question":"Apa isi Pasal 8 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":9,"question":"Apa isi Pasal 9 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 9 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":12,"question":"Apa isi Pasal 12 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":13,"question":"Apa isi Pasal 13 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":15,"question":"Apa isi Pasal 15 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":16,"question":"Apa isi Pasal 16 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 16 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":17,"question":"Apa isi Pasal 17 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":18,"question":"Apa isi Pasal 18 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":21,"question":"Apa isi Pasal 21 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":22,"question":"Apa isi Pasal 22 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 22 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":23,"question":"Apa isi Pasal 23 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":24,"question":"Apa isi Pasal 24 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":25,"question":"Apa isi Pasal 25 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":26,"question":"Apa isi Pasal 26 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":28,"question":"Apa isi Pasal 28 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":29,"question":"Apa isi Pasal 29 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":30,"question":"Apa isi Pasal 30 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":35,"question":"Apa isi Pasal 35 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 35 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":36,"question":"Apa isi Pasal 36 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":41,"question":"Apa isi Pasal 41 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":45,"question":"Apa isi Pasal 45 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":47,"question":"Apa isi Pasal 47 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 47 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":49,"question":"Apa isi Pasal 49 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":53,"question":"Apa isi Pasal 53 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":54,"question":"Apa isi Pasal 54 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":56,"question":"Apa isi Pasal 56 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"over_trainer_token_budget","detail":"1037 > 1024; trainer max_length=1024"}
+{"source_qna_row":59,"question":"Apa isi Pasal 59 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 59 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":60,"question":"Apa isi Pasal 60 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":61,"question":"Apa isi Pasal 61 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":62,"question":"Apa isi Pasal 62 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":65,"question":"Apa isi Pasal 65 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":66,"question":"Apa isi Pasal 66 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":67,"question":"Apa isi Pasal 67 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 67 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":68,"question":"Apa isi Pasal 68 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":69,"question":"Apa isi Pasal 69 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":70,"question":"Apa isi Pasal 70 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":71,"question":"Apa isi Pasal 71 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":72,"question":"Apa isi Pasal 72 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":73,"question":"Apa isi Pasal 73 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":74,"question":"Apa isi Pasal 74 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":75,"question":"Apa isi Pasal 75 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 75 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":76,"question":"Apa isi Pasal 76 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":78,"question":"Apa isi Pasal 78 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":79,"question":"Apa isi Pasal 79 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":80,"question":"Apa isi Pasal 80 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 80 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":81,"question":"Apa isi Pasal 81 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":82,"question":"Apa isi Pasal 82 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":83,"question":"Apa isi Pasal 83 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":84,"question":"Apa isi Pasal 84 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":85,"question":"Apa isi Pasal 85 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":87,"question":"Apa isi Pasal 87 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":90,"question":"Apa isi Pasal 90 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":91,"question":"Apa isi Pasal 91 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"over_trainer_token_budget","detail":"1033 > 1024; trainer max_length=1024"}
+{"source_qna_row":92,"question":"Apa isi Pasal 92 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":93,"question":"Apa isi Pasal 93 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":94,"question":"Apa isi Pasal 94 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 94 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":95,"question":"Apa isi Pasal 95 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":96,"question":"Apa isi Pasal 96 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":97,"question":"Apa isi Pasal 97 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 97 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":99,"question":"Apa isi Pasal 99 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":100,"question":"Apa isi Pasal 100 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":101,"question":"Apa isi Pasal 101 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":103,"question":"Apa isi Pasal 103 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":104,"question":"Apa isi Pasal 104 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 104 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":105,"question":"Apa isi Pasal 105 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":106,"question":"Apa isi Pasal 106 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":110,"question":"Apa isi Pasal 110 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":111,"question":"Apa isi Pasal 111 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 111 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":112,"question":"Apa isi Pasal 112 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":113,"question":"Apa isi Pasal 113 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":117,"question":"Apa isi Pasal 117 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 117 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":119,"question":"Apa isi Pasal 119 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 119 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":120,"question":"Apa isi Pasal 120 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":121,"question":"Apa isi Pasal 121 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":122,"question":"Apa isi Pasal 122 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":124,"question":"Apa isi Pasal 124 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 124 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":125,"question":"Apa isi Pasal 125 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":126,"question":"Apa isi Pasal 126 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":127,"question":"Apa isi Pasal 127 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":128,"question":"Apa isi Pasal 128 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":130,"question":"Apa isi Pasal 130 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":131,"question":"Apa isi Pasal 131 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":132,"question":"Apa isi Pasal 132 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":133,"question":"Apa isi Pasal 133 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":136,"question":"Apa isi Pasal 136 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":138,"question":"Apa isi Pasal 138 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":142,"question":"Apa isi Pasal 142 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":143,"question":"Apa isi Pasal 143 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":154,"question":"Apa isi Pasal 154 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"over_trainer_token_budget","detail":"1025 > 1024; trainer max_length=1024"}
+{"source_qna_row":188,"question":"Apa isi Pasal 188 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":189,"question":"Apa isi Pasal 189 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":190,"question":"Apa isi Pasal 190 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":193,"question":"Apa isi Pasal 193 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":194,"question":"Apa isi Pasal 194 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":195,"question":"Apa isi Pasal 195 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":196,"question":"Apa isi Pasal 196 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":197,"question":"Apa isi Pasal 197 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":199,"question":"Apa isi Pasal 199 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":200,"question":"Apa isi Pasal 200 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":201,"question":"Apa isi Pasal 201 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":202,"question":"Apa isi Pasal 202 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":203,"question":"Apa isi Pasal 203 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":204,"question":"Apa isi Pasal 204 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":205,"question":"Apa isi Pasal 205 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":206,"question":"Apa isi Pasal 206 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":207,"question":"Apa isi Pasal 207 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 207 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":208,"question":"Apa isi Pasal 208 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":209,"question":"Apa isi Pasal 209 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 209 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":212,"question":"Apa isi Pasal 212 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 212 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":213,"question":"Apa isi Pasal 213 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":214,"question":"Apa isi Pasal 214 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":215,"question":"Apa isi Pasal 215 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 215 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":216,"question":"Apa isi Pasal 216 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 216 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":217,"question":"Apa isi Pasal 217 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":218,"question":"Apa isi Pasal 218 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":219,"question":"Apa isi Pasal 219 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":220,"question":"Apa isi Pasal 220 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 220 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":221,"question":"Apa isi Pasal 221 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":222,"question":"Apa isi Pasal 222 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":223,"question":"Apa isi Pasal 223 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 223 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":225,"question":"Apa isi Pasal 225 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":226,"question":"Apa isi Pasal 226 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":227,"question":"Apa isi Pasal 227 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":228,"question":"Apa isi Pasal 228 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 228 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":229,"question":"Apa isi Pasal 229 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 229 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":230,"question":"Apa isi Pasal 230 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 230 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":231,"question":"Apa isi Pasal 231 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":232,"question":"Apa isi Pasal 232 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":233,"question":"Apa isi Pasal 233 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":234,"question":"Apa isi Pasal 234 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":236,"question":"Apa isi Pasal 236 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":237,"question":"Apa isi Pasal 237 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"over_trainer_token_budget","detail":"1073 > 1024; trainer max_length=1024"}
+{"source_qna_row":238,"question":"Apa isi Pasal 238 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":240,"question":"Bagaimana status hukum Pasal 240 KUHP menurut snapshot 2026-12-15?","reason_code":"special_or_non_direct_question","detail":""}
+{"source_qna_row":241,"question":"Bagaimana status hukum Pasal 241 KUHP menurut snapshot 2026-12-15?","reason_code":"special_or_non_direct_question","detail":""}
+{"source_qna_row":242,"question":"Apa isi Pasal 242 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":243,"question":"Apa isi Pasal 243 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":244,"question":"Apa isi Pasal 244 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":246,"question":"Apa isi Pasal 246 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":247,"question":"Apa isi Pasal 247 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":248,"question":"Apa isi Pasal 248 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 248 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":249,"question":"Apa isi Pasal 249 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":250,"question":"Apa isi Pasal 250 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":251,"question":"Apa isi Pasal 251 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":252,"question":"Apa isi Pasal 252 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":253,"question":"Apa isi Pasal 253 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 253 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":254,"question":"Apa isi Pasal 254 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":255,"question":"Apa isi Pasal 255 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 255 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":256,"question":"Apa isi Pasal 256 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":257,"question":"Apa isi Pasal 257 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 257 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":258,"question":"Apa isi Pasal 258 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":259,"question":"Apa isi Pasal 259 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":260,"question":"Apa isi Pasal 260 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 260 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":261,"question":"Apa isi Pasal 261 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":262,"question":"Apa isi Pasal 262 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":263,"question":"Apa isi Pasal 263 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":264,"question":"Apa isi Pasal 264 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":267,"question":"Apa isi Pasal 267 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":269,"question":"Apa isi Pasal 269 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":270,"question":"Apa isi Pasal 270 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":271,"question":"Apa isi Pasal 271 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":272,"question":"Apa isi Pasal 272 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":273,"question":"Apa isi Pasal 273 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":274,"question":"Apa isi Pasal 274 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":276,"question":"Apa isi Pasal 276 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":278,"question":"Apa isi Pasal 278 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":279,"question":"Apa isi Pasal 279 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":280,"question":"Apa isi Pasal 280 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"over_trainer_token_budget","detail":"1074 > 1024; trainer max_length=1024"}
+{"source_qna_row":281,"question":"Apa isi Pasal 281 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":282,"question":"Apa isi Pasal 282 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":283,"question":"Apa isi Pasal 283 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":284,"question":"Apa isi Pasal 284 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":285,"question":"Apa isi Pasal 285 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":286,"question":"Apa isi Pasal 286 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":287,"question":"Apa isi Pasal 287 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":289,"question":"Apa isi Pasal 289 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":290,"question":"Apa isi Pasal 290 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":291,"question":"Apa isi Pasal 291 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":292,"question":"Apa isi Pasal 292 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":293,"question":"Apa isi Pasal 293 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":294,"question":"Apa isi Pasal 294 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":295,"question":"Apa isi Pasal 295 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":296,"question":"Apa isi Pasal 296 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":297,"question":"Apa isi Pasal 297 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":298,"question":"Apa isi Pasal 298 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":299,"question":"Apa isi Pasal 299 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":300,"question":"Apa isi Pasal 300 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":301,"question":"Apa isi Pasal 301 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 301 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":302,"question":"Apa isi Pasal 302 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":303,"question":"Apa isi Pasal 303 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":304,"question":"Apa isi Pasal 304 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":305,"question":"Apa isi Pasal 305 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":307,"question":"Apa isi Pasal 307 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":308,"question":"Apa isi Pasal 308 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":309,"question":"Apa isi Pasal 309 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 309 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":310,"question":"Apa isi Pasal 310 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":311,"question":"Apa isi Pasal 311 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":312,"question":"Apa isi Pasal 312 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":313,"question":"Apa isi Pasal 313 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":315,"question":"Apa isi Pasal 315 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":316,"question":"Apa isi Pasal 316 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":319,"question":"Apa isi Pasal 319 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":320,"question":"Apa isi Pasal 320 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":321,"question":"Apa isi Pasal 321 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":322,"question":"Apa isi Pasal 322 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":323,"question":"Apa isi Pasal 323 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":324,"question":"Apa isi Pasal 324 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":325,"question":"Apa isi Pasal 325 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":326,"question":"Apa isi Pasal 326 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":327,"question":"Apa isi Pasal 327 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":328,"question":"Apa isi Pasal 328 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":329,"question":"Apa isi Pasal 329 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":330,"question":"Apa isi Pasal 330 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":332,"question":"Apa isi Pasal 332 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":333,"question":"Apa isi Pasal 333 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 333 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":334,"question":"Apa isi Pasal 334 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":336,"question":"Apa isi Pasal 336 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":337,"question":"Apa isi Pasal 337 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":338,"question":"Apa isi Pasal 338 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":339,"question":"Apa isi Pasal 339 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"over_trainer_token_budget","detail":"1325 > 1024; trainer max_length=1024"}
+{"source_qna_row":340,"question":"Apa isi Pasal 340 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":341,"question":"Apa isi Pasal 341 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":342,"question":"Apa isi Pasal 342 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":343,"question":"Apa isi Pasal 343 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":344,"question":"Apa isi Pasal 344 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":345,"question":"Apa isi Pasal 345 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":346,"question":"Apa isi Pasal 346 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":347,"question":"Apa isi Pasal 347 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":348,"question":"Apa isi Pasal 348 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":349,"question":"Apa isi Pasal 349 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":350,"question":"Apa isi Pasal 350 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 350 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":352,"question":"Apa isi Pasal 352 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":353,"question":"Apa isi Pasal 353 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":355,"question":"Apa isi Pasal 355 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":358,"question":"Apa isi Pasal 358 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"over_trainer_token_budget","detail":"1046 > 1024; trainer max_length=1024"}
+{"source_qna_row":359,"question":"Apa isi Pasal 359 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":361,"question":"Apa isi Pasal 361 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":362,"question":"Apa isi Pasal 362 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":364,"question":"Apa isi Pasal 364 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":365,"question":"Apa isi Pasal 365 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":366,"question":"Apa isi Pasal 366 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":367,"question":"Apa isi Pasal 367 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 367 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":368,"question":"Apa isi Pasal 368 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 368 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":369,"question":"Apa isi Pasal 369 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 369 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":372,"question":"Apa isi Pasal 372 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":373,"question":"Apa isi Pasal 373 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":374,"question":"Apa isi Pasal 374 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":375,"question":"Apa isi Pasal 375 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 375 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":376,"question":"Apa isi Pasal 376 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":377,"question":"Apa isi Pasal 377 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":378,"question":"Apa isi Pasal 378 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 378 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":379,"question":"Apa isi Pasal 379 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":380,"question":"Apa isi Pasal 380 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":381,"question":"Apa isi Pasal 381 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 381 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":382,"question":"Apa isi Pasal 382 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":383,"question":"Apa isi Pasal 383 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":384,"question":"Apa isi Pasal 384 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":385,"question":"Apa isi Pasal 385 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":386,"question":"Apa isi Pasal 386 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":387,"question":"Apa isi Pasal 387 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":388,"question":"Apa isi Pasal 388 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 388 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":390,"question":"Apa isi Pasal 390 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 390 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":391,"question":"Apa isi Pasal 391 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":392,"question":"Apa isi Pasal 392 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":393,"question":"Apa isi Pasal 393 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":394,"question":"Apa isi Pasal 394 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":395,"question":"Apa isi Pasal 395 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":396,"question":"Apa isi Pasal 396 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":397,"question":"Apa isi Pasal 397 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":398,"question":"Apa isi Pasal 398 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":399,"question":"Apa isi Pasal 399 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":400,"question":"Apa isi Pasal 400 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":401,"question":"Apa isi Pasal 401 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":402,"question":"Apa isi Pasal 402 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":403,"question":"Apa isi Pasal 403 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":405,"question":"Apa isi Pasal 405 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 405 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":406,"question":"Apa isi Pasal 406 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":407,"question":"Apa isi Pasal 407 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":409,"question":"Apa isi Pasal 409 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":410,"question":"Apa isi Pasal 410 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":411,"question":"Apa isi Pasal 411 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":412,"question":"Apa isi Pasal 412 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":413,"question":"Apa isi Pasal 413 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":414,"question":"Apa isi Pasal 414 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":415,"question":"Apa isi Pasal 415 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":416,"question":"Apa isi Pasal 416 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 416 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":417,"question":"Apa isi Pasal 417 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":418,"question":"Apa isi Pasal 418 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":419,"question":"Apa isi Pasal 419 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":420,"question":"Apa isi Pasal 420 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":421,"question":"Apa isi Pasal 421 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 421 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":422,"question":"Apa isi Pasal 422 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":423,"question":"Apa isi Pasal 423 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 423 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":424,"question":"Apa isi Pasal 424 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":425,"question":"Apa isi Pasal 425 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":426,"question":"Apa isi Pasal 426 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":427,"question":"Apa isi Pasal 427 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":428,"question":"Apa isi Pasal 428 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":429,"question":"Apa isi Pasal 429 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":430,"question":"Apa isi Pasal 430 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 430 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":431,"question":"Apa isi Pasal 431 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 431 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":432,"question":"Apa isi Pasal 432 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":433,"question":"Apa isi Pasal 433 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":434,"question":"Apa isi Pasal 434 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":435,"question":"Apa isi Pasal 435 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":436,"question":"Apa isi Pasal 436 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":437,"question":"Apa isi Pasal 437 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":438,"question":"Apa isi Pasal 438 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":439,"question":"Apa isi Pasal 439 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":440,"question":"Apa isi Pasal 440 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 440 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":441,"question":"Apa isi Pasal 441 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 441 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":442,"question":"Apa isi Pasal 442 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 442 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":443,"question":"Apa isi Pasal 443 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":444,"question":"Apa isi Pasal 444 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":445,"question":"Apa isi Pasal 445 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 445 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":446,"question":"Apa isi Pasal 446 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":447,"question":"Apa isi Pasal 447 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 447 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":448,"question":"Apa isi Pasal 448 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":449,"question":"Apa isi Pasal 449 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":452,"question":"Apa isi Pasal 452 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":453,"question":"Apa isi Pasal 453 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":454,"question":"Apa isi Pasal 454 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 454 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":455,"question":"Apa isi Pasal 455 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":456,"question":"Apa isi Pasal 456 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 456 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":457,"question":"Apa isi Pasal 457 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 457 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":458,"question":"Apa isi Pasal 458 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"over_trainer_token_budget","detail":"1090 > 1024; trainer max_length=1024"}
+{"source_qna_row":460,"question":"Apa isi Pasal 460 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":461,"question":"Apa isi Pasal 461 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":462,"question":"Apa isi Pasal 462 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":463,"question":"Apa isi Pasal 463 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":464,"question":"Apa isi Pasal 464 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":465,"question":"Apa isi Pasal 465 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 465 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":466,"question":"Apa isi Pasal 466 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":467,"question":"Apa isi Pasal 467 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":468,"question":"Apa isi Pasal 468 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":469,"question":"Apa isi Pasal 469 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":471,"question":"Apa isi Pasal 471 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":472,"question":"Apa isi Pasal 472 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":473,"question":"Apa isi Pasal 473 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":474,"question":"Apa isi Pasal 474 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 474 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":475,"question":"Apa isi Pasal 475 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 475 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":476,"question":"Apa isi Pasal 476 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":477,"question":"Apa isi Pasal 477 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":478,"question":"Apa isi Pasal 478 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 478 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":479,"question":"Apa isi Pasal 479 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":480,"question":"Apa isi Pasal 480 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 480 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":481,"question":"Apa isi Pasal 481 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 481 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":482,"question":"Apa isi Pasal 482 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":483,"question":"Apa isi Pasal 483 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":484,"question":"Apa isi Pasal 484 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 484 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":485,"question":"Apa isi Pasal 485 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 485 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":486,"question":"Apa isi Pasal 486 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":487,"question":"Apa isi Pasal 487 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 487 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":488,"question":"Apa isi Pasal 488 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 488 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":489,"question":"Apa isi Pasal 489 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 489 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":490,"question":"Apa isi Pasal 490 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 490 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":491,"question":"Apa isi Pasal 491 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 491 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":492,"question":"Apa isi Pasal 492 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":493,"question":"Apa isi Pasal 493 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":494,"question":"Apa isi Pasal 494 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 494 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":495,"question":"Apa isi Pasal 495 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":496,"question":"Apa isi Pasal 496 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":497,"question":"Apa isi Pasal 497 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":498,"question":"Apa isi Pasal 498 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":499,"question":"Apa isi Pasal 499 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":500,"question":"Apa isi Pasal 500 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":501,"question":"Apa isi Pasal 501 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":502,"question":"Apa isi Pasal 502 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 502 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":503,"question":"Apa isi Pasal 503 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":504,"question":"Apa isi Pasal 504 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":505,"question":"Apa isi Pasal 505 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":506,"question":"Apa isi Pasal 506 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":507,"question":"Apa isi Pasal 507 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":508,"question":"Apa isi Pasal 508 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":509,"question":"Apa isi Pasal 509 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":510,"question":"Apa isi Pasal 510 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 510 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":511,"question":"Apa isi Pasal 511 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":512,"question":"Apa isi Pasal 512 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":513,"question":"Apa isi Pasal 513 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 513 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":514,"question":"Apa isi Pasal 514 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 514 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":515,"question":"Apa isi Pasal 515 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":516,"question":"Apa isi Pasal 516 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":517,"question":"Apa isi Pasal 517 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 517 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":518,"question":"Apa isi Pasal 518 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 518 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":519,"question":"Apa isi Pasal 519 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":520,"question":"Apa isi Pasal 520 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":521,"question":"Apa isi Pasal 521 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":522,"question":"Apa isi Pasal 522 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":523,"question":"Apa isi Pasal 523 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":524,"question":"Apa isi Pasal 524 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":525,"question":"Apa isi Pasal 525 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":526,"question":"Apa isi Pasal 526 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 526 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":527,"question":"Apa isi Pasal 527 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":528,"question":"Apa isi Pasal 528 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":529,"question":"Apa isi Pasal 529 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":530,"question":"Apa isi Pasal 530 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":531,"question":"Apa isi Pasal 531 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":532,"question":"Apa isi Pasal 532 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":533,"question":"Apa isi Pasal 533 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":534,"question":"Apa isi Pasal 534 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":535,"question":"Apa isi Pasal 535 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":536,"question":"Apa isi Pasal 536 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":537,"question":"Apa isi Pasal 537 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":538,"question":"Apa isi Pasal 538 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 538 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":539,"question":"Apa isi Pasal 539 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":540,"question":"Apa isi Pasal 540 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":541,"question":"Apa isi Pasal 541 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":543,"question":"Apa isi Pasal 543 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":545,"question":"Apa isi Pasal 545 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 545 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":546,"question":"Apa isi Pasal 546 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":547,"question":"Apa isi Pasal 547 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":548,"question":"Apa isi Pasal 548 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":549,"question":"Apa isi Pasal 549 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":550,"question":"Apa isi Pasal 550 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":551,"question":"Apa isi Pasal 551 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":552,"question":"Apa isi Pasal 552 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":553,"question":"Apa isi Pasal 553 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":554,"question":"Apa isi Pasal 554 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 554 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":555,"question":"Apa isi Pasal 555 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":556,"question":"Apa isi Pasal 556 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":557,"question":"Apa isi Pasal 557 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 557 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":558,"question":"Apa isi Pasal 558 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":559,"question":"Apa isi Pasal 559 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 559 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":560,"question":"Apa isi Pasal 560 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 560 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":561,"question":"Apa isi Pasal 561 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":562,"question":"Apa isi Pasal 562 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":563,"question":"Apa isi Pasal 563 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":564,"question":"Apa isi Pasal 564 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":565,"question":"Apa isi Pasal 565 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":566,"question":"Apa isi Pasal 566 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":568,"question":"Apa isi Pasal 568 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":569,"question":"Apa isi Pasal 569 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":570,"question":"Apa isi Pasal 570 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":571,"question":"Apa isi Pasal 571 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":572,"question":"Apa isi Pasal 572 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":574,"question":"Apa isi Pasal 574 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":575,"question":"Apa isi Pasal 575 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":576,"question":"Apa isi Pasal 576 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":577,"question":"Apa isi Pasal 577 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":578,"question":"Apa isi Pasal 578 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":580,"question":"Apa isi Pasal 580 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"over_trainer_token_budget","detail":"1106 > 1024; trainer max_length=1024"}
+{"source_qna_row":581,"question":"Apa isi Pasal 581 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":584,"question":"Apa isi Pasal 584 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 584 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":585,"question":"Apa isi Pasal 585 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":586,"question":"Apa isi Pasal 586 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":587,"question":"Apa isi Pasal 587 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":588,"question":"Apa isi Pasal 588 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":589,"question":"Apa isi Pasal 589 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":590,"question":"Apa isi Pasal 590 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":591,"question":"Apa isi Pasal 591 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":592,"question":"Apa isi Pasal 592 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":593,"question":"Apa isi Pasal 593 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 593 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":594,"question":"Apa isi Pasal 594 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":595,"question":"Apa isi Pasal 595 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":596,"question":"Apa isi Pasal 596 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 596 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":597,"question":"Apa isi Pasal 597 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":598,"question":"Apa isi Pasal 598 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":599,"question":"Apa isi Pasal 599 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 599 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":600,"question":"Apa isi Pasal 599A KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 599A belongs to the frozen evaluation benchmark"}
+{"source_qna_row":601,"question":"Apa isi Pasal 600 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":602,"question":"Apa isi Pasal 601 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":604,"question":"Apa isi Pasal 603 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":605,"question":"Apa isi Pasal 604 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":606,"question":"Apa isi Pasal 605 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":607,"question":"Apa isi Pasal 606 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":608,"question":"Apa isi Pasal 607 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":609,"question":"Apa isi Pasal 608 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 608 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":610,"question":"Apa isi Pasal 609 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":611,"question":"Apa isi Pasal 610 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":614,"question":"Apa isi Pasal 613 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":615,"question":"Apa isi Pasal 614 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 614 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":616,"question":"Bagaimana status Pasal 615 KUHP dalam snapshot hukum per 2026-12-15?","reason_code":"special_or_non_direct_question","detail":""}
+{"source_qna_row":617,"question":"Bagaimana status Pasal 616 KUHP dalam snapshot hukum per 2026-12-15?","reason_code":"special_or_non_direct_question","detail":""}
+{"source_qna_row":618,"question":"Apa isi Pasal 617 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 617 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":620,"question":"Apa isi Pasal 619 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"reserved_for_independent_benchmark","detail":"Article 619 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":622,"question":"Apa isi Pasal 621 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":623,"question":"Apa isi Pasal 622 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":625,"question":"Apa isi Pasal 624 KUHP berdasarkan snapshot hukum per 2026-12-15?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":661,"question":"Apa bunyi ketentuan Pasal 13 ayat (4) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":668,"question":"Apa bunyi ketentuan Pasal 15 ayat (4) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":692,"question":"Apa bunyi ketentuan Pasal 23 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":693,"question":"Apa bunyi ketentuan Pasal 23 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":695,"question":"Apa bunyi ketentuan Pasal 23 ayat (1) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":708,"question":"Apa bunyi ketentuan Pasal 29 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":710,"question":"Apa bunyi ketentuan Pasal 29 ayat (1) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":711,"question":"Apa bunyi ketentuan Pasal 29 ayat (1) huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":712,"question":"Apa bunyi ketentuan Pasal 30 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":717,"question":"Apa bunyi ketentuan Pasal 41 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":735,"question":"Apa bunyi ketentuan Pasal 54 ayat (1) KUHP?","reason_code":"over_trainer_token_budget","detail":"1068 > 1024; trainer max_length=1024"}
+{"source_qna_row":790,"question":"Apa bunyi ketentuan Pasal 68 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":793,"question":"Apa bunyi ketentuan Pasal 69 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":795,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) KUHP?","reason_code":"over_trainer_token_budget","detail":"1440 > 1024; trainer max_length=1024"}
+{"source_qna_row":796,"question":"Apa bunyi ketentuan Pasal 70 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":797,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf a KUHP?","reason_code":"over_trainer_token_budget","detail":"1038 > 1024; trainer max_length=1024"}
+{"source_qna_row":798,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf b KUHP?","reason_code":"over_trainer_token_budget","detail":"1053 > 1024; trainer max_length=1024"}
+{"source_qna_row":799,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf c KUHP?","reason_code":"over_trainer_token_budget","detail":"1046 > 1024; trainer max_length=1024"}
+{"source_qna_row":800,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf d KUHP?","reason_code":"over_trainer_token_budget","detail":"1046 > 1024; trainer max_length=1024"}
+{"source_qna_row":801,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf e KUHP?","reason_code":"over_trainer_token_budget","detail":"1045 > 1024; trainer max_length=1024"}
+{"source_qna_row":802,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf f KUHP?","reason_code":"over_trainer_token_budget","detail":"1059 > 1024; trainer max_length=1024"}
+{"source_qna_row":803,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf g KUHP?","reason_code":"over_trainer_token_budget","detail":"1049 > 1024; trainer max_length=1024"}
+{"source_qna_row":804,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf h KUHP?","reason_code":"over_trainer_token_budget","detail":"1057 > 1024; trainer max_length=1024"}
+{"source_qna_row":805,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf i KUHP?","reason_code":"over_trainer_token_budget","detail":"1056 > 1024; trainer max_length=1024"}
+{"source_qna_row":806,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf j KUHP?","reason_code":"over_trainer_token_budget","detail":"1059 > 1024; trainer max_length=1024"}
+{"source_qna_row":807,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf k KUHP?","reason_code":"over_trainer_token_budget","detail":"1057 > 1024; trainer max_length=1024"}
+{"source_qna_row":808,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf l KUHP?","reason_code":"over_trainer_token_budget","detail":"1056 > 1024; trainer max_length=1024"}
+{"source_qna_row":809,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf m KUHP?","reason_code":"over_trainer_token_budget","detail":"1064 > 1024; trainer max_length=1024"}
+{"source_qna_row":810,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf n KUHP?","reason_code":"over_trainer_token_budget","detail":"1049 > 1024; trainer max_length=1024"}
+{"source_qna_row":811,"question":"Apa bunyi ketentuan Pasal 70 ayat (1) huruf o KUHP?","reason_code":"over_trainer_token_budget","detail":"1043 > 1024; trainer max_length=1024"}
+{"source_qna_row":812,"question":"Apa bunyi ketentuan Pasal 70 ayat (2) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":816,"question":"Apa bunyi ketentuan Pasal 71 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":823,"question":"Apa bunyi ketentuan Pasal 72 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":824,"question":"Apa bunyi ketentuan Pasal 72 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":825,"question":"Apa bunyi ketentuan Pasal 72 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":826,"question":"Apa bunyi ketentuan Pasal 72 ayat (4) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":827,"question":"Apa bunyi ketentuan Pasal 72 ayat (5) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":831,"question":"Apa bunyi ketentuan Pasal 73 ayat (4) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":838,"question":"Apa bunyi ketentuan Pasal 76 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":842,"question":"Apa bunyi ketentuan Pasal 76 ayat (5) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":849,"question":"Apa bunyi ketentuan Pasal 78 ayat (2) KUHP?","reason_code":"runtime_guard_money","detail":"Model generated a monetary amount"}
+{"source_qna_row":850,"question":"Apa bunyi ketentuan Pasal 79 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":851,"question":"Apa bunyi ketentuan Pasal 79 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":852,"question":"Apa bunyi ketentuan Pasal 79 ayat (1) huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":853,"question":"Apa bunyi ketentuan Pasal 79 ayat (1) huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":854,"question":"Apa bunyi ketentuan Pasal 79 ayat (1) huruf c KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":855,"question":"Apa bunyi ketentuan Pasal 79 ayat (1) huruf d KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":856,"question":"Apa bunyi ketentuan Pasal 79 ayat (1) huruf e KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":857,"question":"Apa bunyi ketentuan Pasal 79 ayat (1) huruf f KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":858,"question":"Apa bunyi ketentuan Pasal 79 ayat (1) huruf g KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":859,"question":"Apa bunyi ketentuan Pasal 79 ayat (1) huruf h KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 79 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":864,"question":"Apa bunyi ketentuan Pasal 82 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":870,"question":"Apa bunyi ketentuan Pasal 85 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":874,"question":"Apa bunyi ketentuan Pasal 85 ayat (5) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":907,"question":"Apa bunyi ketentuan Pasal 90 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":911,"question":"Apa bunyi ketentuan Pasal 90 ayat (1) huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":912,"question":"Apa bunyi ketentuan Pasal 90 ayat (1) huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":924,"question":"Apa bunyi ketentuan Pasal 94 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 94 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":925,"question":"Apa bunyi ketentuan Pasal 94 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 94 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":928,"question":"Apa bunyi ketentuan Pasal 95 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":929,"question":"Apa bunyi ketentuan Pasal 95 ayat (4) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":942,"question":"Apa bunyi ketentuan Pasal 100 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":944,"question":"Apa bunyi ketentuan Pasal 100 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":950,"question":"Apa bunyi ketentuan Pasal 103 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":951,"question":"Apa bunyi ketentuan Pasal 103 ayat (4) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":981,"question":"Apa bunyi ketentuan Pasal 113 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1001,"question":"Apa bunyi ketentuan Pasal 120 ayat (1) KUHP?","reason_code":"over_trainer_token_budget","detail":"1042 > 1024; trainer max_length=1024"}
+{"source_qna_row":1002,"question":"Apa bunyi ketentuan Pasal 120 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1022,"question":"Apa bunyi ketentuan Pasal 121 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1024,"question":"Apa bunyi ketentuan Pasal 121 ayat (2) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1046,"question":"Apa bunyi ketentuan Pasal 130 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1048,"question":"Apa bunyi ketentuan Pasal 130 ayat (1) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1053,"question":"Apa bunyi ketentuan Pasal 132 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1059,"question":"Apa bunyi ketentuan Pasal 132 ayat (1) huruf e KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1075,"question":"Apa bunyi ketentuan Pasal 136 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1078,"question":"Apa bunyi ketentuan Pasal 136 ayat (1) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1079,"question":"Apa bunyi ketentuan Pasal 136 ayat (1) huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1080,"question":"Apa bunyi ketentuan Pasal 136 ayat (1) huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1081,"question":"Apa bunyi ketentuan Pasal 136 ayat (1) huruf d KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1117,"question":"Apa bunyi ketentuan Pasal 188 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1118,"question":"Apa bunyi ketentuan Pasal 188 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1119,"question":"Apa bunyi ketentuan Pasal 188 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1125,"question":"Apa bunyi ketentuan Pasal 190 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1126,"question":"Apa bunyi ketentuan Pasal 190 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1127,"question":"Apa bunyi ketentuan Pasal 190 ayat (2) huruf a KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1128,"question":"Apa bunyi ketentuan Pasal 190 ayat (2) huruf b KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1129,"question":"Apa bunyi ketentuan Pasal 190 ayat (2) huruf c KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1136,"question":"Apa bunyi ketentuan Pasal 195 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1138,"question":"Apa bunyi ketentuan Pasal 195 ayat (1) huruf a KUHP?","reason_code":"over_trainer_token_budget","detail":"1092 > 1024; trainer max_length=1024"}
+{"source_qna_row":1139,"question":"Apa bunyi ketentuan Pasal 195 ayat (1) huruf b KUHP?","reason_code":"over_trainer_token_budget","detail":"1073 > 1024; trainer max_length=1024"}
+{"source_qna_row":1140,"question":"Apa bunyi ketentuan Pasal 195 ayat (1) huruf c KUHP?","reason_code":"over_trainer_token_budget","detail":"1120 > 1024; trainer max_length=1024"}
+{"source_qna_row":1144,"question":"Apa bunyi ketentuan Pasal 199 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1165,"question":"Apa bunyi ketentuan Pasal 212 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 212 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1166,"question":"Apa bunyi ketentuan Pasal 212 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 212 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1167,"question":"Apa bunyi ketentuan Pasal 212 ayat (3) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 212 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1168,"question":"Apa bunyi ketentuan Pasal 212 ayat (2) huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 212 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1169,"question":"Apa bunyi ketentuan Pasal 212 ayat (2) huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 212 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1170,"question":"Apa bunyi ketentuan Pasal 212 ayat (3) huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 212 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1171,"question":"Apa bunyi ketentuan Pasal 212 ayat (3) huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 212 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1176,"question":"Apa bunyi ketentuan Pasal 218 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1177,"question":"Apa bunyi ketentuan Pasal 218 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1178,"question":"Apa bunyi ketentuan Pasal 220 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 220 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1179,"question":"Apa bunyi ketentuan Pasal 220 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 220 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1180,"question":"Apa bunyi ketentuan Pasal 228 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 228 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1181,"question":"Apa bunyi ketentuan Pasal 228 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 228 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1182,"question":"Apa bunyi ketentuan Pasal 229 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 229 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1183,"question":"Apa bunyi ketentuan Pasal 229 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 229 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1193,"question":"Apa bunyi ketentuan Pasal 243 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1194,"question":"Apa bunyi ketentuan Pasal 243 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1197,"question":"Apa bunyi ketentuan Pasal 248 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 248 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1198,"question":"Apa bunyi ketentuan Pasal 248 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 248 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1199,"question":"Apa bunyi ketentuan Pasal 248 ayat (3) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 248 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1200,"question":"Apa bunyi ketentuan Pasal 250 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1201,"question":"Apa bunyi ketentuan Pasal 250 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1202,"question":"Apa bunyi ketentuan Pasal 251 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1205,"question":"Apa bunyi ketentuan Pasal 252 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1206,"question":"Apa bunyi ketentuan Pasal 252 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1207,"question":"Apa bunyi ketentuan Pasal 254 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1208,"question":"Apa bunyi ketentuan Pasal 254 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1209,"question":"Apa bunyi ketentuan Pasal 254 ayat (1) huruf a KUHP?","reason_code":"over_trainer_token_budget","detail":"1083 > 1024; trainer max_length=1024"}
+{"source_qna_row":1211,"question":"Apa bunyi ketentuan Pasal 254 ayat (1) huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1212,"question":"Apa bunyi ketentuan Pasal 257 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 257 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1213,"question":"Apa bunyi ketentuan Pasal 257 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 257 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1214,"question":"Apa bunyi ketentuan Pasal 257 ayat (3) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 257 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1215,"question":"Apa bunyi ketentuan Pasal 257 ayat (4) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 257 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1216,"question":"Apa bunyi ketentuan Pasal 258 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1217,"question":"Apa bunyi ketentuan Pasal 258 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1218,"question":"Apa bunyi ketentuan Pasal 258 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1222,"question":"Apa bunyi ketentuan Pasal 260 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 260 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1223,"question":"Apa bunyi ketentuan Pasal 260 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 260 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1224,"question":"Apa bunyi ketentuan Pasal 260 ayat (3) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 260 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1225,"question":"Apa bunyi ketentuan Pasal 260 ayat (4) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 260 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1226,"question":"Apa bunyi ketentuan Pasal 261 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1227,"question":"Apa bunyi ketentuan Pasal 261 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1228,"question":"Apa bunyi ketentuan Pasal 262 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1229,"question":"Apa bunyi ketentuan Pasal 262 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1230,"question":"Apa bunyi ketentuan Pasal 262 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1231,"question":"Apa bunyi ketentuan Pasal 262 ayat (4) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1232,"question":"Apa bunyi ketentuan Pasal 262 ayat (5) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1235,"question":"Apa bunyi ketentuan Pasal 272 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1236,"question":"Apa bunyi ketentuan Pasal 272 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1237,"question":"Apa bunyi ketentuan Pasal 272 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1239,"question":"Apa bunyi ketentuan Pasal 274 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1244,"question":"Apa bunyi ketentuan Pasal 278 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1245,"question":"Apa bunyi ketentuan Pasal 278 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1246,"question":"Apa bunyi ketentuan Pasal 278 ayat (3) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1247,"question":"Apa bunyi ketentuan Pasal 278 ayat (1) huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1248,"question":"Apa bunyi ketentuan Pasal 278 ayat (1) huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1249,"question":"Apa bunyi ketentuan Pasal 278 ayat (1) huruf c KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1250,"question":"Apa bunyi ketentuan Pasal 278 ayat (1) huruf d KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1251,"question":"Apa bunyi ketentuan Pasal 278 ayat (1) huruf e KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1252,"question":"Apa bunyi ketentuan Pasal 278 ayat (2) huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1253,"question":"Apa bunyi ketentuan Pasal 278 ayat (2) huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1254,"question":"Apa bunyi ketentuan Pasal 278 ayat (3) huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1255,"question":"Apa bunyi ketentuan Pasal 278 ayat (3) huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1256,"question":"Apa bunyi ketentuan Pasal 278 ayat (3) huruf c KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 278 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1258,"question":"Apa bunyi ketentuan Pasal 279 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1260,"question":"Apa bunyi ketentuan Pasal 280 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1261,"question":"Apa bunyi ketentuan Pasal 280 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1266,"question":"Apa bunyi ketentuan Pasal 282 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1267,"question":"Apa bunyi ketentuan Pasal 282 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1268,"question":"Apa bunyi ketentuan Pasal 282 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1271,"question":"Apa bunyi ketentuan Pasal 285 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1272,"question":"Apa bunyi ketentuan Pasal 285 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1273,"question":"Apa bunyi ketentuan Pasal 287 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1274,"question":"Apa bunyi ketentuan Pasal 287 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1275,"question":"Apa bunyi ketentuan Pasal 289 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1276,"question":"Apa bunyi ketentuan Pasal 289 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1277,"question":"Apa bunyi ketentuan Pasal 289 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1280,"question":"Apa bunyi ketentuan Pasal 291 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1281,"question":"Apa bunyi ketentuan Pasal 291 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1282,"question":"Apa bunyi ketentuan Pasal 292 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1283,"question":"Apa bunyi ketentuan Pasal 292 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1284,"question":"Apa bunyi ketentuan Pasal 293 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1285,"question":"Apa bunyi ketentuan Pasal 293 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1286,"question":"Apa bunyi ketentuan Pasal 293 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1287,"question":"Apa bunyi ketentuan Pasal 293 ayat (4) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1290,"question":"Apa bunyi ketentuan Pasal 295 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1291,"question":"Apa bunyi ketentuan Pasal 295 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1295,"question":"Apa bunyi ketentuan Pasal 300 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1299,"question":"Apa bunyi ketentuan Pasal 300 ayat (1) huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1300,"question":"Apa bunyi ketentuan Pasal 301 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 301 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1301,"question":"Apa bunyi ketentuan Pasal 301 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 301 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1302,"question":"Apa bunyi ketentuan Pasal 302 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1303,"question":"Apa bunyi ketentuan Pasal 302 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1305,"question":"Apa bunyi ketentuan Pasal 303 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1306,"question":"Apa bunyi ketentuan Pasal 303 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1307,"question":"Apa bunyi ketentuan Pasal 305 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1308,"question":"Apa bunyi ketentuan Pasal 305 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1309,"question":"Apa bunyi ketentuan Pasal 307 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1310,"question":"Apa bunyi ketentuan Pasal 307 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1311,"question":"Apa bunyi ketentuan Pasal 308 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1312,"question":"Apa bunyi ketentuan Pasal 308 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1313,"question":"Apa bunyi ketentuan Pasal 308 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1317,"question":"Apa bunyi ketentuan Pasal 316 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1318,"question":"Apa bunyi ketentuan Pasal 319 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1319,"question":"Apa bunyi ketentuan Pasal 319 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1320,"question":"Apa bunyi ketentuan Pasal 319 huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1322,"question":"Apa bunyi ketentuan Pasal 320 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1323,"question":"Apa bunyi ketentuan Pasal 320 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1324,"question":"Apa bunyi ketentuan Pasal 320 huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1325,"question":"Apa bunyi ketentuan Pasal 321 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1326,"question":"Apa bunyi ketentuan Pasal 321 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1328,"question":"Apa bunyi ketentuan Pasal 322 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1329,"question":"Apa bunyi ketentuan Pasal 322 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1330,"question":"Apa bunyi ketentuan Pasal 322 huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1331,"question":"Apa bunyi ketentuan Pasal 323 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1332,"question":"Apa bunyi ketentuan Pasal 323 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1333,"question":"Apa bunyi ketentuan Pasal 323 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1334,"question":"Apa bunyi ketentuan Pasal 324 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1335,"question":"Apa bunyi ketentuan Pasal 324 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1336,"question":"Apa bunyi ketentuan Pasal 324 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1337,"question":"Apa bunyi ketentuan Pasal 325 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1338,"question":"Apa bunyi ketentuan Pasal 325 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1341,"question":"Apa bunyi ketentuan Pasal 326 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1342,"question":"Apa bunyi ketentuan Pasal 326 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1343,"question":"Apa bunyi ketentuan Pasal 326 huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1344,"question":"Apa bunyi ketentuan Pasal 326 huruf d KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1345,"question":"Apa bunyi ketentuan Pasal 327 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1348,"question":"Apa bunyi ketentuan Pasal 328 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1349,"question":"Apa bunyi ketentuan Pasal 328 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1350,"question":"Apa bunyi ketentuan Pasal 328 huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1351,"question":"Apa bunyi ketentuan Pasal 329 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1354,"question":"Apa bunyi ketentuan Pasal 330 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1355,"question":"Apa bunyi ketentuan Pasal 330 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1356,"question":"Apa bunyi ketentuan Pasal 330 huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1357,"question":"Apa bunyi ketentuan Pasal 332 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1358,"question":"Apa bunyi ketentuan Pasal 332 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1359,"question":"Apa bunyi ketentuan Pasal 332 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1360,"question":"Apa bunyi ketentuan Pasal 333 huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 333 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1361,"question":"Apa bunyi ketentuan Pasal 333 huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 333 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1362,"question":"Apa bunyi ketentuan Pasal 333 huruf c KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 333 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1363,"question":"Apa bunyi ketentuan Pasal 333 huruf d KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 333 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1364,"question":"Apa bunyi ketentuan Pasal 333 huruf e KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 333 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1365,"question":"Apa bunyi ketentuan Pasal 333 huruf f KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 333 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1366,"question":"Apa bunyi ketentuan Pasal 333 huruf g KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 333 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1367,"question":"Apa bunyi ketentuan Pasal 333 huruf h KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 333 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1368,"question":"Apa bunyi ketentuan Pasal 333 huruf i KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 333 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1369,"question":"Apa bunyi ketentuan Pasal 334 huruf a KUHP?","reason_code":"over_trainer_token_budget","detail":"1027 > 1024; trainer max_length=1024"}
+{"source_qna_row":1372,"question":"Apa bunyi ketentuan Pasal 334 huruf d KUHP?","reason_code":"over_trainer_token_budget","detail":"1032 > 1024; trainer max_length=1024"}
+{"source_qna_row":1378,"question":"Apa bunyi ketentuan Pasal 337 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1379,"question":"Apa bunyi ketentuan Pasal 337 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1380,"question":"Apa bunyi ketentuan Pasal 337 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1383,"question":"Apa bunyi ketentuan Pasal 338 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1384,"question":"Apa bunyi ketentuan Pasal 338 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1388,"question":"Apa bunyi ketentuan Pasal 339 huruf a KUHP?","reason_code":"over_trainer_token_budget","detail":"1035 > 1024; trainer max_length=1024"}
+{"source_qna_row":1394,"question":"Apa bunyi ketentuan Pasal 340 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1395,"question":"Apa bunyi ketentuan Pasal 340 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1398,"question":"Apa bunyi ketentuan Pasal 342 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1399,"question":"Apa bunyi ketentuan Pasal 342 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1400,"question":"Apa bunyi ketentuan Pasal 342 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1401,"question":"Apa bunyi ketentuan Pasal 343 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1402,"question":"Apa bunyi ketentuan Pasal 343 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1403,"question":"Apa bunyi ketentuan Pasal 343 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1404,"question":"Apa bunyi ketentuan Pasal 345 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1405,"question":"Apa bunyi ketentuan Pasal 345 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1406,"question":"Apa bunyi ketentuan Pasal 346 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1407,"question":"Apa bunyi ketentuan Pasal 346 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1408,"question":"Apa bunyi ketentuan Pasal 349 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1409,"question":"Apa bunyi ketentuan Pasal 349 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1410,"question":"Apa bunyi ketentuan Pasal 349 huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1412,"question":"Apa bunyi ketentuan Pasal 358 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1413,"question":"Apa bunyi ketentuan Pasal 359 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1414,"question":"Apa bunyi ketentuan Pasal 359 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1417,"question":"Apa bunyi ketentuan Pasal 364 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1418,"question":"Apa bunyi ketentuan Pasal 364 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1419,"question":"Apa bunyi ketentuan Pasal 364 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1422,"question":"Apa bunyi ketentuan Pasal 372 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1427,"question":"Apa bunyi ketentuan Pasal 373 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1428,"question":"Apa bunyi ketentuan Pasal 373 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1429,"question":"Apa bunyi ketentuan Pasal 373 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1430,"question":"Apa bunyi ketentuan Pasal 375 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 375 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1431,"question":"Apa bunyi ketentuan Pasal 375 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 375 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1432,"question":"Apa bunyi ketentuan Pasal 375 ayat (3) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 375 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1435,"question":"Apa bunyi ketentuan Pasal 380 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1436,"question":"Apa bunyi ketentuan Pasal 380 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1437,"question":"Apa bunyi ketentuan Pasal 381 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 381 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1438,"question":"Apa bunyi ketentuan Pasal 381 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 381 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1444,"question":"Apa bunyi ketentuan Pasal 384 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1445,"question":"Apa bunyi ketentuan Pasal 384 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1449,"question":"Apa bunyi ketentuan Pasal 385 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1450,"question":"Apa bunyi ketentuan Pasal 385 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1455,"question":"Apa bunyi ketentuan Pasal 386 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1456,"question":"Apa bunyi ketentuan Pasal 386 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1459,"question":"Apa bunyi ketentuan Pasal 387 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1460,"question":"Apa bunyi ketentuan Pasal 387 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1463,"question":"Apa bunyi ketentuan Pasal 388 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 388 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1464,"question":"Apa bunyi ketentuan Pasal 388 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 388 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1465,"question":"Apa bunyi ketentuan Pasal 388 ayat (3) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 388 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1466,"question":"Apa bunyi ketentuan Pasal 388 ayat (1) huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 388 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1467,"question":"Apa bunyi ketentuan Pasal 388 ayat (1) huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 388 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1468,"question":"Apa bunyi ketentuan Pasal 388 ayat (1) huruf c KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 388 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1471,"question":"Apa bunyi ketentuan Pasal 390 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 390 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1472,"question":"Apa bunyi ketentuan Pasal 390 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 390 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1473,"question":"Apa bunyi ketentuan Pasal 391 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1474,"question":"Apa bunyi ketentuan Pasal 391 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1475,"question":"Apa bunyi ketentuan Pasal 392 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1484,"question":"Apa bunyi ketentuan Pasal 393 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1486,"question":"Apa bunyi ketentuan Pasal 395 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1487,"question":"Apa bunyi ketentuan Pasal 395 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1488,"question":"Apa bunyi ketentuan Pasal 395 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1493,"question":"Apa bunyi ketentuan Pasal 398 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1501,"question":"Apa bunyi ketentuan Pasal 402 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1502,"question":"Apa bunyi ketentuan Pasal 402 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1507,"question":"Apa bunyi ketentuan Pasal 407 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1512,"question":"Apa bunyi ketentuan Pasal 411 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1518,"question":"Apa bunyi ketentuan Pasal 412 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1524,"question":"Apa bunyi ketentuan Pasal 414 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1525,"question":"Apa bunyi ketentuan Pasal 414 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1526,"question":"Apa bunyi ketentuan Pasal 414 ayat (1) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1527,"question":"Apa bunyi ketentuan Pasal 414 ayat (1) huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1528,"question":"Apa bunyi ketentuan Pasal 414 ayat (1) huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1531,"question":"Apa bunyi ketentuan Pasal 416 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 416 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1532,"question":"Apa bunyi ketentuan Pasal 416 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 416 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1537,"question":"Apa bunyi ketentuan Pasal 419 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1538,"question":"Apa bunyi ketentuan Pasal 419 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1539,"question":"Apa bunyi ketentuan Pasal 422 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1540,"question":"Apa bunyi ketentuan Pasal 422 ayat (2) KUHP?","reason_code":"subunit_scope_boundary_unproven","detail":"answer includes another top-level ayat"}
+{"source_qna_row":1541,"question":"Apa bunyi ketentuan Pasal 424 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1542,"question":"Apa bunyi ketentuan Pasal 424 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1543,"question":"Apa bunyi ketentuan Pasal 424 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1544,"question":"Apa bunyi ketentuan Pasal 424 ayat (4) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1546,"question":"Apa bunyi ketentuan Pasal 424 ayat (4) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1547,"question":"Apa bunyi ketentuan Pasal 424 ayat (4) huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1548,"question":"Apa bunyi ketentuan Pasal 425 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1550,"question":"Apa bunyi ketentuan Pasal 426 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1555,"question":"Apa bunyi ketentuan Pasal 428 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1556,"question":"Apa bunyi ketentuan Pasal 428 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1557,"question":"Apa bunyi ketentuan Pasal 428 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1558,"question":"Apa bunyi ketentuan Pasal 428 ayat (3) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1559,"question":"Apa bunyi ketentuan Pasal 428 ayat (3) huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1560,"question":"Apa bunyi ketentuan Pasal 429 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1561,"question":"Apa bunyi ketentuan Pasal 429 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1563,"question":"Apa bunyi ketentuan Pasal 429 ayat (2) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1564,"question":"Apa bunyi ketentuan Pasal 429 ayat (2) huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1565,"question":"Apa bunyi ketentuan Pasal 433 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1566,"question":"Apa bunyi ketentuan Pasal 433 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1568,"question":"Apa bunyi ketentuan Pasal 434 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1576,"question":"Apa bunyi ketentuan Pasal 437 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1578,"question":"Apa bunyi ketentuan Pasal 439 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1579,"question":"Apa bunyi ketentuan Pasal 439 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1580,"question":"Apa bunyi ketentuan Pasal 439 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1581,"question":"Apa bunyi ketentuan Pasal 439 ayat (4) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1582,"question":"Apa bunyi ketentuan Pasal 441 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 441 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1583,"question":"Apa bunyi ketentuan Pasal 441 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 441 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1584,"question":"Apa bunyi ketentuan Pasal 443 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1586,"question":"Apa bunyi ketentuan Pasal 444 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1588,"question":"Apa bunyi ketentuan Pasal 446 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1589,"question":"Apa bunyi ketentuan Pasal 446 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1592,"question":"Apa bunyi ketentuan Pasal 448 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1596,"question":"Apa bunyi ketentuan Pasal 449 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1597,"question":"Apa bunyi ketentuan Pasal 449 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1604,"question":"Apa bunyi ketentuan Pasal 452 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1605,"question":"Apa bunyi ketentuan Pasal 452 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1606,"question":"Apa bunyi ketentuan Pasal 453 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1607,"question":"Apa bunyi ketentuan Pasal 453 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1608,"question":"Apa bunyi ketentuan Pasal 454 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 454 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1609,"question":"Apa bunyi ketentuan Pasal 454 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 454 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1610,"question":"Apa bunyi ketentuan Pasal 454 ayat (3) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 454 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1611,"question":"Apa bunyi ketentuan Pasal 454 ayat (4) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 454 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1612,"question":"Apa bunyi ketentuan Pasal 454 ayat (5) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 454 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1616,"question":"Apa bunyi ketentuan Pasal 458 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1617,"question":"Apa bunyi ketentuan Pasal 458 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1618,"question":"Apa bunyi ketentuan Pasal 460 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1619,"question":"Apa bunyi ketentuan Pasal 460 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1623,"question":"Apa bunyi ketentuan Pasal 463 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1625,"question":"Apa bunyi ketentuan Pasal 464 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1626,"question":"Apa bunyi ketentuan Pasal 464 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1628,"question":"Apa bunyi ketentuan Pasal 464 ayat (1) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1630,"question":"Apa bunyi ketentuan Pasal 465 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 465 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1631,"question":"Apa bunyi ketentuan Pasal 465 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 465 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1632,"question":"Apa bunyi ketentuan Pasal 465 ayat (3) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 465 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1633,"question":"Apa bunyi ketentuan Pasal 466 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1634,"question":"Apa bunyi ketentuan Pasal 466 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1635,"question":"Apa bunyi ketentuan Pasal 466 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1638,"question":"Apa bunyi ketentuan Pasal 467 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1639,"question":"Apa bunyi ketentuan Pasal 467 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1640,"question":"Apa bunyi ketentuan Pasal 467 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1641,"question":"Apa bunyi ketentuan Pasal 468 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1642,"question":"Apa bunyi ketentuan Pasal 468 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1648,"question":"Apa bunyi ketentuan Pasal 471 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1651,"question":"Apa bunyi ketentuan Pasal 472 huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1652,"question":"Apa bunyi ketentuan Pasal 472 huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1654,"question":"Apa bunyi ketentuan Pasal 473 ayat (2) KUHP?","reason_code":"over_trainer_token_budget","detail":"1042 > 1024; trainer max_length=1024"}
+{"source_qna_row":1671,"question":"Apa bunyi ketentuan Pasal 475 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 475 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1672,"question":"Apa bunyi ketentuan Pasal 475 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 475 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1673,"question":"Apa bunyi ketentuan Pasal 477 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1674,"question":"Apa bunyi ketentuan Pasal 477 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1678,"question":"Apa bunyi ketentuan Pasal 477 ayat (1) huruf d KUHP?","reason_code":"over_trainer_token_budget","detail":"1033 > 1024; trainer max_length=1024"}
+{"source_qna_row":1680,"question":"Apa bunyi ketentuan Pasal 477 ayat (1) huruf f KUHP?","reason_code":"over_trainer_token_budget","detail":"1042 > 1024; trainer max_length=1024"}
+{"source_qna_row":1682,"question":"Apa bunyi ketentuan Pasal 479 ayat (2) huruf a KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1683,"question":"Apa bunyi ketentuan Pasal 479 ayat (2) huruf b KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1684,"question":"Apa bunyi ketentuan Pasal 479 ayat (2) huruf c KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1685,"question":"Apa bunyi ketentuan Pasal 479 ayat (2) huruf d KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1686,"question":"Apa bunyi ketentuan Pasal 481 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 481 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1687,"question":"Apa bunyi ketentuan Pasal 481 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 481 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1688,"question":"Apa bunyi ketentuan Pasal 481 ayat (3) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 481 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1689,"question":"Apa bunyi ketentuan Pasal 482 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1693,"question":"Apa bunyi ketentuan Pasal 483 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1697,"question":"Apa bunyi ketentuan Pasal 491 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 491 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1698,"question":"Apa bunyi ketentuan Pasal 491 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 491 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1701,"question":"Apa bunyi ketentuan Pasal 494 huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 494 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1702,"question":"Apa bunyi ketentuan Pasal 494 huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 494 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1706,"question":"Apa bunyi ketentuan Pasal 503 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1707,"question":"Apa bunyi ketentuan Pasal 503 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1708,"question":"Apa bunyi ketentuan Pasal 503 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1722,"question":"Apa bunyi ketentuan Pasal 520 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1728,"question":"Apa bunyi ketentuan Pasal 521 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1729,"question":"Apa bunyi ketentuan Pasal 521 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1730,"question":"Apa bunyi ketentuan Pasal 528 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1731,"question":"Apa bunyi ketentuan Pasal 528 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1732,"question":"Apa bunyi ketentuan Pasal 531 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1733,"question":"Apa bunyi ketentuan Pasal 531 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1734,"question":"Apa bunyi ketentuan Pasal 532 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1735,"question":"Apa bunyi ketentuan Pasal 532 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1746,"question":"Apa bunyi ketentuan Pasal 539 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1747,"question":"Apa bunyi ketentuan Pasal 539 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1752,"question":"Apa bunyi ketentuan Pasal 545 huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 545 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1753,"question":"Apa bunyi ketentuan Pasal 545 huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 545 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1754,"question":"Apa bunyi ketentuan Pasal 546 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1758,"question":"Apa bunyi ketentuan Pasal 553 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1759,"question":"Apa bunyi ketentuan Pasal 553 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1762,"question":"Apa bunyi ketentuan Pasal 553 ayat (2) huruf a KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1763,"question":"Apa bunyi ketentuan Pasal 553 ayat (2) huruf b KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1764,"question":"Apa bunyi ketentuan Pasal 553 ayat (2) huruf c KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1765,"question":"Apa bunyi ketentuan Pasal 554 ayat (1) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 554 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1766,"question":"Apa bunyi ketentuan Pasal 554 ayat (2) KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 554 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1767,"question":"Apa bunyi ketentuan Pasal 554 ayat (2) huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 554 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1768,"question":"Apa bunyi ketentuan Pasal 554 ayat (2) huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 554 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1769,"question":"Apa bunyi ketentuan Pasal 554 ayat (2) huruf c KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 554 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1770,"question":"Apa bunyi ketentuan Pasal 556 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1779,"question":"Apa bunyi ketentuan Pasal 562 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1780,"question":"Apa bunyi ketentuan Pasal 562 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1781,"question":"Apa bunyi ketentuan Pasal 569 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1782,"question":"Apa bunyi ketentuan Pasal 569 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1789,"question":"Apa bunyi ketentuan Pasal 575 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1790,"question":"Apa bunyi ketentuan Pasal 575 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1792,"question":"Apa bunyi ketentuan Pasal 576 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1793,"question":"Apa bunyi ketentuan Pasal 576 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1794,"question":"Apa bunyi ketentuan Pasal 576 ayat (3) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1795,"question":"Apa bunyi ketentuan Pasal 577 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1796,"question":"Apa bunyi ketentuan Pasal 577 ayat (2) KUHP?","reason_code":"subunit_scope_boundary_unproven","detail":"answer includes another top-level ayat"}
+{"source_qna_row":1797,"question":"Apa bunyi ketentuan Pasal 577 ayat (3) KUHP?","reason_code":"subunit_scope_boundary_unproven","detail":"answer includes another top-level ayat"}
+{"source_qna_row":1799,"question":"Apa bunyi ketentuan Pasal 578 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1800,"question":"Apa bunyi ketentuan Pasal 578 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1801,"question":"Apa bunyi ketentuan Pasal 578 ayat (3) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1802,"question":"Apa bunyi ketentuan Pasal 578 ayat (4) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1804,"question":"Apa bunyi ketentuan Pasal 579 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1807,"question":"Apa bunyi ketentuan Pasal 580 ayat (1) KUHP?","reason_code":"over_trainer_token_budget","detail":"1027 > 1024; trainer max_length=1024"}
+{"source_qna_row":1808,"question":"Apa bunyi ketentuan Pasal 580 ayat (2) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1822,"question":"Apa bunyi ketentuan Pasal 589 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1823,"question":"Apa bunyi ketentuan Pasal 589 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1825,"question":"Apa bunyi ketentuan Pasal 590 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1832,"question":"Apa bunyi ketentuan Pasal 592 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1844,"question":"Apa bunyi ketentuan Pasal 598 huruf e KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1845,"question":"Apa bunyi ketentuan Pasal 599 huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 599 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1846,"question":"Apa bunyi ketentuan Pasal 599 huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 599 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1847,"question":"Apa bunyi ketentuan Pasal 599 huruf c KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 599 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1848,"question":"Apa bunyi ketentuan Pasal 599 huruf d KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 599 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1851,"question":"Apa bunyi ketentuan Pasal 606 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1852,"question":"Apa bunyi ketentuan Pasal 606 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1853,"question":"Apa bunyi ketentuan Pasal 607 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1854,"question":"Apa bunyi ketentuan Pasal 607 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1856,"question":"Apa bunyi ketentuan Pasal 607 ayat (1) huruf a KUHP?","reason_code":"over_trainer_token_budget","detail":"1125 > 1024; trainer max_length=1024"}
+{"source_qna_row":1857,"question":"Apa bunyi ketentuan Pasal 607 ayat (1) huruf b KUHP?","reason_code":"over_trainer_token_budget","detail":"1082 > 1024; trainer max_length=1024"}
+{"source_qna_row":1858,"question":"Apa bunyi ketentuan Pasal 607 ayat (1) huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1884,"question":"Apa bunyi ketentuan Pasal 607 ayat (2) huruf z KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1885,"question":"Apa bunyi ketentuan Pasal 609 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1886,"question":"Apa bunyi ketentuan Pasal 609 ayat (2) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1888,"question":"Apa bunyi ketentuan Pasal 609 ayat (1) huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1889,"question":"Apa bunyi ketentuan Pasal 609 ayat (1) huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1892,"question":"Apa bunyi ketentuan Pasal 609 ayat (2) huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1893,"question":"Apa bunyi ketentuan Pasal 610 ayat (1) KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1894,"question":"Apa bunyi ketentuan Pasal 610 ayat (2) KUHP?","reason_code":"over_trainer_token_budget","detail":"1208 > 1024; trainer max_length=1024"}
+{"source_qna_row":1897,"question":"Apa bunyi ketentuan Pasal 610 ayat (1) huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1898,"question":"Apa bunyi ketentuan Pasal 610 ayat (2) huruf a KUHP?","reason_code":"over_trainer_token_budget","detail":"1043 > 1024; trainer max_length=1024"}
+{"source_qna_row":1904,"question":"Apa bunyi ketentuan Pasal 614 huruf a KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 614 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1905,"question":"Apa bunyi ketentuan Pasal 614 huruf b KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 614 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1906,"question":"Apa bunyi ketentuan Pasal 614 huruf c KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 614 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1907,"question":"Apa bunyi ketentuan Pasal 614 huruf d KUHP?","reason_code":"reserved_for_independent_benchmark","detail":"Article 614 belongs to the frozen evaluation benchmark"}
+{"source_qna_row":1908,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) KUHP?","reason_code":"no_single_verified_scope_compatible_chunk","detail":""}
+{"source_qna_row":1911,"question":"Apa bunyi ketentuan Pasal 622 ayat (4) KUHP?","reason_code":"over_trainer_token_budget","detail":"1031 > 1024; trainer max_length=1024"}
+{"source_qna_row":1917,"question":"Apa bunyi ketentuan Pasal 622 ayat (10) KUHP?","reason_code":"over_trainer_token_budget","detail":"1190 > 1024; trainer max_length=1024"}
+{"source_qna_row":1920,"question":"Apa bunyi ketentuan Pasal 622 ayat (13) KUHP?","reason_code":"over_trainer_token_budget","detail":"1108 > 1024; trainer max_length=1024"}
+{"source_qna_row":1922,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) KUHP?","reason_code":"over_trainer_token_budget","detail":"1669 > 1024; trainer max_length=1024"}
+{"source_qna_row":1923,"question":"Apa bunyi ketentuan Pasal 622 ayat (16) KUHP?","reason_code":"over_trainer_token_budget","detail":"1103 > 1024; trainer max_length=1024"}
+{"source_qna_row":1925,"question":"Apa bunyi ketentuan Pasal 622 ayat (18) KUHP?","reason_code":"over_trainer_token_budget","detail":"1056 > 1024; trainer max_length=1024"}
+{"source_qna_row":1929,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf a KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1930,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf b KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1931,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf c KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1932,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf d KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1933,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf e KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1936,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf h KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1937,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf i KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1938,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf j KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1939,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf k KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1940,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf l KUHP?","reason_code":"runtime_guard_numeric_duration","detail":"Model generated a numeric legal duration"}
+{"source_qna_row":1942,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf n KUHP?","reason_code":"over_trainer_token_budget","detail":"1119 > 1024; trainer max_length=1024"}
+{"source_qna_row":1943,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf o KUHP?","reason_code":"over_trainer_token_budget","detail":"1189 > 1024; trainer max_length=1024"}
+{"source_qna_row":1946,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf r KUHP?","reason_code":"over_trainer_token_budget","detail":"1256 > 1024; trainer max_length=1024"}
+{"source_qna_row":1951,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf w KUHP?","reason_code":"over_trainer_token_budget","detail":"1122 > 1024; trainer max_length=1024"}
+{"source_qna_row":1953,"question":"Apa bunyi ketentuan Pasal 622 ayat (1) huruf y KUHP?","reason_code":"over_trainer_token_budget","detail":"1043 > 1024; trainer max_length=1024"}
+{"source_qna_row":1981,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf a KUHP?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":1982,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf b KUHP?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":1983,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf c KUHP?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":1984,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf d KUHP?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":1985,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf e KUHP?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":1986,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf f KUHP?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":1987,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf g KUHP?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":1988,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf h KUHP?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":1989,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf i KUHP?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":1990,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf j KUHP?","reason_code":"over_trainer_token_budget","detail":"1185 > 1024; trainer max_length=1024"}
+{"source_qna_row":1991,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf k KUHP?","reason_code":"over_trainer_token_budget","detail":"1187 > 1024; trainer max_length=1024"}
+{"source_qna_row":1992,"question":"Apa bunyi ketentuan Pasal 622 ayat (15) huruf l KUHP?","reason_code":"over_trainer_token_budget","detail":"1184 > 1024; trainer max_length=1024"}
+{"source_qna_row":2008,"question":"Bagaimana Putusan MK Nomor 275/PUU-XXIII/2025 memengaruhi penerapan Pasal 220 ayat (1) KUHP?","reason_code":"special_or_non_direct_question","detail":""}
+{"source_qna_row":2009,"question":"Apa akibat Putusan MK Nomor 27/PUU-XXIV/2026 terhadap Pasal 237 huruf c KUHP?","reason_code":"special_or_non_direct_question","detail":""}
+{"source_qna_row":2010,"question":"Pasal dan penjelasan apa saja yang dinyatakan tidak mempunyai kekuatan hukum mengikat oleh Putusan MK Nomor 282/PUU-XXIII/2025?","reason_code":"special_or_non_direct_question","detail":""}
+{"source_qna_row":2011,"question":"Melalui ketentuan mana Pasal 615 UU No. 1 Tahun 2023 dihapus?","reason_code":"special_or_non_direct_question","detail":""}
+{"source_qna_row":2012,"question":"Melalui ketentuan mana Pasal 616 UU No. 1 Tahun 2023 dihapus?","reason_code":"special_or_non_direct_question","detail":""}

@@ -1,0 +1,65 @@
+{
+  "base": {
+    "cases": 148,
+    "status_scored_cases": 148,
+    "status_accuracy": 0.9662,
+    "retrieval_gold_hit_rate_at_k": 1.0,
+    "retrieval_gold_recall_at_k": 1.0,
+    "retrieval_mrr_at_k": 1.0,
+    "citation_scored_cases": 143,
+    "citation_scored_citations": 170,
+    "citation_precision": 0.8294,
+    "citation_recall": 0.9527,
+    "median_answer_latency_seconds": 6.117,
+    "p90_answer_latency_seconds": 8.376,
+    "manual_groundedness_reviewed": 0,
+    "model_generation_attempts": 148,
+    "validation_failed_cases": 1,
+    "validation_failure_rate": 0.0068,
+    "validation_error_counts": {
+      "ValueError: No evidence IDs": 1
+    },
+    "answer_text_expected_cases": 148,
+    "answer_text_scored_cases": 148,
+    "answer_text_parse_failures": 0,
+    "answer_text_exact_match": 0.0,
+    "answer_text_token_f1": 0.5636,
+    "by_category": {
+      "sft_holdout_exact_lookup": {
+        "cases": 148,
+        "status_scored_cases": 148,
+        "status_accuracy": 0.9662,
+        "retrieval_gold_hit_rate_at_k": 1.0,
+        "retrieval_gold_recall_at_k": 1.0,
+        "retrieval_mrr_at_k": 1.0,
+        "citation_scored_cases": 143,
+        "citation_scored_citations": 170,
+        "citation_precision": 0.8294,
+        "citation_recall": 0.9527,
+        "median_answer_latency_seconds": 6.117,
+        "p90_answer_latency_seconds": 8.376,
+        "manual_groundedness_reviewed": 0,
+        "model_generation_attempts": 148,
+        "validation_failed_cases": 1,
+        "validation_failure_rate": 0.0068,
+        "validation_error_counts": {
+          "ValueError: No evidence IDs": 1
+        },
+        "answer_text_expected_cases": 148,
+        "answer_text_scored_cases": 148,
+        "answer_text_parse_failures": 0,
+        "answer_text_exact_match": 0.0,
+        "answer_text_token_f1": 0.5636
+      }
+    },
+    "macro_by_category": {
+      "status_accuracy": 0.9662,
+      "retrieval_gold_hit_rate_at_k": 1.0,
+      "retrieval_gold_recall_at_k": 1.0,
+      "retrieval_mrr_at_k": 1.0,
+      "citation_precision": 0.8294,
+      "citation_recall": 0.9527
+    },
+    "macro_category_status_accuracy": 0.9662
+  }
+}

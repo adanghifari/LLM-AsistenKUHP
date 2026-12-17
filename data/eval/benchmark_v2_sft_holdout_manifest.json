@@ -1,0 +1,33 @@
+{
+  "benchmark_id": "kuhp_sft_holdout_v1",
+  "version": "v1",
+  "status": "frozen",
+  "approval_mode": "owner_delegated_ai",
+  "owner_accepted_ai_review": true,
+  "review_method": "Deterministic conversion of the candidate-v2 article-disjoint test split after all-row source/evidence/schema/tokenizer validation. Owner delegated AI review; this is not a human legal opinion.",
+  "created_at_utc": "2026-12-16T21:44:20.040283+00:00",
+  "case_count": 148,
+  "cases_path": "data/eval/benchmark_v2_sft_holdout.jsonl",
+  "cases_sha256": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+  "corpus_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "snapshot_date": "2026-12-15",
+  "source_qna_sha256": "b283de67bbe16e6d1f5a1e4de6aefadc92fbc245620b7bfa3726644aa5fafe23",
+  "sft_candidate_manifest_sha256": "14364d8f9a16be940bd27bab1c6c5f444d7ff33e1fc56687315f5c5ef480f325",
+  "sft_candidate_test_sha256": "96a36e2ce50ae322fb8f243b016f94c4d0471edc08692147e5dc9f784b0148e9",
+  "sft_candidate_test_rows": 148,
+  "sft_test_article_count": 55,
+  "train_validation_test_article_overlap": 0,
+  "metric_policy": {
+    "routing": "Status accuracy on all cases",
+    "retrieval": "Gold evidence hit rate, recall, and MRR at top-k",
+    "citation": "Gold evidence precision/recall; citations outside an incomplete gold list require interpretation",
+    "answer_text": "Exact match after whitespace/case normalization plus word-level token F1, scored from parsed raw model summary; not a legal correctness judgment",
+    "abstention": "Not covered by this exact direct-lookup benchmark; use broad benchmark v1 for supplementary routing diagnostics"
+  },
+  "limitations": [
+    "All cases are supported direct statute-lookup questions derived from the SFT test split.",
+    "The test split is excluded from final train and validation files and must never be used for training or checkpoint selection.",
+    "This benchmark complements, but does not replace, the broad benchmark v1.",
+    "AI/delegated deterministic checks are not a substitute for legal-expert review."
+  ]
+}

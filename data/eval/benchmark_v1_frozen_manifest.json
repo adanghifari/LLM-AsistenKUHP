@@ -1,0 +1,71 @@
+{
+  "benchmark_id": "kuhp_rag_independent_v1",
+  "status": "frozen",
+  "frozen_on": "2026-12-17",
+  "cases_file": "benchmark_v1_frozen.jsonl",
+  "cases_sha256": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f",
+  "case_count": 137,
+  "category_counts": {
+    "comparison": 4,
+    "effective_date_boundary": 1,
+    "exact_article_lookup": 95,
+    "needs_facts": 6,
+    "out_of_scope": 9,
+    "plain_language_lookup": 17,
+    "unknown_article": 2,
+    "unsupported_time": 3
+  },
+  "reviewer_case_counts": {
+    "Codex AI": 137
+  },
+  "approval_mode": "owner_delegated_ai",
+  "owner_accepted_ai_review": true,
+  "ai_pre_review_manifest_sha256": "09985b2082d8dceb01cfd977d8dd220e6b43338ff910652a03e918412794cebd",
+  "case_review_status": "ai_pre_review_pass",
+  "human_review_required": false,
+  "corpus_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "snapshot_date": "2026-12-15",
+  "sft_candidate_manifest_sha256": "3fae601cde4a1526fc429604fa8fbf0a96cd4c1c4552d2f2b7515da3de9fd191",
+  "final_sft_files_checked": [],
+  "sft_article_overlap": [],
+  "source_draft_manifest_sha256": "b6c8c48678c6eefe415cef929915320d9fa91cfede5403303d14c9cd4bd5c58a",
+  "reviewed_draft_sha256": "a3d6ecc02c0c8774c358014373e1521322f8af105474d0e30fcbab8f884979e1",
+  "source_quality_screen": {
+    "method": "Conservative text-pattern flags for obvious page-number/OCR artifacts in exact-lookup source chunks.",
+    "excluded_chunks": [
+      {
+        "article": "447",
+        "chunk_id": "rag-v2:article:447:ayat-1:part-1",
+        "flags": [
+          "malformed_ayat_marker"
+        ]
+      },
+      {
+        "article": "479",
+        "chunk_id": "rag-v2:article:479:ayat-1:part-1",
+        "flags": [
+          "page_number_artifact",
+          "known_ocr_token",
+          "malformed_ayat_marker"
+        ]
+      },
+      {
+        "article": "479",
+        "chunk_id": "rag-v2:article:479:ayat-3:part-2",
+        "flags": [
+          "malformed_ayat_marker"
+        ]
+      },
+      {
+        "article": "582",
+        "chunk_id": "rag-v2:article:582:body:part-1",
+        "flags": [
+          "page_number_artifact",
+          "known_ocr_token"
+        ]
+      }
+    ],
+    "limitations": "Heuristic only; it does not verify the PDF image or prove the remaining source text is error-free. Excluded source chunks and the RAG corpus were not edited."
+  },
+  "review_gate": "Owner-delegated AI pre-review PASS; original draft and CSV retain marked as archived labels, not blockers."
+}

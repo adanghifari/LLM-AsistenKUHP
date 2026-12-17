@@ -1,0 +1,44 @@
+{
+  "benchmark_id": "kuhp_rag_independent_v1",
+  "status": "pass",
+  "review_mode": "owner_delegated_ai_pre_review",
+  "reviewed_by": "Codex AI",
+  "reviewed_on": "2026-12-17",
+  "owner_waived_human_review": true,
+  "owner_decision_record": "Project owner explicitly delegated final review to Codex AI and waived separate row-by-row human review in ChatGPT on 2026-12-17. The archived draft and CSV use marked as non-blocking provenance.",
+  "draft_file": "benchmark_v1_draft.jsonl",
+  "draft_sha256": "a3d6ecc02c0c8774c358014373e1521322f8af105474d0e30fcbab8f884979e1",
+  "case_count": 137,
+  "exact_lookup_count": 95,
+  "manual_case_count": 42,
+  "corpus_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "snapshot_date": "2026-12-15",
+  "consistency_checks": {
+    "passed": 18,
+    "total": 18,
+    "status": "PASS"
+  },
+  "source_validator": {
+    "status": "PASS",
+    "checks": 26
+  },
+  "manual_case_review": {
+    "cases_read_against_evidence": 42,
+    "issue_found_and_corrected": "manual-plain-016"
+  },
+  "retrieval_diagnostic": {
+    "method": "Local E5+BM25 top-5; exploratory only, after wording revisions; no Qwen",
+    "manual_positive_cases": 28,
+    "gold_evidence_ids": 34,
+    "retrieved_gold_evidence_ids": 32,
+    "case_hit_rate": "28/28",
+    "evidence_recall_at_5": 0.9412,
+    "known_retrieval_gap": "manual-compare-001 misses Pasal 79 ayat (1) and Pasal 80 ayat (2); retained as a valid hard retrieval case"
+  },
+  "limitations": [
+    "PASS means no blocking issue was found in the recorded pre-review, not an absolute guarantee of zero errors.",
+    "The source corpus review remains single-pass and all 95 exact lookups were not independently compared against PDF images one by one.",
+    "The benchmark evaluates the declared 2026-12-15 snapshot scope, not all Indonesian criminal law."
+  ],
+  "archive_status": "marked_non_blocking"
+}

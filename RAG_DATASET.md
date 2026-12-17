@@ -1,8 +1,8 @@
 # Panduan korpus RAG KUHP — status dan riwayat persiapan
 
-**Status 16 Desember 2026:** snapshot RAG v2, hasil validasi, skema, dan indeks retrieval dibundel di `data/rag/v2/`. Satu clone repo LLM cukup untuk mendapatkan korpus dan indeks aplikasi; bobot E5 dan Qwen tetap diunduh terpisah.
+**Status 17 Desember 2026:** snapshot RAG v2, hasil validasi, skema, dan indeks retrieval dibundel di `data/rag/v2/`. Satu clone repo LLM cukup untuk mendapatkan korpus dan indeks aplikasi; bobot E5 dan Qwen tetap diunduh terpisah. Snapshot terbaru mencakup overlay koreksi visual append-only Pasal 474.
 
-Paket memuat 623 record pasal, 937 penjelasan, 5 efek hukum, dan 1.928 chunk. Validator berstatus `PASS`; 1.759 target scope v2 tercatat `verified_source`. Review masih single-pass dan snapshot bukan seluruh hukum pidana Indonesia.
+Paket memuat 623 record pasal, 937 penjelasan, 5 efek hukum, dan 1.929 chunk. Hash chunks.jsonl: 701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe. Overlay koreksi sumber Pasal 474 di repo dataset asal belum di-commit saat paket ini dibangun. Validator berstatus `PASS`; 1.759 target scope v2 tercatat `verified_source`. Review masih single-pass dan snapshot bukan seluruh hukum pidana Indonesia.
 
 Gunakan [README paket](data/rag/v2/README.md), [manifest](data/rag/v2/manifest.json), [hasil validator](data/rag/v2/validation.json), dan [skema](data/rag/v2/SCHEMA.md). Indeks aplikasi ada di `data/rag/v2/index/` dan cocok dengan hash korpus. PDF, bukti visual, dan ledger audit rinci tetap di repo dataset asal untuk audit atau rebuild, bukan dependensi runtime.
 

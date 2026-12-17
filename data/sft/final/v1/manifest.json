@@ -1,0 +1,89 @@
+{
+  "dataset_id": "kuhp_sft_final_v1",
+  "version": "final-v1",
+  "status": "ready_for_training",
+  "training_ready": true,
+  "readiness_scope": "Data/schema/provenance gate only. No training or GPU QLoRA smoke run was executed.",
+  "approval_mode": "owner_delegated_ai",
+  "owner_accepted_ai_review": true,
+  "human_review_performed": false,
+  "legal_expert_review_performed": false,
+  "review_method": "All promoted rows passed deterministic full-corpus validation after owner delegated AI review. No generative answers were used to form the supported targets.",
+  "promoted_at_utc": "2026-12-16T21:48:05.582692+00:00",
+  "source_qna_records": 2012,
+  "candidate_eligible_records": 1477,
+  "selected_records_including_heldout": 1477,
+  "train_validation_records": 1329,
+  "counts": {
+    "train": 1181,
+    "valid": 148,
+    "heldout_test_reserved_for_ab": 148,
+    "heldout_test_articles": 55
+  },
+  "files": {
+    "train.jsonl": {
+      "sha256": "c725a413d50b1c0a9335a434fd91c93e798ad8f4e868443931dc1295f6597e1f",
+      "record_count": 1181,
+      "use_for_gradient_training": true
+    },
+    "valid.jsonl": {
+      "sha256": "da38034209ee8dce3618f03453958d0eef4a27443cca5d524bca47f986a02d4d",
+      "record_count": 148,
+      "use_for_checkpoint_selection_only": true
+    }
+  },
+  "heldout_test": {
+    "benchmark_path": "data/eval/benchmark_v2_sft_holdout.jsonl",
+    "benchmark_manifest_path": "data/eval/benchmark_v2_sft_holdout_manifest.json",
+    "record_count": 148,
+    "article_count": 55,
+    "cases_sha256": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+    "candidate_test_sha256": "96a36e2ce50ae322fb8f243b016f94c4d0471edc08692147e5dc9f784b0148e9",
+    "use_for_training_or_checkpoint_selection": false
+  },
+  "provenance": {
+    "source_qna_path": "data/sft/source/v1/qna_kuhp_2012.jsonl",
+    "source_qna_sha256": "b283de67bbe16e6d1f5a1e4de6aefadc92fbc245620b7bfa3726644aa5fafe23",
+    "source_qna_import_snapshot_chunks_sha256": "472a45b62382e7d57ac747139c5402fc933b3474b520eeeb18abccfb9100b40a",
+    "rag_snapshot_date": "2026-12-15",
+    "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+    "rag_manifest_sha256": "b5607c7eff75cfdaa2d7d14109a32014959540792ca41ff35ca6f0742e0dfbd8",
+    "candidate_manifest_sha256": "14364d8f9a16be940bd27bab1c6c5f444d7ff33e1fc56687315f5c5ef480f325",
+    "candidate_validation_sha256": "9cc60dae20641375be3542e574b3f1fe11cdaea4822afdcfb73e3979fae79740",
+    "sft_holdout_benchmark_manifest_sha256": "20412ed685318d664900dcd12b06dfedb29cd67203258684fb32a07302dd6320",
+    "system_prompt_sha256": "31f68d9271b23d3d23512bc5ead4bbb3dda29e529f60212e3521e076fc915bd1"
+  },
+  "tokenizer_and_template": {
+    "id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "trl_version": "1.20.0",
+    "transformers_version": "5.27.1",
+    "training_template_sha256": "1907918feb7afcf18fac8db1a419985b4773ac434e353cfae91b1949dcbf592b",
+    "assistant_only_loss_supported": true,
+    "assistant_end_token_trained": true
+  },
+  "token_budget": {
+    "trainer_max_length": 1024,
+    "candidate_selection_max_length": 1024,
+    "selected_max_token_count": 1024,
+    "measurement": "Qwen3-4B local tokenizer + installed TRL training chat template; no model weights loaded"
+  },
+  "split_policy": "grouped by source_article with deterministic subset-sum holdouts; no article appears in more than one split; target proportions approximately 80/10/10",
+  "benchmark_v1_reserved_articles": 95,
+  "excluded_source_rows": {
+    "no_single_verified_scope_compatible_chunk": 236,
+    "over_trainer_token_budget": 83,
+    "reserved_for_independent_benchmark": 204,
+    "special_or_non_direct_question": 9,
+    "subunit_scope_boundary_unproven": 3
+  },
+  "limitations": [
+    "The promoted examples are supported direct statute-lookups; the source does not provide representative negative, clarification, comparison, or legal-reasoning examples.",
+    "The heldout test split is not copied into the final training directory and must remain evaluation-only.",
+    "Machine/source checks and owner-delegated AI review do not prove legal accuracy or replace a legal expert.",
+    "Source Q&A distribution license is not independently established in the local import metadata.",
+    "GPU memory/time for 4-bit QLoRA at length 1,024 remains unverified; this data-ready status does not claim a successful training run."
+  ]
+}

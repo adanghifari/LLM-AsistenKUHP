@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "training_ready": true,
+  "checked_at_utc": "2026-12-16T21:48:12.243241+00:00",
+  "train_validation_counts": {
+    "train": 1181,
+    "valid": 148
+  },
+  "candidate_eligible_records": 1477,
+  "heldout_cases": 148,
+  "heldout_articles": 55,
+  "benchmark_v1_article_overlap": [],
+  "errors": [],
+  "limitations": [
+    "This gate validates exact transfer from the validated candidate; it does not claim human/legal-expert review.",
+    "No fine-tuning or QLoRA hardware smoke run was executed."
+  ]
+}

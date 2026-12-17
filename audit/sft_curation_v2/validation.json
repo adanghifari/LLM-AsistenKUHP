@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "training_ready": false,
+  "checked_at": "2026-12-16T21:41:14.571714+00:00",
+  "source_qna_records": 2012,
+  "candidate_records": 1477,
+  "candidate_by_split": {
+    "test": 148,
+    "train": 1181,
+    "valid": 148
+  },
+  "candidate_by_answer_type": {
+    "full_article": 343,
+    "subunit": 1134
+  },
+  "unique_articles_by_split": {
+    "test": 55,
+    "train": 421,
+    "valid": 49
+  },
+  "excluded_records": 535,
+  "excluded_reason_counts": {
+    "no_single_verified_scope_compatible_chunk": 236,
+    "over_trainer_token_budget": 83,
+    "reserved_for_independent_benchmark": 204,
+    "special_or_non_direct_question": 9,
+    "subunit_scope_boundary_unproven": 3
+  },
+  "behavior_drafts": 8,
+  "benchmark_v1_reserved_articles": 95,
+  "candidate_benchmark_article_overlap": [],
+  "behavior_drafts_by_status": {
+    "needs_facts": 4,
+    "out_of_scope": 4
+  },
+  "behavior_validation_errors": 0,
+  "runtime_validated_candidates": 1477,
+  "source_text_exact_candidates": 1477,
+  "assistant_mask_empty_candidates": 0,
+  "token_count": {
+    "max_observed": 1024,
+    "max_candidate_budget": 1024,
+    "trainer_max_length": 1024,
+    "records_measured": 1477,
+    "measurement": "Pinned local Qwen3-4B tokenizer and installed TRL training template; model weights were not loaded."
+  },
+  "provenance": {
+    "source_qna_sha256": "b283de67bbe16e6d1f5a1e4de6aefadc92fbc245620b7bfa3726644aa5fafe23",
+    "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+    "candidate_manifest_sha256": "14364d8f9a16be940bd27bab1c6c5f444d7ff33e1fc56687315f5c5ef480f325"
+  },
+  "errors": [],
+  "warnings": [],
+  "limitations": [
+    "Validation is deterministic source/evidence/schema/tokenizer verification, not a legal-expert opinion or human review.",
+    "All selected split records teach supported direct statute lookup; they do not teach broad reasoning or every needs_facts/out_of_scope behavior.",
+    "Eight AI-authored behavior drafts are marked and excluded from every split.",
+    "The SFT test split remains held out from training/validation and is reserved for a separate exact-lookup benchmark."
+  ]
+}

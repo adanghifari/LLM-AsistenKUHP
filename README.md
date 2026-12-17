@@ -1,79 +1,75 @@
 # Asisten Hukum KUHP Lokal
 
-Proyek tugas besar fine-tuning Local LLM untuk membangun asisten informasi KUHP berbahasa Indonesia. Dokumen utama: PRD.md, PRE_FINETUNING_READINESS.md, dan Dataset RAG KUHP.
+Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan local LLM, Dataset RAG KUHP, dan evaluasi sebelum/sesudah fine-tuning.
 
-## Status proyek — 16 Desember 2026
+## Status proyek — 17 Desember 2026
 
-- **Dataset RAG KUHP:** snapshot v2 dan indeks retrieval tersedia di data/rag/v2/. Paket berisi 623 record pasal, 937 record penjelasan, 5 efek hukum, dan 1.928 chunk. Validator paket sumber berstatus PASS. Review sumber tercatat single-pass; snapshot bukan seluruh hukum pidana Indonesia.
-- **Backbone:** bobot Qwen3-4B revision 1cfa9a7208912126459214e8b04321603b3df60c sudah diunduh lokal dan hash shard telah diperiksa. Model belum dimuat. Bobot E5 untuk retrieval perlu diunduh pada clone baru.
-- **Dataset Q&A SFT:** sumber 2.012 contoh ada di data/sft/source/v1/. Semua 1.308 contoh yang lolos filter sudah disiapkan sebagai kandidat di data/sft/candidate/v1/ (1.046/131/131, tanpa kebocoran antar-pasal) dan validator mesin PASS. Semuanya tetap menunggu review manusia; delapan draf perilaku terpisah. data/sft/final/v1/ masih kosong dan training belum dilakukan.
-- **Data Q&A pilot lama:** dihapus karena tidak digunakan. File baru dari repo dataset ditempatkan sebagai sumber kandidat mentah, bukan dataset fine-tuning final.
-- **Artefak prototipe lama:** delapan pasal curated dan 33 kandidat ekstraksi masih ada untuk jalur/script lama; itu bukan snapshot RAG aktif. Benchmark lama 12 pertanyaan hanya diagnostik, bukan set evaluasi final.
-- **Aplikasi dan eksperimen:** aplikasi belum dijalankan, baseline belum direkam, fine-tuning belum dilakukan, dan hasil perbandingan belum tersedia.
+- **Dataset RAG KUHP:** snapshot v2 dan indeks tersedia di data/rag/v2/ (623 pasal, 937 penjelasan, 5 efek hukum, 1.929 chunk). Validator paket sumber PASS. Pemeriksaan sumber tercatat single-pass; ini bukan jaminan bebas kesalahan hukum atau seluruh hukum pidana Indonesia.
+- **Backbone:** Qwen3-4B lokal, revision 1cfa9a7208912126459214e8b04321603b3df60c, sudah berjalan untuk inferensi 4-bit NF4 pada RTX 5060 Laptop 8 GB.
+- **Dataset Q&A SFT:** sumber 2.012 baris; kurasi ulang terhadap snapshot RAG aktif menghasilkan 1.477 contoh yang lolos, divalidasi per record, dan dipisah berdasarkan pasal: 1.181 train, 148 validation, 148 heldout test.
+- **Dataset final:** data/sft/final/v1/ berstatus ready_for_training berdasarkan pemeriksaan sumber, schema, bukti, hash, dan tokenizer yang dapat diulang. Gate menggunakan owner-delegated AI; tidak ada review manusia atau ahli hukum yang diklaim. Delapan draf perilaku ditandai dan tetap di luar split.
+- **Pemisahan evaluasi:** 148 contoh test diubah menjadi benchmark A/B data/eval/benchmark_v2_sft_holdout.jsonl; 55 artikel test tidak muncul di train/validasi. Benchmark broad v1 memiliki 137 kasus dari 95 pasal dan tidak overlap dengan semua split SFT.
+- **Baseline utama sebelum fine-tuning:** Qwen3-4B base + RAG meraih 143/148 (96,62%) status benar pada heldout; retrieval gold 148/148, satu validation failure, empat jawaban keliru abstain sebagai `out_of_scope`. Rincian, hash, sitasi, token F1, latency, dan batas interpretasi ada di `results/evaluation/benchmark_v2_sft_holdout_baseline_report.md`.
+- **Benchmark broad:** versi v1 berisi 137 kasus untuk cakupan perilaku tambahan. Run historis mencatat 15/137 status benar dan 121 validation_failed dengan pipeline/batas 320 token lama; rerun pipeline terkini mencatat 129/137 status benar dan 7 validation_failed. Karena konfigurasi/prompt berbeda, ini bukan ablation langsung dan bukan angka utama A/B.
+- **Fine-tuning:** belum dijalankan. scripts/train.py --preflight-only PASS; langkah itu memeriksa data dan revision model tanpa memuat bobot atau memulai training. Kelayakan QLoRA pada VRAM 8 GB masih perlu dibuktikan saat smoke run training.
 
-Bobot model dan PDF sumber tidak masuk Git. Ledger verifikasi utama dan bahan rebuild tetap berada di repo dataset asal. Repo ini menyimpan ringkasan visual-adjudication terpilih di audit/full_corpus_v1/visual_review_v3/; catatan itu hanya diagnostik dan tidak mengubah status dataset. Dataset RAG dan indeks runtime sudah dibundel, jadi aplikasi tidak memerlukan clone repo dataset kedua.
+Bobot model dan PDF sumber tidak masuk Git. Dataset dan indeks RAG sudah dibundel; clone repo ini tidak membutuhkan clone repo dataset tambahan.
 
-## Gambaran alur
+## Alur proyek
 
 ~~~mermaid
 flowchart TD
-    A["PDF UU 1/2023 dan UU 1/2026"] --> B["Ekstraksi, pemetaan, dan verifikasi sumber"]
-    B --> C["Dataset RAG KUHP + indeks"]
-    C --> D["Pertanyaan pengguna"]
-    D --> E["Retrieval seluruh snapshot"]
-    E --> F["Qwen3-4B menilai relevansi bukti"]
-    F -->|Bukti tidak cukup/relevan| N["Jawaban keterbatasan"]
-    F -->|Bukti mendukung| O["Validasi status dan sitasi"]
-    O -->|Gagal| N
-    O -->|Lulus| P["Jawaban dengan sumber"]
+    A[PDF dan sumber hukum] --> B[Ekstraksi dan audit sumber]
+    B --> C[Dataset RAG KUHP + indeks]
+    C --> D[Pertanyaan pengguna]
+    D --> E[Retrieval bukti]
+    E --> F[Qwen3-4B dengan prompt dan validator]
+    F --> G[Jawaban, klarifikasi, atau fallback berbukti]
 
-    C --> G["Bekukan benchmark independen"]
-    G --> H["Baseline Qwen3-4B + RAG"]
-    C --> I["Kelak: susun Q&A berkonteks"]
-    I --> J["Review, deduplikasi, dan split"]
-    J --> K["Fine-tuning QLoRA"]
-    K --> L["Qwen3-4B + adapter + RAG"]
-    H --> M["Bandingkan pada benchmark dan konteks yang sama"]
-    L --> M
+    H[QnA sumber 2.012 baris] --> I[Kurasi deterministik ke snapshot aktif]
+    I --> J[Validasi seluruh baris dan split per pasal]
+    J --> K[Train 1.181 + validation 148]
+    J --> L[Heldout 148; tidak untuk training]
+    L --> M[Baseline base + RAG]
+    K --> N[QLoRA setelah tahap persiapan]
+    N --> O[Base vs adapter pada benchmark, RAG, prompt, dan parameter yang sama]
+    M --> O
 ~~~
 
-Dataset RAG memasok sumber hukum saat asisten menjawab. File Q&A mentah yang diimpor belum menjadi dataset training karena belum memiliki konteks retrieval dan ID bukti. Setelah dikurasi menjadi final, Q&A akan melatih perilaku model: mengikuti format, menggunakan bukti, meminta fakta yang kurang, dan menahan kesimpulan yang tidak didukung. PDF atau seluruh pasal tidak langsung dipakai untuk melatih bobot model.
+Dataset RAG memasok sumber hukum saat menjawab. Dataset SFT melatih perilaku keluaran dengan konteks dan bukti; ia tidak menggantikan RAG atau memperbarui hukum di luar snapshot.
 
 ## Batas asisten
 
-Cakupan demo adalah seluruh materi yang tersedia di Dataset RAG KUHP snapshot v2. Sistem mencari bukti di seluruh snapshot dan hanya menjawab jika bukti cukup relevan. Aturan di luar snapshot—misalnya aturan lingkungan untuk membuang sampah ke sungai—harus dijelaskan sebagai keterbatasan, bukan ditebak. Sistem memberi informasi, bukan memutus kesalahan atau menggantikan nasihat ahli hukum. Batas rinci ada di PRD.md.
+Demo hanya mencakup materi yang tersedia di Dataset RAG KUHP snapshot v2. Sistem mencari bukti di seluruh snapshot dan menahan jawaban bila bukti tidak cukup. Topik di luar snapshot tidak boleh ditebak. Sistem memberi informasi, bukan menetapkan kesalahan atau menggantikan nasihat ahli hukum. Rincian dan batas tanggal ada di PRD.md.
 
 ## Struktur utama
 
 ~~~
-app.py                         UI Gradio lokal
-data/rag/v2/                   Dataset RAG KUHP, validasi, skema, dan indeks
-data/sft/source/v1/            sumber kandidat Q&A mentah (2.012 baris)
-data/sft/candidate/v1/         semua 1.308 kandidat lolos filter; menunggu review
-data/sft/final/v1/              placeholder; hanya untuk data disetujui reviewer
-data/eval/                     benchmark lama/diagnostik; belum menjadi set final
-src/kuhp_assistant/             retrieval, validasi jawaban, dan integrasi model
-scripts/                        ekstraksi pilot, retrieval, evaluasi, dan training
-PRE_FINETUNING_READINESS.md     urutan kerja aktif dan gerbang sebelum training
-RAG_DATASET.md                  konteks serta riwayat persiapan data RAG
-dataset_readiness_update/       salinan petunjuk repo dataset, ditandai arsip
-audit/                          laporan diagnostik historis dan ringkasan visual terpilih
+app.py                            UI Gradio lokal
+data/rag/v2/                      Dataset RAG KUHP aktif dan indeks
+data/sft/source/v1/               Q&A asal 2.012 baris dan provenance
+data/sft/candidate/v1/            kandidat lama, disimpan sebagai arsip
+data/sft/candidate/v2/            hasil kurasi terhadap snapshot RAG aktif
+data/sft/final/v1/                train/validation siap untuk tahap training
+data/eval/                        broad benchmark v1 dan heldout exact-lookup v2
+src/kuhp_assistant/               retrieval, prompt, validasi, integrasi model
+scripts/                           build/validate dataset, evaluasi, preflight, training
+audit/sft_curation_v2/            report, ledger pengecualian, validasi, iterasi
+PRE_FINETUNING_READINESS.md        status dan gerbang pra-finetuning
+PRD.md                             kebutuhan dan batas produk
+RAG_DATASET.md                     konteks persiapan Dataset RAG
 ~~~
 
-data/DATASET_CARD.md adalah kartu ringkas Dataset RAG KUHP. Kandidat Q&A SFT sudah disiapkan di data/sft/candidate/v1/, tetapi belum disetujui untuk training.
+## Model dan library
 
-## Model dan library yang direncanakan
-
-- Backbone: Qwen3-4B; kemampuan QLoRA pada GPU demo harus dibuktikan lewat smoke test setelah data final lolos.
+- Backbone lokal: Qwen3-4B, revision dipatok pada manifest.
 - Retrieval: BM25 + intfloat/multilingual-e5-small + NumPy.
-- Fine-tuning: SFT dengan LoRA/QLoRA melalui PyTorch, Transformers, Datasets, TRL, PEFT, Accelerate, dan bitsandbytes.
-- UI dan grafik: Gradio dan Matplotlib.
-
-Panduan tugas memberi contoh backbone, bukan kewajiban memakai model tertentu. Pemilihan Qwen3-4B adalah keputusan proyek yang masih perlu dibuktikan kompatibilitas dan kapasitasnya.
+- Fine-tuning yang direncanakan: QLoRA NF4 melalui PyTorch, Transformers, Datasets, TRL, PEFT, Accelerate, dan bitsandbytes.
+- UI/grafik: Gradio dan Matplotlib.
 
 ## Persiapan clone
 
-Gunakan Python 3.12. Pasang PyTorch CUDA yang cocok dengan GPU/driver, lalu dependensi repo. Contoh perintah PowerShell dari root proyek:
+Gunakan Python 3.12. Pasang PyTorch CUDA yang cocok dengan GPU/driver, lalu dependensi repo. Contoh PowerShell dari root proyek:
 
 ~~~powershell
 uv venv --python 3.12 .venv
@@ -88,22 +84,29 @@ hf download intfloat/multilingual-e5-small --revision 614241f622f53c4eeff9890bdc
 hf download Qwen/Qwen3-4B --revision 1cfa9a7208912126459214e8b04321603b3df60c --local-dir .models/Qwen3-4B
 ~~~
 
-Dataset dan indeks RAG sudah dibundel; untuk pemakaian awal tidak perlu membangun ulang indeks. Petunjuk ini menjelaskan persiapan clone, bukan bukti bahwa aplikasi sudah dijalankan. Checklist persiapan ada di PRE_FINETUNING_READINESS.md.
+Data dan indeks RAG sudah dibundel, jadi tidak perlu membangun ulang indeks untuk demo.
 
-## Evaluasi sebelum dan sesudah fine-tuning
+## Evaluasi A/B
 
-- **Baseline:** Qwen3-4B tanpa adapter + Dataset RAG KUHP.
-- **Setelah fine-tuning:** backbone yang sama + adapter QLoRA + Dataset RAG KUHP yang sama.
+- Broad benchmark v1: 137 kasus, dipakai untuk diagnostik luas termasuk out-of-scope, needs-facts, waktu, dan perbandingan. Run awalnya rendah; sesudah dibuka untuk diagnosis, gunakan sebagai hasil supplementary.
+- Primary exact-lookup holdout v2: 148 kasus dari split test, per artikel disjoint dari train/validation. Hasil retrieval-only 148/148 gold evidence terambil.
+- Metrik: status accuracy, validation failure rate beserta alasan, retrieval hit/recall/MRR, gold citation precision/recall, latency, dan pada holdout v2 exact text match serta word-level token F1. Word F1 adalah kemiripan leksikal, bukan penilaian hukum.
+- Run base dan adapter harus memakai benchmark/hash yang sama, RAG yang sama, prompt, top-k, batas token, dan greedy generation yang sama. Raw generation hanya disimpan pada artefak evaluasi statis untuk audit.
 
-Kedua versi harus menerima benchmark, konteks hasil retrieval, prompt, dan parameter generasi yang sama. Benchmark lama 12 pertanyaan sudah dipakai untuk diagnosis dan evaluatornya masih mengarah ke pipeline pilot; jangan nyatakan itu sebagai evaluasi final. Simpan keluaran mentah, bukti yang ditemukan, penilaian reviewer, latensi, konfigurasi, serta grafik train/validation loss. Grafik loss menunjukkan proses training, bukan bukti tunggal bahwa jawaban hukum membaik.
+Perintah baseline heldout:
 
-## Langkah kerja aktif
+~~~powershell
+.venv\Scripts\python.exe scripts/evaluate_snapshot.py --cases data/eval/benchmark_v2_sft_holdout.jsonl --manifest data/eval/benchmark_v2_sft_holdout_manifest.json --output results/evaluation/benchmark_v2_sft_holdout_base_qwen3_4b.jsonl
+~~~
 
-1. Selaraskan evaluator dengan SnapshotAssistant dan siapkan benchmark baru yang independen, tersebar pada berbagai bagian/topik snapshot serta mencakup pertanyaan luar cakupan.
-2. Bekukan benchmark, lalu rekam baseline Qwen3-4B + RAG.
-3. Review semua kandidat SFT di data/sft/candidate/v1/; gunakan semua contoh yang lolos filter, tanpa kuota 300. Folder final tetap kosong sampai setiap contoh disetujui dan lolos validator final.
-4. Validasi skema, sumber, bukti, split, dan duplikasi; kunci konfigurasi serta lakukan smoke test training hanya setelah ada instruksi.
-5. Fine-tune QLoRA, simpan adapter/log/kurva loss, lalu evaluasi dengan benchmark dan konteks yang sama.
-6. Lengkapi demo lokal dan tutorial replikasi, termasuk ilustrasi, screenshot, penanganan error, serta kontribusi empat anggota.
+Setelah adapter tersedia, evaluator menerima argumen --adapter dengan path folder adapter dan merekam mode base serta finetuned secara berpasangan. Grafik dibuat dengan scripts/plot_evaluation.py dari file metrics berpasangan.
 
-Panduan tugas meminta tutorial terstruktur, dataset bersih, bukti fine-tuning, demo lokal, perbandingan sebelum/sesudah, dan pembagian kontribusi empat anggota.
+## Gerbang sebelum fine-tuning
+
+1. Kandidat SFT v2 dan salinan final harus PASS validator.
+2. Benchmark holdout/hash dan isolasi artikel test harus tetap utuh.
+3. scripts/train.py --preflight-only harus PASS pada model revision dan data lokal.
+4. Smoke run QLoRA dua langkah perlu mengukur VRAM serta memastikan trainer berjalan. Fine-tuning penuh belum dijalankan.
+5. Setelah training, evaluasi base dan adapter pada benchmark yang sama, lalu catat konfigurasi, log, kurva loss, metrik, dan keterbatasan.
+
+Lihat PRE_FINETUNING_READINESS.md untuk checklist, perintah, hasil aktual, dan batas yang tersisa. Rencana tugas besar ada di PRD.md.

@@ -1,7 +1,7 @@
-# Q&A source candidate v1
+# Q&A source v1
 
-File qna_kuhp_2012.jsonl berasal dari repo KUHP_RAG_Dataset, commit yang menambahkan file awal 1c02a89e998581c9c5181d4bf8d84239f1fe1981. Lima koreksi sumber terdokumentasi diterapkan pada baris 1682–1685 dan 1954 setelah pemeriksaan terhadap PDF/chunk resmi; hash final tercatat dalam manifest dan laporan impor. Jumlah barisnya 2.012; angka 2012 pada nama file merujuk jumlah Q&A, bukan tahun KUHP.
+File qna_kuhp_2012.jsonl memuat 2.012 record dari repo KUHP_RAG_Dataset, dengan lima koreksi terlapor pada baris 1682–1685 dan 1954. Hash sumber dan provenance impor ada di manifest.json dan audit/qna_import/.
 
-File ini adalah bahan sumber untuk kurasi SFT. File belum siap dimasukkan langsung ke training: setiap baris hanya memiliki question dan answer, tanpa konteks RAG, evidence_ids, status answerability, metadata reviewer, atau split. Simpan file ini sebagai input tidak berubah; hasil transformasi harus ditempatkan terpisah dan mengikuti skema runtime.
+Manifest ini merekam snapshot RAG yang dipakai saat impor (chunks hash 472a45b62382e7d57ac747139c5402fc933b3474b520eeeb18abccfb9100b40a). Snapshot aktif kini berbeda setelah koreksi Pasal 474; jangan menulis ulang riwayat impor. Semua kandidat yang dipakai sekarang dibangun ulang dan dicocokkan ke snapshot aktif di data/sft/candidate/v2/ dengan hash chunks 701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe.
 
-Provenance dan hash ada di manifest.json. Hasil pemeriksaan sumber ada di audit/qna_import/IMPORT_REPORT.md. Hasil kurasi kandidat ada di ../candidate/v1/ dan audit/sft_curation_v1/REPORT.md. Dataset final train/validation/test tetap kosong sampai semua contoh yang akan dipakai ditinjau manusia, diperbaiki bila perlu, dan lolos validasi final.
+File sumber ini bukan input training langsung. Dataset aktif train/validation ada di data/sft/final/v1/; benchmark test khusus ada di data/eval/benchmark_v2_sft_holdout.jsonl.

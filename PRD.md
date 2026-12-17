@@ -1,8 +1,8 @@
 # PRD — Asisten Hukum KUHP Lokal
 
-**Status:** Persiapan implementasi; Dataset RAG KUHP v2 tersedia; kandidat SFT 1.308 contoh sudah dikurasi dan lolos validasi mesin, tetapi masih menunggu review manusia; dataset final belum dipromosikan, aplikasi belum diuji end-to-end, dan fine-tuning belum dijalankan
+**Status (17 Desember 2026):** Dataset RAG KUHP v2 tersedia; kurasi Q&A v2 telah dipromosikan sebagai 1.181 train + 148 validation dan lulus validator final; 148 test diisolasi sebagai heldout A/B; trainer preflight PASS tanpa training. Baseline utama base+RAG heldout selesai: 143/148 (96,62%) status benar; satu validation failure dan empat false abstention. Rerun broad v1 selesai: 129/137 status benar dan 7 validation failures. Fine-tuning dan aplikasi end-to-end belum dilakukan. Kurasi benchmark/dataset menggunakan `owner_delegated_ai`; tidak diklaim sebagai review manusia atau ahli hukum.
 **Versi:** 0.6
-**Pembaruan:** 16 Desember 2026
+**Pembaruan:** 17 Desember 2026
 **Pemilik:** Kelompok tugas besar (4 anggota)
 
 ## 1. Ringkasan produk
@@ -29,16 +29,16 @@ Panduan meminta dataset memenuhi kebutuhan jumlah untuk kasus, tetapi tidak meny
 
 **Backbone target:** Qwen/Qwen3-4B, fine-tuning QLoRA 4-bit, dengan enable_thinking=False saat demo. **Cadangan memori:** Qwen/Qwen3-1.7B yang saat ini ada di cache lokal; Qwen/Qwen2.5-1.5B-Instruct tetap alternatif. Komputer yang diperiksa memiliki RTX 5060 Laptop dengan VRAM 8 GB; kemampuan training Qwen3-4B tetap harus dibuktikan lewat uji satu langkah. Pemilihan dan kapasitas final dicatat dari hasil uji, bukan diasumsikan berhasil.
 
-### Status implementasi data — 16 Desember 2026
+### Status implementasi data — 17 Desember 2026
 
-- Snapshot dataset kanonis dibundel di `data/rag/v2/`; 623 record pasal, 937 record penjelasan, 5 efek hukum, dan 1.928 chunk. Validator paket berstatus PASS. Cakupan dan batas ada di `data/rag/v2/README.md` dan `manifest.json`; repo dataset asal tetap menyimpan artefak audit/rebuild.
-- Scope recuration v2 mencatat 1.759 target verified_source dan nol needs_review dalam scope tersebut. Ini status sumber/pemetaan, bukan verifikasi otomatis untuk jawaban Q&A fine-tuning. Pemeriksaan sumber snapshot masih single-pass; pemeriksa independen kedua belum tercatat.
-- Audit full_corpus_v1 tetap rag_acceptance: NOT_PASSED dengan 177 needs_review dan 12 hold untuk scope historisnya. Jangan campur angka audit tersebut dengan snapshot RAG v2.
-- Indeks BM25 + intfloat/multilingual-e5-small dibundel pada `data/rag/v2/index/`. Smoke retrieval sebelumnya sudah dicatat, tetapi benchmark retrieval independen belum selesai.
-- Sumber Q&A 2.012 contoh sudah diimpor dan lima koreksi sumber diterapkan (baris 1682–1685 dan 1954; hash salinan b283de67…5afe23). Dari sumber itu, 1.308 contoh lolos filter ketat dan semuanya dipakai sebagai kandidat: 1.046 train, 131 validasi, 131 test, dikelompokkan per pasal tanpa tumpang tindih pasal. Seluruh 1.308 lulus validator mesin yang mencocokkan ulang teks ke sumber/snapshot, bukti, schema runtime, dan tokenizer (maksimum 1.024 token, sesuai batas trainer). Status semua contoh pending_human_review; delapan draf perilaku tersimpan terpisah. Dataset final data/sft/final/v1/ masih kosong dan training belum dilakukan. Rincian: data/sft/candidate/v1/ dan audit/sft_curation_v1/REPORT.md.
-- Benchmark lama berisi 12 pertanyaan yang sudah dipakai untuk diagnosis; bukan test set final yang belum tersentuh. Evaluator masih memakai korpus pilot, sedangkan aplikasi default memakai SnapshotAssistant.
-- UI Gradio dan jalur integrasi model tersedia dalam kode (app.py dan src/), tetapi belum dijalankan end-to-end. Training dan perbandingan base/adaptor belum dilakukan. Lihat [PRE_FINETUNING_READINESS.md](PRE_FINETUNING_READINESS.md) untuk gerbang persiapan terbaru.
-
+- Snapshot kanonis dibundel di data/rag/v2/: 623 pasal, 937 penjelasan, 5 efek hukum, dan 1.929 chunk. Validator paket berstatus PASS. Overlay koreksi visual Pasal 474 tercatat di audit. Pemeriksaan sumber tetap single-pass; pemeriksa independen kedua dan legal-expert review belum dilakukan.
+- Audit full_corpus_v1 berstatus rag_acceptance: NOT_PASSED untuk cakupan historisnya, dengan 177 needs_review dan 12 hold. Jangan mencampur hitungan audit itu dengan snapshot aktif RAG v2.
+- Q&A sumber berisi 2.012 contoh dengan lima koreksi sumber berlapor. Manifest impor historis mencatat RAG hash 472a45b62382e7d57ac747139c5402fc933b3474b520eeeb18abccfb9100b40a. Snapshot aktif kini memakai hash 701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe; seluruh kandidat aktif dibangun ulang dan dicocokkan ke snapshot baru.
+- Kandidat SFT v2 berisi 1.477 contoh: 1.181 train, 148 validasi, 148 test; 525 kelompok pasal, tanpa overlap antar-split. Semua record lulus validasi deterministik sumber, bukti verified_source/in-force, schema runtime, hash, tokenizer, loss mask, dan batas 1.024 token. Benchmark broad v1 dikecualikan dari semua split SFT.
+- Test split 148 contoh dibekukan sebagai benchmark A/B exact-lookup v2 pada 55 pasal. Ia tidak masuk folder final train/validation. Train (1.181) dan validation (148) dipromosikan ke data/sft/final/v1/ dengan status owner_delegated_ai; tidak ada review manusia/ahli hukum yang diklaim. Delapan draf perilaku ditandai dan dikecualikan.
+- scripts/validate_sft_final.py berstatus PASS. scripts/train.py --preflight-only berstatus PASS, memeriksa hash data dan revision Qwen3-4B 1cfa9a7208912126459214e8b04321603b3df60c tanpa memuat bobot atau memulai training. Kemampuan QLoRA pada VRAM 8 GB belum diuji.
+- Benchmark broad v1 berisi 137 kasus, disetujui owner-delegated AI, dan artikelnya terpisah dari SFT. Retrieval-only broad mendapat Recall@5 98,45% (127/129). Run historis tanpa adapter mendapat 15/137 status benar dan 121 validation_failed dengan pipeline/batas generasi lama. Rerun pipeline terkini mendapat 129/137 status benar dan 7 validation failures; perbedaan konfigurasi berarti hasil tersebut bukan ablation langsung. Baseline utama heldout exact lookup v2 mendapat 143/148 status benar, retrieval gold 148/148, citation precision 82,94%, dan token F1 0,5636. Metrik run berbeda tetap dilaporkan terpisah.
+- UI Gradio belum diuji end-to-end.
 ## 3. Tujuan dan batas produk
 
 ### Tujuan
@@ -155,13 +155,13 @@ Latih **perilaku menjawab dengan konteks**: bahasa Indonesia yang jelas, mengiku
 
 ### Rencana isi dan kualitas
 
-- Seleksi tidak dibatasi pada target 300. Gunakan seluruh contoh sumber yang lolos filter kebenaran teks, bukti, runtime, dan batas token. Snapshot kandidat saat ini memakai semua 1.308 contoh yang memenuhi filter. Jumlah akhir tetap ditentukan oleh kelayakan dan hasil review manusia, bukan kuota angka.
-- Sumber 2.012 Q&A ada di data/sft/source/v1/; kandidat yang lolos filter ada di data/sft/candidate/v1/. Semua 1.308 kandidat berisi konteks dan evidence_ids serta sesuai format runtime. Delapan draf needs_facts/out_of_scope dipisahkan untuk review dan belum masuk split. Lihat laporan kurasi; semua contoh final tetap harus ditinjau manusia.
-- Setiap contoh memuat `id`, `messages` atau `question/context/answer`, `evidence_ids`, `topic`, `answerability`, `source_version`, `split`, dan `reviewed_by`.
-- Draf dapat dibuat dari template atau dibantu model, tetapi **semua contoh final harus diperiksa terhadap sumber oleh anggota tim**. Catat jumlah yang dibuat, ditolak, diperbaiki, dan alasan penolakannya.
-- Hilangkan duplikat dan parafrasa yang terlalu mirip lintas split. Dataset evaluasi akhir ditulis terpisah dan tidak digunakan untuk memilih checkpoint berdasarkan isi jawabannya.
-- Gunakan skenario rekaan; jangan memasukkan nama, kontak, atau detail perkara pribadi yang nyata.
-
+- Kandidat aktif di data/sft/candidate/v2/ berisi semua 1.477 record yang lolos filter ketat pada snapshot RAG aktif; tidak ada kuota target 300. Distribusinya 1.181 train, 148 validation, dan 148 test. Split dikelompokkan per pasal.
+- Hanya train dan validation dipromosikan ke data/sft/final/v1/. Heldout test 148 contoh tetap berada di data/eval/benchmark_v2_sft_holdout.jsonl dan tidak boleh dipakai untuk training atau pemilihan checkpoint. Pasal test juga disisihkan dari train/validation.
+- Target disusun secara deterministik dari teks Q&A sumber. Setiap contoh memuat konteks, evidence_ids, schema runtime, snapshot, split, reviewer/status AI, dan token count. Validator mengulang pencocokan teks, status/bukti, hash, token template Qwen3-4B + TRL, dan assistant loss mask.
+- Gate final menggunakan owner-delegated AI atas otorisasi pemilik. Ini bukan review manusia, ahli hukum, atau jaminan kebenaran hukum. Delapan draf behavior needs_facts/out_of_scope diberi tanda dan dikeluarkan dari split karena belum terbukti sebagai target final.
+- Kandidat v1 disimpan untuk provenance dan tidak dipakai: hash-nya mengacu snapshot lama sebelum overlay koreksi Pasal 474. Kandidat v2 mencatat hash impor lama dan hash snapshot aktif baru secara terpisah.
+- Cakupan data final seluruhnya direct statute lookup dengan status supported; ia tidak cukup untuk mengajarkan penalaran hukum luas atau seluruh perilaku abstain/klarifikasi. Ukur kekurangan tersebut pada benchmark broad, jangan diklaim sudah tertutup oleh SFT.
+- Data dan log berisi sumber hukum serta teks keluaran model. Jangan memasukkan identitas perkara nyata; distribusi publik Q&A harus mengikuti lisensi yang disahkan pemilik sumber.
 Dataset publik hukum yang tidak jelas tanggal, sumber pasal, atau izinnya tidak menjadi sumber utama label. Dua PDF UU dipakai sebagai bahan awal, lalu diproses dan diverifikasi menjadi korpus serta dataset instruksi kustom.
 
 ## 10. Model, library, dan batas perangkat
@@ -185,7 +185,7 @@ Konfigurasi pilot untuk VRAM 8 GB: panjang konteks 512–1.024 token, batch per 
 - **B:** backbone + adapter fine-tuning + retrieval yang sama.
 - Gunakan daftar pertanyaan, versi korpus, batas token, dan pengaturan generasi yang sama. Simpan seluruh keluaran, termasuk kegagalan.
 - Benchmark mencakup sampel beragam dari seluruh bagian/topik dalam snapshot, pencarian pasal, pertanyaan ambigu, kasus dengan fakta kurang, materi di luar snapshot, dan waktu kejadian yang tidak didukung.
-- Dua anggota menilai sampel jawaban dengan rubrik yang sama; perbedaan penilaian dibahas dan dicatat.
+- Benchmark memakai persetujuan owner-delegated AI dengan cakupan dan keterbatasan tercatat. Tidak ada klaim bahwa hasil otomatis sama dengan review ahli hukum; sampling manusia dapat menambah keyakinan, tetapi pemilik memilih agar review manusia tidak menjadi blocker proyek.
 
 | Metrik | Target internal sebelum demo |
 | --- | --- |
@@ -221,20 +221,17 @@ Artefak minimum: `README.md` atau laporan tutorial komprehensif, kode/notebook, 
 
 ## 14. Gerbang kerja yang masih terbuka
 
-Urutan berikut adalah checklist aktif dan harus konsisten dengan PRE_FINETUNING_READINESS.md.
+Urutan ini diselaraskan dengan PRE_FINETUNING_READINESS.md.
 
-1. **Evaluator dan benchmark.** Selaraskan evaluator dengan SnapshotAssistant dan buat benchmark independen yang mencakup ragam materi di seluruh snapshot serta pertanyaan di luar cakupannya.
-2. **Baseline.** Jalankan Qwen3-4B dasar + snapshot RAG v2 pada benchmark beku. Simpan jawaban, konteks/ID bukti, prompt, konfigurasi, revision, dan latensi sebelum fine-tuning.
-3. **Review dan promosi Dataset Q&A.** Kandidat berbasis semua contoh sumber yang lolos sudah tersedia di data/sft/candidate/v1/. Review setiap contoh dari sumber ke bukti dan keluaran target; catat keputusan, koreksi, serta reviewer. Review delapan draf perilaku dan tambahkan cakupan yang dibutuhkan. Jangan mengubah status menjadi final atau menyalin ke data/sft/final/v1/ sampai review, deduplikasi/kelompok topik, split, serta validator final selesai. Tidak ada batas kuota 300; gunakan semua contoh yang terbukti layak.
-4. **Gerbang training.** Pastikan skema, bukti, status versi, split, dan hash lulus; kunci lingkungan dan lakukan smoke test satu batch hanya setelah dataset lolos dan ada instruksi untuk memulai training.
-5. **Fine-tuning.** Jalankan QLoRA pada dataset final yang disetujui. Simpan konfigurasi, seed, log train/validation, adapter, dan kurva loss.
-6. **Perbandingan.** Evaluasi model ber-adapter pada benchmark, snapshot, retrieval/context, prompt, dan parameter generasi yang sama dengan baseline. Laporkan hasil baik maupun tidak membaik.
-7. **Demo dan tutorial.** Integrasikan aplikasi lokal, dokumentasikan langkah replikasi, screenshot/ilustrasi, penanganan error, dan kontribusi empat anggota.
+1. **Benchmark broad dan baseline broad:** benchmark v1 berisi 137 kasus dan menjadi suite regresi luas. Baseline historis 15/137 (10,95%) dan 121/137 validation_failed; ia tidak merekam revision/raw generation. Rerun terkini tersimpan lengkap: 129/137 status benar dan 7/137 validation_failed, dengan raw output, error, revision, dan hash. Jangan campur angka dari pipeline berbeda.
+2. **Benchmark A/B utama:** heldout v2 berisi 148 lookup pasal dari test split SFT, mencakup 55 pasal tanpa overlap dengan train/validation. Retrieval-only 148/148. Baseline base+RAG selesai dengan 143/148 status benar; report dan artifacts ada di `results/evaluation/benchmark_v2_sft_holdout_baseline_report.md`. Sesudah fine-tuning, jalankan evaluator berpasangan dengan hash, prompt, konteks retrieval, dan parameter identik.
+3. **Dataset Q&A:** data/sft/final/v1/ siap dari sisi data, berisi 1.181 train dan 148 validation; audit final PASS. Test 148 hanya untuk A/B. Review gate berstatus owner-delegated AI, bukan human-approved.
+4. **Preflight hardware:** scripts/train.py --preflight-only PASS tanpa memuat bobot. Belum ada QLoRA training atau uji VRAM; langkah berikut saat fase training adalah smoke run dua langkah untuk memeriksa penggunaan memori dan kompatibilitas trainer.
+5. **Fine-tuning:** belum dijalankan. Setelah smoke run lolos, jalankan QLoRA dengan revision Qwen3-4B yang dipatok dan manifest final; simpan seed, konfigurasi, log train/validation, adapter, VRAM, waktu, dan kurva loss.
+6. **Perbandingan:** base dan adapter harus memakai benchmark/snapshot/retrieval/prompt/pengaturan yang sama. Laporkan status accuracy, validation failure causes, retrieval, citation, exact text/word F1 heldout, latency, serta keterbatasan. Word F1 bukan vonis legal.
+7. **Demo dan tutorial:** uji UI Gradio end-to-end setelah training; dokumentasikan instalasi, tutorial replikasi, screenshot, penanganan error, bukti before/after, dan kontribusi empat anggota.
 
-Kandidat SFT 1.308 contoh sudah dikurasi dan divalidasi mesin; semua contoh masih pending_human_review, delapan draf perilaku terpisah, dan data/sft/final/v1/ tetap kosong. Benchmark baru belum dibuat. Tidak ada model yang dimuat, aplikasi yang dijalankan, atau training yang dilakukan dalam pembaruan ini.
-
-Detail gerbang dan status terkini ada di PRE_FINETUNING_READINESS.md.
-
+Dataset final dapat masuk ke fase training setelah pemilik memulai fase tersebut. Data lulus gate deterministik AI; snapshot sumber single-pass, legal-expert review tidak dilakukan, dan VRAM QLoRA belum dibuktikan.
 ## 15. Rujukan
 
 - [UU No. 1 Tahun 2023 — JDIH BPK](https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023)

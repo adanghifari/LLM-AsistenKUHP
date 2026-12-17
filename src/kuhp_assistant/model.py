@@ -2,8 +2,37 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from contextlib import nullcontext
 from pathlib import Path
+
+
+def local_huggingface_revision(model_path: Path) -> tuple[str | None, str | None]:
+    trees = model_path / ".cache" / "huggingface" / "trees"
+    if not trees.is_dir():
+        return None, None
+    for manifest_path in sorted(trees.glob("*.json")):
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            files = manifest["files"]
+            if not files or any(
+                not (model_path / name).is_file()
+                or (model_path / name).stat().st_size != details["size"]
+                for name, details in files.items()
+            ):
+                continue
+            tokenizer_entry = files.get("tokenizer.json", {})
+            expected_hash = tokenizer_entry.get("lfs_sha256")
+            if expected_hash:
+                digest = hashlib.sha256((model_path / "tokenizer.json").read_bytes()).hexdigest()
+                if digest != expected_hash:
+                    continue
+            manifest_hash = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+            return manifest_path.stem, manifest_hash
+        except (KeyError, OSError, json.JSONDecodeError):
+            continue
+    return None, None
 
 
 class HFGenerator:
@@ -22,7 +51,15 @@ class HFGenerator:
                 bnb_4bit_use_double_quant=True,
                 bnb_4bit_compute_dtype=compute_dtype,
             )
-            base = AutoModelForCausalLM.from_pretrained(model_id, quantization_config=quantization, device_map="auto")
+            # Avoid auto-fetching optional remote kernels (e.g. Liger/triton),
+            # which are unavailable in this Windows environment. Standard HF ops
+            # work with the installed bitsandbytes 4-bit path.
+            base = AutoModelForCausalLM.from_pretrained(
+                model_id,
+                quantization_config=quantization,
+                device_map="auto",
+                use_kernels=False,
+            )
         else:
             # CPU is useful for a functional check, but generation may be slow.
             base = AutoModelForCausalLM.from_pretrained(model_id, dtype=torch.float32)
@@ -34,6 +71,18 @@ class HFGenerator:
         else:
             self.model = base
         self.model.eval()
+        tokenizer_revision = getattr(self.tokenizer, "init_kwargs", {}).get("_commit_hash")
+        self.model_revision = (
+            getattr(self.model.config, "_commit_hash", None)
+            or tokenizer_revision
+        )
+        self.model_revision_source = "Transformers runtime metadata" if self.model_revision else None
+        self.model_snapshot_manifest_sha256 = None
+        local_revision, local_manifest_hash = local_huggingface_revision(Path(model_id))
+        if not self.model_revision and local_revision:
+            self.model_revision = local_revision
+            self.model_revision_source = "matched local Hugging Face snapshot file sizes and tokenizer SHA-256"
+        self.model_snapshot_manifest_sha256 = local_manifest_hash
 
     def __call__(self, system: str, user: str, mode: str = "base") -> str:
         if mode not in {"base", "finetuned"}:

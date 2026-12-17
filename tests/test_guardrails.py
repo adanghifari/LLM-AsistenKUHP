@@ -24,7 +24,13 @@ def generator_payload(**overrides):
 def fake_evidence():
     return SimpleNamespace(
         id="UU-1-2023:458",
+        law_id="UU-1-2023",
         article="458",
+        text="Teks sumber.",
+        pdf_pages=(),
+        official_url="",
+        legal_status="in_force_as_of_snapshot",
+        related_effects=(),
         record_type="statute_article",
         locator={},
         prompt_block=lambda: "ID bukti: UU-1-2023:458\nPasal 458\nTeks sumber.",
@@ -150,6 +156,52 @@ class ExpandedSnapshotScopeTests(unittest.TestCase):
         self.assertEqual(assistant.retriever.seen_questions, ["Apa ketentuan KUHP tentang pembunuhan?"])
         self.assertEqual([item.id for item in answer.sources], ["UU-1-2023:458"])
 
+    def test_general_legal_question_about_perpetrator_is_not_misread_as_personal_scenario(self):
+        evidence = fake_evidence()
+        assistant = SnapshotAssistant.__new__(SnapshotAssistant)
+        assistant.date = "2026-12-15"
+        assistant.retriever = FakeRetriever([evidence])
+        assistant.generator = lambda *_: generator_payload(
+            summary="Ketentuan merumuskan konteks serangan dan pengetahuan pelaku.",
+            evidence_ids=["UU-1-2023:458"],
+        )
+
+        answer = assistant.ask(
+            "Dalam tindak pidana terhadap kemanusiaan, bagaimana konteks serangan dan pengetahuan pelaku dirumuskan?"
+        )
+
+        self.assertEqual(answer.status, "supported")
+
+    def test_personal_scenario_still_requires_facts_after_scenario_guard_narrowing(self):
+        evidence = fake_evidence()
+        assistant = SnapshotAssistant.__new__(SnapshotAssistant)
+        assistant.date = "2026-12-15"
+        assistant.retriever = FakeRetriever([evidence])
+        assistant.generator = lambda *_: generator_payload(
+            summary="Seseorang melakukan perbuatan tertentu.",
+            evidence_ids=["UU-1-2023:458"],
+        )
+
+        answer = assistant.ask("Jika seseorang melakukan perbuatan itu, apakah ia pasti bersalah?")
+
+        self.assertEqual(answer.status, "validation_failed")
+
+    def test_individual_case_using_ia_still_requires_facts(self):
+        evidence = fake_evidence()
+        assistant = SnapshotAssistant.__new__(SnapshotAssistant)
+        assistant.date = "2026-12-15"
+        assistant.retriever = FakeRetriever([evidence])
+        assistant.generator = lambda *_: generator_payload(
+            summary="Pemilik manfaat dapat menjadi pelaku.",
+            evidence_ids=["UU-1-2023:458"],
+        )
+
+        answer = assistant.ask(
+            "Pemilik manfaat diduga mengirim arahan kepada pegawai. Apakah ia otomatis termasuk pelaku?"
+        )
+
+        self.assertEqual(answer.status, "validation_failed")
+
     def test_model_out_of_scope_response_returns_no_irrelevant_sources(self):
         evidence = fake_evidence()
         assistant = SnapshotAssistant.__new__(SnapshotAssistant)
@@ -184,6 +236,137 @@ class ExpandedSnapshotScopeTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             validate_model_output(payload, [fake_evidence()])
+
+
+    def test_source_supported_cross_reference_is_not_rejected(self):
+        evidence = SimpleNamespace(
+            id="UU-1-2023:16",
+            article="16",
+            prompt_block=lambda: (
+                "ID bukti: UU-1-2023:16\nPasal 16\n"
+                "Persiapan tidak dipidana sebagaimana dimaksud dalam Pasal 15 ayat (1)."
+            ),
+        )
+        payload = json.loads(generator_payload(
+            summary="Pasal 16 merujuk pada Pasal 15 ayat (1).",
+            evidence_ids=["UU-1-2023:16"],
+        ))
+        self.assertEqual(validate_model_output(payload, [evidence]), payload)
+
+    def test_unverified_cross_reference_is_rejected(self):
+        payload = json.loads(generator_payload(
+            summary="Pasal 999 mengatur hal ini.",
+            evidence_ids=["UU-1-2023:458"],
+        ))
+        with self.assertRaisesRegex(ValueError, "Invented article number"):
+            validate_model_output(payload, [fake_evidence()])
+
+    def test_statute_year_is_not_mistaken_for_punishment_duration(self):
+        payload = json.loads(generator_payload(
+            summary="Ketentuan dalam snapshot ini berlaku.",
+            reason="Berdasarkan UU Nomor 1 Tahun 2023 tentang KUHP.",
+            evidence_ids=["UU-1-2023:458"],
+        ))
+        self.assertEqual(validate_model_output(payload, [fake_evidence()]), payload)
+
+
+    def test_exact_source_duration_is_allowed_but_unsupported_duration_is_rejected(self):
+        evidence = SimpleNamespace(
+            id="UU-1-2023:458",
+            article="458",
+            text="Pidana penjara paling lama 10 (sepuluh) tahun.",
+            prompt_block=lambda: (
+                "ID bukti: UU-1-2023:458\nPasal 458\n"
+                "Pidana penjara paling lama 10 (sepuluh) tahun."
+            ),
+        )
+        supported = json.loads(generator_payload(
+            summary="Pidana penjara paling lama 10 (sepuluh) tahun.",
+            evidence_ids=["UU-1-2023:458"],
+        ))
+        unsupported = json.loads(generator_payload(
+            summary="Ancaman pidana penjara paling lama 99 tahun.",
+            evidence_ids=["UU-1-2023:458"],
+        ))
+        self.assertEqual(validate_model_output(supported, [evidence]), supported)
+        with self.assertRaisesRegex(ValueError, "duration not present in evidence"):
+            validate_model_output(unsupported, [evidence])
+
+    def test_numeric_duration_matches_source_with_parenthesized_indonesian_spelling(self):
+        evidence = SimpleNamespace(
+            id="UU-1-2023:512",
+            article="512",
+            text="Pidana penjara paling lama 10 (sepuluh) tahun.",
+            prompt_block=lambda: (
+                "ID bukti: UU-1-2023:512\nPasal 512\n"
+                "Pidana penjara paling lama 10 (sepuluh) tahun."
+            ),
+        )
+        payload = json.loads(generator_payload(
+            summary="Ancaman pidananya penjara paling lama 10 tahun.",
+            evidence_ids=["UU-1-2023:512"],
+        ))
+        self.assertEqual(validate_model_output(payload, [evidence]), payload)
+
+    def test_numeric_duration_with_different_value_or_unit_is_rejected(self):
+        evidence = SimpleNamespace(
+            id="UU-1-2023:512",
+            article="512",
+            text="Pidana penjara paling lama 10 (sepuluh) tahun.",
+            prompt_block=lambda: (
+                "ID bukti: UU-1-2023:512\nPasal 512\n"
+                "Pidana penjara paling lama 10 (sepuluh) tahun."
+            ),
+        )
+        for statement in (
+            "Ancaman pidananya penjara paling lama 9 tahun.",
+            "Ancaman pidananya penjara paling lama 10 bulan.",
+        ):
+            with self.subTest(statement=statement):
+                payload = json.loads(generator_payload(
+                    summary=statement,
+                    evidence_ids=["UU-1-2023:512"],
+                ))
+                with self.assertRaisesRegex(ValueError, "duration not present in evidence"):
+                    validate_model_output(payload, [evidence])
+
+
+    def test_source_supported_money_is_allowed_but_unsupported_amount_is_rejected(self):
+        evidence = SimpleNamespace(
+            id="UU-1-2023:458",
+            article="458",
+            text="Denda paling banyak Rp 5.000,00.",
+            prompt_block=lambda: "ID bukti: UU-1-2023:458\nPasal 458\nDenda paling banyak Rp 5.000,00.",
+        )
+        supported = json.loads(generator_payload(
+            summary="Denda paling banyak Rp 5.000,00.",
+            evidence_ids=["UU-1-2023:458"],
+        ))
+        unsupported = json.loads(generator_payload(
+            summary="Denda paling banyak Rp 99.000,00.",
+            evidence_ids=["UU-1-2023:458"],
+        ))
+        self.assertEqual(validate_model_output(supported, [evidence]), supported)
+        with self.assertRaisesRegex(ValueError, "monetary amount not present in evidence"):
+            validate_model_output(unsupported, [evidence])
+
+    def test_validation_diagnostics_are_saved_but_not_exposed_to_ui(self):
+        raw = generator_payload(
+            summary="Pasal 999 mengatur hal ini.",
+            evidence_ids=["UU-1-2023:458"],
+        )
+        assistant = SnapshotAssistant.__new__(SnapshotAssistant)
+        assistant.date = "2026-12-15"
+        assistant.retriever = FakeRetriever([fake_evidence()])
+        assistant.generator = lambda *_: raw
+
+        answer = assistant.ask("Apa isi Pasal 458?")
+
+        self.assertEqual(answer.status, "validation_failed")
+        self.assertIn("Invented article number", answer.validation_error)
+        self.assertEqual(answer.raw_model_output, raw)
+        self.assertNotIn("validation_error", answer.as_dict())
+        self.assertNotIn("raw_model_output", answer.as_dict())
 
 
 if __name__ == "__main__":

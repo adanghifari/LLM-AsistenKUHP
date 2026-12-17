@@ -19,12 +19,13 @@ from trl.chat_template_utils import get_training_chat_template, is_chat_template
 SOURCE_QA = ROOT / "data" / "sft" / "source" / "v1" / "qna_kuhp_2012.jsonl"
 SOURCE_MANIFEST = SOURCE_QA.with_name("manifest.json")
 SNAPSHOT_DIR = ROOT / "data" / "rag" / "v2"
-OUT_DIR = ROOT / "data" / "sft" / "candidate" / "v1"
-AUDIT_DIR = ROOT / "audit" / "sft_curation_v1"
+OUT_DIR = ROOT / "data" / "sft" / "candidate" / "v2"
+AUDIT_DIR = ROOT / "audit" / "sft_curation_v2"
+BENCHMARK_CASES = ROOT / "data" / "eval" / "benchmark_v1_frozen.jsonl"
 TOKENIZER_DIR = ROOT / ".models" / "Qwen3-4B"
 TRAIN_MAX_LENGTH = 1024
 SELECTION_MAX_LENGTH = TRAIN_MAX_LENGTH
-SPLIT_SEED = "kuhp-sft-candidate-v1-2026-12-16"
+SPLIT_SEED = "kuhp-sft-candidate-v2-2026-12-17"
 
 FULL_QUESTION = re.compile(
     r"^Apa isi Pasal (\d+[A-Za-z]?) KUHP berdasarkan snapshot hukum per 2026-12-15\?$",
@@ -299,10 +300,10 @@ def behavior_drafts(evidence: Any, tokenizer: Any, training_template: str, snaps
                 "split": None,
                 "source_qna_row": None,
                 "synthetic_user_query": True,
-                "author": "Codex draft; review required",
-                "review_status": "pending_human_review",
+                "author": "AI-authored draft; excluded from training",
+                "review_status": "marked",
                 "reviewed_by": None,
-                "review_notes": "Drafted from scope rules and Article 476 evidence; not part of train/valid/test.",
+                "review_notes": "Behavior draft remains excluded from train/valid/test; no legal-expert approval is claimed.",
                 "target_token_count": len(encoded["input_ids"]),
                 "selection_reason": "behavior example drafted to cover a gap in the raw Q&A source",
             }
@@ -319,16 +320,26 @@ def main() -> int:
     source_hash = sha256_file(SOURCE_QA)
     if source_hash != source_manifest.get("source_sha256"):
         raise SystemExit("Q&A source hash differs from its manifest")
+    source_import_snapshot_hash = source_manifest.get("rag_chunks_sha256")
     snapshot_manifest = json.loads((SNAPSHOT_DIR / "manifest.json").read_text(encoding="utf-8"))
     snapshot = load_snapshot(SNAPSHOT_DIR)
-    if snapshot.chunks_sha256 != source_manifest.get("rag_chunks_sha256"):
-        raise SystemExit("RAG snapshot hash differs from the Q&A import manifest")
+    if source_manifest.get("snapshot_date") != snapshot.snapshot_date:
+        raise SystemExit("Q&A import snapshot date differs from the active RAG snapshot date")
 
     raw_chunks = read_jsonl(SNAPSHOT_DIR / "chunks.jsonl")
     chunk_by_id = {row["chunk_id"]: row for row in raw_chunks}
     article_records = read_jsonl(SNAPSHOT_DIR / "current_articles.jsonl")
     article_by_number = {str(row["article"]).upper(): row for row in article_records}
     evidence_by_id = {row.id: row for row in snapshot.evidence}
+    benchmark_cases = read_jsonl(BENCHMARK_CASES)
+    benchmark_articles: set[str] = set()
+    for case in benchmark_cases:
+        for evidence_id in case.get("gold_evidence_ids", []):
+            item = evidence_by_id.get(evidence_id)
+            if item is None:
+                raise SystemExit(f"Frozen benchmark references unknown evidence ID: {evidence_id}")
+            if item.article:
+                benchmark_articles.add(str(item.article).upper())
     evidence_by_article: dict[str, list[Any]] = collections.defaultdict(list)
     for evidence in snapshot.evidence:
         if (
@@ -376,6 +387,9 @@ def main() -> int:
         if full_match:
             mode = "full"
             article = full_match.group(1).upper()
+            if article in benchmark_articles:
+                exclude(row_number, row, "reserved_for_independent_benchmark", f"Article {article} belongs to the frozen evaluation benchmark")
+                continue
             parent = article_by_number.get(article)
             if parent is None or normalized(body) != normalized(parent.get("text", "")):
                 exclude(row_number, row, "full_answer_parent_mismatch")
@@ -384,6 +398,9 @@ def main() -> int:
         elif sub_match:
             mode = "subunit"
             article = sub_match.group(1).upper()
+            if article in benchmark_articles:
+                exclude(row_number, row, "reserved_for_independent_benchmark", f"Article {article} belongs to the frozen evaluation benchmark")
+                continue
             parent = article_by_number.get(article)
             if parent is None:
                 exclude(row_number, row, "article_missing_from_snapshot")
@@ -489,9 +506,9 @@ def main() -> int:
                 "source_answer_body_sha256": source_body_hash,
                 "snapshot_chunks_sha256": snapshot.chunks_sha256,
                 "split": None,
-                "review_status": "pending_human_review",
+                "review_status": "marked",
                 "reviewed_by": None,
-                "review_notes": "Pemeriksaan mesin mencocokkan teks, bukti, schema runtime, dan batas token; review manusia tetap wajib.",
+                "review_notes": "Menunggu validator paket lengkap; output target disusun deterministik dari sumber, bukan oleh model generatif.",
                 "curation_method": "deterministic_source_transformation_no_model_generation",
                 "selection_reason": scope_reason,
                 "evidence_scope": evidence.locator,
@@ -559,23 +576,22 @@ def main() -> int:
         rows.sort(key=lambda row: (stable_key(row["source_article"]), row["source_qna_row"]))
         write_jsonl(OUT_DIR / f"{split}.jsonl", rows)
 
-    # Drafts fill source-data gaps but are intentionally excluded from all splits
-    # until a team member reviews them.
+    # Behavior drafts remain separate from the sourced direct-lookup splits.
     article476 = evidence_by_id.get("rag-v2:article:476:body:part-1")
     if article476 is None:
         raise SystemExit("Expected verified Article 476 evidence chunk is missing")
     behavior = behavior_drafts(article476, tokenizer, training_template, snapshot.snapshot_date)
     for row in behavior:
         row["snapshot_chunks_sha256"] = snapshot.chunks_sha256
-    write_jsonl(OUT_DIR / "behavior_examples_pending_review.jsonl", behavior)
+    write_jsonl(OUT_DIR / "behavior_examples_marked_excluded.jsonl", behavior)
 
     selected_rows = [row for rows in selected_by_split.values() for row in rows]
     counts_by_type = collections.Counter(row["question_type"] for row in selected_rows)
     status_counts = collections.Counter(row["answerability"] for row in selected_rows)
     max_tokens = max(row["target_token_count"] for row in selected_rows)
     report = {
-        "dataset_id": "kuhp_sft_candidate_v1",
-        "status": "candidate_pending_human_review",
+        "dataset_id": "kuhp_sft_candidate_v2",
+        "status": "candidate_pending_validation",
         "training_ready": False,
         "raw_qna_records": len(source_rows),
         "eligible_one_chunk_runtime_compatible_records": len(candidate_rows),
@@ -583,9 +599,10 @@ def main() -> int:
         "selected_by_split": observed,
         "unique_articles_by_split": {split: len(values) for split, values in article_sets.items()},
         "unique_article_groups_total": len(by_article),
+        "benchmark_v1_reserved_articles": len(benchmark_articles),
         "question_type_counts": dict(counts_by_type),
         "answerability_counts": dict(status_counts),
-        "behavior_examples_pending_review": len(behavior),
+        "behavior_examples_marked": len(behavior),
         "behavior_examples_in_splits": 0,
         "excluded_reason_counts": dict(reasons),
         "non_selected_valid_examples": len(candidate_rows) - len(selected_rows),
@@ -611,7 +628,10 @@ def main() -> int:
             "source_qna_sha256": source_hash,
             "source_qna_manifest_path": str(SOURCE_MANIFEST.relative_to(ROOT)).replace("\\", "/"),
             "snapshot_date": snapshot.snapshot_date,
+            "source_import_snapshot_chunks_sha256": source_import_snapshot_hash,
             "snapshot_chunks_sha256": snapshot.chunks_sha256,
+            "snapshot_manifest_sha256": sha256_file(SNAPSHOT_DIR / "manifest.json"),
+            "snapshot_revalidation_method": "Every selected answer body, evidence ID/context, runtime schema, and tokenizer sequence is checked against the active snapshot by the v2 builder and validator.",
             "source_repository_head": source_manifest.get("source_repository_head"),
             "source_repository_worktree_status": source_manifest.get("source_repository_worktree_status"),
         },
@@ -626,10 +646,12 @@ def main() -> int:
         ],
         "limitations": [
             "All split examples are supported direct statute-lookup examples; the raw source has no needs_facts/out_of_scope examples.",
-            "Eight authored behavior examples are separate review drafts and are not included in train/valid/test.",
+            "Eight AI-authored behavior drafts remain marked and excluded from train/valid/test; they are not represented as approved targets.",
             "Article groups are indivisible; holdout proportions can differ slightly from 80/10/10 when a group is larger than the remaining target.",
-            "The candidate is not human-approved and is not trainable until each selected example is reviewed and approved.",
-            "SFT test split is not a substitute for the separate independent A/B evaluation benchmark.",
+            "This candidate is not training-ready until the complete v2 validator passes and the owner-delegated AI promotion step records its scope.",
+            "The validator proves exact source/evidence/schema/tokenizer consistency; it does not claim legal-expert approval.",
+            "Articles in the frozen broad benchmark v1 are reserved and excluded from all SFT candidate splits.",
+            "SFT test split remains held out from train/validation and can supply a separate exact-lookup A/B benchmark.",
         ],
     }
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -646,7 +668,7 @@ def main() -> int:
             "eligible_records": len(candidate_rows),
             "selected": observed,
             "unique_article_groups": len(by_article),
-            "behavior_drafts_pending_review": len(behavior),
+            "behavior_drafts_marked_and_excluded": len(behavior),
             "max_tokens": max_tokens,
             "excluded_reasons": dict(reasons),
             "source_sha256": source_hash,

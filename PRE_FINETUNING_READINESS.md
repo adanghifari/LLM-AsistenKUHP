@@ -1,82 +1,111 @@
 # Kesiapan sebelum fine-tuning
 
-Status per 16 Desember 2026: Dataset RAG KUHP snapshot v2 dan indeksnya sudah dibundel. Qwen3-4B sudah diunduh dan hash shard diperiksa. Qwen3-4B belum dimuat, aplikasi belum dijalankan, dan training belum dilakukan.
+Status diperbarui 17 Desember 2026. Dokumen ini memisahkan kesiapan data, hasil baseline, serta hal yang belum dibuktikan. Fine-tuning belum dijalankan.
 
-Sumber Q&A 2.012 contoh ada di data/sft/source/v1/. Kandidat hasil kurasi mesin memakai semua 1.308 contoh yang lolos filter, dengan split 1.046/131/131 tanpa kebocoran pasal; validator kandidat berstatus PASS. Setiap contoh memiliki konteks RAG, evidence_ids, schema runtime, hash, dan split, tetapi tetap pending_human_review. Delapan draf needs_facts/out_of_scope dipisahkan. Dataset final data/sft/final/v1/ masih kosong sampai review manusia dan validasi final selesai. Data pilot lama telah dihapus karena tidak digunakan.
+## Ringkasan status
 
-Rujukan utama: PRD.md, data/rag/v2/README.md, README.md.
+| Area | Status | Bukti |
+| --- | --- | --- |
+| Dataset RAG KUHP | Siap untuk eksperimen RAG lokal | Snapshot v2 berisi 623 pasal, 937 penjelasan, 5 efek hukum, dan 1.929 chunk; validator paket PASS. Pemeriksaan sumber tercatat single-pass. |
+| Dataset Q&A sumber | Sudah tersedia | 2.012 baris di `data/sft/source/v1/`. |
+| Data SFT hasil kurasi | Siap secara teknis untuk tahap training | Kandidat v2: 1.477 contoh; train 1.181, validation 148, test 148. Validator kandidat dan final PASS. |
+| Pemisahan evaluasi | Siap | Test 148 contoh dibekukan sebagai heldout; 55 pasalnya tidak ada pada train/validation. Benchmark broad v1 disisihkan dari semua split SFT. |
+| Preflight trainer | PASS tanpa training | `scripts/train.py --preflight-only` memeriksa hash data dan revision model, tidak memuat bobot dan tidak melakukan update parameter. |
+| Baseline utama base + RAG | Selesai | Heldout 148: 143/148 status benar (96,62%); metrics/run dan audit mismatch sudah disimpan. |
+| Regression broad v1 | Selesai | Pipeline terkini: 129/137 status benar; 7/137 validation failure; full raw output, alasan error, revision, hash, dan metrics tersimpan. |
+| Fine-tuning dan uji memori QLoRA | Belum dilakukan | Kelayakan training QLoRA pada VRAM 8 GB belum dibuktikan; preflight bukan smoke test training. |
 
-## Dua jenis data
+Dataset dan pipeline ini disiapkan untuk eksperimen, bukan jaminan nasihat hukum yang selalu benar. Review hukum sumber tercatat single-pass dan persetujuan kurasi data memakai `owner_delegated_ai`; tidak ada review manusia atau ahli hukum yang diklaim.
 
-- **Dataset RAG KUHP** (data/rag/v2/): teks hukum, metadata sumber, status, dan indeks untuk mencari bukti ketika pengguna bertanya. Ini bukan training bobot model.
-- **Dataset Q&A sumber** (data/sft/source/v1/): 2.012 Q&A asal yang telah menerima lima koreksi terlapor; sumber ini bukan file training.
-- **Kandidat SFT** (data/sft/candidate/v1/): semua 1.308 contoh yang lolos filter, sudah memiliki konteks/bukti dan lulus validasi mesin; 1.046/131/131, dikelompokkan per pasal. Tetap perlu review manusia. Delapan draf perilaku terpisah dan belum disetujui.
-- **Dataset Q&A SFT final** (data/sft/final/v1/): masih kosong; hanya berisi contoh yang sudah disetujui reviewer dan lulus validator final yang boleh dipromosikan.
+## Berkas yang menjadi acuan
 
-Tidak ada kuota 300. Target kurasi adalah memakai semua contoh yang memenuhi pemeriksaan sumber, konteks bukti, runtime, dan panjang token; kandidat v1 saat ini memuat 1.308/2.012 yang lolos pada max_length 1.024. Sumber mentah dan kandidat yang belum ditinjau tetap tidak boleh langsung dilatih. Baseline dan training juga tetap menunggu benchmark serta persetujuan tahap terkait.
+- `README.md`: ringkasan proyek dan setup.
+- `PRD.md`: kebutuhan sistem dan alur proyek.
+- `data/rag/v2/README.md`: snapshot RAG kanonis dan indeks.
+- `data/sft/source/v1/README.md`: provenance Q&A sumber.
+- `data/sft/candidate/v2/README.md`: proses kurasi dan pembagian split.
+- `data/sft/final/v1/README.md`: berkas train/validation yang dibaca trainer.
+- `audit/sft_curation_v2/REPORT.md`: audit seleksi, pengecualian, hash, dan hasil validator.
+- `data/eval/README.md`: jenis benchmark, konfigurasi run, dan batas interpretasi.
 
-## Status bahan saat ini
+## Dataset dan penggunaan yang benar
 
-- RAG v2 berisi 623 record pasal, 937 penjelasan, 5 efek hukum, dan 1.928 chunk. validation.json paket sumber mencatat PASS.
-- Target dalam scope v2 tercatat verified_source; review sumber paket tercatat single-pass. Ini bukan jaminan seluruh teks atau tafsir hukum bebas kesalahan.
-- Indeks cocok dengan hash chunk. Bobot E5 tidak masuk Git dan harus diunduh pada clone baru.
-- Qwen3-4B revision 1cfa9a7208912126459214e8b04321603b3df60c tersedia lokal. Kelayakan QLoRA 4-bit pada VRAM 8 GB belum dibuktikan.
-- Data Q&A pilot lama telah dihapus karena tidak digunakan.
-- Kandidat data/sft/candidate/v1/ berisi 1.308 contoh dan lulus scripts/validate_sft_candidate.py; laporan ada di audit/sft_curation_v1/REPORT.md dan hasil mesin di validation.json. Semua tetap menunggu review manusia. Folder final masih kosong dan tidak boleh dilatih.
-- Retrieval default sudah diperluas ke seluruh chunk snapshot. Probe E5-only diagnostik menunjukkan skor query dalam dan luar cakupan berdekatan; belum ada benchmark untuk menilai relevansi/abstention. Rincian probe ada di audit/scope_expansion/RETRIEVAL_PROBE.md.
-- Benchmark lama berisi 12 pertanyaan yang sudah dipakai untuk diagnosis. Evaluator lama memakai korpus pilot, sedangkan aplikasi default memakai SnapshotAssistant. Benchmark tersebut bukan test set final yang belum tersentuh.
-- scripts/plot_training.py dapat membuat grafik train/validation loss setelah training kelak.
+### Dataset RAG KUHP
 
-### Catatan perluasan retrieval
+Snapshot aktif ada di `data/rag/v2/` dan terikat pada hash chunk `701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe`. Data ini dipakai retrieval untuk memasok kutipan hukum saat inferensi; isinya bukan data untuk memperbarui bobot model. Indeks BM25 dan vektor terkait snapshot ini. Review sumber tetap single-pass, sehingga status `verified_source`/validator PASS harus dibaca dalam batas prosedur audit yang dicatat.
 
-Probe diagnostik kecil memakai 8 pertanyaan tentang materi dalam snapshot dan 5 pertanyaan di luar snapshot. Skor cosine E5 tertinggi untuk contoh dalam snapshot berkisar 0,8523–0,8913; contoh luar snapshot mencapai 0,8484. Selisih pada sampel ini terlalu tipis dan jumlah contoh terlalu kecil untuk menetapkan ambang produksi. Skor embedding tidak dipakai sendirian untuk memutuskan cakupan; benchmark independen dan penilaian relevansi bukti tetap diperlukan. Probe ini bukan benchmark dan tidak menjalankan Qwen atau aplikasi.
+### Dataset Q&A untuk SFT
 
-## Urutan kerja aktif
+Sumber berisi 2.012 contoh. Kurasi v2 mencocokkan setiap jawaban dengan teks pasal snapshot aktif, menuntut satu chunk bukti yang mendukung seluruh jawaban, memeriksa schema dan konteks runtime, serta menerapkan batas 1.024 token. Hasil:
 
-### 1. Selaraskan evaluator dan benchmark
+| Bagian | Jumlah | Kegunaan |
+| --- | ---: | --- |
+| Train | 1.181 | Pembaruan bobot saat SFT |
+| Validation | 148 | Pemantauan/pemilihan checkpoint |
+| Test/heldout | 148 | Evaluasi A/B saja; jangan latih atau pilih checkpoint dengannya |
+| Total lolos | 1.477 | Kandidat hasil kurasi |
 
-- Selaraskan evaluator agar dapat menjalankan SnapshotAssistant, baseline tanpa adapter, dan adapter hasil fine-tuning.
-- Gunakan 12 pertanyaan lama hanya sebagai referensi diagnostik.
-- Buat benchmark baru yang terpisah dari SFT dan mewakili berbagai bagian/topik dalam seluruh snapshot, termasuk rujukan pasal, pertanyaan bahasa awam, kasus ambigu, sumber tidak relevan, materi di luar snapshot, dan tanggal kejadian yang tidak didukung.
-- Bekukan benchmark dan catat versi/hash sebelum dipakai membandingkan model.
+Split dibuat per kelompok pasal agar satu pasal tidak tersebar antara train, validation, dan test. Seluruh pasal broad benchmark v1 dikecualikan dari split SFT. Test tidak disalin ke `data/sft/final/v1/`; file yang dibaca trainer adalah `train.jsonl` dan `valid.jsonl` saja. Delapan draft perilaku terpisah ditandai dan dikecualikan. Rincian pengecualian dan validator ada di laporan audit.
 
-### 2. Rekam baseline sebelum training
+Status `ready_for_training` berarti pemeriksaan deterministik data dan trainer preflight lulus dengan kebijakan kurasi owner-delegated AI. Itu bukan persetujuan manusia/ahli hukum atau bukti bahwa seluruh tafsir hukumnya benar.
 
-Jalankan nanti Qwen3-4B dasar + RAG v2 pada benchmark beku. Simpan pertanyaan, konteks/ID bukti retrieval, jawaban mentah, prompt, parameter generasi, revision model, versi korpus, dan latensi. Ini merekam keluaran sebelum adapter dibuat.
+## Benchmark dan alasan angka 137
 
-### 3. Buat Dataset Q&A final
+`data/eval/benchmark_v1_frozen.jsonl` berisi 137 kasus. Angka ini bukan jumlah yang diturunkan dari rumus ukuran sampel statistik. Ia adalah hasil desain benchmark cakupan perilaku:
 
-Kandidat awal semua contoh yang lolos sudah dibuat di data/sft/candidate/v1/; tidak dibatasi 300. Berikutnya review setiap record dan buktinya, koreksi atau tolak yang bermasalah, dan catat reviewer. Review juga delapan draf needs_facts/out_of_scope; tambah contoh terkurasi bila benchmark menunjukkan cakupan lain dibutuhkan. Kandidat saat ini didominasi lookup verbatim dan belum mengajarkan ragam topik/perbandingan/periode. Setiap jawaban final harus mengacu pada record relevan dan disetujui manusia.
+| Jenis kasus | Jumlah |
+| --- | ---: |
+| Exact lookup pasal | 95 |
+| Pertanyaan bahasa awam | 17 |
+| Perbandingan | 4 |
+| Fakta kasus belum cukup (`needs_facts`) | 6 |
+| Di luar cakupan | 9 |
+| Nomor pasal tidak dikenal | 2 |
+| Waktu hukum tidak didukung | 3 |
+| Batas tanggal efektif | 1 |
+| **Total** | **137** |
 
-Setiap contoh final perlu memuat ID, pesan system/user/assistant, konteks yang diberikan, evidence_ids, label status, topik, versi/hash snapshot, split, reviewer, dan catatan koreksi. Gunakan skenario sintetis, bukan identitas/perkara nyata.
+Dengan demikian, 137 = 95 lookup + 42 kasus perilaku/batas. Ukuran ini dipilih untuk mencakup skenario yang dirancang saat benchmark dibangun; bukan bukti bahwa 137 cukup mewakili semua pertanyaan pengguna. Suite ini berat di exact lookup dan memiliki kategori kecil, sehingga metrik total perlu dibaca bersama metrik per kategori. Review benchmark menggunakan persetujuan owner-delegated AI, bukan review ahli hukum.
 
-### 4. Review, deduplikasi, dan validasi
+### Apa arti 121 `validation_failed`
 
-- Review setiap jawaban terhadap record dan status hukum snapshot, bukan hanya terhadap draf model.
-- Catat contoh yang ditolak/diperbaiki dan alasannya.
-- Hapus duplikat dan kelompokkan parafrasa/templat kasus sebelum pembagian split.
-- Validasi JSONL, ID unik, label, konteks, bukti, hash snapshot, status hukum, dan ketiadaan duplikasi lintas split.
-- Benchmark A/B harus terpisah dari data yang digunakan melatih atau memilih checkpoint.
+Run historis Qwen3-4B dasar + RAG pada benchmark broad v1 mencatat 121/137 output berstatus `validation_failed`. Ini berarti keluaran model tidak lolos kontrak parser/validator aplikasi dan diganti fallback konservatif. Angka tersebut **bukan** 121 baris dataset Q&A yang rusak, dan dengan bukti run lama saja tidak dapat disimpulkan bahwa semuanya hallucination atau semuanya akibat satu penyebab. Run awal tidak menyimpan raw generation dan alasan validator per kasus; satu contoh diagnostik mengonfirmasi adanya penolakan validator, tetapi tidak cukup menjelaskan seluruh 121.
 
-### 5. Kunci lingkungan dan lakukan smoke test
+Run historis itu juga memakai pipeline sebelum perbaikan prompt/guard, batas generasi 320 token, dan tidak mencatat revision model. Maka hasil itu tetap sebagai catatan historis, bukan baseline A/B yang akan dipasangkan dengan adapter. Tingkat kegagalan yang tinggi memang menunjukkan bahwa pipeline saat itu belum memadai untuk menjawab kasus positif, meskipun retrieval-nya kuat.
 
-Konfigurasi kode adalah hipotesis awal: Qwen3-4B, QLoRA NF4, LoRA r=8/alpha=16, panjang 1.024, batch 1, gradient accumulation 8, learning rate 1e-4, 2 epoch. Kelayakan pada GPU 8 GB belum diketahui.
+## Protokol baseline sebelum fine-tuning
 
-Catat revision/tokenizer, versi Python dan library, PyTorch/CUDA, GPU/driver/VRAM, ruang disk, seed, dan path output. Pastikan chat template serta masking loss benar. Smoke test satu batch baru dilakukan setelah Dataset Q&A final lulus gate dan ada instruksi untuk memulai training. Catat VRAM puncak, durasi, loss, dan error; itu belum training penuh.
+### Benchmark utama untuk perbandingan berpasangan
 
-### 6. Fine-tune dan evaluasi ulang
+Benchmark utama adalah `data/eval/benchmark_v2_sft_holdout.jsonl`: 148 kasus exact lookup yang berasal dari split test, mencakup 55 pasal. Manifest mengikatnya ke hash benchmark dan snapshot RAG. Pasal-pasalnya tidak ada pada train maupun validation. Ini merupakan heldout yang paling langsung untuk membandingkan hasil SFT pada jenis data yang dilatih.
 
-Setelah data final lolos review/validasi dan training dimulai atas instruksi, lakukan SFT QLoRA. Simpan konfigurasi, hash data, log train/validation, adapter, dan kurva loss.
+Untuk A/B setelah fine-tuning, jalankan base model dan adapter pada benchmark/hash, snapshot RAG, prompt, top-k, revision backbone, batas token, dan decoding yang sama. Test tidak boleh dipakai untuk mengubah prompt atau memilih checkpoint. Perubahan pipeline sesudah baseline membatalkan pasangan A/B; dalam kondisi itu baseline harus dijalankan ulang.
 
-Bandingkan baseline dan model ber-adapter dengan benchmark, retrieval/context, prompt, dan parameter generasi yang sama. Laporkan terpisah ketepatan sitasi, dukungan bukti, abstention/klarifikasi, Recall@k retrieval, dan latensi. Laporkan hasil apa adanya, termasuk jika tidak membaik.
+### Benchmark broad sebagai regresi tambahan
 
-### 7. Demo dan tutorial
+Benchmark broad v1 mencakup batas perilaku (misalnya kebutuhan klarifikasi, di luar cakupan, waktu, dan perbandingan). Beberapa kasusnya sudah dibuka untuk diagnosis prompt, jadi suite ini berguna sebagai regresi tambahan tetapi bukan satu-satunya estimasi independen. Benchmark ini tetap tidak overlap secara pasal dengan seluruh split SFT.
 
-Integrasikan model dasar dan adapter ke aplikasi lokal. Siapkan tutorial langkah demi langkah, arsitektur, setup, screenshot/ilustrasi, error handling, hasil before/after, dan bukti kontribusi empat anggota.
+### Hasil run dan artefak
 
-## Batas status saat ini
+- Run lama broad v1: `results/evaluation/benchmark_v1_base_qwen3_4b.jsonl`, file metrics/run pendamping, dan `benchmark_v1_baseline_report.md`. Nilainya 15/137 status benar; 121 validation failure. Revision model kosong dan raw token output tidak tersimpan.
+- Retrieval-only broad v1: `benchmark_v1_source_only.*`; gold hit 137/137 kasus positif, recall 127/129 bukti, MRR 0,9688. Hit rate 100% berarti setidaknya satu bukti gold muncul, bukan seluruh bukti masuk top-5.
+- Pre-fix heldout v2: `benchmark_v2_sft_holdout_base_qwen3_4b.*`. Hasil awal 96/148 status benar, 48 validation failure, retrieval gold 148/148. Pemeriksaan raw output menemukan 47 penolakan palsu karena sumber menulis angka dalam format `10 (sepuluh) tahun` sedangkan model menjawab `10 tahun`, serta satu jawaban tanpa evidence ID. Artefak ini dipertahankan sebagai diagnosis sebelum koreksi.
+- Baseline heldout v2 sesudah koreksi guard selesai dengan nama `benchmark_v2_sft_holdout_base_qwen3_4b_guardfix1.*`. Hasil utama: 143/148 status benar, retrieval gold 148/148, satu validation failure, dan empat false abstention; interpretasi lengkap di `results/evaluation/benchmark_v2_sft_holdout_baseline_report.md`.
+- Rerun broad v1 guardfix1 (8 validation failures) dipertahankan sebagai iterasi diagnosis. Rerun final `benchmark_v1_broad_regression_base_qwen3_4b_guardfix2.*` cocok dengan manifest 137/137: 129 status benar (94,16%) dan 7 validation failures (5,11% dari kasus); alasan tiap penolakan tercatat. Report lengkap ada di `results/evaluation/benchmark_v1_broad_regression_baseline_report.md`.
+- Inference model: Qwen3-4B lokal, revision `1cfa9a7208912126459214e8b04321603b3df60c`, tanpa adapter, 4-bit NF4 + double quantization, greedy decoding, retrieval top-5. GPU yang terdeteksi adalah RTX 5060 Laptop 8 GB. Periksa metadata run untuk konfigurasi final, jangan mengira semua run lama memakai konfigurasi baru.
 
-- Jangan menyebut kandidat ini sebagai final atau training-ready sebelum review seluruh record dan validator final.
-- Jangan isi folder final dengan data yang belum disetujui reviewer.
-- Jangan sebut baseline, hasil training, kurva loss, atau A/B sebagai hasil aktual sebelum direkam.
-- Jangan klaim RAG v2 mencakup seluruh hukum pidana Indonesia atau menghapus batas single-pass review.
+Metrik yang dilaporkan: akurasi status, tingkat dan alasan `validation_failed`, gold retrieval hit/recall/MRR, precision/recall sitasi, kesamaan jawaban heldout, serta latensi. Metrik otomatis tidak mengukur sendiri kebenaran hukum atau groundedness; hasil sitasi juga harus dibaca bersama jumlah kasus yang terskor.
+
+## Yang siap dan yang belum
+
+**Siap secara teknis untuk memasuki tahap persiapan training:** snapshot RAG berversi, kandidat/final Q&A tervalidasi deterministik, test terisolasi, hash dan revision dicatat, dan trainer preflight lulus. **Belum ada training**.
+
+Sebelum training pertama:
+
+1. Baseline heldout utama telah selesai dan file metrics/run tersedia.
+2. Rerun broad v1 telah selesai; pertahankan sebagai regresi tambahan dan pisahkan hasilnya dari run historis.
+3. Pastikan konfigurasi base/adapter memakai prompt serta parameter evaluator yang sama dan tidak memakai test untuk tuning.
+4. Pada fase training, lakukan smoke test terbatas untuk memeriksa kompatibilitas QLoRA/VRAM 8 GB, baru lanjutkan training penuh jika tidak OOM.
+5. Simpan config, log, seed, hash data/model, checkpoint, latency, dan hasil validasi; buat grafik loss setelah training dan grafik A/B setelah kedua model punya hasil pada benchmark yang sama.
+
+Preflight yang sudah lulus tidak membuktikan QLoRA muat di VRAM 8 GB; hal itu baru teruji melalui smoke run training yang memang belum dilakukan. Jangan menulis bahwa baseline sudah menunjukkan peningkatan pasca-SFT sebelum ada adapter dan run evaluasi pasangannya.
