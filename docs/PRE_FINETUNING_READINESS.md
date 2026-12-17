@@ -1,6 +1,6 @@
-# Kesiapan sebelum fine-tuning
+# Kesiapan dan status fine-tuning
 
-Status diperbarui 18 Desember 2026. Dokumen ini memisahkan kesiapan data, hasil baseline, serta hal yang belum dibuktikan. Fine-tuning belum dijalankan.
+Status diperbarui 18 Desember 2026. Dataset final dan benchmark tetap dibekukan. Smoke QLoRA dua langkah lulus. Run lokal penuh dihentikan atas instruksi pengguna pada 3/296 langkah tanpa checkpoint; paket Colab siap, tetapi run Colab belum dimulai.
 
 ## Ringkasan status
 
@@ -13,7 +13,10 @@ Status diperbarui 18 Desember 2026. Dokumen ini memisahkan kesiapan data, hasil 
 | Preflight trainer | PASS pada 18 Desember tanpa training | Di checkout `main` saat ini, `scripts/train.py --preflight-only` memeriksa hash/record data dan revision model, tidak memuat bobot dan tidak melakukan update parameter. |
 | Baseline utama base + RAG | Selesai | Heldout 148: 143/148 status benar (96,62%); metrics/run dan audit mismatch sudah disimpan. |
 | Regression broad v1 | Selesai | Pipeline terkini: 129/137 status benar; 7/137 validation failure; full raw output, alasan error, revision, hash, dan metrics tersimpan. |
-| Fine-tuning dan uji memori QLoRA | Belum dilakukan | CUDA dan RTX 5060 Laptop 8 GB terdeteksi; saat preflight 3.656 MiB sedang dipakai. Kelayakan QLoRA tetap belum dibuktikan oleh smoke run. `torch` aktif (`2.14.1+cu130`) berbeda dari pin `requirements.lock` (`2.9.0+cu129`). |
+| Smoke QLoRA | PASS terbatas | Dua optimizer step selesai tanpa OOM; loss finite 1,5555 dan 0,7905; adapter smoke tersimpan. Runtime sekitar 145,5 detik; puncak allocator PyTorch 4.738.843.136 byte. Smoke memakai gradient accumulation 1 agar lebih singkat. |
+| Training penuh lokal QLoRA | INTERRUPTED | Langkah 3/296 tercatat, loss terakhir `0.9545758`; run dihentikan atas instruksi. Tidak ada checkpoint Trainer atau adapter; update lokal tidak dapat dilanjutkan. Run baru akan dimulai dari base model di Colab. |
+| Paket training dan transfer Colab | SIAP, BELUM DIJALANKAN | Notebook, bundle ber-hash, checkpoint/resume, ekspor handoff adapter/log, dan importer lokal yang memeriksa provenance sudah disiapkan. Ketersediaan GPU/waktu Colab dan uji dengan hasil Colab nyata belum tersedia. |
+| Kompatibilitas runtime | PARTIAL | Smoke lokal berjalan pada RTX 5060 Laptop 8 GB, CUDA aktif, `torch 2.14.1+cu130`; `requirements.lock` mematok `torch 2.9.0+cu129`. Belum ada bukti run penuh lokal atau Colab. |
 
 Dataset dan pipeline ini disiapkan untuk eksperimen, bukan jaminan nasihat hukum yang selalu benar. Review hukum sumber tercatat single-pass dan persetujuan kurasi data memakai `owner_delegated_ai`; tidak ada review manusia atau ahli hukum yang diklaim.
 
@@ -98,34 +101,40 @@ Metrik yang dilaporkan: akurasi status, tingkat dan alasan `validation_failed`, 
 
 ## Yang siap dan yang belum
 
-**Siap secara teknis untuk memasuki smoke run:** snapshot RAG berversi, kandidat/final Q&A tervalidasi deterministik, test terisolasi, hash dan revision cocok, trainer preflight lulus pada 18 Desember, dan API trainer dapat diimpor di `.venv`. **Belum ada smoke run atau training penuh.** Sebelum training penuh, tetapkan versi PyTorch/CUDA yang akan dijadikan lingkungan eksperimen agar `requirements.lock` dan catatan replikasi tidak bertentangan.
+**Smoke QLoRA lulus pada environment lokal.** Run lokal 3/296 dihentikan tanpa checkpoint; run itu bukan run yang selesai dan tidak dapat dilanjutkan. Paket Colab sudah dipersiapkan dengan model revision serta hash data terkunci, penyimpanan log/checkpoint ke Drive, dan resume dari checkpoint Trainer lengkap. Belum ada training Colab yang dijalankan. Perbedaan versi PyTorch/CUDA antar runtime harus dicatat dari metadata aktual.
 
-Sebelum training pertama:
+Setelah training Colab selesai:
 
 1. Baseline heldout utama telah selesai dan file metrics/run tersedia.
 2. Rerun broad v1 telah selesai; pertahankan sebagai regresi tambahan dan pisahkan hasilnya dari run historis.
 3. Pastikan konfigurasi base/adapter memakai prompt serta parameter evaluator yang sama dan tidak memakai test untuk tuning.
-4. Pada fase training, lakukan smoke test terbatas untuk memeriksa kompatibilitas QLoRA/VRAM 8 GB, baru lanjutkan training penuh jika tidak OOM.
-5. Simpan config, log, seed, hash data/model, checkpoint, latency, dan hasil validasi; buat grafik loss setelah training dan grafik A/B setelah kedua model punya hasil pada benchmark yang sama.
+4. Pastikan adapter terbaik berbasis validation dan log loss tersimpan, buat grafik loss, serta rekam peak VRAM, durasi, versi library dan sesi/resume dari metadata run.
+5. Evaluasi base dan adapter secara berpasangan di benchmark utama yang sama; jalankan benchmark broad hanya sebagai regresi tambahan. Jangan gunakan heldout untuk mengubah prompt atau memilih checkpoint.
+6. Catat metrik, kurva, run IDs, hash, batas hasil, panduan replikasi, dan screenshot demo adapter untuk bahan keluaran tugas besar.
 
-### Perintah fase training
+### Perintah fase training dan evaluasi
 
-Jalankan dari root repo di PowerShell setelah versi runtime ditetapkan dan fase training diinstruksikan. Perintah ini disiapkan sebagai panduan; tidak dijalankan saat audit kesiapan 18 Desember.
+Perintah lokal di bawah hanya mencatat smoke yang pernah digunakan. Jangan jalankan perintah full lokal untuk meneruskan run yang dihentikan. Training penuh direncanakan lewat notebook `../colab/colab_finetune_qwen3_4b.ipynb`; petunjuknya ada di `../colab/README.md`.
 
 ```powershell
+# Simpan cache Hugging Face di repo agar tidak memakai profil user.
+$env:HF_HOME = (Join-Path (Get-Location) '.hf-cache')
+$env:HF_DATASETS_CACHE = (Join-Path $env:HF_HOME 'datasets')
+$runTag = Get-Date -Format 'yyyyMMdd-HHmmss'
+$smokeOutput = "checkpoints\kuhp-sft-final-v1-smoke-$runTag"
+$smokeAudit = "audit\sft_training_runs\qwen3-4b-smoke-$runTag"
+
 # Smoke dua langkah; gunakan direktori terpisah dari adapter final.
-.\.venv\Scripts\python.exe scripts\train.py --max-steps 2 --output checkpoints\kuhp-sft-final-v1-smoke
+.\.venv\Scripts\python.exe scripts\train.py --max-steps 2 --output $smokeOutput --audit-dir $smokeAudit
 
-# Training penuh hanya setelah smoke selesai tanpa OOM.
-.\.venv\Scripts\python.exe scripts\train.py --epochs 2 --output checkpoints\kuhp-sft-final-v1
-
-# Grafik loss dari training_log.json yang dibuat trainer.
-.\.venv\Scripts\python.exe scripts\plot_training.py checkpoints\kuhp-sft-final-v1\training_log.json --output results\training_loss.png
+# Setelah run Colab, salin log dan adapter terbaik ke repo lokal.
+$runIdShort = Read-Host '8 karakter pertama run_id dari IMPORT_RECEIPT.json'
+$colabAudit = "audit\sft_training_runs\kuhp-sft-colab-$runIdShort"
+$bestAdapter = "checkpoints\kuhp-sft-final-v1-colab-$runIdShort\best_adapter"
+.\.venv\Scripts\python.exe scripts\plot_training.py "$colabAudit\training_log.json" --output "$colabAudit\training_loss.png"
 
 # Evaluasi base dan adapter secara berpasangan pada heldout utama yang sama.
-.\.venv\Scripts\python.exe scripts\evaluate_snapshot.py --cases data\eval\benchmark_v2_sft_holdout.jsonl --manifest data\eval\benchmark_v2_sft_holdout_manifest.json --adapter checkpoints\kuhp-sft-final-v1 --output results\evaluation\benchmark_v2_sft_holdout_qwen3_4b_finetuned.jsonl
+.\.venv\Scripts\python.exe scripts\evaluate_snapshot.py --cases data\eval\benchmark_v2_sft_holdout.jsonl --manifest data\eval\benchmark_v2_sft_holdout_manifest.json --adapter $bestAdapter --output results\evaluation\benchmark_v2_sft_holdout_qwen3_4b_finetuned.jsonl
 ```
 
-Sebelum training penuh, rekam secara terpisah revision/hash model-data, versi library, GPU, puncak VRAM, seed, konfigurasi aktual, dan durasi. `run_config.json` saat ini hanya mencatat argumen CLI.
-
-Preflight yang sudah lulus tidak membuktikan QLoRA muat di VRAM 8 GB; hal itu baru teruji melalui smoke run training yang memang belum dilakukan. Jangan menulis bahwa baseline sudah menunjukkan peningkatan pasca-SFT sebelum ada adapter dan run evaluasi pasangannya.
+Smoke lokal membuat `run_config.json` dan `training_log.json` pada folder audit. Run Colab menaruh checkpoint, adapter, config, dan log di Google Drive; setelah run selesai, salin log dan adapter terbaik ke path lokal contoh di atas sebelum membuat plot dan evaluasi. Baseline belum menunjukkan peningkatan pasca-SFT; kesimpulan itu menunggu evaluasi pasangan base-versus-adapter pada hash benchmark yang sama.

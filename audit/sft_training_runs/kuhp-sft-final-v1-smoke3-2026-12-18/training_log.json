@@ -1,0 +1,31 @@
+[
+  {
+    "loss": 1.5555355548858643,
+    "grad_norm": 2.53125,
+    "learning_rate": 0.0001,
+    "entropy": 0.0618828721344471,
+    "mean_token_accuracy": 0.8666666746139526,
+    "num_tokens": 731.0,
+    "epoch": 0.000846740050804403,
+    "step": 1
+  },
+  {
+    "loss": 0.7904528975486755,
+    "grad_norm": 1.546875,
+    "learning_rate": 5e-05,
+    "entropy": 0.04996130242943764,
+    "mean_token_accuracy": 0.9300699234008789,
+    "num_tokens": 1425.0,
+    "epoch": 0.001693480101608806,
+    "step": 2
+  },
+  {
+    "train_runtime": 145.5296,
+    "train_samples_per_second": 0.014,
+    "train_steps_per_second": 0.014,
+    "total_flos": 31091742028800.0,
+    "train_loss": 1.17299422621727,
+    "epoch": 0.001693480101608806,
+    "step": 2
+  }
+]

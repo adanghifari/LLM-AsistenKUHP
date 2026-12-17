@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "run_id": "d06bb90c-d99e-4ead-9bd9-34d7c909f0c1",
+  "run_kind": "smoke",
+  "status": "completed",
+  "training_started": true,
+  "started_at_utc": "2026-12-17T17:59:01.426124+00:00",
+  "arguments": {
+    "model": ".models/Qwen3-4B",
+    "train": "data/sft/final/v1/train.jsonl",
+    "valid": "data/sft/final/v1/valid.jsonl",
+    "output": "checkpoints/kuhp-sft-final-v1-smoke3-2026-12-18",
+    "audit_dir": "audit/sft_training_runs/kuhp-sft-final-v1-smoke3-2026-12-18",
+    "epochs": 2.0,
+    "max_length": 1024,
+    "max_steps": 2
+  },
+  "source": {
+    "git": {
+      "commit": "8fd6fdb34bc677a4e4ea04dec9b9996e48a9a6a0",
+      "working_tree_dirty": true,
+      "changed_paths": [
+        "docs/PRE_FINETUNING_READINESS.md",
+        "scripts/train.py",
+        "audit/sft_training_runs/"
+      ]
+    },
+    "train_script_sha256": "8a285fc94d9a142abca37a20780ec35e11bcf917d6868a334c0856d2c4cad67c",
+    "requirements_lock_sha256": "ba0afddda945e7cdd563f2957e1c1fb349f3db2695a49c9c7a4ccd22e5779a47"
+  },
+  "data_and_model": {
+    "final_manifest_sha256": "5d66aec38700e9903b4d1cb28a715c737238a2c1ac2493802896d1b678ff9416",
+    "train_sha256": "c725a413d50b1c0a9335a434fd91c93e798ad8f4e868443931dc1295f6597e1f",
+    "valid_sha256": "da38034209ee8dce3618f03453958d0eef4a27443cca5d524bca47f986a02d4d",
+    "candidate_manifest_sha256": "14364d8f9a16be940bd27bab1c6c5f444d7ff33e1fc56687315f5c5ef480f325",
+    "candidate_validation_sha256": "9cc60dae20641375be3542e574b3f1fe11cdaea4822afdcfb73e3979fae79740",
+    "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+    "heldout_cases_sha256": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+    "heldout_manifest_sha256": "20412ed685318d664900dcd12b06dfedb29cd67203258684fb32a07302dd6320",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_snapshot_manifest_sha256": "074d92135ba1c02561df48534929e26674e15a68d4e64581f2fea928d6fda062",
+    "training_template_sha256": "1907918feb7afcf18fac8db1a419985b4773ac434e353cfae91b1949dcbf592b",
+    "system_prompt_sha256": "31f68d9271b23d3d23512bc5ead4bbb3dda29e529f60212e3521e076fc915bd1",
+    "train_records": 1181,
+    "valid_records": 148,
+    "heldout_records": 148
+  },
+  "software": {
+    "python": "3.12.13",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "trl": "1.20.0",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0"
+    },
+    "hf_home": ".hf-cache",
+    "hf_datasets_cache": ".hf-cache/datasets",
+    "torch_cuda_runtime": "13.0",
+    "cuda_is_available": true,
+    "cuda_bf16_supported": true
+  },
+  "configuration": {
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "compute_dtype": "torch.bfloat16"
+    },
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "bias": "none",
+      "task_type": "CAUSAL_LM"
+    },
+    "training": {
+      "num_train_epochs": 2.0,
+      "max_steps": 2,
+      "max_length": 1024,
+      "per_device_train_batch_size": 1,
+      "per_device_eval_batch_size": 1,
+      "gradient_accumulation_steps": 1,
+      "gradient_checkpointing": true,
+      "learning_rate": 0.0001,
+      "warmup_ratio_target": 0.05,
+      "warmup_steps": 0,
+      "logging_steps": 1,
+      "seed": 42,
+      "assistant_only_loss": true,
+      "report_to": "none",
+      "bf16": true,
+      "fp16": false,
+      "estimated_updates_per_epoch": 1181,
+      "estimated_total_steps": 2,
+      "eval_dataset_used": false,
+      "eval_strategy": "IntervalStrategy.NO",
+      "eval_steps": null,
+      "save_strategy": "SaveStrategy.NO",
+      "save_steps": null,
+      "optim": "OptimizerNames.ADAMW_TORCH_FUSED",
+      "lr_scheduler_type": "SchedulerType.LINEAR"
+    }
+  },
+  "hardware": {
+    "cuda_available": true,
+    "gpu_before_model_load": {
+      "device_index": 0,
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "compute_capability": "12.0",
+      "total_bytes": 8546484224,
+      "free_bytes": 7385120768,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0,
+      "peak_allocated_bytes": 0,
+      "peak_reserved_bytes": 0,
+      "measurement_scope": "PyTorch allocator; does not include all WDDM/driver allocations"
+    }
+  },
+  "trainer": {
+    "global_step": 2,
+    "best_metric": null,
+    "best_model_checkpoint": null,
+    "metrics": {
+      "train_runtime": 145.5296,
+      "train_samples_per_second": 0.014,
+      "train_steps_per_second": 0.014,
+      "total_flos": 31091742028800.0,
+      "train_loss": 1.17299422621727,
+      "epoch": 0.001693480101608806
+    }
+  },
+  "memory": {
+    "peak_cuda_allocator": {
+      "device_index": 0,
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "compute_capability": "12.0",
+      "total_bytes": 8546484224,
+      "free_bytes": 0,
+      "allocated_bytes": 3540996608,
+      "reserved_bytes": 4886364160,
+      "peak_allocated_bytes": 4738843136,
+      "peak_reserved_bytes": 4886364160,
+      "measurement_scope": "PyTorch allocator; does not include all WDDM/driver allocations"
+    },
+    "after_run": {
+      "device_index": 0,
+      "device_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "compute_capability": "12.0",
+      "total_bytes": 8546484224,
+      "free_bytes": 0,
+      "allocated_bytes": 3540996608,
+      "reserved_bytes": 4886364160,
+      "peak_allocated_bytes": 4738843136,
+      "peak_reserved_bytes": 4886364160,
+      "measurement_scope": "PyTorch allocator; does not include all WDDM/driver allocations"
+    }
+  },
+  "output_artifact_sha256": {
+    "adapter_config.json": "9a4ed384945c4d735f15ee90d4372f3f88e4fd2f037acbad2d8523d6381b6ca0",
+    "adapter_model.safetensors": "d678c2d34cf1b35d6c1cda6b3bba9df22e56d4da5edab2ab6fd49ea48d6734c1",
+    "chat_template.jinja": "51fa65c79bb57f058dc7ef8734884bd325fe9d45bb03a61bfef59785d3bc2da9",
+    "README.md": "830e57c356bc19ee5fbd355a97a8a8cd053c237187894280be40706564ef7c4b",
+    "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+    "tokenizer_config.json": "b3d4aae9670f7c2de3e3b32675b0118e7e7b517544f5ab32efe04bd74f2238c1",
+    "training_args.bin": "7aa3b759cdfadd975acdc2b392560e92d4557ecb0ea68701d7c8f6360623ba53"
+  },
+  "failure": null,
+  "finished_at_utc": "2026-12-17T18:01:50.190361+00:00",
+  "elapsed_seconds": 168.764
+}

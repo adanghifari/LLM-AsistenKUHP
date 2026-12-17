@@ -10,7 +10,7 @@ Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan l
 - [Audit website](docs/AUDIT.md) · [prosedur pengujian](docs/TESTING.md)
 - [Kesiapan fine-tuning](docs/PRE_FINETUNING_READINESS.md) · [riwayat Dataset RAG](docs/RAG_DATASET.md)
 
-## Status proyek — 17 Desember 2026
+## Status proyek — 18 Desember 2026
 
 - **Dataset RAG KUHP:** snapshot v2 dan indeks tersedia di data/rag/v2/ (623 pasal, 937 penjelasan, 5 efek hukum, 1.929 chunk). Validator paket sumber PASS. Pemeriksaan sumber tercatat single-pass; ini bukan jaminan bebas kesalahan hukum atau seluruh hukum pidana Indonesia.
 - **Backbone:** Qwen3-4B lokal, revision 1cfa9a7208912126459214e8b04321603b3df60c, sudah berjalan untuk inferensi 4-bit NF4 pada RTX 5060 Laptop 8 GB.
@@ -19,8 +19,8 @@ Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan l
 - **Pemisahan evaluasi:** 148 contoh test diubah menjadi benchmark A/B data/eval/benchmark_v2_sft_holdout.jsonl; 55 artikel test tidak muncul di train/validasi. Benchmark broad v1 memiliki 137 kasus dari 95 pasal dan tidak overlap dengan semua split SFT.
 - **Baseline utama sebelum fine-tuning:** Qwen3-4B base + RAG meraih 143/148 (96,62%) status benar pada heldout; retrieval gold 148/148, satu validation failure, empat jawaban keliru abstain sebagai `out_of_scope`. Rincian, hash, sitasi, token F1, latency, dan batas interpretasi ada di `results/evaluation/benchmark_v2_sft_holdout_baseline_report.md`.
 - **Benchmark broad:** versi v1 berisi 137 kasus untuk cakupan perilaku tambahan. Run historis mencatat 15/137 status benar dan 121 validation_failed dengan pipeline/batas 320 token lama; rerun pipeline terkini mencatat 129/137 status benar dan 7 validation_failed. Karena konfigurasi/prompt berbeda, ini bukan ablation langsung dan bukan angka utama A/B.
-- **Website lokal:** frontend React/Vite dan backend FastAPI/SQLite telah tergabung. Working tree memakai `chat-v8`: LLM menafsirkan maksud dan menulis query sebelum retrieval; sapaan, pertanyaan tentang asisten, dan topik di luar cakupan tidak menjalankan retrieval; pertanyaan hukum memakai generasi kedua untuk jawaban berbukti. Smoke test offline Qwen menunjukkan percakapan dan follow-up tanpa pola gate sapaan, tetapi ringkasan unsur hukum masih kadang terlalu padat. Pemeriksaan terarah lulus 20 tes chat, 28 tes guardrail, serta typecheck, lint, dan build frontend. Ini bukan benchmark atau review hukum; submit chat melalui browser belum diuji ulang dan fine-tuning belum dilakukan. Rincian serta batas bukti ada di [docs/AUDIT.md](docs/AUDIT.md).
-- **Fine-tuning:** belum dijalankan. scripts/train.py --preflight-only PASS; langkah itu memeriksa data dan revision model tanpa memuat bobot atau memulai training. Kelayakan QLoRA pada VRAM 8 GB masih perlu dibuktikan saat smoke run training.
+- **Website lokal:** frontend React/Vite dan backend FastAPI/SQLite telah tergabung. Working tree memakai `chat-v8`: LLM menafsirkan maksud dan menulis query sebelum retrieval; sapaan, pertanyaan tentang asisten, dan topik di luar cakupan tidak menjalankan retrieval; pertanyaan hukum memakai generasi kedua untuk jawaban berbukti. Smoke test offline Qwen menunjukkan percakapan dan follow-up tanpa pola gate sapaan, tetapi ringkasan unsur hukum masih kadang terlalu padat. Pemeriksaan terarah lulus 20 tes chat, 28 tes guardrail, serta typecheck, lint, dan build frontend. Ini bukan benchmark atau review hukum; submit chat melalui browser belum diuji ulang. A/B fine-tuning masih menunggu run Colab. Rincian serta batas bukti ada di [docs/AUDIT.md](docs/AUDIT.md).
+- **Fine-tuning:** smoke QLoRA lokal lulus 2 optimizer step pada 18 Desember; loss tercatat 1,5555 dan 0,7905, adapter smoke tersimpan, dan puncak allocator PyTorch sekitar 4.519 MiB (4,52 GiB). Run lokal Qwen3-4B dihentikan atas instruksi pada 3/296 langkah dengan loss terakhir `0.9545758`; tidak ada checkpoint atau adapter untuk melanjutkannya. Bundle Colab, checkpoint berkala, resume, serta ekspor handoff adapter/log ber-hash dan importer lokal telah disiapkan. Training Colab belum dimulai; run baru akan mulai dari base model. Lihat [panduan Colab](colab/README.md) dan [laporan eksperimen](docs/FINETUNING_EXPERIMENT.md).
 
 Bobot model dan PDF sumber tidak masuk Git. Dataset dan indeks RAG sudah dibundel; clone repo ini tidak membutuhkan clone repo dataset tambahan.
 
@@ -139,12 +139,12 @@ Perintah baseline heldout:
 
 Setelah adapter tersedia, evaluator menerima argumen --adapter dengan path folder adapter dan merekam mode base serta finetuned secara berpasangan. Grafik dibuat dengan scripts/plot_evaluation.py dari file metrics berpasangan.
 
-## Gerbang sebelum fine-tuning
+## Gerbang dan bukti fine-tuning
 
 1. Kandidat SFT v2 dan salinan final harus PASS validator.
 2. Benchmark holdout/hash dan isolasi artikel test harus tetap utuh.
 3. scripts/train.py --preflight-only harus PASS pada model revision dan data lokal.
-4. Smoke run QLoRA dua langkah perlu mengukur VRAM serta memastikan trainer berjalan. Fine-tuning penuh belum dijalankan.
-5. Setelah training, evaluasi base dan adapter pada benchmark yang sama, lalu catat konfigurasi, log, kurva loss, metrik, dan keterbatasan.
+4. Smoke run QLoRA dua langkah telah selesai; dua loss finite dan adapter smoke tersimpan. Run lokal penuh dihentikan di 3/296 tanpa checkpoint; paket Colab siap, tetapi belum dijalankan.
+5. Setelah training Colab, evaluasi base dan adapter pada benchmark yang sama, lalu catat konfigurasi, log, kurva loss, metrik, dan keterbatasan.
 
-Lihat docs/PRE_FINETUNING_READINESS.md untuk checklist, perintah, hasil aktual, dan batas yang tersisa. Rencana tugas besar ada di docs/PRD.md.
+Lihat `docs/PRE_FINETUNING_READINESS.md` untuk status kesiapan dan `docs/FINETUNING_EXPERIMENT.md` untuk jejak run serta keluaran yang perlu dilengkapi. Rencana tugas besar ada di `docs/PRD.md`.

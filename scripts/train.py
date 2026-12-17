@@ -4,8 +4,16 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib.metadata
 import json
+import math
+import os
+import platform
+import subprocess
 import sys
+import time
+import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -14,6 +22,114 @@ sys.path.insert(0, str(ROOT / "src"))
 FINAL_SFT = ROOT / "data" / "sft" / "final" / "v1"
 FINAL_MANIFEST = FINAL_SFT / "manifest.json"
 DEFAULT_MODEL = ROOT / ".models" / "Qwen3-4B"
+TRAIN_BATCH_SIZE = 1
+EVAL_BATCH_SIZE = 1
+GRADIENT_ACCUMULATION_STEPS = 8
+LEARNING_RATE = 1e-4
+WARMUP_RATIO = 0.05
+SEED = 42
+LORA_RANK = 8
+LORA_ALPHA = 16
+LORA_DROPOUT = 0.05
+LORA_TARGET_MODULES = ["q_proj", "v_proj"]
+PACKAGE_NAMES = ["torch", "transformers", "datasets", "trl", "peft", "accelerate", "bitsandbytes"]
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def write_json(path: Path, value: object) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp_path = path.with_suffix(path.suffix + ".tmp")
+    temp_path.write_text(
+        json.dumps(value, ensure_ascii=False, indent=2, default=str) + "\n",
+        encoding="utf-8",
+        newline="\n",
+    )
+    temp_path.replace(path)
+
+
+def recorded_path(path: Path) -> str:
+    resolved = path.resolve()
+    try:
+        return resolved.relative_to(ROOT).as_posix()
+    except ValueError:
+        return resolved.as_posix()
+
+
+def safe_error_message(message: str) -> str:
+    home = str(Path.home())
+    if home:
+        message = message.replace(home, "<user-home>")
+        message = message.replace(home.replace("\\", "/"), "<user-home>")
+    return message[:2000]
+
+
+def installed_packages() -> dict[str, str | None]:
+    versions: dict[str, str | None] = {}
+    for name in PACKAGE_NAMES:
+        try:
+            versions[name] = importlib.metadata.version(name)
+        except importlib.metadata.PackageNotFoundError:
+            versions[name] = None
+    return versions
+
+
+def git_context() -> dict[str, object]:
+    bundle_commit = os.environ.get("KUHP_SOURCE_COMMIT")
+    try:
+        commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=ROOT, check=True, capture_output=True, text=True
+        ).stdout.strip()
+        status = subprocess.run(
+            ["git", "status", "--porcelain"], cwd=ROOT, check=True, capture_output=True, text=True
+        ).stdout.splitlines()
+        return {
+            "commit": commit or bundle_commit,
+            "commit_source": "git" if commit else "colab_bundle" if bundle_commit else None,
+            "working_tree_dirty": bool(status),
+            "changed_paths": [line[3:] for line in status],
+        }
+    except (OSError, subprocess.CalledProcessError):
+        return {
+            "commit": bundle_commit,
+            "commit_source": "colab_bundle" if bundle_commit else None,
+            "working_tree_dirty": None,
+            "changed_paths": [],
+        }
+
+
+def cuda_memory_snapshot(torch: object) -> dict[str, object] | None:
+    if not torch.cuda.is_available():  # type: ignore[attr-defined]
+        return None
+    device = torch.cuda.current_device()  # type: ignore[attr-defined]
+    properties = torch.cuda.get_device_properties(device)  # type: ignore[attr-defined]
+    free_bytes, total_bytes = torch.cuda.mem_get_info(device)  # type: ignore[attr-defined]
+    return {
+        "device_index": device,
+        "device_name": properties.name,
+        "compute_capability": f"{properties.major}.{properties.minor}",
+        "total_bytes": int(total_bytes),
+        "free_bytes": int(free_bytes),
+        "allocated_bytes": int(torch.cuda.memory_allocated(device)),  # type: ignore[attr-defined]
+        "reserved_bytes": int(torch.cuda.memory_reserved(device)),  # type: ignore[attr-defined]
+        "peak_allocated_bytes": int(torch.cuda.max_memory_allocated(device)),  # type: ignore[attr-defined]
+        "peak_reserved_bytes": int(torch.cuda.max_memory_reserved(device)),  # type: ignore[attr-defined]
+        "measurement_scope": "PyTorch allocator; does not include all WDDM/driver allocations",
+    }
+
+
+def top_level_output_hashes(directory: Path) -> dict[str, str]:
+    return {
+        path.name: sha256_file(path)
+        for path in sorted(directory.iterdir())
+        if path.is_file() and path.name not in {"run_config.json", "training_log.json"}
+    }
 
 
 def require_nonempty_jsonl(path: Path, label: str) -> None:
@@ -32,15 +148,42 @@ def main() -> None:
     parser.add_argument("--train", type=Path, default=FINAL_SFT / "train.jsonl")
     parser.add_argument("--valid", type=Path, default=FINAL_SFT / "valid.jsonl")
     parser.add_argument("--output", type=Path, default=ROOT / "checkpoints" / "kuhp-sft-final-v1")
+    parser.add_argument(
+        "--audit-dir",
+        type=Path,
+        help="Audit folder; defaults to audit/sft_training_runs/<output-name>-<UTC timestamp>.",
+    )
     parser.add_argument("--epochs", type=float, default=2.0)
     parser.add_argument("--max-length", type=int, default=1024)
     parser.add_argument("--max-steps", type=int, default=-1, help="Use 2 for a quick end-to-end smoke run")
+    parser.add_argument(
+        "--save-steps",
+        type=int,
+        default=0,
+        help="Save resumable checkpoints every N optimizer steps; 0 saves at each epoch for full runs.",
+    )
+    parser.add_argument(
+        "--resume-from-checkpoint",
+        type=Path,
+        help="Resume an existing full run from a Trainer checkpoint inside --output.",
+    )
     parser.add_argument(
         "--preflight-only",
         action="store_true",
         help="Validate final data hashes, records, token limit, and pinned local model; do not load model weights or train.",
     )
     args = parser.parse_args()
+
+    if args.epochs <= 0:
+        raise SystemExit("--epochs must be positive.")
+    if args.max_steps == 0 or args.max_steps < -1:
+        raise SystemExit("--max-steps must be -1 (all epochs) or a positive step count.")
+    if args.save_steps < 0:
+        raise SystemExit("--save-steps must be zero (epoch saves) or a positive step count.")
+    if args.max_steps > 0 and args.save_steps:
+        raise SystemExit("--save-steps is for full runs; smoke runs do not save Trainer checkpoints.")
+    if args.resume_from_checkpoint and args.max_steps > 0:
+        raise SystemExit("Smoke runs cannot resume from a Trainer checkpoint.")
 
     require_nonempty_jsonl(args.train, "Training")
     require_nonempty_jsonl(args.valid, "Validation")
@@ -94,78 +237,500 @@ def main() -> None:
         print(json.dumps(preflight, ensure_ascii=False, indent=2))
         return
 
-    import torch
-    from datasets import load_dataset
-    from peft import LoraConfig, prepare_model_for_kbit_training
-    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-    from trl import SFTConfig, SFTTrainer
+    os.environ.setdefault("HF_HOME", str(ROOT / ".hf-cache"))
+    os.environ.setdefault("HF_DATASETS_CACHE", str(Path(os.environ["HF_HOME"]) / "datasets"))
 
-    if not torch.cuda.is_available():
-        raise RuntimeError("CUDA GPU is required for the configured 4-bit QLoRA training")
-    compute_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
-    quantization = BitsAndBytesConfig(
-        load_in_4bit=True,
-        bnb_4bit_quant_type="nf4",
-        bnb_4bit_use_double_quant=True,
-        bnb_4bit_compute_dtype=compute_dtype,
+    output_dir = args.output.resolve()
+    run_stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    default_audit_dir = ROOT / "audit" / "sft_training_runs" / f"{output_dir.name}-{run_stamp}"
+    audit_dir = (args.audit_dir or default_audit_dir).resolve()
+    if output_dir == audit_dir or output_dir.is_relative_to(audit_dir) or audit_dir.is_relative_to(output_dir):
+        raise SystemExit("Training output and audit directories must be separate.")
+
+    resume_checkpoint = args.resume_from_checkpoint.resolve() if args.resume_from_checkpoint else None
+    if resume_checkpoint is not None:
+        if not resume_checkpoint.is_dir() or not (resume_checkpoint / "trainer_state.json").is_file():
+            raise SystemExit("--resume-from-checkpoint must point to a complete Trainer checkpoint.")
+        try:
+            resume_checkpoint.relative_to(output_dir)
+        except ValueError as exc:
+            raise SystemExit("Resume checkpoint must be inside --output.") from exc
+        if not output_dir.is_dir() or not audit_dir.is_dir():
+            raise SystemExit("Resuming requires the existing output and audit directories.")
+        if (
+            not (output_dir / "run_config.json").is_file()
+            or not (audit_dir / "run_config.json").is_file()
+            or not (audit_dir / "training_log.json").is_file()
+        ):
+            raise SystemExit("Resuming requires run_config.json and training_log.json in --audit-dir.")
+    else:
+        for path, label in ((output_dir, "Training output"), (audit_dir, "Audit")):
+            if path.exists() and (not path.is_dir() or any(path.iterdir())):
+                raise SystemExit(f"{label} directory is not empty: {recorded_path(path)}. Choose a new path.")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    audit_dir.mkdir(parents=True, exist_ok=True)
+
+    output_log = output_dir / "training_log.json"
+    audit_log = audit_dir / "training_log.json"
+    log_paths = [output_log, audit_log]
+    run_config_path = output_dir / "run_config.json"
+    audit_config_path = audit_dir / "run_config.json"
+    run_started_at = datetime.now(timezone.utc)
+    run_started_clock = time.perf_counter()
+    current_session = {
+        "session_id": str(uuid.uuid4()),
+        "started_at_utc": run_started_at.isoformat(),
+        "status": "initializing",
+        "resume_checkpoint": recorded_path(resume_checkpoint) if resume_checkpoint else None,
+        "script_sha256": sha256_file(Path(__file__).resolve()),
+        "git": git_context(),
+        "packages": installed_packages(),
+    }
+    heldout_cases_path = ROOT / final_manifest["heldout_test"]["benchmark_path"]
+    heldout_manifest_path = ROOT / final_manifest["heldout_test"]["benchmark_manifest_path"]
+    candidate_validation_path = ROOT / "audit" / "sft_curation_v2" / "validation.json"
+    rag_chunks_path = ROOT / "data" / "rag" / "v2" / "chunks.jsonl"
+    run_config: dict[str, object] = {
+        "schema_version": 1,
+        "run_id": str(uuid.uuid4()),
+        "run_kind": "smoke" if args.max_steps > 0 else "full",
+        "status": "initializing",
+        "training_started": False,
+        "started_at_utc": run_started_at.isoformat(),
+        "arguments": {
+            "model": recorded_path(args.model),
+            "train": recorded_path(args.train),
+            "valid": recorded_path(args.valid),
+            "output": recorded_path(output_dir),
+            "audit_dir": recorded_path(audit_dir),
+            "epochs": args.epochs,
+            "max_length": args.max_length,
+            "max_steps": args.max_steps,
+            "save_steps": args.save_steps,
+            "resume_from_checkpoint": recorded_path(resume_checkpoint) if resume_checkpoint else None,
+        },
+        "source": {
+            "git": git_context(),
+            "train_script_sha256": sha256_file(Path(__file__).resolve()),
+            "requirements_lock_sha256": sha256_file(ROOT / "requirements.lock"),
+            "colab_bundle_manifest_sha256": sha256_file(ROOT / "COLAB_BUNDLE.json")
+            if (ROOT / "COLAB_BUNDLE.json").is_file()
+            else None,
+        },
+        "data_and_model": {
+            "final_manifest_sha256": sha256_file(FINAL_MANIFEST),
+            "train_sha256": sha256_file(args.train),
+            "valid_sha256": sha256_file(args.valid),
+            "candidate_manifest_sha256": sha256_file(ROOT / "data" / "sft" / "candidate" / "v2" / "manifest.json"),
+            "candidate_validation_sha256": sha256_file(candidate_validation_path),
+            "rag_chunks_sha256": sha256_file(rag_chunks_path),
+            "heldout_cases_sha256": sha256_file(heldout_cases_path),
+            "heldout_manifest_sha256": sha256_file(heldout_manifest_path),
+            "model_revision": model_revision,
+            "model_snapshot_manifest_sha256": model_manifest_hash,
+            "training_template_sha256": final_manifest["tokenizer_and_template"]["training_template_sha256"],
+            "system_prompt_sha256": final_manifest["provenance"]["system_prompt_sha256"],
+            "train_records": final_manifest["files"]["train.jsonl"]["record_count"],
+            "valid_records": final_manifest["files"]["valid.jsonl"]["record_count"],
+            "heldout_records": final_manifest["heldout_test"]["record_count"],
+        },
+        "software": {
+            "python": sys.version.split()[0],
+            "platform": platform.platform(),
+            "packages": installed_packages(),
+            "hf_home": recorded_path(Path(os.environ["HF_HOME"])) if os.environ.get("HF_HOME") else None,
+            "hf_datasets_cache": recorded_path(Path(os.environ["HF_DATASETS_CACHE"]))
+            if os.environ.get("HF_DATASETS_CACHE")
+            else None,
+        },
+        "configuration": {
+            "quantization": {
+                "load_in_4bit": True,
+                "bnb_4bit_quant_type": "nf4",
+                "bnb_4bit_use_double_quant": True,
+            },
+            "lora": {
+                "r": LORA_RANK,
+                "alpha": LORA_ALPHA,
+                "dropout": LORA_DROPOUT,
+                "target_modules": LORA_TARGET_MODULES,
+                "bias": "none",
+                "task_type": "CAUSAL_LM",
+            },
+            "training": {
+                "num_train_epochs": args.epochs,
+                "max_steps": args.max_steps,
+                "max_length": args.max_length,
+                "checkpoint_save_steps": args.save_steps,
+                "per_device_train_batch_size": TRAIN_BATCH_SIZE,
+                "per_device_eval_batch_size": EVAL_BATCH_SIZE,
+                "gradient_accumulation_steps": GRADIENT_ACCUMULATION_STEPS,
+                "gradient_checkpointing": True,
+                "learning_rate": LEARNING_RATE,
+                "warmup_ratio_target": WARMUP_RATIO,
+                "warmup_steps": None,
+                "logging_steps": 1,
+                "seed": SEED,
+                "assistant_only_loss": True,
+                "report_to": "none",
+            },
+        },
+        "hardware": {"cuda_available": None, "gpu_before_model_load": None},
+        "trainer": {"global_step": None, "best_metric": None, "best_model_checkpoint": None, "metrics": None},
+        "memory": {"peak_cuda_allocator": None, "after_run": None},
+        "output_artifact_sha256": {},
+        "failure": None,
+        "sessions": [current_session],
+    }
+
+    if resume_checkpoint is not None:
+        existing_config = json.loads(audit_config_path.read_text(encoding="utf-8"))
+        output_existing_config = json.loads(run_config_path.read_text(encoding="utf-8"))
+        if output_existing_config.get("run_id") != existing_config.get("run_id"):
+            raise SystemExit("Cannot resume: output and audit run_config.json have different run IDs.")
+        if output_existing_config.get("data_and_model") != existing_config.get("data_and_model"):
+            raise SystemExit("Cannot resume: output and audit data/model provenance differ.")
+        existing_training = existing_config.get("configuration", {}).get("training", {})
+        existing_data = existing_config.get("data_and_model", {})
+        expected_hashes = run_config["data_and_model"]
+        for key in (
+            "final_manifest_sha256",
+            "train_sha256",
+            "valid_sha256",
+            "candidate_manifest_sha256",
+            "candidate_validation_sha256",
+            "rag_chunks_sha256",
+            "heldout_cases_sha256",
+            "heldout_manifest_sha256",
+            "model_revision",
+            "model_snapshot_manifest_sha256",
+            "training_template_sha256",
+        ):
+            if existing_data.get(key) != expected_hashes.get(key):
+                raise SystemExit(f"Cannot resume: {key} differs from the recorded run.")
+        existing_source = existing_config.get("source", {})
+        expected_source = run_config["source"]
+        for key in ("train_script_sha256", "requirements_lock_sha256", "colab_bundle_manifest_sha256"):
+            if existing_source.get(key) != expected_source.get(key):
+                raise SystemExit(f"Cannot resume: source provenance {key} differs from the recorded run.")
+        expected_training = run_config["configuration"]["training"]
+        for key in (
+            "num_train_epochs",
+            "max_length",
+            "checkpoint_save_steps",
+            "per_device_train_batch_size",
+            "gradient_accumulation_steps",
+            "learning_rate",
+            "seed",
+        ):
+            if existing_training.get(key) != expected_training.get(key):
+                raise SystemExit(f"Cannot resume: training setting {key} differs from the recorded run.")
+        if existing_config.get("run_kind") != "full" or existing_config.get("status") == "completed":
+            raise SystemExit("Only an incomplete full-training run can be resumed.")
+        trainer_state = json.loads((resume_checkpoint / "trainer_state.json").read_text(encoding="utf-8"))
+        resume_step = trainer_state.get("global_step")
+        if not isinstance(resume_step, int) or resume_step <= 0:
+            raise SystemExit("Resume checkpoint has no valid completed optimizer step.")
+        uncheckpointed_history = [
+            entry
+            for entry in existing_history
+            if isinstance(entry, dict)
+            and isinstance(entry.get("step"), int)
+            and entry["step"] > resume_step
+        ]
+        existing_config.setdefault("sessions", [])
+        if not existing_config["sessions"]:
+            existing_config["sessions"].append(
+                {
+                    "session_id": existing_config.get("run_id"),
+                    "started_at_utc": existing_config.get("started_at_utc"),
+                    "status": existing_config.get("status"),
+                    "elapsed_seconds": existing_config.get("elapsed_seconds"),
+                }
+            )
+        existing_config["sessions"].append(current_session)
+        existing_config.setdefault("resume_events", []).append(
+            {
+                "at_utc": run_started_at.isoformat(),
+                "resume_step": resume_step,
+                "checkpoint": recorded_path(resume_checkpoint),
+                "superseded_log_entries_after_checkpoint": uncheckpointed_history,
+                "script_sha256": current_session["script_sha256"],
+                "git": current_session["git"],
+                "packages": current_session["packages"],
+            }
+        )
+        existing_config.setdefault("source", {}).setdefault("resume_script_sha256s", []).append(
+            current_session["script_sha256"]
+        )
+        existing_config["arguments"]["resume_from_checkpoint"] = recorded_path(resume_checkpoint)
+        existing_config["status"] = "resuming"
+        existing_config["failure"] = None
+        existing_config["finished_at_utc"] = None
+        existing_config["resume_global_step"] = resume_step
+        run_config = existing_config
+        current_session["resume_global_step"] = resume_step
+        existing_history = json.loads(audit_log.read_text(encoding="utf-8"))
+        if not isinstance(existing_history, list):
+            raise SystemExit("Existing training_log.json must contain a JSON list.")
+    else:
+        existing_history = []
+
+    def persist_run_config() -> None:
+        write_json(run_config_path, run_config)
+        write_json(audit_config_path, run_config)
+
+    def persist_training_log(history: list[dict[str, object]]) -> None:
+        for path in log_paths:
+            write_json(path, history)
+
+    persist_run_config()
+    persist_training_log(existing_history)
+
+    torch = None
+    trainer = None
+    try:
+        import torch as torch_module
+        from datasets import load_dataset
+        from peft import LoraConfig, prepare_model_for_kbit_training
+        from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, TrainerCallback
+        from trl import SFTConfig, SFTTrainer
+
+        torch = torch_module
+        run_config["software"] = {
+            **run_config["software"],
+            "torch_cuda_runtime": torch.version.cuda,
+            "cuda_is_available": torch.cuda.is_available(),
+            "cuda_bf16_supported": torch.cuda.is_bf16_supported() if torch.cuda.is_available() else False,
+        }
+        run_config["hardware"] = {
+            "cuda_available": torch.cuda.is_available(),
+            "gpu_before_model_load": cuda_memory_snapshot(torch),
+        }
+        if not torch.cuda.is_available():
+            raise RuntimeError("CUDA GPU is required for the configured 4-bit QLoRA training")
+
+        device = torch.cuda.current_device()
+        torch.cuda.reset_peak_memory_stats(device)
+        compute_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        run_config["configuration"]["quantization"]["compute_dtype"] = str(compute_dtype)
+        run_config["configuration"]["training"]["bf16"] = compute_dtype == torch.bfloat16
+        run_config["configuration"]["training"]["fp16"] = compute_dtype == torch.float16
+        run_config["status"] = "loading_model"
+        persist_run_config()
+
+        quantization = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_use_double_quant=True,
+            bnb_4bit_compute_dtype=compute_dtype,
+        )
+        tokenizer = AutoTokenizer.from_pretrained(str(args.model), local_files_only=True)
+        model = AutoModelForCausalLM.from_pretrained(
+            str(args.model),
+            quantization_config=quantization,
+            device_map="auto",
+            use_kernels=False,
+            local_files_only=True,
+        )
+        model.config.use_cache = False
+        model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+        lora = LoraConfig(
+            r=LORA_RANK,
+            lora_alpha=LORA_ALPHA,
+            lora_dropout=LORA_DROPOUT,
+            target_modules=LORA_TARGET_MODULES,
+            bias="none",
+            task_type="CAUSAL_LM",
+        )
+        dataset = load_dataset("json", data_files={"train": str(args.train), "validation": str(args.valid)})
+        is_smoke = args.max_steps > 0
+        gradient_accumulation_steps = 1 if is_smoke else GRADIENT_ACCUMULATION_STEPS
+        updates_per_epoch = math.ceil(
+            len(dataset["train"]) / (TRAIN_BATCH_SIZE * gradient_accumulation_steps)
+        )
+        estimated_total_steps = (
+            args.max_steps if args.max_steps > 0 else math.ceil(updates_per_epoch * args.epochs)
+        )
+        # The installed TRL SFTConfig accepts warmup_steps, not warmup_ratio.
+        # A capped smoke run uses zero warmup so it exercises real optimizer updates.
+        warmup_steps = 0 if args.max_steps > 0 else math.ceil(estimated_total_steps * WARMUP_RATIO)
+        run_config["configuration"]["training"].update(
+            {
+                "gradient_accumulation_steps": gradient_accumulation_steps,
+                "estimated_updates_per_epoch": updates_per_epoch,
+                "estimated_total_steps": estimated_total_steps,
+                "warmup_steps": warmup_steps,
+                "eval_dataset_used": args.max_steps < 0,
+            }
+        )
+        save_strategy = "no" if is_smoke else "steps" if args.save_steps else "epoch"
+        load_best_model_at_end = args.max_steps < 0 and args.save_steps == 0
+        config = SFTConfig(
+            output_dir=str(output_dir),
+            num_train_epochs=args.epochs,
+            max_steps=args.max_steps,
+            max_length=args.max_length,
+            per_device_train_batch_size=TRAIN_BATCH_SIZE,
+            per_device_eval_batch_size=EVAL_BATCH_SIZE,
+            gradient_accumulation_steps=gradient_accumulation_steps,
+            gradient_checkpointing=True,
+            learning_rate=LEARNING_RATE,
+            warmup_steps=warmup_steps,
+            logging_steps=1,
+            eval_strategy="no" if is_smoke else "epoch",
+            eval_steps=None,
+            save_strategy=save_strategy,
+            save_steps=args.save_steps if args.save_steps else None,
+            save_total_limit=3 if args.save_steps else 2,
+            load_best_model_at_end=load_best_model_at_end,
+            metric_for_best_model="eval_loss" if load_best_model_at_end else None,
+            bf16=compute_dtype == torch.bfloat16,
+            fp16=compute_dtype == torch.float16,
+            assistant_only_loss=True,
+            report_to="none",
+            seed=SEED,
+        )
+        run_config["configuration"]["training"].update(
+            {
+                "eval_strategy": str(config.eval_strategy),
+                "eval_steps": config.eval_steps,
+                "save_strategy": str(config.save_strategy),
+                "save_steps": config.save_steps,
+                "optim": str(config.optim),
+                "lr_scheduler_type": str(config.lr_scheduler_type),
+            }
+        )
+        run_config["status"] = "trainer_ready"
+        persist_run_config()
+
+        class PersistLogCallback(TrainerCallback):
+            def on_log(self, callback_args, state, control, logs=None, **kwargs):
+                persist_training_log(list(state.log_history))
+                run_config["trainer"]["global_step"] = state.global_step
+                run_config["trainer"]["last_logged_metrics"] = logs or {}
+                current_session["global_step"] = state.global_step
+                current_session["last_logged_metrics"] = logs or {}
+                persist_run_config()
+                return control
+
+            def on_save(self, callback_args, state, control, **kwargs):
+                checkpoint = output_dir / f"checkpoint-{state.global_step}"
+                if checkpoint.is_dir() and (checkpoint / "trainer_state.json").is_file():
+                    run_config["trainer"]["last_checkpoint"] = recorded_path(checkpoint)
+                    run_config["trainer"]["last_checkpoint_step"] = state.global_step
+                    current_session["last_checkpoint_step"] = state.global_step
+                    persist_run_config()
+                return control
+
+            def on_evaluate(self, callback_args, state, control, **kwargs):
+                metrics = kwargs.get("metrics") or {}
+                eval_loss = metrics.get("eval_loss")
+                if args.save_steps and eval_loss is not None and math.isfinite(float(eval_loss)):
+                    previous_best = run_config["trainer"].get("best_metric")
+                    if previous_best is None or float(eval_loss) < float(previous_best):
+                        model_for_save = kwargs.get("model")
+                        if model_for_save is None and trainer is not None:
+                            model_for_save = trainer.model
+                        if model_for_save is None:
+                            raise RuntimeError("Evaluation callback did not receive the active model.")
+                        best_adapter_dir = output_dir / f"best_adapter_step_{state.global_step}"
+                        best_adapter_dir.mkdir(parents=True, exist_ok=True)
+                        model_for_save.save_pretrained(str(best_adapter_dir))
+                        tokenizer.save_pretrained(str(best_adapter_dir))
+                        run_config["trainer"].update(
+                            {
+                                "best_metric": float(eval_loss),
+                                "best_global_step": state.global_step,
+                                "best_adapter_directory": recorded_path(best_adapter_dir),
+                            }
+                        )
+                        current_session["best_validation_loss"] = float(eval_loss)
+                        current_session["best_global_step"] = state.global_step
+                        persist_run_config()
+                return control
+
+        trainer = SFTTrainer(
+            model=model,
+            args=config,
+            train_dataset=dataset["train"],
+            eval_dataset=None if is_smoke else dataset["validation"],
+            peft_config=lora,
+            processing_class=tokenizer,
+        )
+        trainer.add_callback(PersistLogCallback())
+        run_config["status"] = "training"
+        run_config["training_started"] = True
+        current_session["status"] = "training"
+        persist_run_config()
+        train_result = trainer.train(
+            resume_from_checkpoint=str(resume_checkpoint) if resume_checkpoint is not None else None
+        )
+        run_config["trainer"].update(
+            {
+                "global_step": trainer.state.global_step,
+                "best_metric": (
+                    run_config["trainer"].get("best_metric")
+                    if args.save_steps
+                    else trainer.state.best_metric
+                ),
+                "best_model_checkpoint": recorded_path(Path(trainer.state.best_model_checkpoint))
+                if trainer.state.best_model_checkpoint
+                else run_config["trainer"].get("best_model_checkpoint"),
+                "metrics": train_result.metrics,
+            }
+        )
+        trainer.save_model(str(output_dir))
+        tokenizer.save_pretrained(str(output_dir))
+        run_config["output_artifact_sha256"] = top_level_output_hashes(output_dir)
+        best_adapter_directory = run_config["trainer"].get("best_adapter_directory")
+        if best_adapter_directory:
+            best_adapter_path = output_dir / str(best_adapter_directory)
+            run_config["trainer"]["best_adapter_artifact_sha256"] = top_level_output_hashes(best_adapter_path)
+        run_config["status"] = "completed"
+        persist_run_config()
+    except BaseException as exc:
+        run_config["status"] = "interrupted" if isinstance(exc, KeyboardInterrupt) else "failed"
+        run_config["failure"] = {"type": type(exc).__name__, "message": safe_error_message(str(exc))}
+        current_session["status"] = run_config["status"]
+        current_session["failure"] = run_config["failure"]
+        raise
+    finally:
+        if trainer is not None:
+            persist_training_log(list(trainer.state.log_history))
+            run_config["trainer"]["global_step"] = trainer.state.global_step
+            if not args.save_steps:
+                run_config["trainer"]["best_metric"] = trainer.state.best_metric
+        if torch is not None and torch.cuda.is_available():
+            device = torch.cuda.current_device()
+            try:
+                torch.cuda.synchronize(device)
+            except Exception:
+                pass
+            try:
+                run_config["memory"]["peak_cuda_allocator"] = cuda_memory_snapshot(torch)
+                run_config["memory"]["after_run"] = cuda_memory_snapshot(torch)
+            except Exception as memory_error:
+                run_config["memory"]["capture_error"] = type(memory_error).__name__
+        run_config["finished_at_utc"] = datetime.now(timezone.utc).isoformat()
+        session_elapsed = round(time.perf_counter() - run_started_clock, 3)
+        current_session["elapsed_seconds"] = session_elapsed
+        current_session["finished_at_utc"] = run_config["finished_at_utc"]
+        if run_config["status"] == "training":
+            run_config["status"] = "completed"
+        if not current_session.get("status"):
+            current_session["status"] = run_config["status"]
+        run_config["elapsed_seconds"] = round(
+            sum(float(session.get("elapsed_seconds") or 0.0) for session in run_config.get("sessions", [])),
+            3,
+        )
+        persist_training_log(list(trainer.state.log_history) if trainer is not None else existing_history)
+        persist_run_config()
+
+    print(
+        f"Training run {run_config['status']}; adapter output: {recorded_path(output_dir)}; "
+        f"audit record: {recorded_path(audit_dir)}"
     )
-    tokenizer = AutoTokenizer.from_pretrained(str(args.model), local_files_only=True)
-    model = AutoModelForCausalLM.from_pretrained(str(args.model), quantization_config=quantization, device_map="auto", use_kernels=False, local_files_only=True)
-    model.config.use_cache = False
-    model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
-    lora = LoraConfig(
-        r=8,
-        lora_alpha=16,
-        lora_dropout=0.05,
-        target_modules=["q_proj", "v_proj"],
-        bias="none",
-        task_type="CAUSAL_LM",
-    )
-    dataset = load_dataset("json", data_files={"train": str(args.train), "validation": str(args.valid)})
-    config = SFTConfig(
-        output_dir=str(args.output),
-        num_train_epochs=args.epochs,
-        max_steps=args.max_steps,
-        max_length=args.max_length,
-        per_device_train_batch_size=1,
-        per_device_eval_batch_size=1,
-        gradient_accumulation_steps=8,
-        gradient_checkpointing=True,
-        learning_rate=1e-4,
-        warmup_ratio=0.05,
-        logging_steps=1,
-        eval_strategy="epoch" if args.max_steps < 0 else "steps",
-        eval_steps=1 if args.max_steps > 0 else None,
-        save_strategy="epoch" if args.max_steps < 0 else "steps",
-        save_steps=1 if args.max_steps > 0 else None,
-        save_total_limit=2,
-        load_best_model_at_end=args.max_steps < 0,
-        metric_for_best_model="eval_loss" if args.max_steps < 0 else None,
-        bf16=compute_dtype == torch.bfloat16,
-        fp16=compute_dtype == torch.float16,
-        assistant_only_loss=True,
-        report_to="none",
-        seed=42,
-    )
-    trainer = SFTTrainer(
-        model=model,
-        args=config,
-        train_dataset=dataset["train"],
-        eval_dataset=dataset["validation"],
-        peft_config=lora,
-        processing_class=tokenizer,
-    )
-    trainer.train()
-    trainer.save_model(str(args.output))
-    tokenizer.save_pretrained(str(args.output))
-    args.output.mkdir(parents=True, exist_ok=True)
-    (args.output / "training_log.json").write_text(
-        json.dumps(trainer.state.log_history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    (args.output / "run_config.json").write_text(
-        json.dumps(vars(args), ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8"
-    )
-    print(f"Adapter saved to {args.output}")
 
 
 if __name__ == "__main__":
