@@ -1,14 +1,14 @@
 # Arsitektur website Asisten KUHP
 
-**Status:** rancangan target; modul website dan database belum tersedia.
+**Status:** arsitektur website lokal telah diimplementasikan; pemeriksaan terbaru dan batas runtime ada di [AUDIT.md](AUDIT.md).
 
-**Pembaruan:** 16 Desember 2026.
+**Pembaruan:** 17 Desember 2026.
 
 **Acuan:** [PRD.md](PRD.md), [DECISIONS.md](DECISIONS.md).
 
 ## 1. Keadaan sekarang dan tujuan
 
-Kode sekarang: `app.py` menyediakan Gradio satu pertanyaan; `SnapshotAssistant.ask(question, mode)` mengatur retrieval dan validasi; `HFGenerator` menjalankan model dasar/adaptor. Tidak ada API percakapan, database riwayat, frontend React, atau konteks lintas pesan. Serializer `Answer.as_dict()` belum memuat semua metadata Evidence untuk UI website.
+Kode sekarang mempertahankan `app.py`/`SnapshotAssistant` sebagai jalur Gradio single-turn, serta menyediakan website React/Vite + FastAPI/SQLite dengan percakapan multi-turn. `ChatEngine` mengatur konteks, routing semantik, query rewrite, retrieval, generasi jawaban hukum, guardrail, dan `SourceDTO`. `HFGenerator` tetap menjadi satu model lokal untuk router dan jawaban; aplikasi tidak memakai provider kedua. Serializer website membaca metadata `Evidence` penuh.
 
 Website menambahkan lapisan percakapan di atas mesin tersebut. Korpus aktif tetap snapshot `data/rag/v2/`. Jalur pilot delapan pasal bukan default dan bukan pengganti snapshot dalam pengujian website.
 
@@ -18,10 +18,12 @@ flowchart TD
     API --> C[Layanan percakapan dan turn]
     C <--> DB[(SQLite lokal)]
     C -->|satu pekerjaan aktif| W[Worker inferensi dalam proses]
-    W --> P[Resolusi konteks dan budget token]
-    P --> R[HybridRetriever dan snapshot terverifikasi]
-    R --> L[HFGenerator base / adapter]
-    L --> V[Validator dan serializer sumber]
+    W --> P[ChatEngine: konteks dan budget]
+    P --> I[HFGenerator: maksud dan query]
+    I -->|Sosial/meta/luar-cakupan| V[Validator dan DTO]
+    I -->|Pertanyaan hukum| R[Waktu/rujukan dan HybridRetriever]
+    R --> L[HFGenerator: jawaban dari bukti]
+    L --> V
     V -->|transaksi final| DB
     API -->|GET status turn| U
     S[Build frontend statis] --> U
@@ -34,12 +36,12 @@ flowchart TD
 | Frontend | Sidebar, pesan, composer, tema, polling, dialog | Tidak menyusun sumber hukum, prompt, atau riwayat terpercaya untuk backend. |
 | API | Validasi request, origin/host, respons DTO/error | Tidak mengirim stack trace, prompt mentah atau path model. |
 | Layanan percakapan | CRUD, deduplikasi, urutan turn, lifecycle pekerjaan | Transaksi singkat; tidak memegang transaksi selama inferensi. |
-| Konteks AI | Memuat riwayat sendiri, resolusi rujukan, token budget | Tidak mengambil chat lain atau percaya jawaban lama sebagai sumber hukum. |
-| Mesin snapshot | Retrieval, generator, guardrail | Pertahankan perilaku single-turn/CLI lama dengan parameter baru opsional. |
+| Konteks AI | Memuat riwayat aktif, pemeriksaan waktu/rujukan, token budget, dan konteks untuk router | Tidak mengambil chat lain atau percaya jawaban lama sebagai sumber hukum. Maksud dan query diolah LLM; validasi struktural tetap di backend. |
+| Mesin snapshot | Routing semantik/query rewrite, retrieval, generasi berbukti, guardrail | Pertahankan perilaku single-turn/CLI lama; router dan generasi jawaban memakai generator lokal yang sama. |
 | Serializer website | DTO lengkap dari Evidence dan Answer | Jangan gunakan HTML hasil render Gradio atau URL yang ditulis model. |
 | Repository SQLite | Migrasi skema, query terparameter, transaksi | Koneksi per operasi/worker; tidak berbagi koneksi request ke thread lain. |
 
-Lokasi target: frontend pada `web/`; backend web pada `src/kuhp_assistant/web/` dengan modul app, schemas, service, repository dan worker; orkestrasi chat pada `src/kuhp_assistant/chat_engine.py`. Lokasi tersebut belum dibuat. Gunakan CSS Modules dan state React lokal; tidak perlu router atau global state library untuk v1. SQLite memakai modul standar Python, bukan layanan database terpisah.
+Lokasi: frontend pada `web/`; backend web pada `src/kuhp_assistant/web/` dengan modul app, schemas, service, repository dan worker; orkestrasi chat pada `src/kuhp_assistant/chat_engine.py`. UI memakai CSS Modules dan state React lokal. SQLite memakai modul standar Python, bukan layanan database terpisah.
 
 ## 3. Startup, hosting dan eksekusi
 
@@ -58,7 +60,7 @@ Dasar: [lifespan FastAPI](https://fastapi.tiangolo.com/advanced/events/), [front
 1. Frontend memuat health dan daftar chat. Chat baru belum punya record; saat kirim pertama, buat conversation, lalu kirim turn dengan client_request_id UUID yang sama untuk setiap retry penerimaan.
 2. API memeriksa deduplikasi sebelum busy/readiness. Permintaan identik untuk turn yang sudah diterima mengembalikan turn lama. Perbedaan isi/mode pada ID sama ditolak.
 3. Dalam bagian kritis slot: periksa readiness dan chat, simpan turn pending beserta pesan pengguna satu kali dalam transaksi, lalu jadwalkan worker. Jika penjadwalan gagal, tandai failed dan lepaskan slot.
-4. Worker memuat hanya turn selesai sebelum turn ini, membangun konteks menurut [AI_BEHAVIOR.md](AI_BEHAVIOR.md), mencari bukti, menghasilkan/menahan jawaban, dan memvalidasi.
+4. Worker memuat hanya turn selesai sebelum turn ini dan membangun konteks menurut [AI_BEHAVIOR.md](AI_BEHAVIOR.md). Pada mode `base`/`finetuned`, router LLM menilai maksud; sosial/meta/luar-cakupan selesai tanpa retrieval. Pertanyaan hukum melewati cek waktu/rujukan, query rewrite, retrieval, generasi jawaban kedua, lalu validasi. `source_only` melewati cek waktu/rujukan dan retrieval saja.
 5. Transaksi final memasukkan satu pesan asisten dan menandai completed. Kegagalan teknis menandai failed tanpa menyimpan keluaran model mentah; slot dilepas dalam semua jalur.
 6. Frontend polling status setiap 1 detik dan berhenti pada status terminal; pindah chat menghentikan polling UI, pekerjaan server tetap berjalan. Refresh memuat active_turn dari detail chat dan meneruskan polling.
 

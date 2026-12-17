@@ -96,7 +96,9 @@ function AssistantTurn({
           {ANSWER_STATUS_LABELS[answer.status]}
         </span>
         <span className={styles.metaText}>
-          Snapshot {answer.snapshot_date} · Mode {answer.model_mode}
+          {answer.status === "small_talk" || answer.status === "assistant_info"
+            ? `Dijawab model · Mode ${answer.model_mode}`
+            : `Snapshot ${answer.snapshot_date} · Mode ${answer.model_mode}`}
         </span>
       </div>
 
@@ -108,7 +110,9 @@ function AssistantTurn({
 
       {answer.status === "validation_failed" && (
         <div className={styles.callout}>
-          Jawaban AI ditahan karena tidak lolos pemeriksaan bukti. Periksa teks sumber di bawah.
+          {answer.sources.length > 0
+            ? "Jawaban AI ditahan karena tidak lolos pemeriksaan bukti. Periksa kandidat sumber di bawah."
+            : "Jawaban AI ditahan karena belum cukup terverifikasi. Coba perjelas pertanyaan atau tanyakan materi dalam snapshot KUHP."}
         </div>
       )}
 
@@ -174,7 +178,9 @@ function AssistantTurn({
 
         {copyState === "copied" && (
           <span className={styles.srOnly} role="status" aria-live="polite">
-            Jawaban dan sitasi tersalin.
+            {answer.status === "small_talk" || answer.status === "assistant_info"
+              ? "Balasan tersalin."
+              : "Jawaban dan sitasi tersalin."}
           </span>
         )}
 

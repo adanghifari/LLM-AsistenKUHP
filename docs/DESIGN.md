@@ -8,7 +8,7 @@ license: "getdesign.md License — https://getdesign.md/license"
 
 # Spesifikasi desain antarmuka Asisten KUHP
 
-**Status:** spesifikasi desain target website v1 (mengadopsi sistem token visual monokrom editorial pada fondasi `getdesign.md` dan menyelaraskannya dengan [PRD.md](PRD.md), [DECISIONS.md](DECISIONS.md), [API.md](API.md), [AI_BEHAVIOR.md](AI_BEHAVIOR.md), dan [SECURITY.md](SECURITY.md)).
+**Status:** spesifikasi desain website v1 yang menjadi acuan untuk implementasi lokal; bukti tampilan dan cakupan uji browser ada di [AUDIT.md](AUDIT.md). Spesifikasi mengadopsi sistem token visual monokrom editorial dari fondasi `getdesign.md` dan menyelaraskannya dengan [PRD.md](PRD.md), [DECISIONS.md](DECISIONS.md), [API.md](API.md), [AI_BEHAVIOR.md](AI_BEHAVIOR.md), dan [SECURITY.md](SECURITY.md).
 
 **Pembaruan:** 17 Desember 2026.
 
@@ -131,7 +131,7 @@ Fondasi visual mengambil karakter monokrom editorial (permukaan bersih, border `
   - Render sebagai aliran teks editorial langsung di atas `--bg-canvas` (tanpa border kotak luar berlapis, dipisah `1px hairline` antar-turn); **dilarang** memakai `dangerouslySetInnerHTML` atau merender HTML mentah model.
   - Jika payload jawaban gagal diparse (termasuk via validator runtime `parseValidAnswer`) atau `answer_schema_version` tidak dikenal, tampilkan blok error aman: `"Jawaban tersimpan tidak dapat dibaca"` tanpa menghapus record.
   - Urutan isi respons:
-    1. **Bar status:** badge status domain sesuai label di [AI_BEHAVIOR.md](AI_BEHAVIOR.md) §5 + caption `snapshot_date` & `model_mode`.
+    1. **Bar status:** badge status domain sesuai label di [AI_BEHAVIOR.md](AI_BEHAVIOR.md) §5 + caption `snapshot_date` & `model_mode`; status `small_talk` menampilkan `Dijawab model` tanpa tanggal/sumber hukum.
     2. **Peringatan opsional:** callout berborder kiri `2px` pada `--bg-surface` jika `model_mode === "source_only"`, `status === "validation_failed"`, `context_truncated === true` (`"Sebagian riwayat tidak digunakan untuk jawaban ini."`), atau jika `answer.snapshot_date` berbeda dari `/health` aktif (`"Jawaban memakai snapshot arsip YYYY-MM-DD."`).
     3. **Ringkasan (`summary`):** paragraf utama (`17px`, `line-height: 1.65`).
     4. **Alasan (`reason`):** bagian terpisah bila tidak kosong.

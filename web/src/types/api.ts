@@ -11,7 +11,9 @@ export type AnswerStatus =
   | "unsupported_time"
   | "source_only"
   | "validation_failed"
-  | "invalid_input";
+  | "invalid_input"
+  | "small_talk"
+  | "assistant_info";
 
 export interface HealthDTO {
   api_version: "v1";

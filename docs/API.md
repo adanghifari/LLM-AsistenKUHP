@@ -1,8 +1,8 @@
 # Kontrak API website v1
 
-**Status:** spesifikasi target; endpoint belum diimplementasikan.
+**Status:** kontrak endpoint dan DTO dipakai oleh website lokal. Orkestrasi `chat-v8` sudah diuji terbatas dengan Qwen nyata; hasil parsial dan batasnya ada di [AUDIT.md](AUDIT.md#22-routing-semantik-dan-query-rewrite-llm-chat-v8).
 
-**Pembaruan:** 16 Desember 2026.
+**Pembaruan:** 17 Desember 2026.
 
 **Acuan:** [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_MODEL.md](DATA_MODEL.md), [AI_BEHAVIOR.md](AI_BEHAVIOR.md).
 
@@ -78,7 +78,7 @@ Field ConversationSummary ditambah `messages: Message[]` urut sequence ascending
 
 | Field | Kontrak |
 | --- | --- |
-| status | `supported, needs_facts, out_of_scope, unsupported_time, source_only, validation_failed, invalid_input` |
+| status | `supported, needs_facts, out_of_scope, unsupported_time, source_only, validation_failed, invalid_input, small_talk, assistant_info` |
 | summary, reason | string; reason boleh kosong |
 | missing_facts | string[] |
 | sources | SourceDTO[] dari registri backend; boleh kosong sesuai status |
@@ -90,6 +90,8 @@ Field ConversationSummary ditambah `messages: Message[]` urut sequence ascending
 | corpus_chunks_sha256 | Hash snapshot yang digunakan |
 | context_truncated | boolean, menandai riwayat tidak seluruhnya masuk prompt |
 | clarification_origin | application, model, atau null; application untuk klarifikasi rujukan tanpa klaim hukum |
+
+Dalam mode `base`/`finetuned`, satu generasi router menentukan maksud secara semantik. Sapaan, pertanyaan identitas/kemampuan asisten, dan permintaan di luar cakupan selesai tanpa retrieval; pertanyaan hukum memakai kueri hasil rewrite, retrieval, lalu generasi kedua untuk jawaban berbukti. `small_talk` dan `assistant_info` tidak mengembalikan sumber; jawaban hukum tetap memerlukan bukti yang lolos validasi. Nomor pasal yang hanya disisipkan model ke query tidak memaksa exact lookup; nomor yang disebut pengguna atau diselesaikan dari rujukan riwayat tetap dipertahankan. `source_only` tidak memanggil model dan tetap mengembalikan kandidat retrieval.
 
 **SourceDTO**
 

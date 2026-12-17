@@ -4,7 +4,7 @@
 
 **Cakupan:** paket dokumentasi dan kesiapan implementasi website.
 
-**Status website:** Implementasi lokal (React/TypeScript/Vite, FastAPI, SQLite) dan bukti browser/model dari 16 Desember tercatat di bawah. Pada merge gabungan tanggal 17 Desember, 73/73 tes Python serta frontend typecheck, lint, dan build lulus; npm ci melaporkan 0 kerentanan. Tes integrasi source_only memakai snapshot aktif 1.929 chunk. Browser end-to-end dan inferensi Qwen tidak dijalankan ulang pada merge ini. Bukti E-15/E-17 adalah pengujian historis pada lingkungan RTX 4050 6 GB dan snapshot lama 1.928 chunk; jangan samakan dengan baseline/model dan hash snapshot terbaru.
+**Status website:** Implementasi lokal (React/TypeScript/Vite, FastAPI, SQLite) dan bukti browser/model sebelumnya tercatat di bawah. Pada merge gabungan tanggal 17 Desember, 73/73 tes Python serta frontend typecheck, lint, dan build lulus; npm ci melaporkan 0 kerentanan. Working tree kini menggunakan `chat-v8`; 20 tes chat, 28 tes guardrail, serta typecheck, lint, dan build lulus. Smoke Qwen v8 menunjukkan routing percakapan dan retrieval multi-turn, tetapi masih mencatat ringkasan unsur hukum yang terlalu padat; batas dan rincian ada di Bagian 22. Ini bukan benchmark dan tidak mengganti bukti E-15/E-17 yang berasal dari lingkungan RTX 4050 6 GB serta snapshot lama 1.928 chunk.
 
 Dokumen ini tidak mengganti [audit korpus historis](../audit/INDEX.md), [validasi snapshot](../data/rag/v2/validation.json), atau penilaian hukum manusia. PASS pada validator paket sumber adalah bukti historis artefak tersebut, bukan hasil pengujian jawaban atau website.
 
@@ -176,7 +176,7 @@ Dilakukan pada 16 Desember 2026 terhadap build produksi satu origin [web/dist/](
 | --- | --- | --- |
 | **1. Kelulusan aplikasi website (WEB-01–WEB-11)** | **PASS pada regresi merge** | Seluruh suite Python pada working tree gabungan lulus 73/73; frontend typecheck/lint/build juga lulus. Bukti browser Playwright lintas restart dan dua browser tetap berasal dari E-17 (16 Des), bukan dijalankan ulang pada merge ini. |
 | **2. Keberhasilan retrieval lokal (source_only + E5 + Snapshot v2)** | **PASS pada tes integrasi** | Suite gabungan mencakup tes source_only dengan snapshot aktif 1.929 chunk dan embedding E5 lokal; hash aktif tercatat di data/rag/v2/manifest.json. Pengukuran latensi 0,372 s dan laporan 1.928 chunk pada E-13/E-17 adalah hasil snapshot lama, bukan metrik snapshot aktif. source_only tetap hanya menampilkan kandidat retrieval tanpa penilaian relevansi LLM. |
-| **3. Inferensi model dasar lokal (Qwen/Qwen3-4B, base)** | **LULUS historis; tidak diulang saat merge** | Smoke test nyata E-15/E-17 dilakukan pada lingkungan RTX 4050 Laptop 6 GB dan snapshot 1.928 chunk. Merge ini tidak memuat bobot Qwen dan tidak mengulang inferensi terhadap snapshot aktif; hasil base bukan benchmark fine-tuning. |
+| **3. Inferensi model dasar lokal (Qwen/Qwen3-4B, base)** | **PASS smoke test runtime pasca-merge** | Satu giliran chat nyata diproses melalui API website dengan Qwen3-4B tanpa adapter pada GPU RTX 5060 Laptop dan snapshot aktif 1.929 chunk. Detail, hash, sumber, dan batas sampel ada di Bagian 18. Ini bukan benchmark kualitas atau fine-tuning. E-15/E-17 tetap bukti historis pada mesin/snapshot sebelumnya. |
 | **4. Evaluasi kualitas hukum dan perbandingan adapter (ML-01 / T-16, LEGAL-01)** | **Persiapan baseline selesai; fine-tuning terbuka** | Dataset final berisi 1.181 train + 148 validation; heldout 148 terpisah. Validator final dan trainer preflight PASS. Baseline heldout base+RAG 143/148 status benar tercatat di laporan evaluasi. Training QLoRA, adapter, dan evaluasi A/B sesudah fine-tuning belum dilakukan; review ahli hukum tetap terbuka. |
 
 ### 13.2 Pengukuran cold start dan latensi (`E-17`)
@@ -268,7 +268,92 @@ Instruksi ini berlaku untuk perubahan setelah audit merge berikut: tambahkan buk
 | Frontend typecheck, lint, dan build | PASS | npm run typecheck, npm run lint, dan npm run build lulus; Vite memproses 36 modul. |
 | Suite Python gabungan | PASS | 73 tes lulus dalam 14,6 detik, termasuk API, guardrail, persistensi, keamanan, turn worker, serta tes source_only yang memuat snapshot dan E5 lokal. |
 | Pemeriksaan dokumentasi & diff | PASS | 22 Markdown diperiksa; 0 tautan lokal rusak, 0 pagar kode terbuka, 21/21 ID kebutuhan terpetakan; git diff --check bersih. |
-| Inferensi Qwen, Playwright E2E baru, dan training | NOT_RUN | Tidak dijalankan dalam verifikasi merge. Bukti lama E-15/E-17 masih merujuk lingkungan dan snapshot saat itu. |
+| Inferensi Qwen, Playwright E2E baru, dan training | NOT_RUN pada verifikasi merge | Inferensi Qwen dijalankan kemudian sebagai smoke test pasca-merge; lihat Bagian 18. Playwright E2E baru dan training tetap tidak dijalankan. |
 | Snapshot RAG aktif | PASS pada tes sumber | Paket aktif berisi 1.929 chunk dengan hash 701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe. Hasil browser/latensi lama yang menggunakan 1.928 chunk/hash 472a45b6 tidak dipakai sebagai bukti untuk snapshot terbaru. |
 
 Tidak ada PDF, bobot model, dataset hukum, atau berkas SFT yang diubah oleh merge. Dataset final dan hasil baseline tetap dari main. Review manusia/ahli hukum, training QLoRA, dan evaluasi model setelah fine-tuning tetap belum dilakukan.
+
+## 18. Smoke test integrasi Qwen3-4B base pada snapshot aktif
+
+**Tanggal:** 17 Desember 2026. **Checkout:** `main`, commit `96163788ad9a460dcd60955b35e38ad6628b619e` (merge `web-app`). Ini uji runtime sesudah pemeriksaan merge pada Bagian 17, bukan perubahan atau pengujian ulang benchmark.
+
+| Pemeriksaan | Status | Bukti aktual |
+| --- | --- | --- |
+| Model dan mode | **PASS** | Qwen3-4B revision `1cfa9a7208912126459214e8b04321603b3df60c` berhasil dimuat lokal pada `cuda:0`; `has_adapter=false`; mode tersedia `base` dan `source_only`. Embedding E5 diarahkan ke CPU. Tidak ada unduhan model, adapter, atau training. |
+| Health dan website | **PASS** | `GET /api/v1/health` HTTP 200, `ready=true`, seluruh komponen berstatus ready; `GET /` HTTP 200 menyajikan frontend production build. Server berjalan lokal di port 8000. |
+| Satu giliran chat melalui API | **PASS** | Pembuatan conversation HTTP 201, pengiriman turn HTTP 202, lalu polling mencapai `completed`. Pertanyaan uji: “Apa perbedaan pencurian dan penggelapan menurut KUHP?” Hasil `supported`, `model_mode=base`, revision model tercatat. |
+| Bukti dan versi korpus | **PASS untuk sampel ini** | Jawaban menyitir `UU No. 1 Tahun 2023 tentang KUHP, Penjelasan Pasal 486`, `record_type=statute_explanation`, `review_status=verified_source`. `snapshot_date=2026-12-15`; 1.929 chunk; SHA-256 `701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe`. Teks sumber mendukung pembedaan kepemilikan/penguasaan yang dijawab. |
+| Isolasi dan penghentian | **PASS** | Database percakapan diarahkan ke berkas SQLite sementara terpisah dari riwayat pengguna. Server uji dihentikan; setelahnya port 8000 tidak memiliki listener dan pemakaian VRAM kembali `0 MiB`. |
+
+**Batas kesimpulan:** ini smoke test satu pertanyaan pada level server/API: UI production build berhasil disajikan dan endpoint chat memproses permintaan hingga Qwen3-4B `base` menghasilkan respons tervalidasi dari retrieval/sumber. Pengiriman melalui interaksi browser (mengetik lalu klik/kirim) belum diuji pada sesi ini. Ini tidak membuktikan kualitas hukum umum, stabilitas banyak percakapan, atau performa benchmark; browser automation/Playwright lintas browser belum diulang. Upaya follow-up untuk menguji submit UI via browser terblokir karena helper `@oai/sky` mewarisi working directory `D:\Project\GenAI\LLM` yang tidak ada; repo juga tidak memiliki paket Playwright dan tidak ada dependensi baru yang dipasang. Karena itu sesi ini tidak mengklaim pengiriman chat melalui UI browser lulus. Fine-tuning dan adapter belum tersedia; perbandingan sebelum/sesudah fine-tuning belum bisa dijalankan.
+
+## 19. Sapaan mandiri dijawab oleh Qwen (`WEB-12`)
+
+**Tanggal:** 17 Desember 2026. **Checkout:** `main` pada commit `96163788ad9a460dcd60955b35e38ad6628b619e` dengan perubahan working tree untuk fitur ini. Jalur legal `chat-v1` tidak diubah; sapaan memakai prompt terpisah `chat-smalltalk-v1` agar baseline legal yang sudah dicatat tidak berubah.
+
+| Pemeriksaan | Status | Bukti aktual |
+| --- | --- | --- |
+| Qwen nyata melalui API lokal | **PASS** | FastAPI `TestClient`, mode `base`, Qwen3-4B revision `1cfa9a7208912126459214e8b04321603b3df60c`, input sintetis `Halo!`; turn `completed`, status `small_talk`, jawaban `Halo! Ada yang bisa saya bantu?`, sumber `0`, model revision tercatat. Snapshot hash tetap `701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe`. Runtime offline, database SQLite sementara, tidak memakai riwayat pengguna. |
+| Koreksi prompt berdasarkan keluaran nyata | **PASS setelah revisi** | Iterasi pertama menghasilkan JSON dengan `summary` kosong dan ditahan validator. Prompt sapaan diperjelas agar `summary` wajib terisi serta diberi contoh JSON; validator tetap sama ketat. Uji Qwen berikutnya menghasilkan balasan di atas dengan status `small_talk`. |
+| Sampel di luar cakupan melalui API | **PASS untuk sampel ini** | Pertanyaan sintetis “Bagaimana cara membuat nasi goreng yang enak?” menghasilkan turn `completed`, status `out_of_scope`, dan sumber `0`; label UI yang dipetakan untuk status ini adalah “Bukti dalam snapshot belum cukup”. Ini membuktikan satu jalur respons, bukan deteksi sempurna untuk semua pertanyaan luar konteks. |
+| Validasi batas | **PASS** | Sapaan mandiri memanggil model tanpa retrieval; validator mensyaratkan status `small_talk`, ringkasan singkat, tanpa sumber, klarifikasi, nomor pasal, URL, atau klaim hukum terlarang. Uji sapaan yang diikuti pertanyaan Pasal tetap masuk ke jalur hukum/RAG; turn sapaan tidak mengganti antecedent hukum sebelumnya. `source_only` tetap tidak menjalankan LLM. |
+| Unit dan regresi Python | **PASS** | `test_chat_engine.py`: 13/13 lulus; suite lengkap: 78 tes lulus. |
+| Frontend | **PASS** | `npm --prefix web run typecheck`, `lint`, dan `build` lulus; Vite membangun 36 modul. UI memberi label `Obrolan singkat`, menandai model yang menjawab, dan tidak menampilkan sumber hukum untuk sapaan. |
+| Klik langsung di browser | **NOT_RUN** | Smoke test Qwen memakai API in-process; tidak menguji pengetikan dan pengiriman dari browser. Setelah kode diperbarui, server lama perlu dimulai ulang sebelum mencoba UI. |
+
+**Batas:** hanya satu sapaan diuji dengan Qwen nyata; ini bukan ukuran kualitas percakapan umum atau benchmark hukum. Mode `source_only` sengaja tidak menjawab dengan LLM. Fine-tuning dan adapter belum dijalankan.
+
+## 20. Penghapusan gate kata pemicu untuk skenario hukum
+
+**Tanggal:** 17 Desember 2026. **Status checkout:** main dengan perubahan working tree yang sudah ada; bagian ini mencatat perubahan lokal, bukan commit yang dipublikasikan.
+
+Perubahan yang dibuat:
+
+- Validator tidak lagi memaksa needs_facts atau out_of_scope hanya karena pesan memuat kata seperti “saya”, “teman”, “seseorang”, “kalau”, atau “jika”.
+- Prompt hukum chat-v2 meminta LLM menilai maksud berdasarkan pesan dan konteks penuh: penjelasan umum/hipotetis dapat dijawab supported jika sumber cukup; permintaan penerapan pada kejadian konkret meminta fakta relevan jika belum tersedia.
+- Pemeriksaan deterministik untuk struktur keluaran dan keterlacakan bukti tetap aktif.
+- Benchmark base sebelumnya memakai chat-v1; angkanya tidak membuktikan perilaku chat-v2. Baseline baru belum dijalankan.
+
+| Pemeriksaan | Status | Bukti dan batas |
+| --- | --- | --- |
+| Pemeriksaan statis | PASS | git diff --check exit code 0; pencarian source tidak menemukan scenario_like atau gate Individual scenario. Git hanya mengeluarkan peringatan normalisasi CRLF/LF. |
+| Tes perilaku, Qwen, aplikasi, dan benchmark | NOT_RUN | Tidak dijalankan pada iterasi ini; perilaku runtime belum dinyatakan lulus. |
+| Evaluasi model chat-v2 | NOT_RUN | Belum diuji dengan Qwen; belum ada bukti bahwa contoh hipotetis atau kasus konkret bekerja konsisten. |
+| Baseline dan perbandingan fine-tuning | BELUM TERSEDIA UNTUK chat-v2 | Baseline historis chat-v1 tetap diarsipkan dan tidak dibandingkan langsung dengan hasil chat-v2. |
+
+## 21. Prompt satu generasi untuk percakapan dan hukum (`chat-v3`)
+
+**Tanggal:** 17 Desember 2026. **Status checkout:** perubahan lokal di atas chat-v2; belum dipublikasikan.
+
+Sapaan dan pertanyaan tentang identitas/kemampuan asisten kini diputuskan model dari pesan dan konteks penuh dalam generasi yang sama dengan jalur hukum. Gate exact-match dan prompt sapaan terpisah dihapus dari website. Keluaran `small_talk`/`assistant_info` harus bebas evidence ID, alasan hukum, klarifikasi fakta hukum, dan sumber yang ditampilkan; `assistant_info` dibatasi pada profil produk dari backend. Permintaan campuran yang mengandung pertanyaan hukum diarahkan oleh instruksi prompt untuk tetap memakai bukti RAG. Mode `source_only` tetap hanya menampilkan kandidat retrieval tanpa menjalankan LLM. Perubahan prompt/orkestrasi diberi versi `chat-v3`; prompt dasar yang dipakai persiapan SFT tidak diubah pada iterasi ini.
+
+| Pemeriksaan | Status | Bukti dan batas |
+| --- | --- | --- |
+| Tes chat dan kontrak keluaran | **PASS** | `PYTHONPATH=src .venv/Scripts/python.exe -m unittest discover -s tests -p test_chat_engine.py -v`: 15/15. Menggunakan generator/retriever palsu dan fixture SQLite sementara; membuktikan kontrak aplikasi, bukan mutu jawaban Qwen. |
+| Regresi guardrail dan interpretasi skenario | **PASS** | Perintah unittest yang sama dengan pola `test_guardrails.py`: 28/28. Kasus maksud hipotetis/kasus konkret diwakili oleh keluaran generator palsu; hasil ini tidak membuktikan klasifikasi model nyata. |
+| Frontend | **PASS** | Dari `web/`: `npm run typecheck`, `npm run lint`, `npm run build`; Vite membangun 36 modul. |
+| Pemeriksaan diff | **PASS** | `git diff --check` lulus; Git mengeluarkan peringatan normalisasi akhir baris CRLF/LF pada working tree. |
+| Qwen nyata pada prompt chat-v3 | **PARTIAL** | Uji API in-process memakai Qwen3-4B base dan E5 lokal dengan `local_files_only=True`, database sementara, dan tanpa riwayat pengguna. Sampel awal: `halo` → `small_talk`, jawaban natural, sumber 0; `kamu siapa` → isi identitas benar tetapi status `small_talk`; pertanyaan pencurian → `supported`, Pasal 477/479; “membohongi orang lain” → `supported` dengan Penjelasan Pasal 438/496; permintaan resep nasi goreng → keliru `small_talk`. Setelah prompt diperjelas, uji ulang menghasilkan `kamu siapa` tetap `small_talk` tanpa sumber, jawaban kebohongan yang lebih bersyarat dengan Penjelasan Pasal 438/Pasal 20, dan resep nasi goreng `out_of_scope` tanpa sumber. Respons sekitar 2,9–11,0 detik per turn pada run ini. Ini hanya smoke test sejumlah kecil pertanyaan, bukan benchmark atau review hukum. |
+| Pemeriksaan ranking retrieval untuk kebohongan | **ISSUE TERKONFIRMASI** | Pada kueri `bagaimana jika seseorang membohongi orang lain?`, `HybridRetriever` menaruh Penjelasan Pasal 438 dan 496 pada peringkat 1–2; Pasal 492 ada di peringkat 17. Prompt yang diperjelas membantu model memberi jawaban bersyarat, tetapi tidak memperbaiki ranking ini. Penjelasan/Pasal lain yang tampil sebagai sumber tetap harus diperiksa relevansinya. |
+| Browser UI dan benchmark baru | **NOT_RUN** | Uji Qwen memakai TestClient API in-process; tidak menguji pengetikan/kirim pada browser. Tidak menjalankan evaluasi broad atau heldout untuk `chat-v3`; angka historis `chat-v1`/`chat-v2` tidak mewakili prompt baru. |
+| Fine-tuning | **NOT_RUN** | Tidak memuat bobot untuk training dan tidak mengubah dataset; adapter serta evaluasi base-vs-adapter tetap gerbang terpisah. |
+
+**Batas desain yang perlu diuji:** untuk mempertahankan satu generasi model, kandidat retrieval masih disiapkan sebelum generasi dan ikut berada dalam konteks; prompt meminta model mengabaikannya untuk balasan sosial/identitas, lalu validator memastikan balasan itu tidak menampilkan sumber. Pengaruh kandidat yang tidak relevan pada respons dan latensi perlu diukur dengan Qwen nyata. Pengujian berikut yang paling informatif adalah pasangan parafrasa percakapan, pertanyaan hukum, serta pesan campuran pada `base`; setelah itu prompt dibekukan ulang sebelum benchmark/A-B.
+
+## 22. Routing semantik dan query rewrite LLM (`chat-v8`)
+
+**Tanggal:** 17 Desember 2026. **Status saat smoke test:** perubahan masih lokal dan belum dipublikasikan ketika pengujian dilakukan. Perubahan ini menggantikan pendekatan satu generasi `chat-v3` yang tercatat di Bagian 21.
+
+Generasi pertama model kini menilai maksud dari pesan dan konteks aktif sekaligus menulis query retrieval. Sapaan, pertanyaan identitas/kemampuan, dan permintaan jelas di luar cakupan selesai tanpa retrieval. Pertanyaan hukum memakai query hasil rewrite, pencarian snapshot, lalu generasi kedua untuk jawaban berbukti. Tidak ada daftar kata/fungsi gate untuk menentukan small talk atau topik hukum. Backend mempertahankan pemeriksaan waktu, rujukan pasal eksplisit, provenance bukti, dan batas klaim yang dapat diverifikasi. Nomor pasal yang hanya muncul dari ingatan/query rewrite model tidak mengunci retrieval ke satu pasal; nomor eksplisit pengguna dan rujukan yang diselesaikan backend tetap dipakai. Parser hanya mengisi `missing_facts: []` bila kolom kosong itu hilang pada status `supported`/`out_of_scope`; `needs_facts` tetap wajib meminta fakta.
+
+| Pemeriksaan | Status | Bukti dan batas |
+| --- | --- | --- |
+| Tes perilaku chat | **PASS** | `PYTHONPATH=src .venv/Scripts/python.exe -m unittest discover -s tests -p test_chat_engine.py -v`: 20/20. Generator/retriever palsu dan SQLite sementara; cakupan mencakup percakapan tanpa retrieval, route/query rewrite, rujukan eksplisit dan multi-turn, exact-lookup provenance, normalisasi field kosong, serta validasi jawaban akhir. Tidak membuktikan mutu keputusan Qwen. |
+| Regresi guardrail | **PASS** | `PYTHONPATH=src .venv/Scripts/python.exe -m unittest discover -s tests -p test_guardrails.py -v`: 28/28. Fokus pada bukti, sitasi, waktu, nilai pidana, dan pemisahan pertanyaan umum vs fakta kasus; ini bukan penilaian hukum independen. |
+| Frontend | **PASS** | Dari `web/`, `npm run typecheck`, `npm run lint`, dan `npm run build`; Vite membangun 36 modul. Tidak ada perubahan frontend dalam iterasi chat-v8 ini. |
+| Smoke Qwen v7, percakapan/meta/luar-cakupan | **PASS TERBATAS** | Qwen3-4B base lokal, model dan E5 `local_files_only=True`, snapshot aktif; pertanyaan sintetis `Halo!` menghasilkan `small_talk` tanpa sumber, `Kamu siapa?` menghasilkan `assistant_info` tanpa sumber, dan permintaan resep nasi goreng menjadi `out_of_scope` tanpa retrieval/sumber. Respons masing-masing sekitar 2,7–2,8 detik untuk sapaan/identitas dan 1,3 detik untuk luar-cakupan. Ini dijalankan pada iterasi router v7; v8 tidak mengubah prompt routing tersebut. |
+| Smoke Qwen v8, pertanyaan hukum dan follow-up | **PARTIAL** | Qwen3-4B base lokal dan E5 pada snapshot/hash aktif, tanpa riwayat pengguna atau DB chat. Pertanyaan tentang pengambilan barang menghasilkan `supported` dengan Pasal 476 dan Pasal 486; follow-up `Ada apa saja situasinya?` memakai konteks dan mengambil Pasal 479 ayat (1) serta Pasal 486. Query rewrite mengandung nomor pasal lama, tetapi nomor model itu dibuang sehingga retrieval melakukan pencarian konsep. Pertanyaan tentang kebohongan menghasilkan `supported` dengan Pasal 492 dan Pasal 12 ayat (2); jawabannya masih belum merangkum semua unsur pembatas Pasal 492 secara lengkap. Relevansi sumber tambahan dan kelengkapan tafsir belum lulus penilaian manusia. Latensi legal yang tercatat sekitar 10,7–14,4 detik per turn. Sampel ini menunjukkan alur dan bukan benchmark atau jaminan kualitas hukum. |
+| Pemeriksaan diff dan dokumen | **PASS** | `git diff --check` exit 0. Pemeriksaan tautan relatif dan pasangan pagar kode lulus pada 16 file Markdown aktif; seluruh 23 ID kebutuhan pada PRD dirujuk di TESTING. Git hanya menampilkan peringatan normalisasi akhir baris CRLF/LF. |
+| Browser E2E, benchmark chat-v8, fine-tuning | **NOT_RUN** | Smoke dilakukan langsung melalui `ChatEngine`, bukan submit via browser. Tidak menjalankan benchmark baru, training, atau perubahan dataset. |
+
+**Batas yang tersisa:** perbaikan percakapan natural dan query retrieval tidak mengajari Qwen3-4B untuk selalu merangkum setiap unsur delik. Keluaran `supported` masih memerlukan evaluasi semantik terpisah; status sumber dan lolos validator mekanis bukan pengganti penilaian hukum. Fine-tuning belum dilakukan, sesuai batas tahap proyek saat ini.

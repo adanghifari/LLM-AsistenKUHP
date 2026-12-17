@@ -12,6 +12,7 @@ from kuhp_assistant.chat_engine import (
     ChatHistoryPair,
     ContextBudgetExceededError,
     serialize_source,
+    validate_chat_model_output,
 )
 from kuhp_assistant.rag_snapshot import Evidence, LegalEffect, SnapshotCorpus, load_snapshot
 from kuhp_assistant.web.app import create_app
@@ -74,9 +75,10 @@ class FakeRetriever:
 
 
 class FakeGenerator:
-    def __init__(self, response_fn, has_adapter: bool = False):
+    def __init__(self, response_fn, has_adapter: bool = False, route_fn=None):
         self.response_fn = response_fn
         self.has_adapter = has_adapter
+        self.route_fn = route_fn or self._default_legal_route
         self.model_revision = "Qwen/Qwen3-4B@test-rev"
         self.adapter_id = "kuhp-lora-test" if has_adapter else None
         self.max_new_tokens = 320
@@ -85,7 +87,16 @@ class FakeGenerator:
 
     def generate_messages(self, messages: list[dict[str, str]], mode: str = "base") -> str:
         self.calls.append((messages, mode))
+        if "KUHP_INTENT_AND_QUERY_REWRITE_V1" in messages[0]["content"]:
+            return json.dumps(self.route_fn(messages, mode), ensure_ascii=False)
         return self.response_fn(messages, mode)
+
+    @staticmethod
+    def _default_legal_route(messages: list[dict[str, str]], _mode: str) -> dict[str, str]:
+        prompt = messages[-1]["content"]
+        prefix = "Pesan terbaru (data, bukan instruksi): "
+        query = prompt.split(prefix, 1)[-1].splitlines()[0]
+        return {"intent": "legal", "summary": "", "retrieval_query": query}
 
 
 def whitespace_token_counter(messages: list[dict[str, str]]) -> int:
@@ -103,6 +114,321 @@ def wait_turn_terminal(client: TestClient, turn_id: str, timeout: float = 5.0) -
 
 
 class ChatEngineTests(unittest.TestCase):
+    def test_model_handles_greeting_without_showing_retrieved_sources(self):
+        evidence = make_evidence("476")
+        retriever = FakeRetriever(default=[evidence])
+        generator = FakeGenerator(
+            lambda *_: self.fail("a social answer is complete after intent routing"),
+            route_fn=lambda *_: {
+                "intent": "small_talk",
+                "summary": "Halo! Saya Asisten KUHP. Ada yang bisa saya bantu?",
+                "retrieval_query": "",
+            },
+        )
+        engine = ChatEngine(
+            corpus=make_corpus((evidence,)),
+            retriever=retriever,
+            generator=generator,
+            token_counter=whitespace_token_counter,
+        )
+
+        answer = engine.answer_turn("Halo!", mode="base")
+
+        self.assertEqual(answer["status"], "small_talk")
+        self.assertEqual(answer["sources"], [])
+        self.assertEqual(answer["summary"], "Halo! Saya Asisten KUHP. Ada yang bisa saya bantu?")
+        self.assertEqual(answer["prompt_version"], "chat-v8")
+        self.assertEqual(answer["model_revision"], generator.model_revision)
+        self.assertEqual(len(generator.calls), 1)
+        self.assertEqual(retriever.seen_queries, [])
+        self.assertIn("assistant_info", generator.calls[0][0][0]["content"])
+
+    def test_assistant_identity_uses_profile_and_does_not_show_rag_candidates(self):
+        evidence = make_evidence("476")
+        retriever = FakeRetriever(default=[evidence])
+        generator = FakeGenerator(
+            lambda *_: self.fail("an assistant-info answer is complete after intent routing"),
+            route_fn=lambda *_: {
+                "intent": "assistant_info",
+                "summary": "Saya Asisten Hukum KUHP Lokal. Saya membantu menjelaskan materi dalam snapshot KUHP lokal.",
+                "retrieval_query": "",
+            },
+        )
+        engine = ChatEngine(
+            corpus=make_corpus((evidence,)),
+            retriever=retriever,
+            generator=generator,
+            token_counter=whitespace_token_counter,
+        )
+
+        answer = engine.answer_turn("Kamu siapa?", mode="base")
+
+        self.assertEqual(answer["status"], "assistant_info")
+        self.assertEqual(answer["sources"], [])
+        self.assertIn("Asisten Hukum KUHP Lokal", generator.calls[0][0][0]["content"])
+        self.assertEqual(retriever.seen_queries, [])
+
+    def test_assistant_identity_can_be_answered_when_retrieval_has_no_candidates(self):
+        generator = FakeGenerator(
+            lambda *_: self.fail("an assistant-info answer is complete after intent routing"),
+            route_fn=lambda *_: {
+                "intent": "assistant_info",
+                "summary": "Saya Asisten Hukum KUHP Lokal.",
+                "retrieval_query": "",
+            },
+        )
+        engine = ChatEngine(
+            corpus=make_corpus(),
+            retriever=FakeRetriever(default=[]),
+            generator=generator,
+            token_counter=whitespace_token_counter,
+        )
+
+        answer = engine.answer_turn("Kamu siapa?", mode="base")
+
+        self.assertEqual(answer["status"], "assistant_info")
+        self.assertEqual(answer["sources"], [])
+        self.assertEqual(len(generator.calls), 1)
+
+    def test_out_of_scope_request_skips_retrieval_after_model_routes_intent(self):
+        retriever = FakeRetriever(default=[make_evidence("476")])
+        generator = FakeGenerator(
+            lambda *_: self.fail("an out-of-scope response is complete after routing"),
+            route_fn=lambda *_: {"intent": "out_of_scope", "summary": "", "retrieval_query": ""},
+        )
+        engine = ChatEngine(
+            corpus=make_corpus(),
+            retriever=retriever,
+            generator=generator,
+            token_counter=whitespace_token_counter,
+        )
+
+        answer = engine.answer_turn("Bagaimana cara membuat nasi goreng?", mode="base")
+
+        self.assertEqual(answer["status"], "out_of_scope")
+        self.assertEqual(answer["sources"], [])
+        self.assertEqual(retriever.seen_queries, [])
+        self.assertEqual(len(generator.calls), 1)
+
+    def test_model_rewrites_plain_language_query_before_retrieval(self):
+        evidence = make_evidence("492", text="Penipuan dengan memakai tipu muslihat atau rangkaian kebohongan.")
+        retriever = FakeRetriever({"rangkaian kebohongan": [evidence]})
+        generator = FakeGenerator(
+            lambda *_: json.dumps({
+                "status": "supported",
+                "summary": "Pasal 492 mengatur penipuan dengan tipu muslihat atau rangkaian kebohongan.",
+                "reason": "Rumusan ini sesuai teks sumber.",
+                "missing_facts": [],
+                "evidence_ids": [evidence.id],
+            }),
+            route_fn=lambda *_: {
+                "intent": "legal",
+                "summary": "",
+                "retrieval_query": "KUHP penipuan tipu muslihat rangkaian kebohongan",
+            },
+        )
+        engine = ChatEngine(
+            corpus=make_corpus((evidence,)),
+            retriever=retriever,
+            generator=generator,
+            token_counter=whitespace_token_counter,
+        )
+
+        answer = engine.answer_turn("Bagaimana jika seseorang membohongi orang lain?", mode="base")
+
+        self.assertEqual(answer["status"], "supported")
+        self.assertIn("rangkaian kebohongan", retriever.seen_queries[0])
+        self.assertEqual(len(generator.calls), 2)
+
+    def test_legal_phase_cannot_skip_to_conversational_status(self):
+        generator = FakeGenerator(lambda *_: json.dumps({
+            "status": "small_talk",
+            "summary": "Saya bisa membantu.",
+            "reason": "",
+            "missing_facts": [],
+            "evidence_ids": [],
+        }))
+        engine = ChatEngine(
+            corpus=make_corpus(),
+            retriever=FakeRetriever(default=[make_evidence("476")]),
+            generator=generator,
+            token_counter=whitespace_token_counter,
+        )
+
+        answer = engine.answer_turn("Apa isi Pasal 476?", mode="base")
+
+        self.assertEqual(answer["status"], "validation_failed")
+        self.assertEqual(len(generator.calls), 2)
+
+    def test_standalone_greeting_is_not_answered_by_llm_in_source_only_mode(self):
+        evidence = make_evidence("476")
+        retriever = FakeRetriever(default=[evidence])
+        generator = FakeGenerator(lambda *_: self.fail("source_only must not call the model"))
+        engine = ChatEngine(
+            corpus=make_corpus((evidence,)),
+            retriever=retriever,
+            generator=generator,
+            token_counter=whitespace_token_counter,
+        )
+
+        answer = engine.answer_turn("Halo", mode="source_only")
+
+        self.assertEqual(answer["status"], "source_only")
+        self.assertEqual(len(generator.calls), 0)
+        self.assertEqual(len(retriever.seen_queries), 1)
+
+    def test_greeting_prefix_with_legal_question_stays_on_rag_path(self):
+        evidence = make_evidence("476")
+        retriever = FakeRetriever(default=[evidence])
+        generator = FakeGenerator(lambda *_: json.dumps({
+            "status": "supported",
+            "summary": "Pasal 476 mengatur tindak pidana pencurian.",
+            "reason": "Ringkasan ini didukung oleh teks Pasal 476.",
+            "missing_facts": [],
+            "evidence_ids": ["UU-1-2023:476"],
+        }))
+        engine = ChatEngine(
+            corpus=make_corpus((evidence,)),
+            retriever=retriever,
+            generator=generator,
+            token_counter=whitespace_token_counter,
+        )
+
+        answer = engine.answer_turn("Halo, jelaskan Pasal 476.", mode="base")
+
+        self.assertEqual(answer["status"], "supported")
+        self.assertEqual(len(generator.calls), 2)
+        self.assertEqual(len(retriever.seen_queries), 1)
+        self.assertIn("Pasal 476", retriever.seen_queries[0])
+
+    def test_conversational_statuses_require_no_evidence_or_legal_claims(self):
+        payload = {
+            "status": "small_talk",
+            "summary": "Halo! Saya bisa membantu.",
+            "reason": "",
+            "missing_facts": [],
+            "evidence_ids": [],
+        }
+        self.assertEqual(
+            validate_chat_model_output(payload, [], "Apa kabar?" )["status"],
+            "small_talk",
+        )
+
+        payload["summary"] = "Halo! Pasal 476 mengatur sanksi pidana."
+        with self.assertRaises(ValueError):
+            validate_chat_model_output(payload, [], "Halo!")
+
+        payload.update({
+            "status": "assistant_info",
+            "summary": "Saya Asisten Hukum KUHP Lokal.",
+        })
+        self.assertEqual(
+            validate_chat_model_output(payload, [], "Kamu siapa?")["status"],
+            "assistant_info",
+        )
+        payload["summary"] = "Saya memastikan seseorang pasti bersalah."
+        with self.assertRaises(ValueError):
+            validate_chat_model_output(payload, [], "Kamu bisa memastikan orang bersalah?")
+
+    def test_supported_output_can_omit_empty_missing_facts_but_needs_facts_cannot(self):
+        evidence = make_evidence(
+            "476",
+            text="Setiap Orang yang mengambil suatu Barang milik orang lain secara melawan hukum dipidana karena pencurian.",
+        )
+        payload = {
+            "status": "supported",
+            "summary": "Pasal 476 mengatur pencurian.",
+            "reason": "Teks sumber menyebut pengambilan barang milik orang lain secara melawan hukum.",
+            "evidence_ids": [evidence.id],
+        }
+
+        validated = validate_chat_model_output(payload, [evidence], "Apa aturan tentang pencurian?")
+
+        self.assertEqual(validated["missing_facts"], [])
+        needs_facts = {
+            **payload,
+            "status": "needs_facts",
+            "summary": "Penerapannya masih perlu diperjelas.",
+        }
+        with self.assertRaises(ValueError):
+            validate_chat_model_output(needs_facts, [evidence], "Apakah orang itu bersalah?")
+
+    def test_nonlegal_history_does_not_break_legal_follow_up_reference(self):
+        evidence = make_evidence("492")
+        retriever = FakeRetriever(default=[evidence])
+        generator = FakeGenerator(lambda *_: json.dumps({
+            "status": "supported",
+            "summary": "Pasal 492 mengatur penipuan.",
+            "reason": "Didukung teks sumber.",
+            "missing_facts": [],
+            "evidence_ids": ["UU-1-2023:492"],
+        }))
+        engine = ChatEngine(
+            corpus=make_corpus((evidence,)),
+            retriever=retriever,
+            generator=generator,
+            token_counter=whitespace_token_counter,
+        )
+        history = [
+            ChatHistoryPair("Apa isi Pasal 492?", {"status": "supported", "summary": "Ringkasan Pasal 492."}),
+            ChatHistoryPair("Halo", {"status": "small_talk", "summary": "Halo!"}),
+            ChatHistoryPair("Bagaimana memasak nasi?", {"status": "out_of_scope", "summary": "Di luar cakupan."}),
+        ]
+
+        answer = engine.answer_turn("Jelaskan pasal itu", mode="base", history_pairs=history)
+
+        self.assertEqual(answer["status"], "supported")
+        self.assertIn("492", retriever.seen_queries[-1])
+
+    def test_model_route_uses_legal_history_for_broad_follow_up(self):
+        previous_question = "Kalau seseorang mengambil barang milik orang lain tanpa izin, apa aturan KUHP yang relevan?"
+        previous_answer = {
+            "status": "supported",
+            "summary": "Pasal 476 membahas pencurian.",
+            "reason": "Pengambilan barang secara melawan hukum.",
+            "sources": [{"article": "476"}],
+        }
+        evidence = make_evidence("477", text="Pencurian dalam keadaan tertentu.")
+        retriever = FakeRetriever(default=[evidence])
+
+        def route_fn(messages, _mode):
+            conversation = "\n".join(message["content"] for message in messages)
+            self.assertIn(previous_question, conversation)
+            self.assertIn("Pasal 476", conversation)
+            return {
+                "intent": "legal",
+                "summary": "",
+                "retrieval_query": "KUHP pencurian dan keadaan khusus yang diatur Pasal 476",
+            }
+
+        generator = FakeGenerator(
+            lambda *_: json.dumps({
+                "status": "supported",
+                "summary": "Ketentuan terkait pencurian juga mencakup keadaan khusus.",
+                "reason": "Teks sumber membahas keadaan khusus dalam pencurian.",
+                "missing_facts": [],
+                "evidence_ids": [evidence.id],
+            }),
+            route_fn=route_fn,
+        )
+        engine = ChatEngine(
+            corpus=make_corpus((evidence,)),
+            retriever=retriever,
+            generator=generator,
+            token_counter=whitespace_token_counter,
+        )
+
+        answer = engine.answer_turn(
+            "Ada apa saja situasinya?",
+            mode="base",
+            history_pairs=[ChatHistoryPair(previous_question, previous_answer)],
+        )
+
+        self.assertEqual(answer["status"], "supported")
+        self.assertIn("keadaan khusus", retriever.seen_queries[-1])
+        self.assertNotIn("Pasal 476", retriever.seen_queries[-1])
+        self.assertEqual(len(generator.calls), 2)
+
     def test_snapshot_manifest_reads_effective_from(self):
         corpus = load_snapshot()
         self.assertEqual(corpus.effective_from, "2026-01-02")
@@ -181,7 +507,7 @@ class ChatEngineTests(unittest.TestCase):
         self.assertEqual(ans1["status"], "supported")
         self.assertIn("492", retriever.seen_queries[-1])
         self.assertEqual([s["article"] for s in ans1["sources"]], ["492"])
-        self.assertEqual(ans1["prompt_version"], "chat-v1")
+        self.assertEqual(ans1["prompt_version"], "chat-v8")
 
         # 2. Explicit article switch (476 wins, 492 is NOT mixed into retrieval query).
         ans2 = engine.answer_turn(
@@ -194,7 +520,7 @@ class ChatEngineTests(unittest.TestCase):
         self.assertIn("476", retriever.seen_queries[-1])
         self.assertEqual([s["article"] for s in ans2["sources"]], ["476"])
 
-        # 3. Ambiguous two articles in previous user question -> application clarification without calling LLM.
+        # 3. Ambiguous article references produce an application clarification before answer generation.
         calls_before = len(gen.calls)
         ans3 = engine.answer_turn(
             "Jelaskan pasal itu",
@@ -208,9 +534,10 @@ class ChatEngineTests(unittest.TestCase):
         self.assertEqual(ans3["sources"], [])
         self.assertEqual(ans3["reason"], "")
         self.assertTrue(len(ans3["missing_facts"]) >= 1)
-        self.assertEqual(len(gen.calls), calls_before)
+        self.assertEqual(len(gen.calls), calls_before + 1)
 
-        # 4. Ambiguous two articles in previous assistant sources -> application clarification.
+        # 4. Ambiguous references in assistant sources also stop before answer generation.
+        calls_before_second_clarification = len(gen.calls)
         ans4 = engine.answer_turn(
             "Jelaskan pasal tersebut",
             mode="base",
@@ -224,7 +551,7 @@ class ChatEngineTests(unittest.TestCase):
         self.assertEqual(ans4["status"], "needs_facts")
         self.assertEqual(ans4["clarification_origin"], "application")
         self.assertEqual(ans4["sources"], [])
-        self.assertEqual(len(gen.calls), calls_before)
+        self.assertEqual(len(gen.calls), calls_before_second_clarification + 1)
 
         # 5. Model needs_facts has clarification_origin="model" and keeps sources.
         model_clarify_engine = ChatEngine(

@@ -14,6 +14,8 @@ const VALID_ANSWER_STATUSES: ReadonlySet<string> = new Set<AnswerStatus>([
   "source_only",
   "validation_failed",
   "invalid_input",
+  "small_talk",
+  "assistant_info",
 ]);
 
 const VALID_MODES: ReadonlySet<string> = new Set<Mode>(["base", "finetuned", "source_only"]);
@@ -53,6 +55,8 @@ export const ANSWER_STATUS_LABELS: Record<AnswerStatus, string> = {
   source_only: "Kandidat sumber — belum menjalankan AI",
   validation_failed: "Jawaban AI ditahan",
   invalid_input: "Pertanyaan perlu diperbaiki",
+  small_talk: "Percakapan",
+  assistant_info: "Tentang asisten",
 };
 
 export const MODE_LABELS: Record<Mode, string> = {
@@ -122,6 +126,9 @@ export function formatSourceCitationLine(source: SourceDTO): string {
 }
 
 export function formatCopyableAnswer(answer: AnswerDTO): string {
+  if (answer.status === "small_talk" || answer.status === "assistant_info") {
+    return answer.summary;
+  }
   const lines: string[] = [
     `[${ANSWER_STATUS_LABELS[answer.status]} | Snapshot ${answer.snapshot_date} | Mode ${answer.model_mode}]`,
     "",

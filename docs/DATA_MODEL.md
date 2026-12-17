@@ -1,14 +1,14 @@
 # Model data percakapan
 
-**Status:** skema target v1; database dan migrasi belum dibuat.
+**Status:** skema SQLite v1 telah diimplementasikan dalam repository website; pembuatan/migrasi skema serta persistensi memiliki bukti tes di [AUDIT.md](AUDIT.md). Batas retensi dan penghapusan tetap seperti di bawah.
 
-**Pembaruan:** 16 Desember 2026.
+**Pembaruan:** 17 Desember 2026.
 
 **Acuan:** [API.md](API.md), [SECURITY.md](SECURITY.md).
 
 ## 1. Lokasi dan format
 
-Database SQLite default `var/chat.sqlite3` relatif terhadap root proyek, bukan working directory terminal. Pengaturan server `KUHP_CHAT_DB` boleh menunjuk lokasi lokal lain; browser tidak dapat memilihnya. Folder var, file SQLite beserta -wal/-shm, log, dan backup harus diabaikan Git saat implementasi dan tidak masuk direktori aset.
+Database SQLite default `var/chat.sqlite3` relatif terhadap root proyek, bukan working directory terminal. Pengaturan server `KUHP_CHAT_DB` boleh menunjuk lokasi lokal lain; browser tidak dapat memilihnya. Folder var, file SQLite beserta -wal/-shm, log, dan backup diabaikan Git dan tidak disajikan sebagai aset.
 
 Gunakan UUID untuk ID, TEXT untuk timestamp UTC, INTEGER untuk urutan/durasi, serta JSON UTF-8 pada TEXT untuk payload jawaban. Skema JSON memiliki `answer_schema_version=1`. Migrasi skema database memakai `PRAGMA user_version`; database baru dimulai versi 1. Versi yang lebih baru dari aplikasi ditolak tanpa menghapus data. Sebelum migrasi database berisi data, buat backup konsisten saat tidak ada worker aktif; jika backup gagal, jangan lanjut migrasi.
 

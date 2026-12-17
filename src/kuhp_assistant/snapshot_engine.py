@@ -70,12 +70,6 @@ class SnapshotAssistant:
                     "Saya belum menemukan bukti dalam Dataset RAG KUHP snapshot ini yang cukup relevan untuk menjawab pertanyaan.",
                     "", [], [], self.date, mode, raw_model_output=raw,
                 )
-            scenario_like = bool(re.search(
-                r"\b(?:saya|aku|dia|ia|mereka|seseorang)\b",
-                question.casefold(),
-            ))
-            if scenario_like and value["status"] not in {"needs_facts", "out_of_scope"}:
-                raise ValueError("Individual scenario was answered without clarifying facts")
         except Exception as exc:
             return Answer(
                 "validation_failed",

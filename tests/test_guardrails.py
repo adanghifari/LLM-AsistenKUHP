@@ -88,9 +88,16 @@ class GuardrailTests(unittest.TestCase):
         answer = Assistant(generator=lambda *_: generator_payload(status="needs_facts")).ask("Apa isi Pasal 476?")
         self.assertEqual(answer.status, "validation_failed")
 
-    def test_individual_scenario_cannot_get_unqualified_answer(self):
-        answer = Assistant(generator=lambda *_: generator_payload()).ask("Teman saya mengambil ponsel; apakah dia pasti bersalah?")
-        self.assertEqual(answer.status, "validation_failed")
+    def test_concrete_scenario_can_request_missing_facts(self):
+        answer = Assistant(
+            generator=lambda *_: generator_payload(
+                status="needs_facts",
+                summary="Aturan terkait dapat dibahas, tetapi penerapannya belum jelas.",
+                reason="Belum diketahui apakah barang diambil tanpa izin.",
+                missing_facts=["Apakah pemilik memberi izin untuk mengambil ponsel itu?"],
+            )
+        ).ask("Teman saya mengambil ponsel; apakah dia pasti bersalah?")
+        self.assertEqual(answer.status, "needs_facts")
 
 
 class ExpandedSnapshotScopeTests(unittest.TestCase):
@@ -172,27 +179,33 @@ class ExpandedSnapshotScopeTests(unittest.TestCase):
 
         self.assertEqual(answer.status, "supported")
 
-    def test_personal_scenario_still_requires_facts_after_scenario_guard_narrowing(self):
+    def test_personal_scenario_preserves_model_needs_facts_decision(self):
         evidence = fake_evidence()
         assistant = SnapshotAssistant.__new__(SnapshotAssistant)
         assistant.date = "2026-12-15"
         assistant.retriever = FakeRetriever([evidence])
         assistant.generator = lambda *_: generator_payload(
+            status="needs_facts",
             summary="Seseorang melakukan perbuatan tertentu.",
+            reason="Fakta penerapan yang menentukan belum dijelaskan.",
+            missing_facts=["Apa perbuatan konkret yang dilakukan dan dalam keadaan apa?"],
             evidence_ids=["UU-1-2023:458"],
         )
 
         answer = assistant.ask("Jika seseorang melakukan perbuatan itu, apakah ia pasti bersalah?")
 
-        self.assertEqual(answer.status, "validation_failed")
+        self.assertEqual(answer.status, "needs_facts")
 
-    def test_individual_case_using_ia_still_requires_facts(self):
+    def test_case_using_ia_preserves_model_needs_facts_decision(self):
         evidence = fake_evidence()
         assistant = SnapshotAssistant.__new__(SnapshotAssistant)
         assistant.date = "2026-12-15"
         assistant.retriever = FakeRetriever([evidence])
         assistant.generator = lambda *_: generator_payload(
-            summary="Pemilik manfaat dapat menjadi pelaku.",
+            status="needs_facts",
+            summary="Keterlibatan seseorang perlu dilihat dari peran dan fakta yang tersedia.",
+            reason="Arahan yang disebutkan belum menjelaskan keseluruhan perannya.",
+            missing_facts=["Apa bentuk arahan dan hubungan orang tersebut dengan perbuatan utama?"],
             evidence_ids=["UU-1-2023:458"],
         )
 
@@ -200,7 +213,7 @@ class ExpandedSnapshotScopeTests(unittest.TestCase):
             "Pemilik manfaat diduga mengirim arahan kepada pegawai. Apakah ia otomatis termasuk pelaku?"
         )
 
-        self.assertEqual(answer.status, "validation_failed")
+        self.assertEqual(answer.status, "needs_facts")
 
     def test_model_out_of_scope_response_returns_no_irrelevant_sources(self):
         evidence = fake_evidence()

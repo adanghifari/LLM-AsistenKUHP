@@ -1,8 +1,8 @@
 # Panduan pengembangan dan operasi lokal
 
-**Status:** panduan operasi website lokal yang telah dibangun dan diuji (`web/`, `src/kuhp_assistant/web/`, `web/dist/`), lengkap dengan langkah demo, bukti screenshot, dan troubleshooting.
+**Status:** panduan operasi website lokal yang telah dibangun dan diuji (`web/`, `src/kuhp_assistant/web/`, `web/dist/`), lengkap dengan langkah demo, bukti screenshot, dan troubleshooting. Backend kini memakai routing model-led `chat-v8`; smoke model langsung tercatat di [AUDIT.md](AUDIT.md), sedangkan submit chat melalui browser belum diuji ulang untuk versi ini.
 
-**Pembaruan:** 16 Desember 2026.
+**Pembaruan:** 17 Desember 2026.
 
 **Acuan:** [ARCHITECTURE.md](ARCHITECTURE.md), [TESTING.md](TESTING.md), [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md), [SECURITY.md](SECURITY.md), [AUDIT.md](AUDIT.md).
 
@@ -45,7 +45,7 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe scripts/ask_rag_v2.py "Apa isi Pasal 492?"
 ~~~
 
-Jangan menjalankan Gradio bermodel dan website bermodel secara bersamaan pada GPU 6 GB.
+Jangan menjalankan Gradio bermodel dan website bermodel secara bersamaan: tiap proses dapat memuat salinan bobotnya sendiri. Pada komputer GPU 8 GB yang tercatat di PRD, jalankan satu proses inferensi bermodel pada satu waktu; gunakan `--source-only` untuk demo retrieval tanpa memuat LLM.
 
 ## 2. Konfigurasi runtime website
 
@@ -118,7 +118,7 @@ $env:PYTHONPATH = "src"
 
 ## 4. Bukti tangkapan layar antarmuka demo
 
-Tangkapan layar aktual (dibersihkan dari data pribadi) tersimpan di [audit/ui_evidence/](../audit/ui_evidence/01-empty-1440-light.png):
+Tangkapan layar aktual (dibersihkan dari data pribadi) tersimpan di [audit/ui_evidence/](../audit/ui_evidence/01-empty-1440-light.png). Screenshot di bawah membuktikan keadaan antarmuka dan alur yang diuji saat itu; screenshot tersebut bukan bukti submit browser untuk routing `chat-v8`, yang belum dijalankan ulang.
 
 | Berkas | Cakupan tampilan yang diverifikasi |
 | --- | --- |
@@ -139,7 +139,7 @@ Tangkapan layar aktual (dibersihkan dari data pribadi) tersimpan di [audit/ui_ev
 | Import `kuhp_assistant` atau paket gagal | Pastikan menjalankan `.\.venv\Scripts\python.exe` dan `$env:PYTHONPATH = "src"`. Periksa `requirements.lock` tanpa memasang paket acak. |
 | Embedding/bobot tidak ada (`ready=false`, `model=error`/`retrieval=error`) | Unduh model ke `.models/` sesuai revisi di Bagian 1 (tambahkan `HF_HUB_DISABLE_XET=1` di Windows bila unduhan shard besar terhenti); mode `--source-only` tetap membutuhkan `.models/multilingual-e5-small`. |
 | Hash snapshot/indeks tidak cocok | Loader sengaja menolak indeks rusak tanpa membangun ulang. Periksa kembali file di `data/rag/v2/` atau salin ulang dari arsip dataset bersih. |
-| Model OOM pada GPU | Tutup proses bermodel lain dan aplikasi GPU berat (pada RTX 4050 6 GB dengan desktop Windows, `Qwen3-4B` 4-bit memuncak ~`5,57 GiB` total sistem); jalankan `--source-only` jika VRAM bebas < 4 GB. |
+| Model OOM pada GPU | Tutup proses bermodel lain dan aplikasi GPU berat. Audit historis pada RTX 4050 6 GB mencatat `Qwen3-4B` 4-bit memakai hingga ~`5,57 GiB` total sistem; ini bukan jaminan kebutuhan pada GPU/driver lain. Jalankan `--source-only` bila VRAM tidak cukup untuk memuat model. |
 | UI terbuka tetapi kirim nonaktif | Klik `Segarkan status` atau buka `GET /api/v1/health`; tunggu proses loading (`base` ±41 s), atau periksa `components.retrieval` / `components.model`. |
 | Aset build tidak ada atau muncul pesan statis | Jalankan `npm --prefix web run build` agar `web/dist/` terisi; backend tidak melayani file sumber di luar `web/dist/`. |
 | HTTP 403 (`forbidden_host` / `forbidden_origin`) | Buka tepat di `http://127.0.0.1:8000` (bukan `localhost` atau IP lain). Gunakan `--dev` hanya saat memakai server dev Vite `127.0.0.1:5173`. |

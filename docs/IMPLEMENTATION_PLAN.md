@@ -1,8 +1,8 @@
 # Tahapan implementasi website
 
-**Status:** Tahap 0, Tahap 1, Tahap 2 (fixture + `source_only` nyata + model dasar lokal `.models/Qwen3-4B` `base`), Tahap 3 (antarmuka chat satu halaman + Liquid Glass), dan Tahap 4 (audit keamanan `T-11` & penerimaan akhir website satu origin `web/dist/` dengan pengukuran cold start/latensi `E-17`) telah diselesaikan dan lulus. **Jalur ML terpisah** (`ML-01`: dataset SFT final, training QLoRA/`--adapter`, benchmark independen `T-16`, serta peninjauan hukum `LEGAL-01`) tetap terbuka.
+**Status (17 Desember 2026):** Tahap 0, Tahap 1, Tahap 2 (fixture + `source_only` nyata + model dasar lokal `.models/Qwen3-4B` `base`), Tahap 3 (antarmuka chat satu halaman + Liquid Glass), dan Tahap 4 (audit keamanan `T-11` & penerimaan akhir website satu origin `web/dist/` dengan pengukuran cold start/latensi `E-17`) telah diselesaikan dan lulus untuk versi yang diuji. Routing model-led `chat-v8` juga lulus 20 tes chat, 28 tes guardrail, typecheck, lint, build, dan smoke Qwen terbatas; submit UI browser belum diulang dan kualitas ringkasan hukum masih memiliki batas. **Jalur ML terpisah** (`ML-01`: dataset SFT final, training QLoRA/`--adapter`, benchmark independen `T-16`, serta peninjauan hukum `LEGAL-01`) tetap terbuka.
 
-**Pembaruan:** 16 Desember 2026.
+**Pembaruan:** 17 Desember 2026.
 
 **Kebutuhan:** [PRD.md](PRD.md). **Penerimaan:** [TESTING.md](TESTING.md).
 

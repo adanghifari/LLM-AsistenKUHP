@@ -1,8 +1,8 @@
 # Keamanan dan privasi website lokal
 
-**Status:** persyaratan target; kontrol website belum diimplementasikan atau diuji.
+**Status:** spesifikasi keamanan v1; kontrol utama website sudah diimplementasikan dan diuji. Bukti, cakupan tes, dan batas yang tersisa dicatat di [AUDIT.md](AUDIT.md), termasuk batas produk tanpa autentikasi atau enkripsi database.
 
-**Pembaruan:** 16 Desember 2026.
+**Pembaruan:** 17 Desember 2026.
 
 **Acuan:** [PRD.md](PRD.md), [API.md](API.md), [DATA_MODEL.md](DATA_MODEL.md).
 
@@ -25,7 +25,7 @@ Penggunaan LAN/internet memerlukan desain autentikasi, transport, isolasi data d
 - Aset hanya dari hasil build `web/dist/`; normalisasi path dan tolak traversal/encoded traversal. Database, .env, .git, src, audit, PDF lokal, dan model tidak dilayani sebagai aset.
 - Respons API Cache-Control no-store. Nonaktifkan dokumentasi API interaktif pada mode demo; aktifkan hanya development. Missing API route tetap error JSON.
 
-Header demo target: Content-Security-Policy dengan default-src 'self', script-src 'self', style-src 'self', img-src 'self' data:, connect-src 'self', object-src 'none', base-uri 'none', frame-ancestors 'none'; X-Content-Type-Options nosniff; Referrer-Policy no-referrer. Gunakan stylesheet build untuk menghindari kebutuhan inline script/style. Kebijakan dev yang memerlukan koneksi HMR dipisahkan dan tidak terbawa demo.
+Header demo: Content-Security-Policy dengan default-src 'self', script-src 'self', style-src 'self', img-src 'self' data:, connect-src 'self', object-src 'none', base-uri 'none', frame-ancestors 'none'; X-Content-Type-Options nosniff; Referrer-Policy no-referrer. Gunakan stylesheet build untuk menghindari kebutuhan inline script/style. Kebijakan dev yang memerlukan koneksi HMR dipisahkan dan tidak terbawa demo.
 
 ## 3. Input, keluaran dan model
 
@@ -58,4 +58,4 @@ Jika ditemukan kebocoran: hentikan akses layanan, identifikasi artefak terdampak
 
 ## 6. Gerbang penerimaan
 
-Uji host/origin palsu dan null, form POST, cross-site GET, traversal aset, HTML/script dalam user/model/sumber, skema URL terlarang, mutasi berulang, restart pending dan penghapusan cascade. Periksa respons serta log, bukan hanya kode. Sampai pengujian tersebut dijalankan, status kontrol tetap direncanakan/belum diverifikasi.
+Penerimaan yang sudah dijalankan mencakup host/origin palsu dan null, form POST, cross-site GET, traversal aset, HTML/script dalam user/model/sumber, skema URL terlarang, mutasi berulang, restart pending dan penghapusan cascade; lihat `T-11`, `E-16`, dan `E-17` pada [AUDIT.md](AUDIT.md). Pemeriksaan DOM live terbaru tidak diulang untuk `chat-v8`; kontrol lain yang belum diuji dan batas keamanan produk tetap dicatat di sana. Perubahan keamanan harus menjalankan kembali skenario yang terdampak.

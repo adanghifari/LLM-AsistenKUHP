@@ -1,6 +1,6 @@
 # PRD — Asisten Hukum KUHP Lokal
 
-**Status (17 Desember 2026):** Dataset RAG KUHP v2 tersedia; kurasi Q&A v2 telah dipromosikan sebagai 1.181 train + 148 validation dan lulus validator final; 148 test diisolasi sebagai heldout A/B; trainer preflight PASS tanpa training. Baseline utama base+RAG heldout selesai: 143/148 (96,62%) status benar; satu validation failure dan empat false abstention. Rerun broad v1 selesai: 129/137 status benar dan 7 validation failures. Website lokal sudah diimplementasikan. Pemeriksaan gabungan lulus 73/73 tes Python serta typecheck, lint, dan build frontend; browser end-to-end dan inferensi model tidak diulang pada merge ini. Fine-tuning belum dilakukan. Kurasi benchmark/dataset menggunakan `owner_delegated_ai`; tidak diklaim sebagai review manusia atau ahli hukum.
+**Status (17 Desember 2026):** Dataset RAG KUHP v2 tersedia; kurasi Q&A v2 telah dipromosikan sebagai 1.181 train + 148 validation dan lulus validator final; 148 test diisolasi sebagai heldout A/B; trainer preflight PASS tanpa training. Baseline utama base+RAG heldout selesai: 143/148 (96,62%) status benar; satu validation failure dan empat false abstention. Rerun broad v1 selesai: 129/137 status benar dan 7 validation failures. Website lokal sudah diimplementasikan. Pemeriksaan gabungan historis lulus 73/73 tes Python; implementasi `chat-v8` kini lulus 20 tes chat, 28 tes guardrail, typecheck, lint, dan build frontend. Smoke test Qwen offline menunjukkan sapaan/identitas tanpa sumber, resep sebagai luar cakupan, query rewrite bahasa awam, dan follow-up hukum yang mengambil sumber terkait. Ringkasan unsur hukum masih kadang terlalu padat; smoke ini bukan benchmark atau review hukum. Submit chat melalui UI browser dan E2E lintas browser belum diuji ulang. Fine-tuning belum dilakukan. Kurasi benchmark/dataset menggunakan `owner_delegated_ai`; tidak diklaim sebagai review manusia atau ahli hukum.
 **Versi:** 0.7
 **Pembaruan:** 17 Desember 2026
 **Pemilik:** Kelompok tugas besar (4 anggota)
@@ -17,13 +17,15 @@ Proyek juga harus memenuhi tugas besar: menyiapkan dataset kustom, melakukan fin
 
 Panduan proyek yang digunakan sebagai dasar PRD adalah Panduan Proyek 2 - Local LLM.docx yang diberikan tim; dokumen tersebut tidak dibundel di repo.
 
-| Komponen penilaian | Bobot | Bukti yang harus tersedia |
-| --- | ---: | --- |
-| Tutorial | 25% | README/laporan langkah demi langkah, arsitektur, tangkapan layar, cara mengatasi kesalahan |
-| Dataset | 20% | Dataset kustom bersih yang memenuhi kebutuhan jumlah untuk kasus, format JSONL/tokenized, analisis dan proses pemeriksaan data |
-| Fine-tuning | 25% | Konfigurasi LoRA/QLoRA, log, kurva loss, checkpoint/adapter, penjelasan hasil |
-| Deployment dan demo | 20% | Aplikasi lokal yang bisa dicoba, contoh perbandingan sebelum/sesudah |
-| Kontribusi kelompok | 10% | Peran dan bukti kerja keempat anggota |
+| Komponen penilaian | Bobot | Bukti yang harus tersedia | Status bukti repo (17 Des 2026) |
+| --- | ---: | --- | --- |
+| Tutorial | 25% | README/laporan langkah demi langkah, arsitektur, tangkapan layar, cara mengatasi kesalahan | Tersedia di README, `docs/DEVELOPMENT.md`, `docs/ARCHITECTURE.md`, dan `audit/ui_evidence/`. Screenshot membuktikan versi website yang diuji sebelumnya; submit browser untuk routing `chat-v8` belum diuji ulang. |
+| Dataset | 20% | Dataset kustom bersih yang memenuhi kebutuhan jumlah untuk kasus, format JSONL/tokenized, analisis dan proses pemeriksaan data | Kandidat final siap tahap training: 1.181 train + 148 validation; validator dan preflight terdokumentasi. Kurasi memakai `owner_delegated_ai`, bukan review manusia/ahli hukum. Detail dan batas di Bagian 2 serta `docs/PRE_FINETUNING_READINESS.md`. |
+| Fine-tuning | 25% | Konfigurasi LoRA/QLoRA, log, kurva loss, checkpoint/adapter, penjelasan hasil | **Belum dijalankan**, sesuai batas tahap saat ini. Konfigurasi dan preflight tersedia; smoke training, log/loss, checkpoint/adapter, dan hasil pasca-training masih belum ada. |
+| Deployment dan demo | 20% | Aplikasi lokal yang bisa dicoba, contoh perbandingan sebelum/sesudah | Website lokal dan demo `base` tersedia; bukti model serta UI sebelumnya dicatat di `docs/AUDIT.md`. Perbandingan dengan adapter menunggu fine-tuning; submit UI browser terbaru `chat-v8` belum diulang. |
+| Kontribusi kelompok | 10% | Peran dan bukti kerja keempat anggota | **Belum lengkap di repo.** PRD mencatat kelompok empat anggota, tetapi belum ada matriks nama, peran, dan bukti untuk semuanya. Riwayat Git memuat dua identitas penulis dan tidak cukup untuk menyimpulkan kontribusi empat anggota; isinya perlu dilengkapi berdasarkan catatan tim. |
+
+Matriks ini adalah status artefak yang tersedia, bukan pernyataan bahwa seluruh tugas sudah selesai. Bagian fine-tuning sengaja tetap tertunda pada tahap ini; jangan membuat bukti eksperimen atau kontribusi anggota yang belum tersedia.
 
 Panduan meminta dataset memenuhi kebutuhan jumlah untuk kasus, tetapi tidak menyebut angka minimum, tidak mewajibkan backbone tertentu, dan tidak menetapkan tenggat dalam dokumen yang diperiksa. Angka dan ambang di PRD ini adalah **target internal tim**, bukan ketentuan dosen.
 
@@ -68,11 +70,13 @@ Panduan meminta dataset memenuhi kebutuhan jumlah untuk kasus, tetapi tidak meny
 | Skenario | Perilaku yang diharapkan |
 | --- | --- |
 | “Apa beda pencurian dan penggelapan?” | Membandingkan sumber terkait jika kedua konsep didukung oleh bukti snapshot. |
+| “Kalau misalnya seseorang mengambil barang milik orang lain, aturan umumnya bagaimana?” | Menjelaskan norma umum yang didukung bukti; bentuk hipotetis saja tidak otomatis meminta fakta kasus. |
 | “Apa ketentuan KUHP tentang pembunuhan?” | Mencari sumber terkait dari seluruh snapshot; menjawab hanya jika hasil yang diberikan benar-benar mendukung pertanyaan. |
 | “Barang saya diambil teman; dia kena berapa tahun?” | Menunjukkan kemungkinan pasal, fakta yang masih diperlukan, dan hanya menyebut ancaman dalam teks pasal bila sumber dan versinya sudah diverifikasi. Tidak menyatakan pidana yang pasti. |
 | “Jelaskan Pasal X” bila pasal tidak ada dalam snapshot | Menyatakan pasal belum tersedia pada korpus dan tidak mengarang isinya. |
 | “Saya membuang sampah di sungai; kena apa?” | Menyatakan pertanyaan di luar cakupan versi ini dan kemungkinan memerlukan aturan lain. |
 | “Kejadiannya tahun 2024” | Menyatakan korpus versi ini tidak cukup untuk menentukan aturan yang berlaku pada waktu itu. |
+| “Halo” | Model membalas ramah sebagai pembuka, tanpa membuat klaim hukum atau menampilkan pasal acak. |
 
 ## 5. Sumber hukum dan pengelolaan versi
 
@@ -119,6 +123,7 @@ Pemeriksaan otomatis dapat menangkap sumber palsu, nomor pasal yang tidak ada di
 | FR-08 | Wajib | Perbandingan sebelum/sesudah | Baseline dan model fine-tuned diuji dengan pertanyaan, korpus, konteks/hasil retrieval, prompt, dan parameter generasi yang sama. Hasil dapat disimpan untuk laporan. |
 | FR-09 | Wajib | Jejak evaluasi | Simpan ID pertanyaan, versi korpus, model/adaptor, ID bukti, status validasi, dan waktu respons. Jangan simpan data pribadi yang tidak diperlukan. |
 | FR-10 | Tambahan | Pembaruan korpus | Perubahan sumber membuat versi indeks baru; pasal yang berubah harus diverifikasi ulang sebelum dipakai. |
+| FR-11 | Wajib | Penafsiran maksud pertanyaan | LLM menilai pesan dan konteks penuh untuk membedakan penjelasan umum/hipotetis dari penerapan pada kejadian konkret. Kata atau frasa tunggal tidak otomatis memaksa needs_facts; klarifikasi diminta bila fakta konkret yang menentukan belum tersedia atau maksud benar-benar ambigu. |
 | WEB-01 | Wajib | Satu halaman chat | Chat, riwayat, sumber, dan pengaturan tersedia pada route /; panel/dialog tidak memindahkan pengguna ke halaman lain. |
 | WEB-02 | Wajib | Percakapan berkelanjutan | Follow-up memakai konteks chat aktif; rujukan ambigu meminta klarifikasi; chat lain tidak ikut menjadi konteks. |
 | WEB-03 | Wajib | Riwayat persisten | Pesan dan jawaban tersimpan lokal; refresh/restart mempertahankan riwayat, dan browser pada origin sama dapat membukanya. |
@@ -130,6 +135,7 @@ Pemeriksaan otomatis dapat menangkap sumber palsu, nomor pasal yang tidak ada di
 | WEB-09 | Wajib | Akses lokal | Hanya loopback; origin/host dibatasi; API dan aset satu origin saat demo; data privat tidak disajikan sebagai aset publik. |
 | WEB-10 | Wajib | Mode tersedia | UI hanya menawarkan mode yang benar-benar siap; source_only diberi label bahwa LLM tidak dijalankan. |
 | WEB-11 | Wajib | Aksesibilitas | Navigasi keyboard, label tombol ikon, pemulihan fokus dialog, status yang diumumkan, dan kontras teks minimal 4,5:1. |
+| WEB-12 | Wajib | Percakapan dan identitas asisten | Pada mode `base`/`finetuned`, LLM membedakan obrolan ringan, pertanyaan tentang identitas/kemampuan asisten, dan permintaan hukum dari maksud keseluruhan pesan. Jawaban percakapan tidak menampilkan kandidat sumber atau klaim hukum; pertanyaan hukum dalam pesan campuran tetap memakai bukti RAG. Mode `source_only` tetap tidak menjalankan LLM. |
 
 
 ### Format jawaban pengguna
@@ -147,21 +153,23 @@ Arsitektur website: React + TypeScript + Vite untuk antarmuka, FastAPI untuk API
 
 ~~~mermaid
 flowchart LR
-    A[Pertanyaan] --> B[Cek tanggal dan validitas input]
-    B -->|Waktu tidak didukung| H[Jawaban keterbatasan]
-    B -->|Layak dicari| C[BM25 + pencarian semantik di seluruh snapshot]
-    C --> D[Filter sumber terverifikasi dan metadata versi]
-    D --> E[LLM menilai relevansi bukti dan menyusun status/jawaban]
-    E -->|out_of_scope| H
-    E -->|supported atau needs_facts| F[Validasi format, status, sitasi, angka pidana]
-    F -->|Gagal| H
-    F -->|Lulus| G[Backend merender jawaban dan sumber]
+    A[Pertanyaan + konteks chat] --> B[Qwen menafsirkan maksud dan menulis query]
+    B -->|Sapaan/identitas| T[Balasan model tanpa retrieval]
+    B -->|Di luar cakupan| H[Pesan batas produk]
+    B -->|Pertanyaan hukum| C[Cek waktu dan rujukan aktif]
+    C -->|Waktu/rujukan belum didukung| H
+    C -->|Lanjut| D[BM25 + pencarian semantik dengan query rewrite]
+    D --> E[Filter sumber terverifikasi dan metadata versi]
+    E --> F[Qwen menyusun jawaban dari bukti]
+    F --> G[Validasi format, status, sitasi, angka pidana]
+    G -->|Gagal| H
+    G -->|Lulus| I[Backend merender jawaban dan sumber]
 ~~~
 
 
 Pencarian awal memakai rank-bm25 dan intfloat/multilingual-e5-small melalui sentence-transformers pada seluruh chunk terverifikasi. Untuk korpus yang kecil, kemiripan vektor dihitung dengan numpy. Hasil lexical dan semantic digabung. Nilai similarity tertinggi saja tidak dianggap bukti bahwa pertanyaan berada dalam cakupan; benchmark harus mengukur retrieval yang tepat dan abstain pada pertanyaan luar cakupan. Potongan disimpan per pasal/ayat agar konteks norma tidak terputus.
 
-LLM menerima pertanyaan, kandidat konteks dari seluruh snapshot, dan ID bukti. Model harus memeriksa apakah konteks benar-benar menjawab pertanyaan. Jika tidak, model mengembalikan status out_of_scope tanpa ID bukti; backend mengubahnya menjadi pesan keterbatasan tetap. Jika konteks mendukung topik tetapi fakta pengguna belum cukup, model meminta klarifikasi. Keluaran lain divalidasi sebelum sitasi dibangun dari registri. Bila validasi gagal, sistem menahan jawaban.
+Untuk mode `base`/`finetuned`, LLM pertama memahami maksud pesan dan konteks percakapan. Permintaan sosial/meta dan permintaan jelas di luar cakupan selesai tanpa retrieval; pertanyaan hukum menerima query rewrite, lalu retrieval pada seluruh snapshot. LLM berikutnya menerima pertanyaan, bukti yang lolos filter, dan ID evidence, kemudian menyusun jawaban. Jika bukti tidak relevan, model mengembalikan `out_of_scope`; jika fakta kasus menentukan belum tersedia, model meminta klarifikasi. Keluaran divalidasi sebelum sitasi dibangun dari registri. Bila validasi gagal, sistem menahan prosa model. `source_only` tetap hanya melakukan retrieval dan menampilkan kandidat.
 
 ## 9. Dataset fine-tuning
 

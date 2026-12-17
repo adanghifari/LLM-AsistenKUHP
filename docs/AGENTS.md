@@ -1,8 +1,8 @@
 # Panduan agen — Asisten KUHP
 
-**Status:** panduan kerja aktif; spesifikasi website masih target implementasi.
+**Status:** panduan kerja aktif; website lokal telah dibangun, dan spesifikasi di dokumen terkait menjadi acuan perilaku serta penerimaan.
 
-**Pembaruan:** 16 Desember 2026.
+**Pembaruan:** 17 Desember 2026.
 
 ## 1. Tujuan dan urutan membaca
 

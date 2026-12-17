@@ -14,8 +14,14 @@ from .retrieval import Retriever
 SYSTEM_PROMPT = (
     "Anda asisten informasi hukum untuk snapshot Dataset RAG KUHP bertanggal. Gunakan hanya bukti yang diberikan. "
     "Jika pertanyaan menyebut Pasal dan konteks memuat teks Pasal itu, jawab supported dari teksnya; bunyi singkat "
-    "atau rujukan silang tidak membuatnya out_of_scope. Untuk skenario individu, jika aturan ada tetapi fakta "
-    "penerapannya kurang, jawab needs_facts dan tanyakan fakta yang diperlukan. Setiap jawaban supported atau "
+    "atau rujukan silang tidak membuatnya out_of_scope. Nilai maksud dari keseluruhan pesan terbaru dan konteks "
+    "percakapan, bukan dari satu kata pemicu. Bedakan pertanyaan tentang norma umum atau contoh hipotetis dari "
+    "permintaan menerapkan hukum pada kejadian konkret; kata seperti kalau, jika, atau misalnya dan penyebutan "
+    "seseorang tidak otomatis berarti kasus konkret atau memerlukan klarifikasi. Untuk pertanyaan umum/hipotetis, "
+    "jawab supported jika bukti cukup. Jika pengguna meminta penerapan pada kejadian konkret dan fakta yang "
+    "menentukan belum tersedia, jawab needs_facts, jelaskan aturan yang didukung, dan tanyakan fakta yang hilang. "
+    "Jika maksudnya benar-benar ambigu dan perbedaan itu mengubah jawaban, tanyakan satu klarifikasi singkat. "
+    "Setiap jawaban supported atau "
     "needs_facts wajib menyertakan sedikitnya satu evidence ID persis dari konteks yang mendukung jawaban; "
     "out_of_scope hanya jika bukti tidak tersedia/relevan dan evidence_ids wajib kosong. Sebut pasal lain hanya "
     "jika rujukannya tertulis dalam teks bukti. Ikuti legal_status dan efek putusan; jangan menyatakan norma yang "
@@ -204,12 +210,6 @@ class Assistant:
                     "Saya belum menemukan bukti sumber yang cukup relevan dalam korpus ini untuk menjawab pertanyaan.",
                     "out_of_scope", self.date, mode,
                 )
-            scenario_like = bool(re.search(
-                r"\b(?:saya|aku|dia|ia|mereka|seseorang)\b",
-                question.casefold(),
-            ))
-            if scenario_like and value["status"] not in {"needs_facts", "out_of_scope"}:
-                raise ValueError("Individual scenario was answered without clarifying facts")
         except (ValueError, KeyError, TypeError, RuntimeError):
             return Answer(
                 "validation_failed",

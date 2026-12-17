@@ -19,7 +19,7 @@ Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan l
 - **Pemisahan evaluasi:** 148 contoh test diubah menjadi benchmark A/B data/eval/benchmark_v2_sft_holdout.jsonl; 55 artikel test tidak muncul di train/validasi. Benchmark broad v1 memiliki 137 kasus dari 95 pasal dan tidak overlap dengan semua split SFT.
 - **Baseline utama sebelum fine-tuning:** Qwen3-4B base + RAG meraih 143/148 (96,62%) status benar pada heldout; retrieval gold 148/148, satu validation failure, empat jawaban keliru abstain sebagai `out_of_scope`. Rincian, hash, sitasi, token F1, latency, dan batas interpretasi ada di `results/evaluation/benchmark_v2_sft_holdout_baseline_report.md`.
 - **Benchmark broad:** versi v1 berisi 137 kasus untuk cakupan perilaku tambahan. Run historis mencatat 15/137 status benar dan 121 validation_failed dengan pipeline/batas 320 token lama; rerun pipeline terkini mencatat 129/137 status benar dan 7 validation_failed. Karena konfigurasi/prompt berbeda, ini bukan ablation langsung dan bukan angka utama A/B.
-- **Website lokal:** frontend React/Vite dan backend FastAPI/SQLite ikut digabung. Pada working tree gabungan, 73/73 tes Python serta typecheck, lint, dan build frontend lulus. Browser end-to-end dan inferensi Qwen tidak diulang pada merge ini; bukti lama dan batas snapshotnya ada di [docs/AUDIT.md](docs/AUDIT.md).
+- **Website lokal:** frontend React/Vite dan backend FastAPI/SQLite telah tergabung. Working tree memakai `chat-v8`: LLM menafsirkan maksud dan menulis query sebelum retrieval; sapaan, pertanyaan tentang asisten, dan topik di luar cakupan tidak menjalankan retrieval; pertanyaan hukum memakai generasi kedua untuk jawaban berbukti. Smoke test offline Qwen menunjukkan percakapan dan follow-up tanpa pola gate sapaan, tetapi ringkasan unsur hukum masih kadang terlalu padat. Pemeriksaan terarah lulus 20 tes chat, 28 tes guardrail, serta typecheck, lint, dan build frontend. Ini bukan benchmark atau review hukum; submit chat melalui browser belum diuji ulang dan fine-tuning belum dilakukan. Rincian serta batas bukti ada di [docs/AUDIT.md](docs/AUDIT.md).
 - **Fine-tuning:** belum dijalankan. scripts/train.py --preflight-only PASS; langkah itu memeriksa data dan revision model tanpa memuat bobot atau memulai training. Kelayakan QLoRA pada VRAM 8 GB masih perlu dibuktikan saat smoke run training.
 
 Bobot model dan PDF sumber tidak masuk Git. Dataset dan indeks RAG sudah dibundel; clone repo ini tidak membutuhkan clone repo dataset tambahan.
@@ -31,9 +31,12 @@ flowchart TD
     A[PDF dan sumber hukum] --> B[Ekstraksi dan audit sumber]
     B --> C[Dataset RAG KUHP + indeks]
     C --> D[Pertanyaan pengguna]
-    D --> E[Retrieval bukti]
-    E --> F[Qwen3-4B dengan prompt dan validator]
-    F --> G[Jawaban, klarifikasi, atau fallback berbukti]
+    D --> E[Qwen3-4B menafsirkan maksud dan menulis query]
+    E -->|Pertanyaan hukum| F[Retrieval bukti]
+    F --> G[Qwen3-4B menyusun jawaban dari bukti]
+    E -->|Percakapan/meta/luar-cakupan| H[Respons tanpa retrieval]
+    G --> I[Validator dan registri sumber]
+    I --> J[Jawaban, klarifikasi, atau fallback berbukti]
 
     H[QnA sumber 2.012 baris] --> I[Kurasi deterministik ke snapshot aktif]
     I --> J[Validasi seluruh baris dan split per pasal]
