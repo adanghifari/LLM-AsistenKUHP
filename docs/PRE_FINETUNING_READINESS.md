@@ -1,6 +1,6 @@
 # Kesiapan sebelum fine-tuning
 
-Status diperbarui 17 Desember 2026. Dokumen ini memisahkan kesiapan data, hasil baseline, serta hal yang belum dibuktikan. Fine-tuning belum dijalankan.
+Status diperbarui 18 Desember 2026. Dokumen ini memisahkan kesiapan data, hasil baseline, serta hal yang belum dibuktikan. Fine-tuning belum dijalankan.
 
 ## Ringkasan status
 
@@ -10,10 +10,10 @@ Status diperbarui 17 Desember 2026. Dokumen ini memisahkan kesiapan data, hasil 
 | Dataset Q&A sumber | Sudah tersedia | 2.012 baris di `data/sft/source/v1/`. |
 | Data SFT hasil kurasi | Siap secara teknis untuk tahap training | Kandidat v2: 1.477 contoh; train 1.181, validation 148, test 148. Validator kandidat dan final PASS. |
 | Pemisahan evaluasi | Siap | Test 148 contoh dibekukan sebagai heldout; 55 pasalnya tidak ada pada train/validation. Benchmark broad v1 disisihkan dari semua split SFT. |
-| Preflight trainer | PASS tanpa training | `scripts/train.py --preflight-only` memeriksa hash data dan revision model, tidak memuat bobot dan tidak melakukan update parameter. |
+| Preflight trainer | PASS pada 18 Desember tanpa training | Di checkout `main` saat ini, `scripts/train.py --preflight-only` memeriksa hash/record data dan revision model, tidak memuat bobot dan tidak melakukan update parameter. |
 | Baseline utama base + RAG | Selesai | Heldout 148: 143/148 status benar (96,62%); metrics/run dan audit mismatch sudah disimpan. |
 | Regression broad v1 | Selesai | Pipeline terkini: 129/137 status benar; 7/137 validation failure; full raw output, alasan error, revision, hash, dan metrics tersimpan. |
-| Fine-tuning dan uji memori QLoRA | Belum dilakukan | Kelayakan training QLoRA pada VRAM 8 GB belum dibuktikan; preflight bukan smoke test training. |
+| Fine-tuning dan uji memori QLoRA | Belum dilakukan | CUDA dan RTX 5060 Laptop 8 GB terdeteksi; saat preflight 3.656 MiB sedang dipakai. Kelayakan QLoRA tetap belum dibuktikan oleh smoke run. `torch` aktif (`2.14.1+cu130`) berbeda dari pin `requirements.lock` (`2.9.0+cu129`). |
 
 Dataset dan pipeline ini disiapkan untuk eksperimen, bukan jaminan nasihat hukum yang selalu benar. Review hukum sumber tercatat single-pass dan persetujuan kurasi data memakai `owner_delegated_ai`; tidak ada review manusia atau ahli hukum yang diklaim.
 
@@ -98,7 +98,7 @@ Metrik yang dilaporkan: akurasi status, tingkat dan alasan `validation_failed`, 
 
 ## Yang siap dan yang belum
 
-**Siap secara teknis untuk memasuki tahap persiapan training:** snapshot RAG berversi, kandidat/final Q&A tervalidasi deterministik, test terisolasi, hash dan revision dicatat, dan trainer preflight lulus. **Belum ada training**.
+**Siap secara teknis untuk memasuki smoke run:** snapshot RAG berversi, kandidat/final Q&A tervalidasi deterministik, test terisolasi, hash dan revision cocok, trainer preflight lulus pada 18 Desember, dan API trainer dapat diimpor di `.venv`. **Belum ada smoke run atau training penuh.** Sebelum training penuh, tetapkan versi PyTorch/CUDA yang akan dijadikan lingkungan eksperimen agar `requirements.lock` dan catatan replikasi tidak bertentangan.
 
 Sebelum training pertama:
 
@@ -107,5 +107,25 @@ Sebelum training pertama:
 3. Pastikan konfigurasi base/adapter memakai prompt serta parameter evaluator yang sama dan tidak memakai test untuk tuning.
 4. Pada fase training, lakukan smoke test terbatas untuk memeriksa kompatibilitas QLoRA/VRAM 8 GB, baru lanjutkan training penuh jika tidak OOM.
 5. Simpan config, log, seed, hash data/model, checkpoint, latency, dan hasil validasi; buat grafik loss setelah training dan grafik A/B setelah kedua model punya hasil pada benchmark yang sama.
+
+### Perintah fase training
+
+Jalankan dari root repo di PowerShell setelah versi runtime ditetapkan dan fase training diinstruksikan. Perintah ini disiapkan sebagai panduan; tidak dijalankan saat audit kesiapan 18 Desember.
+
+```powershell
+# Smoke dua langkah; gunakan direktori terpisah dari adapter final.
+.\.venv\Scripts\python.exe scripts\train.py --max-steps 2 --output checkpoints\kuhp-sft-final-v1-smoke
+
+# Training penuh hanya setelah smoke selesai tanpa OOM.
+.\.venv\Scripts\python.exe scripts\train.py --epochs 2 --output checkpoints\kuhp-sft-final-v1
+
+# Grafik loss dari training_log.json yang dibuat trainer.
+.\.venv\Scripts\python.exe scripts\plot_training.py checkpoints\kuhp-sft-final-v1\training_log.json --output results\training_loss.png
+
+# Evaluasi base dan adapter secara berpasangan pada heldout utama yang sama.
+.\.venv\Scripts\python.exe scripts\evaluate_snapshot.py --cases data\eval\benchmark_v2_sft_holdout.jsonl --manifest data\eval\benchmark_v2_sft_holdout_manifest.json --adapter checkpoints\kuhp-sft-final-v1 --output results\evaluation\benchmark_v2_sft_holdout_qwen3_4b_finetuned.jsonl
+```
+
+Sebelum training penuh, rekam secara terpisah revision/hash model-data, versi library, GPU, puncak VRAM, seed, konfigurasi aktual, dan durasi. `run_config.json` saat ini hanya mencatat argumen CLI.
 
 Preflight yang sudah lulus tidak membuktikan QLoRA muat di VRAM 8 GB; hal itu baru teruji melalui smoke run training yang memang belum dilakukan. Jangan menulis bahwa baseline sudah menunjukkan peningkatan pasca-SFT sebelum ada adapter dan run evaluasi pasangannya.
