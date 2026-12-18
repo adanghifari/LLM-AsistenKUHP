@@ -481,3 +481,31 @@ Konfigurasi run penuh: QLoRA NF4 dengan double quantization, bfloat16, LoRA `r=8
 | Perubahan fokus eksperimen | **TIDAK BERUBAH** | Perubahan hanya menyentuh sel notebook untuk tampilan progres dan orkestrasi proses. Dataset train/validation, heldout, prompt, loss, hyperparameter, QLoRA, evaluasi, dan tujuan base-vs-adapter tidak diubah. Bundle ZIP tidak perlu dibangun ulang; notebook baru perlu diunggah/dibuka setelah sel Colab aktif di-interrupt. |
 
 **Pemeriksaan lokal:** JSON notebook dibaca dan ditulis melalui parser JSON. Parsing sintaks kode sel training dan `git diff --check` dijalankan setelah perubahan; ini pemeriksaan statis, bukan runtime Colab atau training test. Tidak ada file Drive/Colab yang diakses atau diubah oleh perubahan lokal ini. Pengguna menyatakan akan menginterupsi sel aktif sebelum memakai notebook yang diperbarui.
+
+## 30. Resume attempt-003 berhenti dengan exit code 1
+
+**Tanggal:** 18 Desember 2026. **Sumber bukti:** output Colab yang dilaporkan pengguna. **Penyebab training:** belum terdiagnosis dari output yang tersedia.
+
+| Area | Status | Bukti dan batas |
+| --- | --- | --- |
+| Resume checkpoint | **GAGAL TERDETEKSI** | Sel memilih `checkpoint-44` pada attempt-003 lalu subprocess `scripts/train.py` berakhir dengan exit code 1 sekitar dua detik setelah dijalankan. Cuplikan pengguna tidak memuat traceback child process atau nilai `run_config.failure`; tidak cukup untuk menentukan apakah kegagalan berasal dari pemuatan checkpoint, konfigurasi resume, penyimpanan Drive, atau penyebab lain. |
+| Baris step 45/46 | **BUKAN BUKTI UPDATE BARU YANG TERVERIFIKASI** | Monitor pertama menampilkan metrik untuk step 45 dan 46 lalu proses gagal. Monitor tersebut belum membatasi pembacaan `run_config` pada ID session baru. Jika Drive menyajikan snapshot lama saat resume, baris itu bisa berasal dari log sebelumnya. Nilai tersebut tidak dipakai sebagai bukti optimizer update tambahan pada attempt ini. |
+| ETA | **FORMAT DIPERBAIKI** | Formatter sebelumnya membulatkan waktu di bawah satu detik menjadi `0s`. Versi terbaru menampilkan pecahan detik dan memakai `n/a` bila belum cukup interval observasi untuk menghitung laju. |
+| Diagnosis proses anak | **DITAMBAHKAN; BELUM DICOBA** | Monitor notebook kini menangkap stdout/stderr subprocess, menjalankan trainer dengan direktori kerja repository eksplisit, menampilkan 80 baris terakhir bila exit code nonzero, dan menampilkan `run_config.failure`. Status cell juga menampilkan failure dan metrik log terakhir. |
+| Isolasi sesi resume | **DITAMBAHKAN; BELUM DICOBA** | Pembacaan progres kini menunggu session ID yang berbeda dari daftar session yang tercatat sebelum resume. Ini mencegah monitor menerima global_step lama sebagai progres sesi baru. Hash trainer, checkpoint, data, hyperparameter, dan prosedur resume tidak diubah. |
+
+**Tindak lanjut diagnosis:** pada runtime Colab yang sudah gagal, baca field `failure` dari `/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_final_v1/attempt-003/audit/run_config.json` sebelum mencoba resume lagi. Contoh pembacaan tanpa memulai training:
+
+```python
+import json
+from pathlib import Path
+p = Path('/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_final_v1/attempt-003/audit/run_config.json')
+config = json.loads(p.read_text(encoding='utf-8'))
+print(json.dumps({
+    'status': config.get('status'),
+    'global_step': config.get('trainer', {}).get('global_step'),
+    'failure': config.get('failure'),
+}, ensure_ascii=False, indent=2))
+```
+
+**Pemeriksaan lokal:** notebook JSON dan sintaks sel 9/11 diparse; `git diff --check` dijalankan. Tidak menjalankan ulang trainer, membaca Drive, atau mengklaim penyebab error sebelum tersedia traceback/failure aktual.
