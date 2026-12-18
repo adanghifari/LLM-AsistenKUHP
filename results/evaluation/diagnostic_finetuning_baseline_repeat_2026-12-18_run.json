@@ -1,0 +1,100 @@
+{
+  "created_at_utc": "2026-12-18T10:55:45.825310+00:00",
+  "benchmark_manifest": "data\\eval\\benchmark_v2_sft_holdout_manifest.json",
+  "benchmark_cases_sha256": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+  "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "snapshot_date": "2026-12-15",
+  "model": "D:\\Project\\GenAI\\LLM-AsistenKUHP\\.models\\Qwen3-4B",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "model_revision_source": "matched local Hugging Face snapshot file sizes and tokenizer SHA-256",
+  "model_snapshot_manifest_sha256": "074d92135ba1c02561df48534929e26674e15a68d4e64581f2fea928d6fda062",
+  "adapter": null,
+  "selected_case_ids": [
+    "sft-holdout-0049",
+    "sft-holdout-0058",
+    "sft-holdout-0059",
+    "sft-holdout-0060",
+    "sft-holdout-0100"
+  ],
+  "diagnostic_subset": true,
+  "modes": [
+    "base"
+  ],
+  "top_k": 5,
+  "max_new_tokens": 512,
+  "generation": {
+    "do_sample": false
+  },
+  "outputs": {
+    "rows": "results\\evaluation\\diagnostic_finetuning_baseline_repeat_2026-12-18.jsonl",
+    "metrics": "results\\evaluation\\diagnostic_finetuning_baseline_repeat_2026-12-18_metrics.json"
+  },
+  "metrics": {
+    "base": {
+      "cases": 5,
+      "status_scored_cases": 5,
+      "status_accuracy": 0.6,
+      "retrieval_gold_hit_rate_at_k": 1.0,
+      "retrieval_gold_recall_at_k": 1.0,
+      "retrieval_mrr_at_k": 1.0,
+      "citation_scored_cases": 3,
+      "citation_scored_citations": 3,
+      "citation_precision": 1.0,
+      "citation_recall": 0.6,
+      "median_answer_latency_seconds": 6.503,
+      "p90_answer_latency_seconds": 8.57,
+      "manual_groundedness_reviewed": 0,
+      "model_generation_attempts": 5,
+      "validation_failed_cases": 2,
+      "validation_failure_rate": 0.4,
+      "validation_error_counts": {
+        "ValueError: Invented article number": 1,
+        "ValueError: Invented or unverified evidence ID": 1
+      },
+      "answer_text_expected_cases": 5,
+      "answer_text_scored_cases": 5,
+      "answer_text_parse_failures": 0,
+      "answer_text_exact_match": 0.0,
+      "answer_text_token_f1": 0.6996,
+      "by_category": {
+        "sft_holdout_exact_lookup": {
+          "cases": 5,
+          "status_scored_cases": 5,
+          "status_accuracy": 0.6,
+          "retrieval_gold_hit_rate_at_k": 1.0,
+          "retrieval_gold_recall_at_k": 1.0,
+          "retrieval_mrr_at_k": 1.0,
+          "citation_scored_cases": 3,
+          "citation_scored_citations": 3,
+          "citation_precision": 1.0,
+          "citation_recall": 0.6,
+          "median_answer_latency_seconds": 6.503,
+          "p90_answer_latency_seconds": 8.57,
+          "manual_groundedness_reviewed": 0,
+          "model_generation_attempts": 5,
+          "validation_failed_cases": 2,
+          "validation_failure_rate": 0.4,
+          "validation_error_counts": {
+            "ValueError: Invented article number": 1,
+            "ValueError: Invented or unverified evidence ID": 1
+          },
+          "answer_text_expected_cases": 5,
+          "answer_text_scored_cases": 5,
+          "answer_text_parse_failures": 0,
+          "answer_text_exact_match": 0.0,
+          "answer_text_token_f1": 0.6996
+        }
+      },
+      "macro_by_category": {
+        "status_accuracy": 0.6,
+        "retrieval_gold_hit_rate_at_k": 1.0,
+        "retrieval_gold_recall_at_k": 1.0,
+        "retrieval_mrr_at_k": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.6
+      },
+      "macro_category_status_accuracy": 0.6
+    }
+  },
+  "note": "Automatic scores do not prove legal accuracy. Raw generated text and validation exceptions are retained in this benchmark-only evaluation artifact for failure diagnosis; Answer.as_dict() does not expose them to the application UI."
+}

@@ -1,6 +1,6 @@
 # Kesiapan dan status fine-tuning
 
-Status diperbarui 18 Desember 2026. Dataset final dan benchmark tetap dibekukan. Smoke QLoRA dua langkah lokal lulus. Run lokal penuh dihentikan atas instruksi pada 3/296 tanpa checkpoint. Colab attempt-001 dan attempt-002 gagal sebelum optimizer update dengan operasi BF16 pada T4. Script kini mengoverride dtype saat load model, tetapi belum diuji ulang di Colab; notebook menjalankan smoke dua langkah sebelum full run berikutnya.
+Status diperbarui 18 Desember 2026. Dokumen ini tetap mencatat gerbang pra-training sebagai riwayat; training Colab attempt-003, impor handoff, dan evaluasi A/B kini selesai. Pada heldout utama hasil berpasangan adalah base 144/148 dan adapter 146/148; pada broad v1 base 126/137 dan adapter 124/137. Hasil campuran, dan kualitas hukum belum ditinjau manusia/ahli. Rincian ada di laporan eksperimen dan laporan A/B.
 
 ## Ringkasan status
 
@@ -11,12 +11,14 @@ Status diperbarui 18 Desember 2026. Dataset final dan benchmark tetap dibekukan.
 | Data SFT hasil kurasi | Siap secara teknis untuk tahap training | Kandidat v2: 1.477 contoh; train 1.181, validation 148, test 148. Validator kandidat dan final PASS. |
 | Pemisahan evaluasi | Siap | Test 148 contoh dibekukan sebagai heldout; 55 pasalnya tidak ada pada train/validation. Benchmark broad v1 disisihkan dari semua split SFT. |
 | Preflight trainer | PASS pada 18 Desember tanpa training | Di checkout `main` saat ini, `scripts/train.py --preflight-only` memeriksa hash/record data dan revision model, tidak memuat bobot dan tidak melakukan update parameter. |
-| Baseline utama base + RAG | Selesai | Heldout 148: 143/148 status benar (96,62%); metrics/run dan audit mismatch sudah disimpan. |
-| Regression broad v1 | Selesai | Pipeline terkini: 129/137 status benar; 7/137 validation failure; full raw output, alasan error, revision, hash, dan metrics tersimpan. |
+| Baseline utama base + RAG (historis) | Selesai | Run terdokumentasi sebelum training: heldout 143/148 (96,62%). Baseline base pada run A/B terbaru adalah 144/148; metadata run historis berbeda/tidak lengkap sehingga angka 143 tidak dipakai sebagai pasangan utama. |
+| Regression broad v1 base (guardfix2 historis) | Selesai | Run baseline terpisah: 129/137 status benar. Pada evaluasi A/B terbaru, base mendapat 126/137 dan adapter 124/137; jangan samakan angka dari run berbeda. |
 | Smoke QLoRA | PASS terbatas | Dua optimizer step selesai tanpa OOM; loss finite 1,5555 dan 0,7905; adapter smoke tersimpan. Runtime sekitar 145,5 detik; puncak allocator PyTorch 4.738.843.136 byte. Smoke memakai gradient accumulation 1 agar lebih singkat. |
-| Training penuh lokal QLoRA | INTERRUPTED | Langkah 3/296 tercatat, loss terakhir `0.9545758`; run dihentikan atas instruksi. Tidak ada checkpoint Trainer atau adapter; update lokal tidak dapat dilanjutkan. Run baru akan dimulai dari base model di Colab. |
-| Paket training dan transfer Colab | SIAP; ATTEMPT-001/002 GAGAL PADA STEP 0 | Notebook, bundle ber-hash, checkpoint/resume, ekspor handoff, dan importer tersedia. Dua attempt T4 gagal sebelum optimizer update. Bundle dan notebook kini mengoverride dtype model serta memverifikasi compatibility smoke dua langkah sebelum full run. Belum ada transfer hasil Colab nyata. |
-| Kompatibilitas runtime | PARTIAL | Smoke lokal berjalan pada RTX 5060 Laptop 8 GB, CUDA aktif, `torch 2.14.1+cu130`; `requirements.lock` mematok `torch 2.9.0+cu129`. Pada Colab T4 (CC 7.5), dua attempt gagal dengan GEMM BF16; attempt-002 traceback tidak menyertakan `run_config`, sehingga dtype aktual dan hash script tidak terkonfirmasi. Script kini memaksa `dtype=FP16` saat load pada CC di bawah 8.0 dan memeriksa output head sebelum training. Runtime penuh belum diverifikasi. |
+| Training penuh lokal QLoRA | INTERRUPTED | Langkah 3/296 tercatat, loss terakhir `0.9545758`; run dihentikan atas instruksi. Tidak ada checkpoint Trainer atau adapter; update lokal tidak dapat dilanjutkan. |
+| Training penuh Colab attempt-003 | COMPLETED | `global_step=296`, epoch 2, `failure=null`, T4 CC 7.5/FP16. Adapter validation-best step 296 dengan `eval_loss=0.0019725389`; hasil objective training tercatat, bukan bukti mutu jawaban hukum. Rincian ada di `docs/FINETUNING_EXPERIMENT.md`. |
+| Paket training dan transfer Colab | HANDOFF DIIMPOR DENGAN MISMATCH TERCATAT | ZIP run ID `52bedf0b-d07d-4703-865c-d8f1fb0224ca`; berkas handoff cocok ukuran/hash. Revision cocok. Hash manifest Colab `1a8579eb...` tidak sama dengan lokal `074d9213...`; importer memakai pemeriksaan eksplisit pin revision dan file LFS, lalu mencatat batas di `IMPORT_RECEIPT.json`. Adapter dan audit lokal tersedia. |
+| Kompatibilitas runtime | FULL RUN PASS; MISMATCH MANIFEST TERCATAT | Training penuh berjalan di Tesla T4 (CC 7.5), compute/model load dtype FP16, output head setelah persiapan k-bit FP32; status completed. Run memakai Torch `2.14.1+cu130`, sementara `requirements.lock` mematok `2.9.0+cu129`, jadi ini bukti pada runtime Colab aktual, bukan replikasi lock lokal. |
+| Evaluasi pasca-SFT A/B | SELESAI; HASIL CAMPURAN | Run berpasangan saat ini: heldout base 144/148, adapter 146/148; broad base 126/137, adapter 124/137. Baseline historis 143/148 berasal dari run/config berbeda dan tidak dipakai sebagai pasangan utama. Metrik otomatis bukan review hukum; groundedness manual belum dilakukan. |
 
 Dataset dan pipeline ini disiapkan untuk eksperimen, bukan jaminan nasihat hukum yang selalu benar. Review hukum sumber tercatat single-pass dan persetujuan kurasi data memakai `owner_delegated_ai`; tidak ada review manusia atau ahli hukum yang diklaim.
 
@@ -101,16 +103,15 @@ Metrik yang dilaporkan: akurasi status, tingkat dan alasan `validation_failed`, 
 
 ## Yang siap dan yang belum
 
-**Smoke QLoRA lulus pada environment lokal.** Run lokal 3/296 dihentikan tanpa checkpoint; run itu bukan run yang selesai dan tidak dapat dilanjutkan. Paket Colab sudah dipersiapkan dengan model revision serta hash data terkunci, penyimpanan log/checkpoint ke Drive, dan resume dari checkpoint Trainer lengkap. Belum ada training Colab yang dijalankan. Perbedaan versi PyTorch/CUDA antar runtime harus dicatat dari metadata aktual.
+**Smoke QLoRA lokal lulus; full Colab attempt-003, impor handoff, dan evaluasi A/B selesai.** Adapter tersimpan lokal. Perbedaan hash manifest snapshot tetap tercatat, dengan revision serta file LFS/shard yang diperiksa sesuai receipt. Heldout menunjukkan kenaikan 2 kasus terhadap base berpasangan, sedangkan broad turun 2 kasus; hasilnya bukan peningkatan menyeluruh.
 
-Setelah training Colab selesai:
+Setelah training Colab selesai, handoff dan dua benchmark sudah disimpan. Langkah tersisa untuk keluaran tugas besar:
 
-1. Baseline heldout utama telah selesai dan file metrics/run tersedia.
-2. Rerun broad v1 telah selesai; pertahankan sebagai regresi tambahan dan pisahkan hasilnya dari run historis.
-3. Pastikan konfigurasi base/adapter memakai prompt serta parameter evaluator yang sama dan tidak memakai test untuk tuning.
-4. Pastikan adapter terbaik berbasis validation dan log loss tersimpan, buat grafik loss, serta rekam peak VRAM, durasi, versi library dan sesi/resume dari metadata run.
-5. Evaluasi base dan adapter secara berpasangan di benchmark utama yang sama; jalankan benchmark broad hanya sebagai regresi tambahan. Jangan gunakan heldout untuk mengubah prompt atau memilih checkpoint.
-6. Catat metrik, kurva, run IDs, hash, batas hasil, panduan replikasi, dan screenshot demo adapter untuk bahan keluaran tugas besar.
+1. Tinjau contoh kegagalan per kasus dan tulis analisis singkat untuk heldout serta broad.
+2. Uji adapter melalui aplikasi lokal dan simpan screenshot alur demo yang dapat diulang.
+3. Minta review manusia/ahli atas sampel jawaban dan sitasi; jangan menyajikan metrik otomatis sebagai review hukum.
+4. Dokumentasikan kontribusi anggota kelompok berdasarkan bukti yang disediakan.
+5. Jangan memilih checkpoint atau mengubah prompt memakai heldout; eksperimen perbaikan berikutnya perlu split/benchmark versi baru.
 
 ### Perintah fase training dan evaluasi
 
@@ -137,4 +138,4 @@ $bestAdapter = "checkpoints\kuhp-sft-final-v1-colab-$runIdShort\best_adapter"
 .\.venv\Scripts\python.exe scripts\evaluate_snapshot.py --cases data\eval\benchmark_v2_sft_holdout.jsonl --manifest data\eval\benchmark_v2_sft_holdout_manifest.json --adapter $bestAdapter --output results\evaluation\benchmark_v2_sft_holdout_qwen3_4b_finetuned.jsonl
 ```
 
-Smoke lokal membuat `run_config.json` dan `training_log.json` pada folder audit. Run Colab menaruh checkpoint, adapter, config, dan log di Google Drive; setelah run selesai, salin log dan adapter terbaik ke path lokal contoh di atas sebelum membuat plot dan evaluasi. Baseline belum menunjukkan peningkatan pasca-SFT; kesimpulan itu menunggu evaluasi pasangan base-versus-adapter pada hash benchmark yang sama.
+Smoke lokal membuat `run_config.json` dan `training_log.json` pada folder audit. Adapter Colab, config, receipt, log, dan plot kini sudah ada pada path lokal yang dicatat di `IMPORT_RECEIPT.json`. Hasil pasangan base-versus-adapter pada hash benchmark yang sama tercatat di `results/evaluation/finetuning_colab_52bedf0b_ab_report.md`; angka per kategori dari run berbeda tetap dipisahkan.

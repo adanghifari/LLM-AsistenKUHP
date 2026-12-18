@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "handoff_id": "kuhp-sft-colab-52bedf0b-d07d-4703-865c-d8f1fb0224ca",
+  "created_at_utc": "2026-12-18T09:40:09.645063+00:00",
+  "run_id": "52bedf0b-d07d-4703-865c-d8f1fb0224ca",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "best_global_step": 296,
+  "best_validation_loss": 0.001972538884729147,
+  "files": [
+    {
+      "path": "COLAB_BUNDLE.json",
+      "size_bytes": 7129,
+      "sha256": "0b4ab33a19f192258bf63af113e6e6ce229a732e87b85950498f153904b747d4"
+    },
+    {
+      "path": "audit/run_config.json",
+      "size_bytes": 14061,
+      "sha256": "ff695c1651cf1366616282d47b57407551fbf1decaa03890790e7ff3f500e3e0"
+    },
+    {
+      "path": "audit/training_log.json",
+      "size_bytes": 83422,
+      "sha256": "79bd9aa79fb11fe6ada5cb812b31cbac9aad8b9d643e55b92383956b1371eff6"
+    },
+    {
+      "path": "best_adapter/README.md",
+      "size_bytes": 5214,
+      "sha256": "9b4b51bef4c0edbb2f58cc048b69d61e0437d657e8119181492730166bc5adae"
+    },
+    {
+      "path": "best_adapter/adapter_config.json",
+      "size_bytes": 1126,
+      "sha256": "120cfb9da33e6b6b5bb8e37356fa9b899d8c62ca735895f6ee4d0a2b1381997a"
+    },
+    {
+      "path": "best_adapter/adapter_model.safetensors",
+      "size_bytes": 11815504,
+      "sha256": "8a2bde61204e0048cca72bc84f591f76d121c0a36aa1d426eae00f9e1f52d914"
+    },
+    {
+      "path": "best_adapter/chat_template.jinja",
+      "size_bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "path": "best_adapter/tokenizer.json",
+      "size_bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    {
+      "path": "best_adapter/tokenizer_config.json",
+      "size_bytes": 692,
+      "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95"
+    }
+  ]
+}

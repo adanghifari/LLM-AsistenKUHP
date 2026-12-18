@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "run_id": "52bedf0b-d07d-4703-865c-d8f1fb0224ca",
+  "run_kind": "full",
+  "status": "completed",
+  "training_started": true,
+  "started_at_utc": "2026-12-18T07:19:11.922203+00:00",
+  "arguments": {
+    "model": "/content/models/Qwen3-4B",
+    "train": "data/sft/final/v1/train.jsonl",
+    "valid": "data/sft/final/v1/valid.jsonl",
+    "output": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_final_v1/attempt-003/checkpoints",
+    "audit_dir": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_final_v1/attempt-003/audit",
+    "epochs": 2.0,
+    "max_length": 1024,
+    "max_steps": -1,
+    "save_steps": 4,
+    "resume_from_checkpoint": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_final_v1/attempt-003/checkpoints/checkpoint-44"
+  },
+  "source": {
+    "git": {
+      "commit": "2b23f681e17121a477f9ac0035a5d5ffeadef437",
+      "commit_source": "colab_bundle",
+      "working_tree_dirty": null,
+      "changed_paths": []
+    },
+    "train_script_sha256": "5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c",
+    "requirements_lock_sha256": "ba0afddda945e7cdd563f2957e1c1fb349f3db2695a49c9c7a4ccd22e5779a47",
+    "colab_bundle_manifest_sha256": "0b4ab33a19f192258bf63af113e6e6ce229a732e87b85950498f153904b747d4",
+    "resume_script_sha256s": [
+      "5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c"
+    ]
+  },
+  "data_and_model": {
+    "final_manifest_sha256": "5d66aec38700e9903b4d1cb28a715c737238a2c1ac2493802896d1b678ff9416",
+    "train_sha256": "c725a413d50b1c0a9335a434fd91c93e798ad8f4e868443931dc1295f6597e1f",
+    "valid_sha256": "da38034209ee8dce3618f03453958d0eef4a27443cca5d524bca47f986a02d4d",
+    "candidate_manifest_sha256": "14364d8f9a16be940bd27bab1c6c5f444d7ff33e1fc56687315f5c5ef480f325",
+    "candidate_validation_sha256": "9cc60dae20641375be3542e574b3f1fe11cdaea4822afdcfb73e3979fae79740",
+    "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+    "heldout_cases_sha256": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+    "heldout_manifest_sha256": "20412ed685318d664900dcd12b06dfedb29cd67203258684fb32a07302dd6320",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_snapshot_manifest_sha256": "1a8579eb5625188611857bf5f457dcbce38f40b73493ea5b6d92f28a9a88a057",
+    "training_template_sha256": "1907918feb7afcf18fac8db1a419985b4773ac434e353cfae91b1949dcbf592b",
+    "system_prompt_sha256": "31f68d9271b23d3d23512bc5ead4bbb3dda29e529f60212e3521e076fc915bd1",
+    "train_records": 1181,
+    "valid_records": 148,
+    "heldout_records": 148
+  },
+  "software": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "trl": "1.20.0",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0"
+    },
+    "hf_home": "/content/hf-cache",
+    "hf_datasets_cache": "/content/hf-cache/datasets",
+    "torch_cuda_runtime": "13.0",
+    "cuda_is_available": true,
+    "cuda_bf16_supported": true,
+    "cuda_bf16_native_supported": false
+  },
+  "configuration": {
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "model_load_dtype": "torch.float16",
+      "compute_dtype": "torch.float16",
+      "compute_dtype_selection": "fp16_fallback"
+    },
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "bias": "none",
+      "task_type": "CAUSAL_LM"
+    },
+    "training": {
+      "num_train_epochs": 2.0,
+      "max_steps": -1,
+      "max_length": 1024,
+      "checkpoint_save_steps": 4,
+      "per_device_train_batch_size": 1,
+      "per_device_eval_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "gradient_checkpointing": true,
+      "learning_rate": 0.0001,
+      "warmup_ratio_target": 0.05,
+      "warmup_steps": 15,
+      "logging_steps": 1,
+      "seed": 42,
+      "assistant_only_loss": true,
+      "report_to": "none",
+      "bf16": false,
+      "fp16": true,
+      "estimated_updates_per_epoch": 148,
+      "estimated_total_steps": 296,
+      "eval_dataset_used": true,
+      "eval_strategy": "IntervalStrategy.EPOCH",
+      "eval_steps": null,
+      "save_strategy": "SaveStrategy.STEPS",
+      "save_steps": 4,
+      "optim": "OptimizerNames.ADAMW_TORCH_FUSED",
+      "lr_scheduler_type": "SchedulerType.LINEAR"
+    }
+  },
+  "hardware": {
+    "cuda_available": true,
+    "gpu_before_model_load": {
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "compute_capability": "7.5",
+      "total_bytes": 15637086208,
+      "free_bytes": 15418064896,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0,
+      "peak_allocated_bytes": 0,
+      "peak_reserved_bytes": 0,
+      "measurement_scope": "PyTorch allocator; does not include all WDDM/driver allocations"
+    },
+    "gpu_name": "Tesla T4",
+    "gpu_compute_capability": [
+      7,
+      5
+    ],
+    "model_dtype": "torch.float16",
+    "output_head_weight_dtype": "torch.float16",
+    "output_head_weight_dtype_after_kbit_prepare": "torch.float32"
+  },
+  "trainer": {
+    "global_step": 296,
+    "best_metric": 0.001972538884729147,
+    "best_model_checkpoint": null,
+    "metrics": {
+      "train_runtime": 3342.5782,
+      "train_samples_per_second": 0.602,
+      "train_steps_per_second": 0.075,
+      "total_flos": 3.939884457343795e+16,
+      "train_loss": 0.003818715563356241,
+      "epoch": 2.0
+    },
+    "last_logged_metrics": {
+      "train_runtime": 3342.5782,
+      "train_samples_per_second": 0.602,
+      "train_steps_per_second": 0.075,
+      "total_flos": 3.939884457343795e+16,
+      "train_loss": 0.003818715563356241,
+      "epoch": 2.0
+    },
+    "last_checkpoint": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_final_v1/attempt-003/checkpoints/checkpoint-296",
+    "last_checkpoint_step": 296,
+    "best_global_step": 296,
+    "best_adapter_directory": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_final_v1/attempt-003/checkpoints/best_adapter_step_296",
+    "best_adapter_artifact_sha256": {
+      "README.md": "9b4b51bef4c0edbb2f58cc048b69d61e0437d657e8119181492730166bc5adae",
+      "adapter_config.json": "120cfb9da33e6b6b5bb8e37356fa9b899d8c62ca735895f6ee4d0a2b1381997a",
+      "adapter_model.safetensors": "8a2bde61204e0048cca72bc84f591f76d121c0a36aa1d426eae00f9e1f52d914",
+      "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "tokenizer_config.json": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95"
+    }
+  },
+  "memory": {
+    "peak_cuda_allocator": {
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "compute_capability": "7.5",
+      "total_bytes": 15637086208,
+      "free_bytes": 11041308672,
+      "allocated_bytes": 3508817408,
+      "reserved_bytes": 4336910336,
+      "peak_allocated_bytes": 4270195200,
+      "peak_reserved_bytes": 4336910336,
+      "measurement_scope": "PyTorch allocator; does not include all WDDM/driver allocations"
+    },
+    "after_run": {
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "compute_capability": "7.5",
+      "total_bytes": 15637086208,
+      "free_bytes": 11041308672,
+      "allocated_bytes": 3508817408,
+      "reserved_bytes": 4336910336,
+      "peak_allocated_bytes": 4270195200,
+      "peak_reserved_bytes": 4336910336,
+      "measurement_scope": "PyTorch allocator; does not include all WDDM/driver allocations"
+    }
+  },
+  "output_artifact_sha256": {
+    "README.md": "77dce64b3f18dfaa3c066cee0a74121085cf6e4b4b3b7ff346193362640767f7",
+    "adapter_config.json": "120cfb9da33e6b6b5bb8e37356fa9b899d8c62ca735895f6ee4d0a2b1381997a",
+    "adapter_model.safetensors": "8a2bde61204e0048cca72bc84f591f76d121c0a36aa1d426eae00f9e1f52d914",
+    "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+    "tokenizer_config.json": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95",
+    "training_args.bin": "d14a20b0d53f0520ce58aeb4040bb695ecd76d6cf43790df6a32e88f778f1ac7"
+  },
+  "failure": null,
+  "sessions": [
+    {
+      "session_id": "980d9593-3338-4989-a512-b35105c99d06",
+      "started_at_utc": "2026-12-18T07:19:11.922203+00:00",
+      "status": "training",
+      "resume_checkpoint": null,
+      "script_sha256": "9f40401fd7e6ac07cdd465fe6cf31fc4f3fa91115058cfe4094214590851db76",
+      "git": {
+        "commit": "2b23f681e17121a477f9ac0035a5d5ffeadef437",
+        "commit_source": "colab_bundle",
+        "working_tree_dirty": null,
+        "changed_paths": []
+      },
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "5.27.1",
+        "datasets": "5.2.0",
+        "trl": "1.20.0",
+        "peft": "0.22.0",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.51.0"
+      },
+      "global_step": 46,
+      "last_logged_metrics": {
+        "loss": 0.03068402409553528,
+        "grad_norm": 0.2283383309841156,
+        "learning_rate": 8.932384341637011e-05,
+        "entropy": 0.0354961515404284,
+        "mean_token_accuracy": 0.9945792704820633,
+        "num_tokens": 281485.0,
+        "epoch": 0.31160033869602033
+      },
+      "last_checkpoint_step": 44
+    },
+    {
+      "session_id": "ffc7f011-19d3-4b70-96e9-cc2a94ea7b64",
+      "started_at_utc": "2026-12-18T08:29:09.043701+00:00",
+      "status": "training",
+      "resume_checkpoint": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_final_v1/attempt-003/checkpoints/checkpoint-44",
+      "script_sha256": "5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c",
+      "git": {
+        "commit": "45c44d83634b8bdc41603dd932910a812a2a06ae",
+        "commit_source": "colab_bundle",
+        "working_tree_dirty": null,
+        "changed_paths": []
+      },
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "5.27.1",
+        "datasets": "5.2.0",
+        "trl": "1.20.0",
+        "peft": "0.22.0",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.51.0"
+      },
+      "resume_global_step": 44,
+      "global_step": 296,
+      "last_logged_metrics": {
+        "train_runtime": 3342.5782,
+        "train_samples_per_second": 0.602,
+        "train_steps_per_second": 0.075,
+        "total_flos": 3.939884457343795e+16,
+        "train_loss": 0.003818715563356241,
+        "epoch": 2.0
+      },
+      "last_checkpoint_step": 296,
+      "best_validation_loss": 0.001972538884729147,
+      "best_global_step": 296,
+      "elapsed_seconds": 3383.426,
+      "finished_at_utc": "2026-12-18T09:25:32.469613+00:00"
+    }
+  ],
+  "resume_events": [
+    {
+      "at_utc": "2026-12-18T08:29:09.043701+00:00",
+      "resume_step": 44,
+      "checkpoint": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_final_v1/attempt-003/checkpoints/checkpoint-44",
+      "superseded_log_entries_after_checkpoint": [
+        {
+          "loss": 0.01631746254861355,
+          "grad_norm": 0.1927594542503357,
+          "learning_rate": 8.96797153024911e-05,
+          "entropy": 0.05141451954841614,
+          "mean_token_accuracy": 0.9963408038020134,
+          "num_tokens": 275034.0,
+          "epoch": 0.3048264182895851,
+          "step": 45
+        },
+        {
+          "loss": 0.03068402409553528,
+          "grad_norm": 0.2283383309841156,
+          "learning_rate": 8.932384341637011e-05,
+          "entropy": 0.0354961515404284,
+          "mean_token_accuracy": 0.9945792704820633,
+          "num_tokens": 281485.0,
+          "epoch": 0.31160033869602033,
+          "step": 46
+        }
+      ],
+      "source_migration": {
+        "migration_id": "resume-history-initialization-v1",
+        "at_utc": "2026-12-18T08:29:09.043701+00:00",
+        "reason": "Initialize the existing training log before recording interrupted resume history; training settings and artifacts are unchanged.",
+        "from": {
+          "train_script_sha256": "9f40401fd7e6ac07cdd465fe6cf31fc4f3fa91115058cfe4094214590851db76",
+          "colab_bundle_manifest_sha256": "fb0b58b29b2d584a1be2ea3106340e276627badf2b73f0c359a22f1a122fe3af"
+        },
+        "to": {
+          "train_script_sha256": "5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c",
+          "colab_bundle_manifest_sha256": "0b4ab33a19f192258bf63af113e6e6ce229a732e87b85950498f153904b747d4"
+        }
+      },
+      "script_sha256": "5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c",
+      "git": {
+        "commit": "45c44d83634b8bdc41603dd932910a812a2a06ae",
+        "commit_source": "colab_bundle",
+        "working_tree_dirty": null,
+        "changed_paths": []
+      },
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "5.27.1",
+        "datasets": "5.2.0",
+        "trl": "1.20.0",
+        "peft": "0.22.0",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.51.0"
+      }
+    }
+  ],
+  "source_migrations": [
+    {
+      "migration_id": "resume-history-initialization-v1",
+      "at_utc": "2026-12-18T08:29:09.043701+00:00",
+      "reason": "Initialize the existing training log before recording interrupted resume history; training settings and artifacts are unchanged.",
+      "from": {
+        "train_script_sha256": "9f40401fd7e6ac07cdd465fe6cf31fc4f3fa91115058cfe4094214590851db76",
+        "colab_bundle_manifest_sha256": "fb0b58b29b2d584a1be2ea3106340e276627badf2b73f0c359a22f1a122fe3af"
+      },
+      "to": {
+        "train_script_sha256": "5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c",
+        "colab_bundle_manifest_sha256": "0b4ab33a19f192258bf63af113e6e6ce229a732e87b85950498f153904b747d4"
+      }
+    }
+  ],
+  "finished_at_utc": "2026-12-18T09:25:32.469613+00:00",
+  "resume_global_step": 44,
+  "elapsed_seconds": 3383.426
+}

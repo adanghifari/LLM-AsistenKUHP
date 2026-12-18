@@ -1,0 +1,24 @@
+{
+  "status": "imported_and_verified",
+  "imported_at_utc": "2026-12-18T10:08:22.437064+00:00",
+  "handoff_archive": "kuhp-sft-colab-handoff-52bedf0b.zip",
+  "handoff_archive_sha256": "cd09d22afbd8e67ae3497e68bb278803bc569dbf18ee9813cd0157f2d72a8d54",
+  "run_id": "52bedf0b-d07d-4703-865c-d8f1fb0224ca",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "best_global_step": 296,
+  "best_validation_loss": 0.001972538884729147,
+  "local_adapter_path": "checkpoints/kuhp-sft-final-v1-colab-52bedf0b/best_adapter",
+  "local_audit_path": "audit/sft_training_runs/kuhp-sft-colab-52bedf0b",
+  "verification": "data, source bundle, and every handoff file hash matched; see model_snapshot_verification for the base-model check details",
+  "model_snapshot_verification": {
+    "method": "pinned_revision_cache_manifest_and_lfs_sha256",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "manifest_sha256": "074d92135ba1c02561df48534929e26674e15a68d4e64581f2fea928d6fda062",
+    "manifest_file_count": 13,
+    "verified_lfs_file_count": 4,
+    "verified_lfs_bytes": 8056404654,
+    "verified_model_shards": 3,
+    "colab_manifest_sha256": "1a8579eb5625188611857bf5f457dcbce38f40b73493ea5b6d92f28a9a88a057",
+    "manifest_sha256_matches_colab": false
+  }
+}

@@ -1,6 +1,6 @@
 # Menjalankan fine-tuning Qwen3-4B di Google Colab
 
-Status pada 18 Desember 2026: attempt-001/002 gagal sebelum optimizer update akibat BF16 di T4. Attempt-003 lulus compatibility smoke dan menyimpan checkpoint-44, tetapi resume berhenti karena `existing_history` belum diinisialisasi sebelum dipakai. Skrip kini memperbaiki urutan resume dan hanya mengizinkan migrasi provenance dari pasangan hash trainer/bundle yang diketahui. Full training belum diverifikasi ulang. Upload bundle dan notebook terbaru, restart runtime, lalu jalankan dari atas agar skrip, manifest, dan checkpoint cocok.
+Status pada 18 Desember 2026: attempt-001/002 gagal akibat BF16 di T4. Attempt-003 selesai pada step 296 setelah resume dari checkpoint-44. Handoff run `52bedf0b-d07d-4703-865c-d8f1fb0224ca` telah diimpor; evaluasi heldout dan broad selesai. Hasilnya campuran: heldout 146/148 vs base berpasangan 144/148, broad 124/137 vs base 126/137. Tidak perlu menjalankan Colab lagi untuk memeriksa hasil run ini. Lihat laporan A/B dan eksperimen untuk batas interpretasinya.
 
 ## Artefak
 
@@ -18,6 +18,8 @@ python scripts/package_colab_bundle.py
 
 Notebook memeriksa seluruh hash di dalam `COLAB_BUNDLE.json` sebelum menggunakan file. Bundle tidak berisi bobot model, checkpoint, adapter, secret, `.git`, cache lokal, atau riwayat aplikasi.
 
+ZIP training bundle yang dipindahkan ke `D:\Project\GenAI\kuhp_colab_training_bundle.zip` adalah paket kode/data untuk menjalankan training, bukan file hasil training. SHA-256-nya `ada127a8efec9975b1da39b0d005504194f9dbf1ee53a8a5c0082f708a187563`; manifest di dalamnya `e50be7f59af48fcd2c501182135f91596e6f6eb51094b460a0ae43aad4d21f8f` dan hash trainer `5541aea42bd00c957c68469997f711c703304f6eee116d98fe6229423194c78c`. Handoff attempt-003 merekam manifest `0b4ab33a19f192258bf63af113e6e6ce229a732e87b85950498f153904b747d4` dan trainer `5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c`; keduanya berbeda. Karena training sudah selesai dan adapter telah diimpor, bundle tersebut tidak perlu diunggah untuk langkah berikutnya dan bukan bukti hasil model.
+
 ## Persiapan dan pelaksanaan
 
 1. Unggah `kuhp_colab_training_bundle.zip` ke `MyDrive/kuhp_colab_training_bundle.zip`.
@@ -34,12 +36,12 @@ Notebook memeriksa seluruh hash di dalam `COLAB_BUNDLE.json` sebelum menggunakan
    .\.venv\Scripts\python.exe scripts\import_colab_handoff.py $handoff
    ```
 
-   Importer menolak jika hash dataset/benchmark/RAG, revision base model, skrip, adapter, atau metadata run tidak cocok; ia juga menolak menimpa hasil impor lama. File akan ditempatkan di `checkpoints/kuhp-sft-final-v1-colab-<id>/best_adapter/` dan metadata/log di `audit/sft_training_runs/kuhp-sft-colab-<id>/`. `IMPORT_RECEIPT.json` mencatat hash arsip dan path lokal.
+   Secara default importer menolak mismatch manifest model. Jika revision pinned cocok tetapi hash manifest cache berbeda, tinjau alasan dan seluruh pemeriksaan file terlebih dahulu. Untuk kasus terverifikasi seperti attempt-003, pemeriksaan eksplisit dapat dijalankan dengan `--allow-pinned-revision-manifest-mismatch`; opsi ini tetap mengecek ukuran file, hash semua LFS yang tersedia, serta config/tokenizer/index/shard, dan mencatat mismatch di receipt. Jangan gunakan flag tersebut untuk melewati mismatch revision atau data. Importer juga menolak hash dataset/benchmark/RAG, skrip, adapter, atau metadata run yang tidak cocok serta menolak menimpa hasil impor lama. File ditempatkan di `checkpoints/kuhp-sft-final-v1-colab-<id>/best_adapter/`, metadata/log di `audit/sft_training_runs/kuhp-sft-colab-<id>/`, dan `IMPORT_RECEIPT.json` mencatat hash arsip serta metode verifikasi.
 8. Gunakan path `local_adapter_path` dari receipt dengan `scripts/evaluate_snapshot.py` pada heldout yang sama. Evaluator lokal memakai base Qwen3-4B lokal yang revision-nya dipatok dan memuat adapter dari path hasil impor. Adapter di folder root output Colab adalah bobot epoch terakhir; gunakan adapter validation-terbaik yang diekspor.
 
-Run lokal sebelumnya dihentikan atas instruksi pengguna pada **3/296 step**, loss terakhir `0.9545758`; update lokal itu tidak dapat dilanjutkan. Colab attempt-001 gagal di global step 0 dan attempt-002 gagal saat backward karena BF16. Attempt-003 lulus smoke, kemudian menyimpan checkpoint-44; resume berhenti dengan `UnboundLocalError` karena urutan inisialisasi log. Bundle dan notebook kini perlu diganti bersama dan runtime di-restart agar perbaikan trainer termuat. Folder attempt-003 dipertahankan; sel masih memilih checkpoint lengkap terbaru. Jika tidak ada checkpoint lengkap, attempt lama tidak ditimpa dan run baru dimulai dari base model setelah smoke.
+Run lokal sebelumnya dihentikan atas instruksi pengguna pada **3/296 step**, loss terakhir `0.9545758`; update lokal itu tidak dapat dilanjutkan. Colab attempt-001 gagal di global step 0 dan attempt-002 gagal saat backward karena BF16. Attempt-003 dimulai dari base model setelah smoke terpisah, lalu sesi resume memakai checkpoint-44 setelah perbaikan bug log. Handoff menyatakan run selesai pada step 296 dan menyertakan adapter validation-best. Semua berkas handoff lulus hash internal. Importer menerima mismatch manifest model hanya melalui pemeriksaan pin revision, ukuran file, LFS SHA-256, config/tokenizer/index/shard dan mencatat ketidakcocokan itu di `IMPORT_RECEIPT.json`; ini bukan klaim bahwa seluruh manifest identik. Hasil A/B heldout dan broad kini tercatat di `docs/FINETUNING_EXPERIMENT.md` dan laporan khusus.
 
-Jalur handoff lokal sudah disiapkan, tetapi belum dapat diuji ujung-ke-ujung sebelum ada hasil training Colab nyata. Importer menyediakan mode `--check-only` untuk memvalidasi ZIP dan kesesuaian provenance sebelum menyalin artefak.
+Handoff sudah diimpor ke `checkpoints/kuhp-sft-final-v1-colab-52bedf0b/best_adapter/`; receipt ada di `audit/sft_training_runs/kuhp-sft-colab-52bedf0b/IMPORT_RECEIPT.json`. Strict `--check-only` awal memang berhenti pada manifest snapshot. Import berhasil lewat flag eksplisit untuk mismatch manifest setelah pemeriksaan pin revision dan isi file model lokal; mismatch tetap dicatat, bukan diabaikan. Untuk run ini, langkah berikut bukan unggah ZIP atau mengulang training. Tinjau [laporan A/B](../results/evaluation/finetuning_colab_52bedf0b_ab_report.md), kemudian lakukan review keluaran representatif dan demo lokal adapter.
 
 ## Durasi dan runtime
 

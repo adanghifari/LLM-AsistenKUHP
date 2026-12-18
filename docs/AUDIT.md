@@ -526,3 +526,69 @@ print(json.dumps({
 | Paket Colab terbaru | ZIP SHA-256 `8293861a69761a8a050e4fa158dffbc5950ffc18feec44bd5c3042abaf44c75a`; manifest di dalam ZIP SHA-256 `0b4ab33a19f192258bf63af113e6e6ce229a732e87b85950498f153904b747d4`; berisi 36 file, dibuat dari commit `45c44d83634b8bdc41603dd932910a812a2a06ae` dengan working tree bersih. SHA-256 trainer `5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c`. Notebook memeriksa hash tersebut. |
 
 **Pemeriksaan lokal:** parser Python untuk `scripts/train.py` dan sel notebook, kesesuaian hash trainer di bundle/notebook, sidecar-manifest dan SHA-256 berkas bundle, serta `git diff --check`. Tidak menjalankan training lokal/Colab. Untuk mencoba kembali, unggah ZIP dan notebook terbaru, restart runtime supaya `/content/LLM-AsistenKUHP` mengambil versi baru, lalu jalankan notebook dari atas. Sel seharusnya memilih checkpoint lengkap tertinggi (saat laporan checkpoint-44); jika hash attempt berbeda, sel trainer menampilkan sebab penolakan tanpa menghapus attempt lama.
+
+## 32. Resume attempt-003 berjalan
+
+**Tanggal:** 18 Desember 2026. **Sumber bukti:** output Colab yang dilaporkan pengguna. **Status saat laporan:** training berlangsung, belum selesai.
+
+| Area | Status | Bukti dan batas |
+| --- | --- | --- |
+| Titik resume | **CHECKPOINT-44** | Sel notebook melanjutkan attempt-003 dari checkpoint lengkap step 44. Full attempt-003 sebelumnya dimulai dari base Qwen3-4B setelah compatibility smoke dua step yang terpisah; resume ini tidak berasal dari run lokal 3-step dan bukan run baru dari step 0. |
+| Step teramati | **48/296** | Output pengguna mencatat optimizer step 45–48 setelah resume. Checkpoint menyimpan state hingga step 44; langkah setelahnya yang belum tersimpan dapat diulang setelah interrupt. Log tersebut belum mengonfirmasi checkpoint-48 tersimpan. |
+| GPU dan dtype | **T4 / FP16** | GPU Tesla T4, compute capability 7.5; compute dtype FP16. Pada 08:30 UTC log menunjukkan utilisasi 100%, VRAM 4.383/15.360 MiB dan suhu 60 °C. Ini menunjukkan proses training aktif pada saat sampel, bukan hasil selesai atau jaminan stabilitas jangka panjang. |
+| Loss dan laju | **OBSERVASI AWAL** | Step 45–48 mencatat loss 0.0163, 0.0307, 0.0275, 0.0267. Waktu langkah yang ditampilkan berkisar 10.1–22.1 s; ETA monitor pada step 48 sekitar 1j 5m untuk optimizer steps, tidak memasukkan evaluasi/penyimpanan secara terpisah. Loss awal ini bukan bukti peningkatan generalisasi atau kualitas hukum. |
+| Evaluasi dan handoff | **BELUM ADA** | Belum ada status `completed`, adapter terbaik terverifikasi, benchmark heldout sesudah fine-tuning, atau perbandingan A/B. |
+
+**Kesimpulan:** penggunaan checkpoint-44 sesuai prosedur resume. Attempt-003 full run asal dimulai dari base model; karena itu tidak perlu memulai ulang dari step 0. Angka ini dicatat dari output pengguna dan belum diverifikasi langsung pada Drive.
+
+## 33. Handoff Colab attempt-003 selesai
+
+**Catatan snapshot awal handoff:** bagian ini merekam keadaan saat ZIP pertama diperiksa; status impor/evaluasi terbaru dicatat di Bagian 34–35.
+
+**Tanggal:** 18 Desember 2026. **Sumber bukti:** ZIP handoff yang diberikan pengguna. **Status saat pemeriksaan awal:** training selesai; impor dan evaluasi adapter masih tertahan.
+
+| Area | Status | Bukti dan batas |
+| --- | --- | --- |
+| Run penuh | **COMPLETED, 296/296** | `run_config.json`: `run_kind=full`, `status=completed`, `trainer.global_step=296`, epoch 2, `failure=null`, checkpoint terakhir 296. Riwayat sesi menunjukkan sesi awal dari base model dan sesi kedua resume dari checkpoint-44. |
+| Validation | **TERCATAT** | Eval loss step 148 `0.0028360866`; step 296 `0.0019725389`, validation-best step 296. Mean token accuracy tercatat `0.99945` dan `0.99961`. Ini metrik token pada split validation, bukan status accuracy atau review kebenaran hukum. |
+| Adapter | **ADA DI HANDOFF** | `best_adapter/adapter_model.safetensors` berukuran 11.815.504 byte, LoRA `r=8`, `alpha=16`, target `q_proj`/`v_proj`; semua file adapter cocok dengan hash di run config dan HANDOFF. Model card PEFT masih berisi placeholder. |
+| Integritas ZIP | **PASS INTERNAL** | ZIP SHA-256 `cd09d22afbd8e67ae3497e68bb278803bc569dbf18ee9813cd0157f2d72a8d54`; 10 entri total termasuk `HANDOFF.json`, 9 file inventoried cocok ukuran dan SHA-256. Data, benchmark, dan RAG provenance yang dibandingkan importer cocok. |
+| Backbone lokal | **REVISION COCOK; MANIFEST MISMATCH** | Revision lokal dan Colab sama: `1cfa9a7208912126459214e8b04321603b3df60c`. Hash manifest Colab `1a8579eb...`, lokal `074d9213...`; `--check-only` berhenti pada perbedaan tersebut. Hash LFS lokal untuk tiga shard model dan tokenizer cocok dengan manifest cache lokal; vocab tokenizer adapter sama dengan base. Ini belum membuktikan seluruh manifest Colab-identik. |
+| Evaluasi heldout/A-B | **BELUM DILAKUKAN** | Tidak ada output evaluator adapter dalam ZIP. Baseline sebelum SFT adalah 143/148 status benar; belum ada angka adapter yang dapat dibandingkan. Jangan menyatakan model membaik dari loss. |
+| Timestamp | **OFFSET DIPERTAHANKAN** | Beberapa field bernama `*_utc` tersimpan dengan offset `+07:00`; nilai itu tidak diubah atau ditafsirkan sebagai UTC. |
+
+**Kesimpulan:** training QLoRA teknis selesai dan menghasilkan adapter handoff. Kualitas jawaban setelah fine-tuning belum diketahui sampai adapter lolos impor provenance dan dijalankan pada benchmark heldout yang sama dengan baseline. Importer `--check-only` belum lulus karena hash manifest snapshot backbone lokal berbeda; pemeriksaan tidak dilewati.
+
+## 34. Handoff Colab diimpor; bundle sumber yang dipindahkan berbeda
+
+**Tanggal:** 18 Desember 2026. **Run:** `52bedf0b-d07d-4703-865c-d8f1fb0224ca`. **Status:** adapter tersedia lokal; ada mismatch hash manifest snapshot yang dipertahankan sebagai batas provenance.
+
+| Area | Status | Bukti dan batas |
+| --- | --- | --- |
+| Handoff | **DIIMPOR** | ZIP `kuhp-sft-colab-handoff-52bedf0b.zip`, SHA-256 `cd09d22afbd8e67ae3497e68bb278803bc569dbf18ee9813cd0157f2d72a8d54`. Semua 9 berkas yang tercantum di `HANDOFF.json` lulus pemeriksaan ukuran dan SHA-256. Run `completed`, 296 step, adapter validation-best step 296 dengan validation loss `0.001972538884729147`. |
+| Lokasi lokal | **TERSEDIA** | Adapter: `checkpoints/kuhp-sft-final-v1-colab-52bedf0b/best_adapter/`. Config, log, dan receipt: `audit/sft_training_runs/kuhp-sft-colab-52bedf0b/`; receipt mencatat `status=imported_and_verified`. |
+| Snapshot backbone | **REVISION COCOK; MANIFEST HASH BERBEDA** | Revision Colab dan lokal `1cfa9a7208912126459214e8b04321603b3df60c`. Hash manifest Colab `1a8579eb5625188611857bf5f457dcbce38f40b73493ea5b6d92f28a9a88a057`, lokal `074d92135ba1c02561df48534929e26674e15a68d4e64581f2fea928d6fda062`. Pemeriksaan alternatif mengecek ukuran ke-13 entri lokal, SHA-256 empat berkas LFS lokal (tiga shard dan tokenizer; 8.056.404.654 byte), config/tokenizer/index, serta bahwa setiap shard di index tercakup. Receipt tetap menyimpan `manifest_sha256_matches_colab=false`; kesamaan seluruh snapshot tidak diklaim. |
+| ZIP training bundle yang dipindahkan | **REVISI BERBEDA; TIDAK DIPAKAI UNTUK RUN INI** | Path yang diberikan pengguna: `D:\Project\GenAI\kuhp_colab_training_bundle.zip`, SHA-256 `ada127a8efec9975b1da39b0d005504194f9dbf1ee53a8a5c0082f708a187563`; manifest internal `e50be7f59af48fcd2c501182135f91596e6f6eb51094b460a0ae43aad4d21f8f`, trainer `5541aea42bd00c957c68469997f711c703304f6eee116d98fe6229423194c78c`. Manifest/trainer handoff attempt-003 adalah `0b4ab33a19f192258bf63af113e6e6ce229a732e87b85950498f153904b747d4` / `5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c`. Ini bundle kode/data untuk menyiapkan training, bukan hasil fine-tuning; tidak perlu diunggah ulang untuk evaluasi yang telah selesai. |
+
+Pemeriksaan `--check-only` standar awal berhenti pada perbedaan manifest. Importer telah ditambah opsi eksplisit untuk kasus mismatch manifest yang terikat pada revision yang dipatok; pemeriksaan itu menuntut file wajib dan ukuran lengkap, verifikasi semua hash LFS yang tersedia, kelengkapan shard/index, dan mencatat mismatch di receipt. Opsi default tetap ketat. Pemeriksaan serta receipt tidak menyatakan bahwa metadata non-LFS dari dua manifest identik.
+
+## 35. Evaluasi base-versus-adapter selesai
+
+**Tanggal:** 18 Desember 2026. **Status:** heldout dan broad dievaluasi dengan pasangan konfigurasi; review manual belum dilakukan.
+
+| Benchmark/metrik | Base | Adapter | Delta |
+| --- | ---: | ---: | ---: |
+| Heldout utama status benar (148) | 144/148 (97,30%) | 146/148 (98,65%) | +2 kasus / +1,35 pp |
+| Heldout citation precision / recall | 83,33% / 94,59% | 85,09% / 92,57% | +1,76 / -2,02 pp |
+| Heldout validation failures | 2 | 2 | jumlah sama; kasus berbeda |
+| Broad v1 status benar (137) | 126/137 (91,97%) | 124/137 (90,51%) | -2 kasus / -1,46 pp |
+| Broad citation precision / recall | 67,65% / 89,15% | 64,44% / 89,92% | -3,21 / +0,77 pp |
+| Broad validation failures | 9 | 8 | -1 |
+
+**Per kategori broad:** exact lookup 92/95 → 91/95; bahasa awam 12/17 → 16/17; `needs_facts` 4/6 → 2/6; `out_of_scope` 8/9 → 5/9. Comparison, batas tanggal efektif, artikel tak dikenal, dan waktu yang tidak didukung tetap. Regresi yang menonjol adalah dua kasus `needs_facts` berubah ke `supported` serta tiga keluaran `out_of_scope` menjadi JSON tak valid yang ditolak validator. Median latency 8,153 → 8,401 detik; p90 10,610 → 20,411 detik.
+
+**Interpretasi:** hasil menunjukkan perbaikan kecil pada benchmark exact lookup yang sejenis dengan data SFT dan trade-off di suite perilaku broad. Hal ini tidak membuktikan semua jawaban hukum lebih benar. Groundedness/citation correctness belum ditinjau manual (0 kasus); review ahli hukum dan demo UI dengan adapter tetap terbuka. Historical base heldout 143/148 berasal dari run tanpa metadata lengkap yang setara; hasil perbandingan utama memakai base 144/148 yang dijalankan berpasangan dengan adapter. Jangan memakai heldout untuk tuning.
+
+Laporan konsolidasi dan batas perbandingan: `results/evaluation/finetuning_colab_52bedf0b_ab_report.md`. Artefak raw/metrics/run tersimpan sebagai `benchmark_v2_sft_holdout_qwen3_4b_finetuned.*` dan `benchmark_v1_broad_regression_qwen3_4b_finetuned.*`; checksum ada dalam laporan. Pemeriksaan integritas hasil heldout mengonfirmasi masing-masing 148 ID per mode dan metrics yang dihitung ulang cocok dengan file metrics; benchmark broad memuat 137 ID per mode. Plot loss ada di `audit/sft_training_runs/kuhp-sft-colab-52bedf0b/training_loss.png`.
+
+**Langkah berikut untuk tugas besar:** tinjau contoh raw yang berubah/gagal, jalankan aplikasi lokal dengan adapter dan simpan screenshot demo, minta review manusia/ahli hukum atas sampel jawaban dan sitasi, lalu catat kontribusi anggota tim berdasarkan bukti. Bila perilaku broad digunakan untuk memperbaiki model/prompt, buat evaluasi independen versi baru dan pertahankan heldout utama tetap tertutup.

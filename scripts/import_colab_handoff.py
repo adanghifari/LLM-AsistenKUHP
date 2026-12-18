@@ -54,6 +54,76 @@ def safe_archive_name(name: str) -> PurePosixPath:
     return path
 
 
+def verify_local_pinned_model_snapshot(model_path: Path, expected_revision: str) -> dict[str, object]:
+    """Verify a local HF snapshot when its cache-manifest serialization differs.
+
+    Hugging Face cache manifests can differ across client/runtime versions even
+    when they name the same immutable revision. This fallback does not accept a
+    revision mismatch: it checks the cache manifest path, every listed file's
+    size, all available LFS SHA-256 values, and every shard referenced by the
+    safetensors index. The caller must opt in explicitly.
+    """
+    cache_manifest = model_path / ".cache" / "huggingface" / "trees" / f"{expected_revision}.json"
+    if not cache_manifest.is_file():
+        raise SystemExit(f"Pinned model cache manifest is missing: {cache_manifest}")
+    manifest = read_json(cache_manifest.read_bytes(), str(cache_manifest))
+    files = manifest.get("files")
+    if not isinstance(files, dict) or not files:
+        raise SystemExit("Pinned model cache manifest has no file inventory.")
+
+    resolved_root = model_path.resolve()
+    lfs_files = 0
+    lfs_bytes = 0
+    verified_lfs: set[str] = set()
+    for name, metadata in files.items():
+        if not isinstance(name, str) or not isinstance(metadata, dict):
+            raise SystemExit("Pinned model cache manifest has an invalid file entry.")
+        relative = safe_archive_name(name)
+        local_file = model_path.joinpath(*relative.parts)
+        if not local_file.is_file() or not local_file.resolve().is_relative_to(resolved_root):
+            raise SystemExit(f"Pinned model snapshot file is missing or unsafe: {name}")
+        expected_size = metadata.get("size")
+        if not isinstance(expected_size, int) or local_file.stat().st_size != expected_size:
+            raise SystemExit(f"Pinned model snapshot file size mismatch: {name}")
+        expected_lfs_hash = metadata.get("lfs_sha256")
+        if expected_lfs_hash is not None:
+            if not isinstance(expected_lfs_hash, str) or len(expected_lfs_hash) != 64:
+                raise SystemExit(f"Pinned model snapshot has an invalid LFS hash: {name}")
+            if sha256_file(local_file) != expected_lfs_hash:
+                raise SystemExit(f"Pinned model snapshot LFS hash mismatch: {name}")
+            verified_lfs.add(name)
+            lfs_files += 1
+            lfs_bytes += expected_size
+
+    required = {"config.json", "tokenizer.json", "tokenizer_config.json", "model.safetensors.index.json"}
+    if not required.issubset(files):
+        raise SystemExit(f"Pinned model snapshot is missing required files: {sorted(required - files.keys())}")
+    if "tokenizer.json" not in verified_lfs:
+        raise SystemExit("Pinned model tokenizer has no verifiable LFS SHA-256.")
+
+    index_path = model_path / "model.safetensors.index.json"
+    index = read_json(index_path.read_bytes(), str(index_path))
+    weight_map = index.get("weight_map")
+    if not isinstance(weight_map, dict) or not weight_map:
+        raise SystemExit("Pinned model safetensors index has no weight map.")
+    shards = set(weight_map.values())
+    if not all(isinstance(shard, str) for shard in shards):
+        raise SystemExit("Pinned model safetensors index contains an invalid shard path.")
+    for shard in shards:
+        if shard not in files or shard not in verified_lfs:
+            raise SystemExit(f"Pinned model shard is not covered by an LFS hash: {shard}")
+
+    return {
+        "method": "pinned_revision_cache_manifest_and_lfs_sha256",
+        "revision": expected_revision,
+        "manifest_sha256": sha256_file(cache_manifest),
+        "manifest_file_count": len(files),
+        "verified_lfs_file_count": lfs_files,
+        "verified_lfs_bytes": lfs_bytes,
+        "verified_model_shards": len(shards),
+    }
+
+
 def verify_archive(archive: zipfile.ZipFile) -> tuple[dict[str, object], dict[str, bytes]]:
     infos = [info for info in archive.infolist() if not info.is_dir()]
     names = [info.filename for info in infos]
@@ -89,10 +159,18 @@ def verify_archive(archive: zipfile.ZipFile) -> tuple[dict[str, object], dict[st
         if len(value) != item.get("size_bytes") or sha256_bytes(value) != item.get("sha256"):
             raise SystemExit(f"SHA-256 or size mismatch in handoff file: {name}")
         payloads[name] = value
+    # HANDOFF.json is intentionally not self-hashed in its own inventory, but
+    # it must still be staged with the verified payload for the import receipt.
+    payloads["HANDOFF.json"] = archive.read("HANDOFF.json")
     return handoff, payloads
 
 
-def validate_provenance(handoff: dict[str, object], payloads: dict[str, bytes]) -> dict[str, object]:
+def validate_provenance(
+    handoff: dict[str, object],
+    payloads: dict[str, bytes],
+    *,
+    allow_pinned_revision_manifest_mismatch: bool = False,
+) -> tuple[dict[str, object], dict[str, object]]:
     required = {"COLAB_BUNDLE.json", "audit/run_config.json", "audit/training_log.json", "best_adapter/adapter_config.json", "best_adapter/adapter_model.safetensors"}
     missing = required - payloads.keys()
     if missing:
@@ -141,8 +219,25 @@ def validate_provenance(handoff: dict[str, object], payloads: dict[str, bytes]) 
         raise SystemExit(
             "Local Qwen3-4B snapshot does not match the adapter revision; restore/download the pinned base model first."
         )
-    if data_and_model.get("model_snapshot_manifest_sha256") != local_model_manifest_hash:
-        raise SystemExit("Local Qwen3-4B snapshot file manifest differs from the one recorded by Colab.")
+    expected_model_manifest_hash = data_and_model.get("model_snapshot_manifest_sha256")
+    if expected_model_manifest_hash == local_model_manifest_hash:
+        model_snapshot_verification: dict[str, object] = {
+            "method": "exact_manifest_sha256",
+            "revision": local_revision,
+            "manifest_sha256": local_model_manifest_hash,
+        }
+    else:
+        if not allow_pinned_revision_manifest_mismatch:
+            raise SystemExit(
+                "Local Qwen3-4B snapshot file manifest differs from the one recorded by Colab. "
+                "Review the pinned revision and local LFS hashes, then use "
+                "--allow-pinned-revision-manifest-mismatch only if those checks are acceptable."
+            )
+        model_snapshot_verification = verify_local_pinned_model_snapshot(
+            ROOT / ".models" / "Qwen3-4B", expected_revision
+        )
+        model_snapshot_verification["colab_manifest_sha256"] = expected_model_manifest_hash
+        model_snapshot_verification["manifest_sha256_matches_colab"] = False
 
     bundle_bytes = payloads["COLAB_BUNDLE.json"]
     if sha256_bytes(bundle_bytes) != source.get("colab_bundle_manifest_sha256"):
@@ -176,13 +271,21 @@ def validate_provenance(handoff: dict[str, object], payloads: dict[str, bytes]) 
         raise SystemExit("Run config does not identify a validation-best adapter and step.")
     if handoff.get("model_revision") != expected_revision:
         raise SystemExit("HANDOFF model revision differs from the final data manifest.")
-    return run_config
+    return run_config, model_snapshot_verification
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path, help="Completed .zip exported by the Colab notebook")
     parser.add_argument("--check-only", action="store_true", help="Validate the archive/provenance without importing")
+    parser.add_argument(
+        "--allow-pinned-revision-manifest-mismatch",
+        action="store_true",
+        help=(
+            "Explicitly allow different cache-manifest bytes only when the same pinned revision, "
+            "all listed file sizes, all available LFS hashes, and model shards verify locally"
+        ),
+    )
     args = parser.parse_args()
 
     archive_path = args.archive.expanduser().resolve()
@@ -190,7 +293,11 @@ def main() -> None:
         raise SystemExit(f"Handoff archive not found: {archive_path}")
     with zipfile.ZipFile(archive_path) as archive:
         handoff, payloads = verify_archive(archive)
-    run_config = validate_provenance(handoff, payloads)
+    run_config, model_snapshot_verification = validate_provenance(
+        handoff,
+        payloads,
+        allow_pinned_revision_manifest_mismatch=args.allow_pinned_revision_manifest_mismatch,
+    )
     archive_hash = sha256_file(archive_path)
     run_id = str(run_config["run_id"])
     short_id = run_id[:8]
@@ -198,7 +305,13 @@ def main() -> None:
     audit_root = ROOT / "audit" / "sft_training_runs" / f"kuhp-sft-colab-{short_id}"
     adapter_target = checkpoint_root / "best_adapter"
     if args.check_only:
-        print(json.dumps({"status": "PASS", "run_id": run_id, "model_revision": handoff.get("model_revision"), "archive_sha256": archive_hash}, indent=2))
+        print(json.dumps({
+            "status": "PASS",
+            "run_id": run_id,
+            "model_revision": handoff.get("model_revision"),
+            "archive_sha256": archive_hash,
+            "model_snapshot_verification": model_snapshot_verification,
+        }, indent=2))
         return
     if checkpoint_root.exists() or audit_root.exists():
         raise SystemExit(f"Refusing to overwrite existing import paths: {checkpoint_root} or {audit_root}")
@@ -231,7 +344,11 @@ def main() -> None:
             "best_validation_loss": run_config.get("trainer", {}).get("best_metric"),
             "local_adapter_path": adapter_target.relative_to(ROOT).as_posix(),
             "local_audit_path": audit_root.relative_to(ROOT).as_posix(),
-            "verification": "data/model provenance and every archived file hash matched",
+            "verification": (
+                "data, source bundle, and every handoff file hash matched; "
+                "see model_snapshot_verification for the base-model check details"
+            ),
+            "model_snapshot_verification": model_snapshot_verification,
         }
         (staged_audit / "IMPORT_RECEIPT.json").write_text(
             json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
