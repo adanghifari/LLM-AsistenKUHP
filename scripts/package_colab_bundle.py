@@ -47,6 +47,7 @@ def bundle_paths() -> list[Path]:
         "requirements.lock",
         "requirements-colab.txt",
         "scripts/train.py",
+        "scripts/resume_compatibility.json",
         "data/sft/final/v1/README.md",
         "data/sft/final/v1/manifest.json",
         "data/sft/final/v1/train.jsonl",

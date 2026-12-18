@@ -1,20 +1,17 @@
 {
   "schema_version": 1,
   "bundle_id": "kuhp-sft-qwen3-4b-colab-v1",
-  "generated_at_utc": "2026-12-18T07:09:07.411169+00:00",
+  "generated_at_utc": "2026-12-18T08:18:15.900612+00:00",
   "source": {
-    "commit": "2b23f681e17121a477f9ac0035a5d5ffeadef437",
+    "commit": "861bec9b0f3a9d17308c4e9c5209db37f43fd3f9",
     "working_tree_dirty": true,
     "changed_paths": [
       "README.md",
       "colab/README.md",
-      "colab/colab_finetune_qwen3_4b.ipynb",
-      "colab/kuhp_colab_training_bundle.manifest.json",
-      "colab/kuhp_colab_training_bundle.zip",
-      "docs/AUDIT.md",
       "docs/FINETUNING_EXPERIMENT.md",
-      "docs/PRE_FINETUNING_READINESS.md",
-      "scripts/train.py"
+      "scripts/package_colab_bundle.py",
+      "scripts/train.py",
+      "scripts/resume_compatibility.json"
     ]
   },
   "model": {
@@ -31,8 +28,8 @@
   "files": [
     {
       "path": "README.md",
-      "size_bytes": 10795,
-      "sha256": "aec894cf9fca63d7fad7204bb588457b1c23c081c051c3cf6122a71db73ee982"
+      "size_bytes": 10671,
+      "sha256": "e33a3a46c782392c10f42a60c4ae851bd9568c63ba47af709f344453ae321dff"
     },
     {
       "path": "audit/sft_curation_v2/REPORT.md",
@@ -110,9 +107,14 @@
       "sha256": "ba0afddda945e7cdd563f2957e1c1fb349f3db2695a49c9c7a4ccd22e5779a47"
     },
     {
+      "path": "scripts/resume_compatibility.json",
+      "size_bytes": 573,
+      "sha256": "56d45c34cfa1551619a6f75e6b61f1b4a1f2499e1d618e7844308b6a9d09d648"
+    },
+    {
       "path": "scripts/train.py",
-      "size_bytes": 38599,
-      "sha256": "9f40401fd7e6ac07cdd465fe6cf31fc4f3fa91115058cfe4094214590851db76"
+      "size_bytes": 42163,
+      "sha256": "5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c"
     },
     {
       "path": "src/kuhp_assistant/__init__.py",

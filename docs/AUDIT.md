@@ -472,6 +472,8 @@ Konfigurasi run penuh: QLoRA NF4 dengan double quantization, bfloat16, LoRA `r=8
 
 **Tanggal:** 18 Desember 2026. **Sumber status runtime:** output Colab yang dilaporkan pengguna. **Status perubahan log:** ditulis pada notebook lokal; belum dijalankan di Colab.
 
+Bagian ini mencatat pembaruan tampilan log awal yang hanya mengubah notebook. Perbaikan trainer dan bundle setelah traceback resume dicatat terpisah pada bagian 31.
+
 | Area | Status | Bukti dan batas |
 | --- | --- | --- |
 | Colab `attempt-003` | **DIMULAI menurut laporan pengguna** | Pengguna melaporkan compatibility smoke lulus 2 optimizer step dan full run dimulai dari base model pada folder `attempt-003`. Pesan ini membuktikan bahwa sel mencapai perintah training penuh, bukan hasil step pertama, kelulusan run, atau tersimpannya checkpoint. Status sesudahnya belum tersedia dari Drive pada pemeriksaan ini. |
@@ -484,17 +486,19 @@ Konfigurasi run penuh: QLoRA NF4 dengan double quantization, bfloat16, LoRA `r=8
 
 ## 30. Resume attempt-003 berhenti dengan exit code 1
 
-**Tanggal:** 18 Desember 2026. **Sumber bukti:** output Colab yang dilaporkan pengguna. **Penyebab training:** belum terdiagnosis dari output yang tersedia.
+**Tanggal:** 18 Desember 2026. **Sumber bukti:** traceback dan output Colab yang dilaporkan pengguna. **Penyebab:** urutan inisialisasi variabel pada jalur resume.
 
 | Area | Status | Bukti dan batas |
 | --- | --- | --- |
-| Resume checkpoint | **GAGAL TERDETEKSI; PENYEBAB BELUM DIKETAHUI** | Sel memilih `checkpoint-44` pada attempt-003 lalu subprocess `scripts/train.py` berakhir dengan exit code 1 sekitar dua detik setelah dijalankan. Pengguna membaca metadata Drive sesudahnya: `status=training`, `global_step=46`, `failure=null`. Ini menunjukkan metadata yang tersedia tidak mencatat kegagalan proses tersebut. Cuplikan tidak memuat traceback child process; tidak cukup untuk menentukan apakah kegagalan berasal dari guard resume sebelum blok error handler, sinkronisasi Drive, pemuatan checkpoint, atau penyebab lain. |
-| Baris step 45/46 | **BUKAN BUKTI UPDATE BARU YANG TERVERIFIKASI** | Monitor pertama menampilkan metrik untuk step 45 dan 46 lalu proses gagal. Monitor tersebut belum membatasi pembacaan `run_config` pada ID session baru. Jika Drive menyajikan snapshot lama saat resume, baris itu bisa berasal dari log sebelumnya. Nilai tersebut tidak dipakai sebagai bukti optimizer update tambahan pada attempt ini. |
+| Resume checkpoint | **GAGAL; PENYEBAB DITEMUKAN** | Pengguna menjalankan resume dari `checkpoint-44`; stderr menampilkan `UnboundLocalError` pada baris 451 ketika kode membentuk `uncheckpointed_history` dari `existing_history` sebelum variabel tersebut diinisialisasi. Error terjadi sebelum blok try/except trainer, sehingga `run_config` tetap `status=training`, `global_step=46`, `failure=null`. |
+| Baris step 45/46 | **BUKAN BUKTI UPDATE BARU YANG TERVERIFIKASI** | Monitor pertama menampilkan metrik untuk step 45 dan 46, tetapi percobaan terbaru hanya menampilkan traceback dan tidak mengulang angka itu. Step tersebut bisa berasal dari log sesi lama; tidak dipakai sebagai bukti optimizer update tambahan. |
 | ETA | **FORMAT DIPERBAIKI** | Formatter sebelumnya membulatkan waktu di bawah satu detik menjadi `0s`. Versi terbaru menampilkan pecahan detik dan memakai `n/a` bila belum cukup interval observasi untuk menghitung laju. |
-| Diagnosis proses anak | **DITAMBAHKAN; BELUM DICOBA** | Monitor notebook kini menangkap stdout/stderr subprocess, menjalankan trainer dengan direktori kerja repository eksplisit, menampilkan 80 baris terakhir bila exit code nonzero, dan menampilkan `run_config.failure`. Status cell juga menampilkan failure dan metrik log terakhir. |
-| Isolasi sesi resume | **DITAMBAHKAN; BELUM DICOBA** | Pembacaan progres kini menunggu session ID yang berbeda dari daftar session yang tercatat sebelum resume. Ini mencegah monitor menerima global_step lama sebagai progres sesi baru. Hash trainer, checkpoint, data, hyperparameter, dan prosedur resume tidak diubah. |
+| Diagnosis proses anak | **DITAMBAHKAN; DICOBA** | Output attempt gagal menampilkan traceback subprocess penuh setelah perubahan monitor. Status cell juga menampilkan failure dan metrik log terakhir. |
+| Isolasi sesi resume | **DITAMBAHKAN; DICOBA SAAT GAGAL** | Pembacaan progres menunggu session ID baru; output kini tidak menampilkan step 45/46 dari log lama pada percobaan gagal tersebut. |
 
-**Tindak lanjut diagnosis:** pembacaan `run_config.json` oleh pengguna menghasilkan `failure=null`, sehingga tidak ada pesan error yang bisa dipakai. Gunakan notebook terbaru dari commit `2d0d659`; monitor menangkap stdout/stderr child process dan menampilkan 80 baris terakhir bila exit code nonzero. Ia juga memfilter langkah berdasarkan session ID baru. Bundle tetap berlaku karena hash trainer tidak berubah. Contoh pembacaan metadata tanpa memulai training:
+**Diagnosis:** traceback menunjukkan bug urutan inisialisasi resume. Perbaikannya dan migrasi provenance terbatas dicatat di bagian 31; attempt-003/checkpoint-44 tetap dipertahankan. Bundle baru dan notebook pasangannya perlu diunggah sebelum resume.
+
+Pembacaan metadata oleh pengguna sebelum traceback:
 
 ```python
 import json
@@ -508,4 +512,17 @@ print(json.dumps({
 }, ensure_ascii=False, indent=2))
 ```
 
-**Pemeriksaan lokal:** notebook JSON dan sintaks sel 9/11 diparse; `git diff --check` dijalankan. Tidak menjalankan ulang trainer, membaca Drive, atau mengklaim penyebab error sebelum tersedia traceback/failure aktual.
+**Pemeriksaan yang dilakukan saat insiden:** pengguna membaca `run_config.json` dan melaporkan `status=training`, `global_step=46`, `failure=null`; kemudian traceback stdout/stderr mengidentifikasi bug secara langsung. Tidak ada akses langsung ke Drive dari checkout lokal.
+
+## 31. Perbaikan resume checkpoint-44
+
+**Tanggal:** 18 Desember 2026. **Sumber bukti:** traceback Colab yang dilaporkan pengguna. **Status:** kode diperbaiki dan bundle/notebook dibangun ulang; resume di Colab belum dijalankan ulang.
+
+| Perubahan | Bukti dan batas |
+| --- | --- |
+| Inisialisasi log resume | `scripts/train.py` kini membaca dan memvalidasi `audit/training_log.json` sebelum membangun `uncheckpointed_history`. Ini memperbaiki `UnboundLocalError` pada checkpoint-44. |
+| Migrasi provenance terbatas | `scripts/resume_compatibility.json` mengizinkan satu transisi hash yang tercatat dari trainer/bundle lama attempt-003 ke trainer baru yang hanya memperbaiki inisialisasi log resume. Migrasi hanya berlaku bila hash pasangan asal cocok, bundle baru memuat hash trainer aktif, requirements lock, data/model, dan pengaturan training cocok. Riwayat transisi dicatat di `source_migrations` dan `resume_events`, kemudian provenance aktif diperbarui agar handoff tetap dapat diverifikasi terhadap bundle baru. |
+| Data dan eksperimen | Dataset, split, heldout, QLoRA, hyperparameter, model revision, objective, dan evaluasi tidak diubah. Checkpoint Drive lama tidak disentuh. |
+| Paket Colab terbaru | ZIP SHA-256 `3252036755bd3ae0fa0e7d0a84be08466c842e11938fe335a88a23c1e4914272`; manifest di dalam ZIP SHA-256 `dafd3b21ba856310a389eef19d74eeb72ffa466d41757eecf70bfe5e6fa96419`; berisi 36 file. SHA-256 trainer `5a5f276aaae4f3a772e6fe735d566145a87d65a83c4c20317e27598990bc681c`. Notebook memeriksa hash tersebut. |
+
+**Pemeriksaan lokal:** parser Python untuk `scripts/train.py` dan sel notebook, kesesuaian hash trainer di bundle/notebook, sidecar-manifest dan SHA-256 berkas bundle, serta `git diff --check`. Tidak menjalankan training lokal/Colab. Untuk mencoba kembali, unggah ZIP dan notebook terbaru, restart runtime supaya `/content/LLM-AsistenKUHP` mengambil versi baru, lalu jalankan notebook dari atas. Sel seharusnya memilih checkpoint lengkap tertinggi (saat laporan checkpoint-44); jika hash attempt berbeda, sel trainer menampilkan sebab penolakan tanpa menghapus attempt lama.

@@ -44,6 +44,28 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def approved_resume_provenance_migrations(active_script_sha256: str) -> dict[tuple[str, str], dict[str, str]]:
+    migration_path = ROOT / "scripts" / "resume_compatibility.json"
+    if not migration_path.is_file():
+        return {}
+    try:
+        payload = json.loads(migration_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise SystemExit("Cannot read scripts/resume_compatibility.json safely.") from exc
+    migrations = payload.get("migrations") if isinstance(payload, dict) else None
+    if not isinstance(migrations, list):
+        raise SystemExit("scripts/resume_compatibility.json has no migrations list.")
+    approved = {}
+    for migration in migrations:
+        if not isinstance(migration, dict) or migration.get("to_train_script_sha256") != active_script_sha256:
+            continue
+        previous_script = migration.get("from_train_script_sha256")
+        previous_bundle = migration.get("from_bundle_manifest_sha256")
+        if isinstance(previous_script, str) and isinstance(previous_bundle, str):
+            approved[(previous_script, previous_bundle)] = migration
+    return approved
+
+
 def write_json(path: Path, value: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temp_path = path.with_suffix(path.suffix + ".tmp")
@@ -425,9 +447,48 @@ def main() -> None:
                 raise SystemExit(f"Cannot resume: {key} differs from the recorded run.")
         existing_source = existing_config.get("source", {})
         expected_source = run_config["source"]
-        for key in ("train_script_sha256", "requirements_lock_sha256", "colab_bundle_manifest_sha256"):
-            if existing_source.get(key) != expected_source.get(key):
-                raise SystemExit(f"Cannot resume: source provenance {key} differs from the recorded run.")
+        if existing_source.get("requirements_lock_sha256") != expected_source.get("requirements_lock_sha256"):
+            raise SystemExit("Cannot resume: source provenance requirements_lock_sha256 differs from the recorded run.")
+        prior_source_pair = (
+            existing_source.get("train_script_sha256"),
+            existing_source.get("colab_bundle_manifest_sha256"),
+        )
+        expected_source_pair = (
+            expected_source.get("train_script_sha256"),
+            expected_source.get("colab_bundle_manifest_sha256"),
+        )
+        source_migration = None
+        if prior_source_pair != expected_source_pair:
+            migration = approved_resume_provenance_migrations(expected_source_pair[0]).get(prior_source_pair)
+            bundle_manifest_path = ROOT / "COLAB_BUNDLE.json"
+            if migration is None:
+                raise SystemExit("Cannot resume: source provenance script/bundle hashes differ from the recorded run.")
+            if not bundle_manifest_path.is_file() or not expected_source_pair[1]:
+                raise SystemExit("Cannot migrate resume provenance: the current Colab bundle manifest is unavailable.")
+            current_bundle = json.loads(bundle_manifest_path.read_text(encoding="utf-8"))
+            current_bundle_script_hash = next(
+                (
+                    item.get("sha256")
+                    for item in current_bundle.get("files", [])
+                    if item.get("path") == "scripts/train.py"
+                ),
+                None,
+            )
+            if current_bundle_script_hash != expected_source_pair[0]:
+                raise SystemExit("Cannot migrate resume provenance: the current bundle does not match the active training script.")
+            source_migration = {
+                "migration_id": migration.get("migration_id"),
+                "at_utc": run_started_at.isoformat(),
+                "reason": migration.get("reason"),
+                "from": {
+                    "train_script_sha256": prior_source_pair[0],
+                    "colab_bundle_manifest_sha256": prior_source_pair[1],
+                },
+                "to": {
+                    "train_script_sha256": expected_source_pair[0],
+                    "colab_bundle_manifest_sha256": expected_source_pair[1],
+                },
+            }
         expected_training = run_config["configuration"]["training"]
         for key in (
             "num_train_epochs",
@@ -446,6 +507,9 @@ def main() -> None:
         resume_step = trainer_state.get("global_step")
         if not isinstance(resume_step, int) or resume_step <= 0:
             raise SystemExit("Resume checkpoint has no valid completed optimizer step.")
+        existing_history = json.loads(audit_log.read_text(encoding="utf-8"))
+        if not isinstance(existing_history, list):
+            raise SystemExit("Existing training_log.json must contain a JSON list.")
         uncheckpointed_history = [
             entry
             for entry in existing_history
@@ -470,11 +534,16 @@ def main() -> None:
                 "resume_step": resume_step,
                 "checkpoint": recorded_path(resume_checkpoint),
                 "superseded_log_entries_after_checkpoint": uncheckpointed_history,
+                "source_migration": source_migration,
                 "script_sha256": current_session["script_sha256"],
                 "git": current_session["git"],
                 "packages": current_session["packages"],
             }
         )
+        if source_migration is not None:
+            existing_config.setdefault("source_migrations", []).append(source_migration)
+            existing_source["train_script_sha256"] = expected_source_pair[0]
+            existing_source["colab_bundle_manifest_sha256"] = expected_source_pair[1]
         existing_config.setdefault("source", {}).setdefault("resume_script_sha256s", []).append(
             current_session["script_sha256"]
         )
@@ -485,9 +554,6 @@ def main() -> None:
         existing_config["resume_global_step"] = resume_step
         run_config = existing_config
         current_session["resume_global_step"] = resume_step
-        existing_history = json.loads(audit_log.read_text(encoding="utf-8"))
-        if not isinstance(existing_history, list):
-            raise SystemExit("Existing training_log.json must contain a JSON list.")
     else:
         existing_history = []
 
