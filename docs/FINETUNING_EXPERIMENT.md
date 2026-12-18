@@ -1,6 +1,6 @@
 # Eksperimen fine-tuning Qwen3-4B
 
-**Tanggal mulai:** 18 Desember 2026. **Status:** smoke run lokal lulus; run penuh lokal dihentikan pada 3/296 step tanpa checkpoint. Colab attempt-001 gagal pada global step 0; attempt-002 gagal saat backward di 0/296 dengan operasi GEMM BF16 pada T4. Ditemukan celah kedua: script sebelumnya memilih dtype komputasi quantization tetapi tidak mengoverride dtype bawaan BF16 pada config Qwen saat model load. Script dan notebook kini memilih FP16 untuk model load pada T4, mencatat dtype output head, dan mewajibkan smoke dua langkah sebelum full run. Belum diverifikasi ulang di Colab. Dokumen ini menjadi ringkasan replikasi untuk keluaran tugas besar. `run_config.json` dan `training_log.json` per run adalah catatan primer; jangan mengganti nilainya dengan angka ringkasan dokumen ini.
+**Tanggal mulai:** 18 Desember 2026. **Status:** smoke run lokal lulus; run penuh lokal dihentikan pada 3/296 step tanpa checkpoint. Colab attempt-001/002 gagal sebelum optimizer update akibat BF16 pada T4. Pengguna melaporkan attempt-003 lulus compatibility smoke dua langkah dan full run dimulai dari base model; hasil training belum tersedia di repo. Notebook diperbarui agar menampilkan log per langkah, ETA perkiraan, checkpoint, dan telemetri GPU dengan membaca `training_log.json`; perubahan tidak mengubah trainer, dataset, konfigurasi training, atau bundle ZIP. `run_config.json` dan `training_log.json` per run adalah catatan primer; jangan mengganti nilainya dengan angka ringkasan dokumen ini.
 
 ## Data dan model yang dibekukan
 
@@ -42,6 +42,12 @@ Semua percobaan—termasuk yang gagal atau dihentikan—disimpan terpisah di `au
 | Perbaikan load dtype dan notebook | **Diterapkan; runtime belum diverifikasi** | `from_pretrained` kini menerima `dtype=compute_dtype`, metadata merekam dtype model/output head sebelum dan sesudah persiapan k-bit, dan script menghentikan run sebelum Trainer bila model atau output head tetap BF16 pada GPU tanpa native BF16. Notebook memastikan manifest ZIP sama dengan ekstraksi aktif, memeriksa hash trainer agar notebook dan bundle merupakan pasangan, lalu menjalankan compatibility smoke dua optimizer step terpisah sebelum full run. Full run baru berjalan bila smoke selesai pada step 2, dtype yang diminta FP16, dan metadata model/output head aktual tidak menunjukkan BF16. |
 
 Loss tiga langkah lokal dan dua attempt Colab yang gagal tidak boleh digabung ke full run baru. Ganti bundle serta notebook terbaru, restart runtime, dan jalankan dari atas. Notebook akan memeriksa versi bundle dan menguji backward melalui smoke dua langkah; baru setelah itu full run dimulai dari base model. Jika run baru terputus setelah checkpoint tersimpan, gunakan checkpoint lengkap terbaru pada Drive.
+
+## Log Colab per langkah
+
+Sel training notebook menampilkan event bertimestamp melalui `training_log.json` yang ditulis trainer setiap optimizer step. Log console mencakup step dan epoch, loss, grad norm, learning rate, token accuracy, jumlah token, waktu langkah teramati, rata-rata bergerak, serta ETA sementara. Sel juga memeriksa checkpoint lengkap yang baru tersimpan dan meminta `nvidia-smi` melaporkan utilisasi, VRAM, dan suhu GPU tiap 30 detik. ETA dimulai saat trainer masuk fase optimizer dan mengikuti interval log yang diamati; evaluasi/penyimpanan tidak diproyeksikan terpisah, sehingga durasi total aktual bisa lebih panjang. Gunakan `training_log.json` dan `run_config.json` sebagai catatan utama.
+
+Pembaruan ini mengganti sel training pada notebook saja. `scripts/train.py`, hash trainer dalam bundle, dataset, hyperparameter, pemilihan checkpoint, dan tujuan evaluasi tidak berubah. Notebook versi baru perlu dibuka/diunggah setelah sel Colab aktif dihentikan; runtime tidak memuat ulang isi notebook secara otomatis. Pada 18 Desember, pengguna melaporkan attempt-003 sudah melewati smoke dua langkah dan full run mulai berjalan. Perubahan tampilan log ini belum dijalankan di Colab.
 
 ## Evaluasi setelah training
 
