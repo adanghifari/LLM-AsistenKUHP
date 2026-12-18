@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "bundle_id": "kuhp-sft-qwen3-4b-colab-v2-behavior",
+  "generated_at_utc": "2026-12-18T13:18:19.446423+00:00",
+  "source": {
+    "commit": "07ba0c5f46c10b7d2fe2baab52f2f338a15cfe21",
+    "working_tree_dirty": true,
+    "changed_paths": [
+      "README.md",
+      "colab/README.md",
+      "colab/colab_finetune_qwen3_4b.ipynb",
+      "colab/kuhp_colab_training_bundle.manifest.json",
+      "colab/kuhp_colab_training_bundle.zip",
+      "docs/DECISIONS.md",
+      "docs/FINETUNING_EXPERIMENT.md",
+      "docs/PRE_FINETUNING_READINESS.md",
+      "scripts/import_colab_handoff.py",
+      "scripts/package_colab_bundle.py",
+      "scripts/train.py",
+      "audit/sft_behavior_v2/",
+      "data/eval/benchmark_v2_behavior_holdout.jsonl",
+      "data/eval/benchmark_v2_behavior_holdout_manifest.json",
+      "data/sft/final/v2/",
+      "scripts/build_behavior_eval_v2.py",
+      "scripts/build_sft_behavior_v2.py",
+      "scripts/validate_sft_behavior_v2.py"
+    ]
+  },
+  "model": {
+    "repo_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "training_data": {
+    "final_manifest": "data/sft/final/v2/manifest.json",
+    "train": "data/sft/final/v2/train.jsonl",
+    "validation": "data/sft/final/v2/valid.jsonl",
+    "heldout": "data/eval/benchmark_v2_sft_holdout.jsonl",
+    "heldout_use": "evaluation only; not read by the training command"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "size_bytes": 12102,
+      "sha256": "23c9463d3b6233e75e34bf87a222597ba538cd417d634f6db961f5b483df6c4a"
+    },
+    {
+      "path": "audit/sft_behavior_v2/build_report.json",
+      "size_bytes": 1910,
+      "sha256": "a8cbd0dc97c43c4de02b85221df7071388dc5acb34c771aff2c8b393e9aab06f"
+    },
+    {
+      "path": "audit/sft_behavior_v2/excluded_over_budget.json",
+      "size_bytes": 36310,
+      "sha256": "4c6d9425b47fb8380434731e1f09462d11da87f93e6a873480f94e35ea2de516"
+    },
+    {
+      "path": "audit/sft_behavior_v2/validation.json",
+      "size_bytes": 1431,
+      "sha256": "699b3d673657899304bce5def92f18e812529ea5556215366e2079a0d14c4701"
+    },
+    {
+      "path": "data/eval/benchmark_v1_frozen.jsonl",
+      "size_bytes": 125258,
+      "sha256": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f"
+    },
+    {
+      "path": "data/eval/benchmark_v1_frozen_manifest.json",
+      "size_bytes": 2595,
+      "sha256": "7b5263f4f1764a77cd172357a06d3f96e115421f2fe5da5a1a06e86642bf4325"
+    },
+    {
+      "path": "data/eval/benchmark_v1_manual_cases.jsonl",
+      "size_bytes": 27468,
+      "sha256": "3a5cb360c60f8cd82db4c55b21a812928ec073cce699d848745edda1d471c5c1"
+    },
+    {
+      "path": "data/eval/benchmark_v2_behavior_holdout.jsonl",
+      "size_bytes": 19332,
+      "sha256": "c26a2c3b8055effbb9a6e4ef25bf8c51042bc2060a3880bad45df029d4ba70bd"
+    },
+    {
+      "path": "data/eval/benchmark_v2_behavior_holdout_manifest.json",
+      "size_bytes": 2372,
+      "sha256": "81c5a0b1cc4786505429b294a5032993caae66160eebcfe5c8fde0a5d5e7f8ef"
+    },
+    {
+      "path": "data/eval/benchmark_v2_sft_holdout.jsonl",
+      "size_bytes": 159725,
+      "sha256": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988"
+    },
+    {
+      "path": "data/eval/benchmark_v2_sft_holdout_manifest.json",
+      "size_bytes": 2110,
+      "sha256": "20412ed685318d664900dcd12b06dfedb29cd67203258684fb32a07302dd6320"
+    },
+    {
+      "path": "data/rag/v2/README.md",
+      "size_bytes": 4040,
+      "sha256": "46dfdc62fceb49b9df7adaa740c17e912ec278eaf4fc6714ad74eb1bba37ad00"
+    },
+    {
+      "path": "data/rag/v2/chunks.jsonl",
+      "size_bytes": 3107970,
+      "sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe"
+    },
+    {
+      "path": "data/rag/v2/manifest.json",
+      "size_bytes": 8293,
+      "sha256": "b5607c7eff75cfdaa2d7d14109a32014959540792ca41ff35ca6f0742e0dfbd8"
+    },
+    {
+      "path": "data/sft/final/v1/manifest.json",
+      "size_bytes": 4633,
+      "sha256": "5d66aec38700e9903b4d1cb28a715c737238a2c1ac2493802896d1b678ff9416"
+    },
+    {
+      "path": "data/sft/final/v1/train.jsonl",
+      "size_bytes": 5205782,
+      "sha256": "c725a413d50b1c0a9335a434fd91c93e798ad8f4e868443931dc1295f6597e1f"
+    },
+    {
+      "path": "data/sft/final/v1/valid.jsonl",
+      "size_bytes": 667014,
+      "sha256": "da38034209ee8dce3618f03453958d0eef4a27443cca5d524bca47f986a02d4d"
+    },
+    {
+      "path": "data/sft/final/v2/README.md",
+      "size_bytes": 1058,
+      "sha256": "370d07c2660d9cfe73075e63395c819bab8e56c437407e8dee14dbf210375fa7"
+    },
+    {
+      "path": "data/sft/final/v2/manifest.json",
+      "size_bytes": 48845,
+      "sha256": "a3c0031dcd0606145935e66fee52e22a8de888aa39e5dedf05d7bcb760f3af55"
+    },
+    {
+      "path": "data/sft/final/v2/train.jsonl",
+      "size_bytes": 5531968,
+      "sha256": "4b2f5c6292158a725d6af4eab5c04cea2ad68f47d87cdc8a2e39c5b00a26ca60"
+    },
+    {
+      "path": "data/sft/final/v2/valid.jsonl",
+      "size_bytes": 756395,
+      "sha256": "564c03fe650a52aa41653f7675157901f970cf6080f8f3fa2e8b27691d9df591"
+    },
+    {
+      "path": "requirements-colab.txt",
+      "size_bytes": 225,
+      "sha256": "15c23bad21ddd5d916cdaec758aee66058c09969f8724a883b6f5f68ece8ba96"
+    },
+    {
+      "path": "requirements.lock",
+      "size_bytes": 1814,
+      "sha256": "ba0afddda945e7cdd563f2957e1c1fb349f3db2695a49c9c7a4ccd22e5779a47"
+    },
+    {
+      "path": "scripts/build_behavior_eval_v2.py",
+      "size_bytes": 16861,
+      "sha256": "d5254613392eadf173feab29ca5ed5da8bcab968e1b379e4f4be28f0cbb5ad68"
+    },
+    {
+      "path": "scripts/build_sft_behavior_v2.py",
+      "size_bytes": 62807,
+      "sha256": "e73cde9fc0be66c743b24510aa2d8a79a37e48858c622a666a79542a1b07d1b2"
+    },
+    {
+      "path": "scripts/resume_compatibility.json",
+      "size_bytes": 573,
+      "sha256": "56d45c34cfa1551619a6f75e6b61f1b4a1f2499e1d618e7844308b6a9d09d648"
+    },
+    {
+      "path": "scripts/train.py",
+      "size_bytes": 43267,
+      "sha256": "a8cacc14bf57bfbf411427047654a2c4b5e90ff5d27e37ba21da7a8ab98059d0"
+    },
+    {
+      "path": "scripts/validate_sft_behavior_v2.py",
+      "size_bytes": 15444,
+      "sha256": "b419ed9569e9ae4fa8cc77718e631d48492f2b1ac33c147a8b39877c7f83e957"
+    },
+    {
+      "path": "src/kuhp_assistant/__init__.py",
+      "size_bytes": 44,
+      "sha256": "c43fbf9a6016266cdc4e587d175c66fe9c87b0819d346323d451e47f4b208f52"
+    },
+    {
+      "path": "src/kuhp_assistant/chat_engine.py",
+      "size_bytes": 55081,
+      "sha256": "3484a09c7c6779b28db66e34e2f384799da076891a0c143d2f5765f2c3f78bda"
+    },
+    {
+      "path": "src/kuhp_assistant/corpus.py",
+      "size_bytes": 2262,
+      "sha256": "1eb667fa479d3c14c256e6525f1859a443d2b1f3871560dc0bfdb8a057a39730"
+    },
+    {
+      "path": "src/kuhp_assistant/engine.py",
+      "size_bytes": 11311,
+      "sha256": "8206a56070c6aa53915eacc462f8fc5eeb6219226b31c9c0e54b17882c594c1d"
+    },
+    {
+      "path": "src/kuhp_assistant/hybrid_retrieval.py",
+      "size_bytes": 5382,
+      "sha256": "0b4ea7985dc37345e68ad56900e1bede2f66eb61cf3d57d9a4dc1c224cab11a7"
+    },
+    {
+      "path": "src/kuhp_assistant/model.py",
+      "size_bytes": 9731,
+      "sha256": "3e4f46fc0146d0268ed88c6ee9c315060ad75225f3489372556245ffc0e91224"
+    },
+    {
+      "path": "src/kuhp_assistant/rag_snapshot.py",
+      "size_bytes": 7633,
+      "sha256": "0c4fb7d1d2cdb8c6bf54259f7684dfad9dfb1c08287f0e3ecdb9a8ff7be52c05"
+    },
+    {
+      "path": "src/kuhp_assistant/retrieval.py",
+      "size_bytes": 5368,
+      "sha256": "1c83f03b8306243746353ecced83d3fd735eaa1511703bd9a70d94280479c69f"
+    },
+    {
+      "path": "src/kuhp_assistant/snapshot_engine.py",
+      "size_bytes": 3984,
+      "sha256": "69e5265dd83e8f8ebad0459fba6426e2a49de59fd10034417443862c5d8e52fc"
+    },
+    {
+      "path": "src/kuhp_assistant/web/__init__.py",
+      "size_bytes": 50,
+      "sha256": "bcedcc4f117261411b03220b1f7ce2f5f624320a1e659f7b578e4c56442a1f4f"
+    },
+    {
+      "path": "src/kuhp_assistant/web/__main__.py",
+      "size_bytes": 1658,
+      "sha256": "3944c1c0e2f66d71c39731271838192a1a62d3f6406fe277e12257bd6ac479bc"
+    },
+    {
+      "path": "src/kuhp_assistant/web/app.py",
+      "size_bytes": 12614,
+      "sha256": "95849f829000db749a14491e3472488a5a1142c186d6e2006d98d7cda1553c6a"
+    },
+    {
+      "path": "src/kuhp_assistant/web/config.py",
+      "size_bytes": 2061,
+      "sha256": "1fd5dd41c1c3b75399e4380aaf876b3af9e4114c23b0bd7922429866206a7f18"
+    },
+    {
+      "path": "src/kuhp_assistant/web/repository.py",
+      "size_bytes": 33352,
+      "sha256": "905e27db7f76c85b5cfc735bf14bbd9a97de011ce1e21e6d05cbc92788954c45"
+    },
+    {
+      "path": "src/kuhp_assistant/web/schemas.py",
+      "size_bytes": 2551,
+      "sha256": "d40442921dfe9d6ad0e376b4e82f6454521fdf4336d024a3b96b07ad11d113e7"
+    },
+    {
+      "path": "src/kuhp_assistant/web/security.py",
+      "size_bytes": 6618,
+      "sha256": "798cb5fd198d092820c7dd2f0aa261ab9747ec294f146facfc01e10cc9ab7699"
+    },
+    {
+      "path": "src/kuhp_assistant/web/service.py",
+      "size_bytes": 21553,
+      "sha256": "abdbe9ab37633d99d04eea6adcee1a80a046aca688b00be8aed6e164fc270a3c"
+    },
+    {
+      "path": "src/kuhp_assistant/web/worker.py",
+      "size_bytes": 10260,
+      "sha256": "066a52139deba5437eb875a12abad02b0088bcf9fd6e5d72e65ee22d3a9e27eb"
+    }
+  ],
+  "excluded": [
+    "model weights and local Hugging Face cache",
+    "local checkpoints and adapters, including the interrupted 3-step run",
+    "environment secrets, .env files, virtual environments, and .git",
+    "browser/app databases, user conversations, and uploads"
+  ]
+}

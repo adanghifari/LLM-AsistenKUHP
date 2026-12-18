@@ -1,6 +1,8 @@
 # Eksperimen fine-tuning Qwen3-4B
 
-**Tanggal mulai:** 18 Desember 2026. **Status:** smoke lokal lulus; run lokal dihentikan pada 3/296 tanpa checkpoint. Colab attempt-001/002 gagal akibat BF16 pada T4. Colab attempt-003 selesai pada 296/296 dan menghasilkan adapter validation-terbaik step 296. Handoff telah diverifikasi dan diimpor dengan pengecualian provenance model yang tercatat eksplisit. Evaluasi heldout berpasangan selesai: base 144/148, adapter 146/148. Regression broad selesai: base 126/137, adapter 124/137. Hasilnya campuran; metrik otomatis bukan review kebenaran hukum. `run_config.json`, `training_log.json`, `IMPORT_RECEIPT.json`, dan laporan A/B adalah catatan primer.
+**Tanggal mulai:** 18 Desember 2026. **Status terbaru:** v1 Colab attempt-003 dan v2 Colab behavior run `776c2996` selesai, handoff v2 telah diimpor, dan A/B kedua benchmark v2 sudah tercatat. Run v2 selesai 292/292 step; heldout exact-lookup base 144/148, adapter 148/148; behavior holdout base 29/30, adapter 28/30. Hasil tetap campuran karena citation recall heldout turun dan behavior holdout turun satu kasus. Metrik otomatis bukan review kebenaran hukum. Catatan primer run v2 ada di `audit/sft_training_runs/kuhp-sft-colab-776c2996/` dan [laporan A/B](../results/evaluation/colab_behavior_v2_776c2996_ab_report.md).
+
+**Riwayat persiapan 18 Desember 2026:** evaluasi v1 mengungkap regresi kategori `needs_facts` dan `out_of_scope`. Dataset behavior final v2, benchmark tambahan, validator, dan paket Colab baru lalu disiapkan. Eksperimen v2 kini telah selesai dan dievaluasi terpisah; hasil attempt-003 tetap tidak digabungkan dengan run v2.
 
 ## Data dan model yang dibekukan
 
@@ -8,6 +10,38 @@
 - Snapshot RAG v2 tetap terpisah dari data pelatihan; hash chunks `701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe`.
 - Backbone: Qwen3-4B lokal, revision `1cfa9a7208912126459214e8b04321603b3df60c`, SHA-256 manifest snapshot `074d92135ba1c02561df48534929e26674e15a68d4e64581f2fea928d6fda062`.
 - Hash final manifest, train, validation, template, system prompt, benchmark heldout, manifest heldout, candidate validation, dan script tercatat pada `run_config.json` setiap percobaan. Data final dan benchmark tidak diubah untuk menjalankan training.
+
+## Persiapan eksperimen behavior v2
+
+### Alasan perubahan
+
+Run attempt-003 memakai dataset final v1 yang hampir seluruhnya berstatus `supported` dan mengajarkan lookup pasal langsung. Pada broad v1 berpasangan, adapter mendapat 2/6 untuk `needs_facts` (base 4/6) dan 5/9 untuk `out_of_scope` (base 8/9). Ini mendukung penambahan contoh dua perilaku itu, tetapi belum membuktikan bahwa komposisi data adalah satu-satunya penyebab; prompt, kapasitas model, format target, dan variansi generasi juga dapat berpengaruh.
+
+Manifest final v1 menggunakan system prompt hash `31f68d…`, sedangkan prompt runtime saat ini memiliki hash `91777efddc5158519af74d8491576dc036feb039029e31550b4b03852aab04d2`. Dengan prompt runtime yang lebih panjang, 233 baris melewati batas input efektif 1.024 token. V2 menyelaraskan prompt untuk semua contoh yang dipertahankan dan mengecualikan baris tersebut, bukan membiarkan truncation menghapus sebagian isi atau jawaban.
+
+### Dataset dan split v2
+
+| Split/kategori | Jumlah | Penggunaan |
+| --- | ---: | --- |
+| Train `supported` | 965 | Contoh sumber Q&A yang lolos prompt/token budget |
+| Train `needs_facts` sintetis | 100 | Klarifikasi fakta yang belum cukup, dengan satu evidence chunk aktif |
+| Train `out_of_scope` sintetis | 100 | Penolakan permintaan non-KUHP; 80% disertai konteks hukum yang tidak relevan |
+| **Total train** | **1.165** | Pembaruan bobot |
+| Validation `supported` | 131 | Pemantauan dan pemilihan checkpoint |
+| Validation `needs_facts` sintetis | 10 | Validation perilaku pada kelompok pasal yang terpisah |
+| Validation `out_of_scope` sintetis | 20 | Setengah dengan konteks tak relevan dan setengah tanpa konteks |
+| **Total validation** | **161** | Pemilihan checkpoint saja |
+| Heldout exact lookup | 148 | Tetap hanya untuk evaluasi setelah training |
+
+Sebelas contoh dasar dipindah ke validation untuk menjaga pemisahan kelompok pasal; lima kelompok pasal validation tidak muncul pada train. Dataset menghasilkan perkiraan `ceil(1.165 / 8) × 2 = 292` optimizer step dengan konfigurasi batch 1 dan akumulasi gradien 8. Catatan hash dan pengecualian ada di `data/sft/final/v2/manifest.json` serta `audit/sft_behavior_v2/`.
+
+Semua contoh sintetis melewati pemeriksaan schema/runtime, bukti snapshot untuk `needs_facts`, duplicate check, dan pemeriksaan token yang dapat diulang. Namun review-nya `owner_delegated_ai`: tidak ada manusia atau ahli hukum yang memeriksa target. Karena itu data ini adalah rancangan eksperimen yang perlu review hukum, bukan kebenaran hukum otoritatif. File v1 dipertahankan tanpa perubahan.
+
+### Evaluasi dan protokol run baru
+
+`data/eval/benchmark_v2_behavior_holdout.jsonl` menambah 30 pertanyaan evaluasi baru (10 `needs_facts`, 20 `out_of_scope`). Sepuluh kasus `needs_facts` memakai kelompok pasal dari benchmark exact-lookup heldout, tetapi pertanyaannya baru dan tidak muncul pada data train/validation; tumpang tindih kelompok pasal dengan v2 train/validation adalah nol. Semua sepuluh evidence gold ditemukan retriever default. Ini suite tambahan kecil, bukan benchmark dengan kekuatan statistik atau review ahli. Karena broad v1 telah digunakan untuk mendiagnosis kategori dan membuat contoh, hasil broad v1 berikutnya hanya diagnostik.
+
+Protokol yang disiapkan untuk v2 memakai base Qwen3-4B dan direktori Drive `kuhp_sft_experiments/qwen3_4b_behavior_v2/`, terpisah dari checkpoint-44/adapter attempt-003. Compatibility smoke dua optimizer step lulus sebelum full run. Training dan evaluasi yang mengikuti protokol tersebut kini tercatat pada bagian “Hasil run Colab behavior v2 — handoff 776c2996”; hasilnya campuran dan belum membuktikan peningkatan menyeluruh.
 
 ## Metode dan konfigurasi training penuh
 
@@ -90,3 +124,53 @@ $bestAdapter = "checkpoints\kuhp-sft-final-v1-colab-52bedf0b\best_adapter"
 ## Referensi implementasi
 
 Context7 tidak tersedia pada sesi ini. Referensi yang diperiksa adalah dokumentasi resmi Hugging Face untuk [`SFTTrainer` dan assistant-only loss](https://huggingface.co/docs/trl/sft_trainer), [quantization dengan PEFT](https://huggingface.co/docs/peft/en/developer_guides/quantization), dan [bitsandbytes pada Transformers](https://huggingface.co/docs/transformers/en/quantization/bitsandbytes). Nama/dukungan argumen diperiksa terhadap API versi yang terpasang sebelum run.
+
+## Hasil run Colab behavior v2 — handoff 776c2996
+
+**Tanggal:** 18 Desember 2026. **Run ID:** `776c2996-f250-4229-8543-0b542ceebb82`. **Status:** full training completed, handoff diimpor, A/B selesai pada dua benchmark. Rincian angka, checksum, status per ID, dan batas interpretasi ada di [laporan A/B v2](../results/evaluation/colab_behavior_v2_776c2996_ab_report.md).
+
+Training menggunakan `kuhp_sft_final_v2_behavior` (`final-v2`: 1.165 train, 161 validation), Qwen3-4B revision `1cfa9a7208912126459214e8b04321603b3df60c`, QLoRA NF4, LoRA r=8/alpha=16/dropout 0,05 pada `q_proj`/`v_proj`, max length 1.024, dua epoch dan 292 step. Runtime tercatat Tesla T4 (CC 7.5), FP16 saat memuat model dan menghitung, output head FP32 sesudah k-bit preparation. `run_config.status=completed`, `failure=null`, global step 292. Adapter validation-best dipilih pada step 292 dengan validation loss `0.03148806467652321`; trainer mencatat `train_loss=0.13037334838387724`. Nilai loss mengukur objective token dan tidak menjadi bukti akurasi hukum.
+
+Handoff `kuhp-sft-colab-handoff-776c2996.zip` memiliki SHA-256 `c0fae07cfcc4998f8242fc9b483358c5d7d7de73f24695c4256c8372a91643a7`. Receipt menyatakan `imported_and_verified`. Revision backbone cocok, tetapi manifest snapshot Colab (`1a8579eb…`) berbeda dari cache lokal (`074d9213…`); importer memakai pemeriksaan eksplisit untuk revision yang sama, ukuran file, LFS SHA-256, dan cakupan shard. Mismatch tetap disimpan pada `IMPORT_RECEIPT.json`; kesamaan seluruh manifest tidak diklaim.
+
+| A/B | Base | Adapter | Delta |
+| --- | ---: | ---: | ---: |
+| Heldout utama, status benar (148) | 144/148 (97,30%) | 148/148 (100%) | +4 / +2,70 pp |
+| Heldout, validation failure | 2 | 0 | −2 |
+| Heldout, citation precision / recall | 83,33% / 94,59% | 83,12% / 86,49% | −0,21 / −8,10 pp |
+| Heldout, exact text match / token F1 | 0% / 58,82% | 92,57% / 96,69% | metrik teks otomatis |
+| Behavior holdout, status benar (30) | 29/30 (96,67%) | 28/30 (93,33%) | −1 / −3,34 pp |
+| Behavior `needs_facts` (10) | 9/10 | 9/10 | tetap |
+| Behavior `out_of_scope` (20) | 20/20 | 19/20 | −1 |
+| Behavior, validation failure | 0 | 1 | +1 |
+
+Pada heldout utama, empat ID yang berubah semuanya membaik: `sft-holdout-0017` dan `0020` berubah dari keliru `out_of_scope` menjadi `supported`; `0049` dan `0100` tidak lagi gagal validasi karena artikel/evidence tak terverifikasi. Citation recall turun 8,10 poin. Pada behavior v2, `behavior-v2-needs-006` tetap salah sebagai `supported` pada kedua mode. `behavior-v2-oos-008` berstatus benar di base, tetapi jawaban adapter menyertakan evidence hukum yang tidak relevan dan validator menghasilkan `validation_failed`; detail raw dipertahankan pada JSONL evaluasi.
+
+Semua mode memakai revision, RAG hash, prompt, retrieval top-5, limit 512 token, dan greedy decoding yang sama. Integritas output dicek: 148 ID unik per mode pada heldout dan 30 ID unik per mode pada benchmark behavior; tidak ada ID duplikat atau hilang. Metrics file dan run metadata mencatat `manual_groundedness_reviewed=0`. Benchmark behavior v2 hanya 30 kasus dan mendapat review `owner_delegated_ai`; hasilnya belum membuktikan peningkatan perilaku umum. Review manusia/ahli hukum serta uji demo UI adapter masih terbuka.
+
+Artefak lokal: adapter `checkpoints/kuhp-sft-final-v2-behavior-colab-776c2996/best_adapter/`; audit/import `audit/sft_training_runs/kuhp-sft-colab-776c2996/`; kurva training `audit/sft_training_runs/kuhp-sft-colab-776c2996/training_loss.png`; raw, metrics, run metadata, dan grafik A/B `results/evaluation/colab_behavior_v2_776c2996/`. Perintah evaluasi utama:
+
+```powershell
+$adapter = "checkpoints\kuhp-sft-final-v2-behavior-colab-776c2996\best_adapter"
+$out = "results\evaluation\colab_behavior_v2_776c2996"
+.\.venv\Scripts\python.exe scripts\evaluate_snapshot.py `
+  --model .models\Qwen3-4B `
+  --cases data\eval\benchmark_v2_sft_holdout.jsonl `
+  --manifest data\eval\benchmark_v2_sft_holdout_manifest.json `
+  --adapter $adapter --max-new-tokens 512 `
+  --output "$out\benchmark_v2_sft_holdout.jsonl"
+.\.venv\Scripts\python.exe scripts\evaluate_snapshot.py `
+  --model .models\Qwen3-4B `
+  --cases data\eval\benchmark_v2_behavior_holdout.jsonl `
+  --manifest data\eval\benchmark_v2_behavior_holdout_manifest.json `
+  --adapter $adapter --max-new-tokens 512 `
+  --output "$out\benchmark_v2_behavior_holdout.jsonl"
+```
+
+## Audit dataset behavior v2 setelah evaluasi
+
+Audit read-only mencatat dataset final v2 lulus pemeriksaan deterministik, tetapi belum mendapat review manusia/ahli hukum. Evaluasi OOS menggunakan lima chunk, sedangkan seluruh contoh OOS ber-konteks di train dan validation hanya berisi satu distractor. Pada kegagalan `behavior-v2-oos-008`, adapter menyatakan `out_of_scope` tetapi ikut mengutip bukti hukum tak relevan sehingga runtime menolak jawaban. Pola ini menunjukkan mismatch konteks yang layak ditangani pada eksperimen baru.
+
+Kasus `needs_facts` Pasal 589 gagal pada base dan adapter; targetnya tampak sesuai unsur pada naskah resmi, tetapi perlu review ahli. Sebagian penurunan citation recall juga berasal dari ID alternatif untuk nomor pasal yang sama, sedangkan scorer hanya menerima ID gold persis; relevansi alternatif belum dinilai manual. Best adapter step 292 dipilih berdasarkan validation loss gabungan, bukan skor tiap kategori.
+
+**Keputusan:** jangan mengulang training atau menambah QnA secara acak. Review target dan citation terlebih dahulu. Jika run lanjutan diperlukan, buat dataset/benchmark versi baru dengan konteks OOS top-5 yang realistis, variasi pola `needs_facts`, dan evaluasi per kategori yang disiapkan sebelum training. Benchmark yang sudah dibuka tidak lagi independen untuk tuning. Rincian dan batas bukti ada di [laporan audit dataset v2](../results/evaluation/colab_behavior_v2_776c2996_dataset_audit.md) dan [register audit proyek](AUDIT.md#38-audit-terarah-dataset-behavior-v2-setelah-ab).

@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
 import stat
 import sys
@@ -15,7 +16,6 @@ from pathlib import Path, PurePosixPath
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FINAL_DIR = ROOT / "data" / "sft" / "final" / "v1"
 sys.path.insert(0, str(ROOT / "src"))
 
 
@@ -189,22 +189,65 @@ def validate_provenance(
     training = run_config.get("configuration", {}).get("training") if isinstance(run_config.get("configuration"), dict) else None
     if not isinstance(trainer, dict) or not isinstance(data_and_model, dict) or not isinstance(source, dict) or not isinstance(training, dict):
         raise SystemExit("run_config.json is missing trainer/provenance/training metadata.")
-    if training.get("estimated_total_steps") != 296 or training.get("checkpoint_save_steps") != 4:
-        raise SystemExit("Run configuration differs from the prepared Colab protocol (296 steps/save every 4).")
-    if trainer.get("global_step") != 296:
-        raise SystemExit(f"Completed run has unexpected global_step: {trainer.get('global_step')}")
+    bundle_bytes = payloads["COLAB_BUNDLE.json"]
+    if sha256_bytes(bundle_bytes) != source.get("colab_bundle_manifest_sha256"):
+        raise SystemExit("Colab bundle manifest hash differs from run_config.json.")
+    bundle = read_json(bundle_bytes, "COLAB_BUNDLE.json")
+    bundle_files = bundle.get("files")
+    if not isinstance(bundle_files, list):
+        raise SystemExit("Colab bundle manifest has no valid file inventory.")
+    bundled_script_hash = next(
+        (entry.get("sha256") for entry in bundle_files if isinstance(entry, dict) and entry.get("path") == "scripts/train.py"),
+        None,
+    )
+    if bundled_script_hash != source.get("train_script_sha256"):
+        raise SystemExit("Training script hash does not match the Colab bundle manifest.")
 
-    final_manifest_path = FINAL_DIR / "manifest.json"
+    training_data = bundle.get("training_data")
+    if not isinstance(training_data, dict):
+        raise SystemExit("Colab bundle has no training-data manifest paths.")
+
+    def bundled_project_path(key: str) -> Path:
+        value = training_data.get(key)
+        if not isinstance(value, str):
+            raise SystemExit(f"Colab bundle training_data.{key} is missing.")
+        relative = PurePosixPath(value)
+        if relative.is_absolute() or any(part in {"", ".", ".."} for part in relative.parts):
+            raise SystemExit(f"Unsafe Colab bundle training_data.{key}: {value!r}")
+        path = ROOT.joinpath(*relative.parts).resolve()
+        try:
+            path.relative_to(ROOT.resolve())
+        except ValueError as exc:
+            raise SystemExit(f"Colab bundle training_data.{key} escapes the local project root.") from exc
+        if not path.is_file():
+            raise SystemExit(f"Local training-data file not found: {path}")
+        return path
+
+    final_manifest_path = bundled_project_path("final_manifest")
+    train_path = bundled_project_path("train")
+    valid_path = bundled_project_path("validation")
     final_manifest = read_json(final_manifest_path.read_bytes(), str(final_manifest_path))
+    expected_steps = training.get("estimated_total_steps")
+    if not isinstance(expected_steps, int) or expected_steps <= 0 or training.get("checkpoint_save_steps") != 4:
+        raise SystemExit("Run configuration has invalid total steps or differs from save-every-4 protocol.")
+    if trainer.get("global_step") != expected_steps:
+        raise SystemExit(f"Completed run has unexpected global_step: {trainer.get('global_step')} (expected {expected_steps})")
+    run_manifest_argument = run_config.get("arguments", {}).get("manifest") if isinstance(run_config.get("arguments"), dict) else None
+    if isinstance(run_manifest_argument, str) and PurePosixPath(run_manifest_argument.replace("\\", "/")).as_posix() != training_data["final_manifest"]:
+        raise SystemExit("Training run manifest path differs from the bundle's active dataset.")
+    if final_manifest.get("files", {}).get(train_path.name, {}).get("record_count") != data_and_model.get("train_records"):
+        raise SystemExit("Training run train-record count differs from the active data manifest.")
+    if final_manifest.get("files", {}).get(valid_path.name, {}).get("record_count") != data_and_model.get("valid_records"):
+        raise SystemExit("Training run validation-record count differs from the active data manifest.")
     comparisons = {
         "final_manifest_sha256": sha256_file(final_manifest_path),
-        "train_sha256": sha256_file(FINAL_DIR / "train.jsonl"),
-        "valid_sha256": sha256_file(FINAL_DIR / "valid.jsonl"),
-        "candidate_manifest_sha256": sha256_file(ROOT / "data" / "sft" / "candidate" / "v2" / "manifest.json"),
-        "candidate_validation_sha256": sha256_file(ROOT / "audit" / "sft_curation_v2" / "validation.json"),
+        "train_sha256": sha256_file(train_path),
+        "valid_sha256": sha256_file(valid_path),
+        "candidate_manifest_sha256": final_manifest.get("provenance", {}).get("candidate_manifest_sha256"),
+        "candidate_validation_sha256": final_manifest.get("provenance", {}).get("candidate_validation_sha256"),
         "rag_chunks_sha256": sha256_file(ROOT / "data" / "rag" / "v2" / "chunks.jsonl"),
-        "heldout_cases_sha256": sha256_file(ROOT / "data" / "eval" / "benchmark_v2_sft_holdout.jsonl"),
-        "heldout_manifest_sha256": sha256_file(ROOT / "data" / "eval" / "benchmark_v2_sft_holdout_manifest.json"),
+        "heldout_cases_sha256": sha256_file(ROOT / final_manifest["heldout_test"]["benchmark_path"]),
+        "heldout_manifest_sha256": sha256_file(ROOT / final_manifest["heldout_test"]["benchmark_manifest_path"]),
     }
     for key, actual in comparisons.items():
         if data_and_model.get(key) != actual:
@@ -238,20 +281,6 @@ def validate_provenance(
         )
         model_snapshot_verification["colab_manifest_sha256"] = expected_model_manifest_hash
         model_snapshot_verification["manifest_sha256_matches_colab"] = False
-
-    bundle_bytes = payloads["COLAB_BUNDLE.json"]
-    if sha256_bytes(bundle_bytes) != source.get("colab_bundle_manifest_sha256"):
-        raise SystemExit("Colab bundle manifest hash differs from run_config.json.")
-    bundle = read_json(bundle_bytes, "COLAB_BUNDLE.json")
-    bundle_files = bundle.get("files")
-    if not isinstance(bundle_files, list):
-        raise SystemExit("Colab bundle manifest has no valid file inventory.")
-    bundled_script_hash = next(
-        (entry.get("sha256") for entry in bundle_files if isinstance(entry, dict) and entry.get("path") == "scripts/train.py"),
-        None,
-    )
-    if bundled_script_hash != source.get("train_script_sha256"):
-        raise SystemExit("Training script hash does not match the Colab bundle manifest.")
 
     best_hashes = trainer.get("best_adapter_artifact_sha256")
     if not isinstance(best_hashes, dict):
@@ -301,7 +330,9 @@ def main() -> None:
     archive_hash = sha256_file(archive_path)
     run_id = str(run_config["run_id"])
     short_id = run_id[:8]
-    checkpoint_root = ROOT / "checkpoints" / f"kuhp-sft-final-v1-colab-{short_id}"
+    dataset_slug = str(run_config.get("data_and_model", {}).get("dataset_id", "kuhp-sft"))
+    dataset_slug = re.sub(r"[^a-zA-Z0-9-]+", "-", dataset_slug).strip("-").lower() or "kuhp-sft"
+    checkpoint_root = ROOT / "checkpoints" / f"{dataset_slug}-colab-{short_id}"
     audit_root = ROOT / "audit" / "sft_training_runs" / f"kuhp-sft-colab-{short_id}"
     adapter_target = checkpoint_root / "best_adapter"
     if args.check_only:

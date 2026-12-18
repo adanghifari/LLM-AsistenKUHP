@@ -1,0 +1,43 @@
+{
+  "status": "BUILT_NEEDS_VALIDATION",
+  "dataset_id": "kuhp_sft_final_v2_behavior",
+  "counts": {
+    "train": 1165,
+    "valid": 161,
+    "synthetic_train_needs_facts": 100,
+    "synthetic_train_out_of_scope": 100,
+    "synthetic_valid_needs_facts": 10,
+    "synthetic_valid_out_of_scope": 20,
+    "base_valid_records_reassigned_from_train": 11,
+    "base_rows_excluded_for_active_prompt_token_budget": 233
+  },
+  "token_budget": {
+    "trainer_max_length": 1024,
+    "selected_max_token_count": 1024,
+    "measurement": "Pinned local Qwen3-4B tokenizer with installed TRL training chat template and assistant-only loss mask; no model weights loaded."
+  },
+  "train_status_counts": {
+    "needs_facts": 100,
+    "out_of_scope": 100,
+    "supported": 965
+  },
+  "valid_status_counts": {
+    "needs_facts": 10,
+    "out_of_scope": 20,
+    "supported": 131
+  },
+  "train_articles": 381,
+  "valid_articles": 52,
+  "train_valid_article_overlap": [],
+  "over_budget_exclusions": 233,
+  "training_steps_two_epochs_batch1_accum8": 292,
+  "current_runtime_system_prompt_sha256": "91777efddc5158519af74d8491576dc036feb039029e31550b4b03852aab04d2",
+  "v1_training_system_prompt_sha256": "31f68d9271b23d3d23512bc5ead4bbb3dda29e529f60212e3521e076fc915bd1",
+  "limitations": [
+    "Synthetic legal scenarios and targets received deterministic checks and owner-delegated AI review only; there was no human or legal-expert review.",
+    "This dataset change is designed to address behavior coverage and prompt mismatch; it does not guarantee an improved adapter.",
+    "The old broad v1 benchmark informed the behavior categories, so a re-run on it is diagnostic rather than an untouched test.",
+    "A new model must be trained from the base model and evaluated on independent behavior cases plus the unchanged heldout set.",
+    "Question source distribution-license metadata remains unresolved as recorded by v1."
+  ]
+}

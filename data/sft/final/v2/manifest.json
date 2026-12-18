@@ -1,0 +1,1745 @@
+{
+  "dataset_id": "kuhp_sft_final_v2_behavior",
+  "version": "final-v2",
+  "status": "ready_for_training",
+  "training_ready": true,
+  "readiness_scope": "Dataset/schema/provenance gate only. This does not claim improved model quality or successful retraining.",
+  "approval_mode": "owner_delegated_ai",
+  "owner_accepted_ai_review": true,
+  "human_review_performed": false,
+  "legal_expert_review_performed": false,
+  "review_method": "Original v1 records are preserved except that the active runtime system prompt is refreshed and rows exceeding the 1,024-token trainer budget under that prompt are excluded. Synthetic needs_facts targets are checked against exact verified snapshot evidence and the runtime output validator. Synthetic out_of_scope targets use no citation and are checked against the runtime validator. Human and legal-expert review were not performed.",
+  "prepared_at_utc": "2026-12-18T13:02:35.267378+00:00",
+  "counts": {
+    "train": 1165,
+    "valid": 161,
+    "synthetic_train_needs_facts": 100,
+    "synthetic_train_out_of_scope": 100,
+    "synthetic_valid_needs_facts": 10,
+    "synthetic_valid_out_of_scope": 20,
+    "base_valid_records_reassigned_from_train": 11,
+    "base_rows_excluded_for_active_prompt_token_budget": 233
+  },
+  "files": {
+    "train.jsonl": {
+      "sha256": "4b2f5c6292158a725d6af4eab5c04cea2ad68f47d87cdc8a2e39c5b00a26ca60",
+      "record_count": 1165,
+      "use_for_gradient_training": true
+    },
+    "valid.jsonl": {
+      "sha256": "564c03fe650a52aa41653f7675157901f970cf6080f8f3fa2e8b27691d9df591",
+      "record_count": 161,
+      "use_for_checkpoint_selection_only": true
+    }
+  },
+  "heldout_test": {
+    "benchmark_path": "data/eval/benchmark_v2_sft_holdout.jsonl",
+    "benchmark_manifest_path": "data/eval/benchmark_v2_sft_holdout_manifest.json",
+    "record_count": 148,
+    "article_count": 55,
+    "cases_sha256": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+    "candidate_test_sha256": "96a36e2ce50ae322fb8f243b016f94c4d0471edc08692147e5dc9f784b0148e9",
+    "use_for_training_or_checkpoint_selection": false
+  },
+  "token_budget": {
+    "trainer_max_length": 1024,
+    "selected_max_token_count": 1024,
+    "measurement": "Pinned local Qwen3-4B tokenizer with installed TRL training chat template and assistant-only loss mask; no model weights loaded."
+  },
+  "tokenizer_and_template": {
+    "id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "trl_version": "1.20.0",
+    "transformers_version": "5.27.1",
+    "training_template_sha256": "1907918feb7afcf18fac8db1a419985b4773ac434e353cfae91b1949dcbf592b",
+    "assistant_only_loss_supported": true,
+    "assistant_end_token_trained": true,
+    "system_prompt_sha256": "91777efddc5158519af74d8491576dc036feb039029e31550b4b03852aab04d2"
+  },
+  "provenance": {
+    "base_final_manifest_path": "data/sft/final/v1/manifest.json",
+    "base_final_manifest_sha256": "5d66aec38700e9903b4d1cb28a715c737238a2c1ac2493802896d1b678ff9416",
+    "base_train_sha256": "c725a413d50b1c0a9335a434fd91c93e798ad8f4e868443931dc1295f6597e1f",
+    "base_valid_sha256": "da38034209ee8dce3618f03453958d0eef4a27443cca5d524bca47f986a02d4d",
+    "generator_script_path": "scripts/build_sft_behavior_v2.py",
+    "generator_script_sha256": "e73cde9fc0be66c743b24510aa2d8a79a37e48858c622a666a79542a1b07d1b2",
+    "rag_chunks_path": "data/rag/v2/chunks.jsonl",
+    "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+    "rag_manifest_sha256": "b5607c7eff75cfdaa2d7d14109a32014959540792ca41ff35ca6f0742e0dfbd8",
+    "system_prompt_sha256": "91777efddc5158519af74d8491576dc036feb039029e31550b4b03852aab04d2",
+    "candidate_manifest_sha256": "14364d8f9a16be940bd27bab1c6c5f444d7ff33e1fc56687315f5c5ef480f325",
+    "candidate_validation_sha256": "9cc60dae20641375be3542e574b3f1fe11cdaea4822afdcfb73e3979fae79740",
+    "broad_benchmark_v1_manifest_sha256": "7b5263f4f1764a77cd172357a06d3f96e115421f2fe5da5a1a06e86642bf4325",
+    "snapshot_date": "2026-12-15"
+  },
+  "split_policy": "Preserve v1 article groups; move all base-v1 train rows for the five behavior-validation article groups to validation; keep behavior-train groups disjoint from validation; empty-context OOS rows have no article group.",
+  "synthetic_data_policy": {
+    "needs_facts": "Two manually authored incomplete-fact scenarios per training article, with five distinct question formulations each; validation uses different article groups and scenarios.",
+    "out_of_scope": "100 unique training requests and 20 different validation requests; training uses irrelevant active evidence in 80% and empty context in 20%; validation uses each equally.",
+    "heldout_benchmark_articles_used": [],
+    "broad_benchmark_articles_used": []
+  },
+  "exclusions": {
+    "over_1024_tokens_after_runtime_prompt_refresh": [
+      {
+        "id": "sft-qna-row-0087",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "87",
+        "target_token_count": 1080
+      },
+      {
+        "id": "sft-qna-row-0336",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "336",
+        "target_token_count": 1058
+      },
+      {
+        "id": "sft-qna-row-1550",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "426",
+        "target_token_count": 1055
+      },
+      {
+        "id": "sft-qna-row-1159",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "208",
+        "target_token_count": 1104
+      },
+      {
+        "id": "sft-qna-row-1160",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "208",
+        "target_token_count": 1057
+      },
+      {
+        "id": "sft-qna-row-1161",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "208",
+        "target_token_count": 1079
+      },
+      {
+        "id": "sft-qna-row-0330",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "330",
+        "target_token_count": 1030
+      },
+      {
+        "id": "sft-qna-row-1200",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "250",
+        "target_token_count": 1149
+      },
+      {
+        "id": "sft-qna-row-1216",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "258",
+        "target_token_count": 1127
+      },
+      {
+        "id": "sft-qna-row-0328",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "328",
+        "target_token_count": 1090
+      },
+      {
+        "id": "sft-qna-row-1193",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "243",
+        "target_token_count": 1119
+      },
+      {
+        "id": "sft-qna-row-1383",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "338",
+        "target_token_count": 1113
+      },
+      {
+        "id": "sft-qna-row-1385",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "338",
+        "target_token_count": 1030
+      },
+      {
+        "id": "sft-qna-row-0591",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "591",
+        "target_token_count": 1094
+      },
+      {
+        "id": "sft-qna-row-0329",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "329",
+        "target_token_count": 1044
+      },
+      {
+        "id": "sft-qna-row-1290",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "295",
+        "target_token_count": 1063
+      },
+      {
+        "id": "sft-qna-row-0606",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "605",
+        "target_token_count": 1032
+      },
+      {
+        "id": "sft-qna-row-1078",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "136",
+        "target_token_count": 1124
+      },
+      {
+        "id": "sft-qna-row-1079",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "136",
+        "target_token_count": 1121
+      },
+      {
+        "id": "sft-qna-row-1080",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "136",
+        "target_token_count": 1125
+      },
+      {
+        "id": "sft-qna-row-1081",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "136",
+        "target_token_count": 1129
+      },
+      {
+        "id": "sft-qna-row-1082",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "136",
+        "target_token_count": 1133
+      },
+      {
+        "id": "sft-qna-row-0536",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "536",
+        "target_token_count": 1030
+      },
+      {
+        "id": "sft-qna-row-0400",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "400",
+        "target_token_count": 1026
+      },
+      {
+        "id": "sft-qna-row-1493",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "398",
+        "target_token_count": 1065
+      },
+      {
+        "id": "sft-qna-row-0306",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "306",
+        "target_token_count": 1044
+      },
+      {
+        "id": "sft-qna-row-0048",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "48",
+        "target_token_count": 1118
+      },
+      {
+        "id": "sft-qna-row-0041",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "41",
+        "target_token_count": 1042
+      },
+      {
+        "id": "sft-qna-row-0137",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "137",
+        "target_token_count": 1080
+      },
+      {
+        "id": "sft-qna-row-1885",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "609",
+        "target_token_count": 1081
+      },
+      {
+        "id": "sft-qna-row-1890",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "609",
+        "target_token_count": 1048
+      },
+      {
+        "id": "sft-qna-row-1891",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "609",
+        "target_token_count": 1034
+      },
+      {
+        "id": "sft-qna-row-1892",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "609",
+        "target_token_count": 1031
+      },
+      {
+        "id": "sft-qna-row-1441",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "383",
+        "target_token_count": 1057
+      },
+      {
+        "id": "sft-qna-row-1442",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "383",
+        "target_token_count": 1071
+      },
+      {
+        "id": "sft-qna-row-1443",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "383",
+        "target_token_count": 1068
+      },
+      {
+        "id": "sft-qna-row-0472",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "472",
+        "target_token_count": 1036
+      },
+      {
+        "id": "sft-qna-row-0305",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "305",
+        "target_token_count": 1117
+      },
+      {
+        "id": "sft-qna-row-0286",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "286",
+        "target_token_count": 1092
+      },
+      {
+        "id": "sft-qna-row-0602",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "601",
+        "target_token_count": 1090
+      },
+      {
+        "id": "sft-qna-row-0291",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "291",
+        "target_token_count": 1112
+      },
+      {
+        "id": "sft-qna-row-1280",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "291",
+        "target_token_count": 1052
+      },
+      {
+        "id": "sft-qna-row-0349",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "349",
+        "target_token_count": 1052
+      },
+      {
+        "id": "sft-qna-row-0452",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "452",
+        "target_token_count": 1097
+      },
+      {
+        "id": "sft-qna-row-0537",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "537",
+        "target_token_count": 1058
+      },
+      {
+        "id": "sft-qna-row-0358",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "358",
+        "target_token_count": 1171
+      },
+      {
+        "id": "sft-qna-row-1411",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "358",
+        "target_token_count": 1052
+      },
+      {
+        "id": "sft-qna-row-0386",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "386",
+        "target_token_count": 1147
+      },
+      {
+        "id": "sft-qna-row-1455",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "386",
+        "target_token_count": 1085
+      },
+      {
+        "id": "sft-qna-row-0342",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "342",
+        "target_token_count": 1117
+      },
+      {
+        "id": "sft-qna-row-1398",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "342",
+        "target_token_count": 1026
+      },
+      {
+        "id": "sft-qna-row-0449",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "449",
+        "target_token_count": 1181
+      },
+      {
+        "id": "sft-qna-row-1596",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "449",
+        "target_token_count": 1105
+      },
+      {
+        "id": "sft-qna-row-1480",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "392",
+        "target_token_count": 1037
+      },
+      {
+        "id": "sft-qna-row-0359",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "359",
+        "target_token_count": 1125
+      },
+      {
+        "id": "sft-qna-row-1413",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "359",
+        "target_token_count": 1058
+      },
+      {
+        "id": "sft-qna-row-1654",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "473",
+        "target_token_count": 1167
+      },
+      {
+        "id": "sft-qna-row-1667",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "473",
+        "target_token_count": 1052
+      },
+      {
+        "id": "sft-qna-row-0247",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "247",
+        "target_token_count": 1034
+      },
+      {
+        "id": "sft-qna-row-0595",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "595",
+        "target_token_count": 1031
+      },
+      {
+        "id": "sft-qna-row-0601",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "600",
+        "target_token_count": 1072
+      },
+      {
+        "id": "sft-qna-row-0343",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "343",
+        "target_token_count": 1163
+      },
+      {
+        "id": "sft-qna-row-1401",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "343",
+        "target_token_count": 1063
+      },
+      {
+        "id": "sft-qna-row-0534",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "534",
+        "target_token_count": 1074
+      },
+      {
+        "id": "sft-qna-row-0533",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "533",
+        "target_token_count": 1100
+      },
+      {
+        "id": "sft-qna-row-0530",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "530",
+        "target_token_count": 1132
+      },
+      {
+        "id": "sft-qna-row-0509",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "509",
+        "target_token_count": 1168
+      },
+      {
+        "id": "sft-qna-row-0323",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "323",
+        "target_token_count": 1067
+      },
+      {
+        "id": "sft-qna-row-1501",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "402",
+        "target_token_count": 1031
+      },
+      {
+        "id": "sft-qna-row-1022",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "121",
+        "target_token_count": 1063
+      },
+      {
+        "id": "sft-qna-row-0287",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "287",
+        "target_token_count": 1042
+      },
+      {
+        "id": "sft-qna-row-0551",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "551",
+        "target_token_count": 1109
+      },
+      {
+        "id": "sft-qna-row-1284",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "293",
+        "target_token_count": 1140
+      },
+      {
+        "id": "sft-qna-row-1152",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "203",
+        "target_token_count": 1047
+      },
+      {
+        "id": "sft-qna-row-0056",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "56",
+        "target_token_count": 1162
+      },
+      {
+        "id": "sft-qna-row-0396",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "396",
+        "target_token_count": 1066
+      },
+      {
+        "id": "sft-qna-row-1451",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "385",
+        "target_token_count": 1113
+      },
+      {
+        "id": "sft-qna-row-1452",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "385",
+        "target_token_count": 1106
+      },
+      {
+        "id": "sft-qna-row-1453",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "385",
+        "target_token_count": 1114
+      },
+      {
+        "id": "sft-qna-row-1454",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "385",
+        "target_token_count": 1134
+      },
+      {
+        "id": "sft-qna-row-1807",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "580",
+        "target_token_count": 1152
+      },
+      {
+        "id": "sft-qna-row-0389",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "389",
+        "target_token_count": 1148
+      },
+      {
+        "id": "sft-qna-row-1275",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "289",
+        "target_token_count": 1156
+      },
+      {
+        "id": "sft-qna-row-1278",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "289",
+        "target_token_count": 1080
+      },
+      {
+        "id": "sft-qna-row-1279",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "289",
+        "target_token_count": 1057
+      },
+      {
+        "id": "sft-qna-row-0515",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "515",
+        "target_token_count": 1164
+      },
+      {
+        "id": "sft-qna-row-0091",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "91",
+        "target_token_count": 1158
+      },
+      {
+        "id": "sft-qna-row-1613",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "455",
+        "target_token_count": 1127
+      },
+      {
+        "id": "sft-qna-row-0308",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "308",
+        "target_token_count": 1093
+      },
+      {
+        "id": "sft-qna-row-1675",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "477",
+        "target_token_count": 1099
+      },
+      {
+        "id": "sft-qna-row-1676",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "477",
+        "target_token_count": 1091
+      },
+      {
+        "id": "sft-qna-row-1677",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "477",
+        "target_token_count": 1113
+      },
+      {
+        "id": "sft-qna-row-1678",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "477",
+        "target_token_count": 1158
+      },
+      {
+        "id": "sft-qna-row-1679",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "477",
+        "target_token_count": 1137
+      },
+      {
+        "id": "sft-qna-row-1680",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "477",
+        "target_token_count": 1167
+      },
+      {
+        "id": "sft-qna-row-1681",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "477",
+        "target_token_count": 1094
+      },
+      {
+        "id": "sft-qna-row-1578",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "439",
+        "target_token_count": 1080
+      },
+      {
+        "id": "sft-qna-row-0519",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "519",
+        "target_token_count": 1062
+      },
+      {
+        "id": "sft-qna-row-0321",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "321",
+        "target_token_count": 1104
+      },
+      {
+        "id": "sft-qna-row-1369",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "334",
+        "target_token_count": 1152
+      },
+      {
+        "id": "sft-qna-row-1370",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "334",
+        "target_token_count": 1104
+      },
+      {
+        "id": "sft-qna-row-1371",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "334",
+        "target_token_count": 1130
+      },
+      {
+        "id": "sft-qna-row-1372",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "334",
+        "target_token_count": 1157
+      },
+      {
+        "id": "sft-qna-row-0235",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "235",
+        "target_token_count": 1050
+      },
+      {
+        "id": "sft-qna-row-0535",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "535",
+        "target_token_count": 1154
+      },
+      {
+        "id": "sft-qna-row-1738",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "535",
+        "target_token_count": 1042
+      },
+      {
+        "id": "sft-qna-row-1703",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "499",
+        "target_token_count": 1060
+      },
+      {
+        "id": "sft-qna-row-1704",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "499",
+        "target_token_count": 1121
+      },
+      {
+        "id": "sft-qna-row-1705",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "499",
+        "target_token_count": 1112
+      },
+      {
+        "id": "sft-qna-row-0511",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "511",
+        "target_token_count": 1155
+      },
+      {
+        "id": "sft-qna-row-1309",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "307",
+        "target_token_count": 1109
+      },
+      {
+        "id": "sft-qna-row-0641",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "5",
+        "target_token_count": 1026
+      },
+      {
+        "id": "sft-qna-row-0642",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "5",
+        "target_token_count": 1033
+      },
+      {
+        "id": "sft-qna-row-0643",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "5",
+        "target_token_count": 1055
+      },
+      {
+        "id": "sft-qna-row-0645",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "5",
+        "target_token_count": 1025
+      },
+      {
+        "id": "sft-qna-row-0646",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "5",
+        "target_token_count": 1033
+      },
+      {
+        "id": "sft-qna-row-0648",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "5",
+        "target_token_count": 1031
+      },
+      {
+        "id": "sft-qna-row-0649",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "5",
+        "target_token_count": 1036
+      },
+      {
+        "id": "sft-qna-row-0252",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "252",
+        "target_token_count": 1104
+      },
+      {
+        "id": "sft-qna-row-1205",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "252",
+        "target_token_count": 1036
+      },
+      {
+        "id": "sft-qna-row-0327",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "327",
+        "target_token_count": 1032
+      },
+      {
+        "id": "sft-qna-row-0259",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "259",
+        "target_token_count": 1106
+      },
+      {
+        "id": "sft-qna-row-1427",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "373",
+        "target_token_count": 1092
+      },
+      {
+        "id": "sft-qna-row-1417",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "364",
+        "target_token_count": 1102
+      },
+      {
+        "id": "sft-qna-row-1322",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "320",
+        "target_token_count": 1058
+      },
+      {
+        "id": "sft-qna-row-0871",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "85",
+        "target_token_count": 1083
+      },
+      {
+        "id": "sft-qna-row-0876",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "85",
+        "target_token_count": 1053
+      },
+      {
+        "id": "sft-qna-row-0020",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "20",
+        "target_token_count": 1032
+      },
+      {
+        "id": "sft-qna-row-1388",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "339",
+        "target_token_count": 1160
+      },
+      {
+        "id": "sft-qna-row-1389",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "339",
+        "target_token_count": 1120
+      },
+      {
+        "id": "sft-qna-row-1390",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "339",
+        "target_token_count": 1140
+      },
+      {
+        "id": "sft-qna-row-1391",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "339",
+        "target_token_count": 1136
+      },
+      {
+        "id": "sft-qna-row-1392",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "339",
+        "target_token_count": 1126
+      },
+      {
+        "id": "sft-qna-row-1393",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "339",
+        "target_token_count": 1149
+      },
+      {
+        "id": "sft-qna-row-1693",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "483",
+        "target_token_count": 1061
+      },
+      {
+        "id": "sft-qna-row-0399",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "399",
+        "target_token_count": 1058
+      },
+      {
+        "id": "sft-qna-row-1758",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "553",
+        "target_token_count": 1141
+      },
+      {
+        "id": "sft-qna-row-1760",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "553",
+        "target_token_count": 1057
+      },
+      {
+        "id": "sft-qna-row-1761",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "553",
+        "target_token_count": 1054
+      },
+      {
+        "id": "sft-qna-row-1799",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "578",
+        "target_token_count": 1117
+      },
+      {
+        "id": "sft-qna-row-0274",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "274",
+        "target_token_count": 1029
+      },
+      {
+        "id": "sft-qna-row-0539",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "539",
+        "target_token_count": 1053
+      },
+      {
+        "id": "sft-qna-row-1863",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "607",
+        "target_token_count": 1028
+      },
+      {
+        "id": "sft-qna-row-1864",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "607",
+        "target_token_count": 1026
+      },
+      {
+        "id": "sft-qna-row-1865",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "607",
+        "target_token_count": 1025
+      },
+      {
+        "id": "sft-qna-row-1867",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "607",
+        "target_token_count": 1027
+      },
+      {
+        "id": "sft-qna-row-1871",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "607",
+        "target_token_count": 1027
+      },
+      {
+        "id": "sft-qna-row-1880",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "607",
+        "target_token_count": 1026
+      },
+      {
+        "id": "sft-qna-row-1881",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "607",
+        "target_token_count": 1026
+      },
+      {
+        "id": "sft-qna-row-1882",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "607",
+        "target_token_count": 1027
+      },
+      {
+        "id": "sft-qna-row-1883",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "607",
+        "target_token_count": 1030
+      },
+      {
+        "id": "sft-qna-row-1884",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "607",
+        "target_token_count": 1044
+      },
+      {
+        "id": "sft-qna-row-0086",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "86",
+        "target_token_count": 1144
+      },
+      {
+        "id": "sft-qna-row-1266",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "282",
+        "target_token_count": 1156
+      },
+      {
+        "id": "sft-qna-row-1269",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "282",
+        "target_token_count": 1071
+      },
+      {
+        "id": "sft-qna-row-1270",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "282",
+        "target_token_count": 1089
+      },
+      {
+        "id": "sft-qna-row-0279",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "279",
+        "target_token_count": 1039
+      },
+      {
+        "id": "sft-qna-row-1524",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "414",
+        "target_token_count": 1058
+      },
+      {
+        "id": "sft-qna-row-1770",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "556",
+        "target_token_count": 1110
+      },
+      {
+        "id": "sft-qna-row-1909",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1040
+      },
+      {
+        "id": "sft-qna-row-1911",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1156
+      },
+      {
+        "id": "sft-qna-row-1912",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1055
+      },
+      {
+        "id": "sft-qna-row-1913",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1061
+      },
+      {
+        "id": "sft-qna-row-1918",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1026
+      },
+      {
+        "id": "sft-qna-row-1924",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1143
+      },
+      {
+        "id": "sft-qna-row-1925",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1181
+      },
+      {
+        "id": "sft-qna-row-1928",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1116
+      },
+      {
+        "id": "sft-qna-row-1932",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1027
+      },
+      {
+        "id": "sft-qna-row-1938",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1032
+      },
+      {
+        "id": "sft-qna-row-1953",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1168
+      },
+      {
+        "id": "sft-qna-row-1954",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1122
+      },
+      {
+        "id": "sft-qna-row-1968",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1069
+      },
+      {
+        "id": "sft-qna-row-1969",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1069
+      },
+      {
+        "id": "sft-qna-row-1970",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1070
+      },
+      {
+        "id": "sft-qna-row-1971",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1061
+      },
+      {
+        "id": "sft-qna-row-1972",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1078
+      },
+      {
+        "id": "sft-qna-row-1996",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "622",
+        "target_token_count": 1026
+      },
+      {
+        "id": "sft-qna-row-0303",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "303",
+        "target_token_count": 1167
+      },
+      {
+        "id": "sft-qna-row-1720",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "516",
+        "target_token_count": 1029
+      },
+      {
+        "id": "sft-qna-row-0823",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "72",
+        "target_token_count": 1070
+      },
+      {
+        "id": "sft-qna-row-0340",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "340",
+        "target_token_count": 1107
+      },
+      {
+        "id": "sft-qna-row-1394",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "340",
+        "target_token_count": 1046
+      },
+      {
+        "id": "sft-qna-row-0387",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "387",
+        "target_token_count": 1115
+      },
+      {
+        "id": "sft-qna-row-1459",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "387",
+        "target_token_count": 1053
+      },
+      {
+        "id": "sft-qna-row-1059",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "132",
+        "target_token_count": 1034
+      },
+      {
+        "id": "sft-qna-row-0391",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "391",
+        "target_token_count": 1134
+      },
+      {
+        "id": "sft-qna-row-1473",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "391",
+        "target_token_count": 1067
+      },
+      {
+        "id": "sft-qna-row-0579",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "579",
+        "target_token_count": 1059
+      },
+      {
+        "id": "sft-qna-row-1148",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "202",
+        "target_token_count": 1031
+      },
+      {
+        "id": "sft-qna-row-1893",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "610",
+        "target_token_count": 1081
+      },
+      {
+        "id": "sft-qna-row-1898",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "610",
+        "target_token_count": 1168
+      },
+      {
+        "id": "sft-qna-row-1899",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "610",
+        "target_token_count": 1120
+      },
+      {
+        "id": "sft-qna-row-1900",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "610",
+        "target_token_count": 1101
+      },
+      {
+        "id": "sft-qna-row-1724",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "520",
+        "target_token_count": 1070
+      },
+      {
+        "id": "sft-qna-row-1725",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "520",
+        "target_token_count": 1072
+      },
+      {
+        "id": "sft-qna-row-1726",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "520",
+        "target_token_count": 1069
+      },
+      {
+        "id": "sft-qna-row-1727",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "520",
+        "target_token_count": 1050
+      },
+      {
+        "id": "sft-qna-row-0272",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "272",
+        "target_token_count": 1165
+      },
+      {
+        "id": "sft-qna-row-0907",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "90",
+        "target_token_count": 1089
+      },
+      {
+        "id": "sft-qna-row-1378",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "337",
+        "target_token_count": 1072
+      },
+      {
+        "id": "sft-qna-row-1048",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "130",
+        "target_token_count": 1091
+      },
+      {
+        "id": "sft-qna-row-1341",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "326",
+        "target_token_count": 1035
+      },
+      {
+        "id": "sft-qna-row-1342",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "326",
+        "target_token_count": 1039
+      },
+      {
+        "id": "sft-qna-row-1343",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "326",
+        "target_token_count": 1036
+      },
+      {
+        "id": "sft-qna-row-1344",
+        "original_split": "train",
+        "new_split": "train",
+        "source_article": "326",
+        "target_token_count": 1032
+      },
+      {
+        "id": "sft-qna-row-1125",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "190",
+        "target_token_count": 1051
+      },
+      {
+        "id": "sft-qna-row-0840",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "76",
+        "target_token_count": 1025
+      },
+      {
+        "id": "sft-qna-row-0206",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "206",
+        "target_token_count": 1180
+      },
+      {
+        "id": "sft-qna-row-1157",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "206",
+        "target_token_count": 1101
+      },
+      {
+        "id": "sft-qna-row-1435",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "380",
+        "target_token_count": 1097
+      },
+      {
+        "id": "sft-qna-row-1259",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "280",
+        "target_token_count": 1128
+      },
+      {
+        "id": "sft-qna-row-0189",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "189",
+        "target_token_count": 1074
+      },
+      {
+        "id": "sft-qna-row-1534",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "418",
+        "target_token_count": 1043
+      },
+      {
+        "id": "sft-qna-row-0154",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "154",
+        "target_token_count": 1150
+      },
+      {
+        "id": "sft-qna-row-1825",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "590",
+        "target_token_count": 1053
+      },
+      {
+        "id": "sft-qna-row-1422",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "372",
+        "target_token_count": 1065
+      },
+      {
+        "id": "sft-qna-row-1844",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "598",
+        "target_token_count": 1038
+      },
+      {
+        "id": "sft-qna-row-0322",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "322",
+        "target_token_count": 1170
+      },
+      {
+        "id": "sft-qna-row-0797",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1163
+      },
+      {
+        "id": "sft-qna-row-0798",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1178
+      },
+      {
+        "id": "sft-qna-row-0799",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1171
+      },
+      {
+        "id": "sft-qna-row-0800",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1171
+      },
+      {
+        "id": "sft-qna-row-0801",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1170
+      },
+      {
+        "id": "sft-qna-row-0802",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1184
+      },
+      {
+        "id": "sft-qna-row-0803",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1174
+      },
+      {
+        "id": "sft-qna-row-0804",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1182
+      },
+      {
+        "id": "sft-qna-row-0805",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1181
+      },
+      {
+        "id": "sft-qna-row-0806",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1184
+      },
+      {
+        "id": "sft-qna-row-0807",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1182
+      },
+      {
+        "id": "sft-qna-row-0808",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1181
+      },
+      {
+        "id": "sft-qna-row-0809",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1189
+      },
+      {
+        "id": "sft-qna-row-0810",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1174
+      },
+      {
+        "id": "sft-qna-row-0811",
+        "original_split": "valid",
+        "new_split": "valid",
+        "source_article": "70",
+        "target_token_count": 1168
+      }
+    ],
+    "validation_article_groups": [
+      "15",
+      "382",
+      "549",
+      "571",
+      "587"
+    ],
+    "training_behavior_article_groups": [
+      "33",
+      "234",
+      "242",
+      "266",
+      "267",
+      "281",
+      "312",
+      "316",
+      "506",
+      "550"
+    ]
+  },
+  "limitations": [
+    "Synthetic legal scenarios and targets received deterministic checks and owner-delegated AI review only; there was no human or legal-expert review.",
+    "This dataset change is designed to address behavior coverage and prompt mismatch; it does not guarantee an improved adapter.",
+    "The old broad v1 benchmark informed the behavior categories, so a re-run on it is diagnostic rather than an untouched test.",
+    "A new model must be trained from the base model and evaluated on independent behavior cases plus the unchanged heldout set.",
+    "Question source distribution-license metadata remains unresolved as recorded by v1."
+  ]
+}

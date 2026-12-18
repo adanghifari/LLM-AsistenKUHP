@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "training_ready": true,
+  "checked_at_utc": "2026-12-18T13:14:23.927622+00:00",
+  "dataset_manifest_sha256": "a3c0031dcd0606145935e66fee52e22a8de888aa39e5dedf05d7bcb760f3af55",
+  "train_records": 1165,
+  "valid_records": 161,
+  "train_status_counts": {
+    "needs_facts": 100,
+    "out_of_scope": 100,
+    "supported": 965
+  },
+  "valid_status_counts": {
+    "needs_facts": 10,
+    "out_of_scope": 20,
+    "supported": 131
+  },
+  "synthetic_counts": {
+    "synthetic_train_needs_facts": 100,
+    "synthetic_train_out_of_scope": 100,
+    "synthetic_valid_needs_facts": 10,
+    "synthetic_valid_out_of_scope": 20
+  },
+  "max_measured_tokens": 1024,
+  "two_epoch_optimizer_steps_batch1_accum8": 292,
+  "article_group_overlap": [],
+  "errors": [],
+  "limitations": [
+    "Synthetic legal scenarios and targets received deterministic checks and owner-delegated AI review only; there was no human or legal-expert review.",
+    "This dataset change is designed to address behavior coverage and prompt mismatch; it does not guarantee an improved adapter.",
+    "The old broad v1 benchmark informed the behavior categories, so a re-run on it is diagnostic rather than an untouched test.",
+    "A new model must be trained from the base model and evaluated on independent behavior cases plus the unchanged heldout set.",
+    "Question source distribution-license metadata remains unresolved as recorded by v1."
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "run_id": "776c2996-f250-4229-8543-0b542ceebb82",
+  "run_kind": "full",
+  "status": "completed",
+  "training_started": true,
+  "started_at_utc": "2026-12-18T13:47:31.505602+00:00",
+  "arguments": {
+    "model": "/content/models/Qwen3-4B",
+    "train": "data/sft/final/v2/train.jsonl",
+    "valid": "data/sft/final/v2/valid.jsonl",
+    "manifest": "data/sft/final/v2/manifest.json",
+    "output": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_behavior_v2/attempt-001/checkpoints",
+    "audit_dir": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_behavior_v2/attempt-001/audit",
+    "epochs": 2.0,
+    "max_length": 1024,
+    "max_steps": -1,
+    "save_steps": 4,
+    "resume_from_checkpoint": null
+  },
+  "source": {
+    "git": {
+      "commit": "07ba0c5f46c10b7d2fe2baab52f2f338a15cfe21",
+      "commit_source": "colab_bundle",
+      "working_tree_dirty": null,
+      "changed_paths": []
+    },
+    "train_script_sha256": "a8cacc14bf57bfbf411427047654a2c4b5e90ff5d27e37ba21da7a8ab98059d0",
+    "requirements_lock_sha256": "ba0afddda945e7cdd563f2957e1c1fb349f3db2695a49c9c7a4ccd22e5779a47",
+    "colab_bundle_manifest_sha256": "391dbc5a10bc184c659d753d81a3aaad8af9359e40a3d7ffec71f781329049f7"
+  },
+  "data_and_model": {
+    "dataset_id": "kuhp_sft_final_v2_behavior",
+    "dataset_version": "final-v2",
+    "final_manifest_sha256": "a3c0031dcd0606145935e66fee52e22a8de888aa39e5dedf05d7bcb760f3af55",
+    "train_sha256": "4b2f5c6292158a725d6af4eab5c04cea2ad68f47d87cdc8a2e39c5b00a26ca60",
+    "valid_sha256": "564c03fe650a52aa41653f7675157901f970cf6080f8f3fa2e8b27691d9df591",
+    "candidate_manifest_sha256": "14364d8f9a16be940bd27bab1c6c5f444d7ff33e1fc56687315f5c5ef480f325",
+    "candidate_validation_sha256": "9cc60dae20641375be3542e574b3f1fe11cdaea4822afdcfb73e3979fae79740",
+    "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+    "heldout_cases_sha256": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+    "heldout_manifest_sha256": "20412ed685318d664900dcd12b06dfedb29cd67203258684fb32a07302dd6320",
+    "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "model_snapshot_manifest_sha256": "1a8579eb5625188611857bf5f457dcbce38f40b73493ea5b6d92f28a9a88a057",
+    "training_template_sha256": "1907918feb7afcf18fac8db1a419985b4773ac434e353cfae91b1949dcbf592b",
+    "system_prompt_sha256": "91777efddc5158519af74d8491576dc036feb039029e31550b4b03852aab04d2",
+    "train_records": 1165,
+    "valid_records": 161,
+    "heldout_records": 148
+  },
+  "software": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.27.1",
+      "datasets": "5.2.0",
+      "trl": "1.20.0",
+      "peft": "0.22.0",
+      "accelerate": "1.16.0",
+      "bitsandbytes": "0.51.0"
+    },
+    "hf_home": "/content/hf-cache",
+    "hf_datasets_cache": "/content/hf-cache/datasets",
+    "torch_cuda_runtime": "13.0",
+    "cuda_is_available": true,
+    "cuda_bf16_supported": true,
+    "cuda_bf16_native_supported": false
+  },
+  "configuration": {
+    "quantization": {
+      "load_in_4bit": true,
+      "bnb_4bit_quant_type": "nf4",
+      "bnb_4bit_use_double_quant": true,
+      "model_load_dtype": "torch.float16",
+      "compute_dtype": "torch.float16",
+      "compute_dtype_selection": "fp16_fallback"
+    },
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "bias": "none",
+      "task_type": "CAUSAL_LM"
+    },
+    "training": {
+      "num_train_epochs": 2.0,
+      "max_steps": -1,
+      "max_length": 1024,
+      "checkpoint_save_steps": 4,
+      "per_device_train_batch_size": 1,
+      "per_device_eval_batch_size": 1,
+      "gradient_accumulation_steps": 8,
+      "gradient_checkpointing": true,
+      "learning_rate": 0.0001,
+      "warmup_ratio_target": 0.05,
+      "warmup_steps": 15,
+      "logging_steps": 1,
+      "seed": 42,
+      "assistant_only_loss": true,
+      "report_to": "none",
+      "bf16": false,
+      "fp16": true,
+      "estimated_updates_per_epoch": 146,
+      "estimated_total_steps": 292,
+      "eval_dataset_used": true,
+      "eval_strategy": "IntervalStrategy.EPOCH",
+      "eval_steps": null,
+      "save_strategy": "SaveStrategy.STEPS",
+      "save_steps": 4,
+      "optim": "OptimizerNames.ADAMW_TORCH_FUSED",
+      "lr_scheduler_type": "SchedulerType.LINEAR"
+    }
+  },
+  "hardware": {
+    "cuda_available": true,
+    "gpu_before_model_load": {
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "compute_capability": "7.5",
+      "total_bytes": 15637086208,
+      "free_bytes": 15418064896,
+      "allocated_bytes": 0,
+      "reserved_bytes": 0,
+      "peak_allocated_bytes": 0,
+      "peak_reserved_bytes": 0,
+      "measurement_scope": "PyTorch allocator; does not include all WDDM/driver allocations"
+    },
+    "gpu_name": "Tesla T4",
+    "gpu_compute_capability": [
+      7,
+      5
+    ],
+    "model_dtype": "torch.float16",
+    "output_head_weight_dtype": "torch.float16",
+    "output_head_weight_dtype_after_kbit_prepare": "torch.float32"
+  },
+  "trainer": {
+    "global_step": 292,
+    "best_metric": 0.03148806467652321,
+    "best_model_checkpoint": null,
+    "metrics": {
+      "train_runtime": 5288.2836,
+      "train_samples_per_second": 0.441,
+      "train_steps_per_second": 0.055,
+      "total_flos": 4.523374997960909e+16,
+      "train_loss": 0.13037334838387724,
+      "epoch": 2.0
+    },
+    "last_logged_metrics": {
+      "train_runtime": 5288.2836,
+      "train_samples_per_second": 0.441,
+      "train_steps_per_second": 0.055,
+      "total_flos": 4.523374997960909e+16,
+      "train_loss": 0.13037334838387724,
+      "epoch": 2.0
+    },
+    "last_checkpoint": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_behavior_v2/attempt-001/checkpoints/checkpoint-292",
+    "last_checkpoint_step": 292,
+    "best_global_step": 292,
+    "best_adapter_directory": "/content/drive/MyDrive/kuhp_sft_experiments/qwen3_4b_behavior_v2/attempt-001/checkpoints/best_adapter_step_292",
+    "best_adapter_artifact_sha256": {
+      "README.md": "9b4b51bef4c0edbb2f58cc048b69d61e0437d657e8119181492730166bc5adae",
+      "adapter_config.json": "120cfb9da33e6b6b5bb8e37356fa9b899d8c62ca735895f6ee4d0a2b1381997a",
+      "adapter_model.safetensors": "aeaa3e8b126c0cb16966bd2c57d8a76013a9d23f72b9b4064ed9b0055f4c97e0",
+      "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+      "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+      "tokenizer_config.json": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95"
+    }
+  },
+  "memory": {
+    "peak_cuda_allocator": {
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "compute_capability": "7.5",
+      "total_bytes": 15637086208,
+      "free_bytes": 11039211520,
+      "allocated_bytes": 3509431808,
+      "reserved_bytes": 4339007488,
+      "peak_allocated_bytes": 4266371584,
+      "peak_reserved_bytes": 4339007488,
+      "measurement_scope": "PyTorch allocator; does not include all WDDM/driver allocations"
+    },
+    "after_run": {
+      "device_index": 0,
+      "device_name": "Tesla T4",
+      "compute_capability": "7.5",
+      "total_bytes": 15637086208,
+      "free_bytes": 11039211520,
+      "allocated_bytes": 3509431808,
+      "reserved_bytes": 4339007488,
+      "peak_allocated_bytes": 4266371584,
+      "peak_reserved_bytes": 4339007488,
+      "measurement_scope": "PyTorch allocator; does not include all WDDM/driver allocations"
+    }
+  },
+  "output_artifact_sha256": {
+    "README.md": "77dce64b3f18dfaa3c066cee0a74121085cf6e4b4b3b7ff346193362640767f7",
+    "adapter_config.json": "120cfb9da33e6b6b5bb8e37356fa9b899d8c62ca735895f6ee4d0a2b1381997a",
+    "adapter_model.safetensors": "aeaa3e8b126c0cb16966bd2c57d8a76013a9d23f72b9b4064ed9b0055f4c97e0",
+    "chat_template.jinja": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+    "tokenizer.json": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506",
+    "tokenizer_config.json": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95",
+    "training_args.bin": "8e37ad2a768f5d7e9e631b5e40d4a943687a1159008589939a3525cd1afb87d9"
+  },
+  "failure": null,
+  "sessions": [
+    {
+      "session_id": "81d6a3ea-a94e-466f-9c18-57493e6ee5cc",
+      "started_at_utc": "2026-12-18T13:47:31.505602+00:00",
+      "status": "training",
+      "resume_checkpoint": null,
+      "script_sha256": "a8cacc14bf57bfbf411427047654a2c4b5e90ff5d27e37ba21da7a8ab98059d0",
+      "git": {
+        "commit": "07ba0c5f46c10b7d2fe2baab52f2f338a15cfe21",
+        "commit_source": "colab_bundle",
+        "working_tree_dirty": null,
+        "changed_paths": []
+      },
+      "packages": {
+        "torch": "2.14.1+cu130",
+        "transformers": "5.27.1",
+        "datasets": "5.2.0",
+        "trl": "1.20.0",
+        "peft": "0.22.0",
+        "accelerate": "1.16.0",
+        "bitsandbytes": "0.51.0"
+      },
+      "global_step": 292,
+      "last_logged_metrics": {
+        "train_runtime": 5288.2836,
+        "train_samples_per_second": 0.441,
+        "train_steps_per_second": 0.055,
+        "total_flos": 4.523374997960909e+16,
+        "train_loss": 0.13037334838387724,
+        "epoch": 2.0
+      },
+      "last_checkpoint_step": 292,
+      "best_validation_loss": 0.03148806467652321,
+      "best_global_step": 292,
+      "elapsed_seconds": 5307.473,
+      "finished_at_utc": "2026-12-18T15:15:58.978523+00:00"
+    }
+  ],
+  "finished_at_utc": "2026-12-18T15:15:58.978523+00:00",
+  "elapsed_seconds": 5307.473
+}

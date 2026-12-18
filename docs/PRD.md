@@ -1,8 +1,8 @@
 # PRD — Asisten Hukum KUHP Lokal
 
-**Status (17 Desember 2026):** Dataset RAG KUHP v2 tersedia; kurasi Q&A v2 telah dipromosikan sebagai 1.181 train + 148 validation dan lulus validator final; 148 test diisolasi sebagai heldout A/B; trainer preflight PASS tanpa training. Baseline utama base+RAG heldout selesai: 143/148 (96,62%) status benar; satu validation failure dan empat false abstention. Rerun broad v1 selesai: 129/137 status benar dan 7 validation failures. Website lokal sudah diimplementasikan. Pemeriksaan gabungan historis lulus 73/73 tes Python; implementasi `chat-v8` kini lulus 20 tes chat, 28 tes guardrail, typecheck, lint, dan build frontend. Smoke test Qwen offline menunjukkan sapaan/identitas tanpa sumber, resep sebagai luar cakupan, query rewrite bahasa awam, dan follow-up hukum yang mengambil sumber terkait. Ringkasan unsur hukum masih kadang terlalu padat; smoke ini bukan benchmark atau review hukum. Submit chat melalui UI browser dan E2E lintas browser belum diuji ulang. Fine-tuning belum dilakukan. Kurasi benchmark/dataset menggunakan `owner_delegated_ai`; tidak diklaim sebagai review manusia atau ahli hukum.
+**Status (19 Desember 2026):** Dataset RAG KUHP v2 tersedia. Dataset behavior final v2 berisi 1.165 train dan 161 validation; run Colab QLoRA selesai pada 292/292 step dan adapter telah diimpor. A/B berpasangan mendapat 148/148 vs 144/148 pada heldout exact-lookup, tetapi 28/30 vs 29/30 pada behavior holdout; citation recall heldout turun. Hasilnya campuran dan bukan bukti kebenaran hukum. Kurasi dataset/benchmark memakai `owner_delegated_ai`; review manusia/ahli hukum belum dilakukan. Website lokal dan dokumentasi operasi tersedia; demo browser terbaru dengan adapter belum dibuktikan. Kontribusi empat anggota belum tercatat lengkap.
 **Versi:** 0.7
-**Pembaruan:** 17 Desember 2026
+**Pembaruan:** 19 Desember 2026
 **Pemilik:** Kelompok tugas besar (4 anggota)
 
 ## 1. Ringkasan produk
@@ -17,19 +17,19 @@ Proyek juga harus memenuhi tugas besar: menyiapkan dataset kustom, melakukan fin
 
 Panduan proyek yang digunakan sebagai dasar PRD adalah Panduan Proyek 2 - Local LLM.docx yang diberikan tim; dokumen tersebut tidak dibundel di repo.
 
-| Komponen penilaian | Bobot | Bukti yang harus tersedia | Status bukti repo (17 Des 2026) |
+| Komponen penilaian | Bobot | Bukti yang harus tersedia | Status bukti repo (19 Des 2026) |
 | --- | ---: | --- | --- |
-| Tutorial | 25% | README/laporan langkah demi langkah, arsitektur, tangkapan layar, cara mengatasi kesalahan | Tersedia di README, `docs/DEVELOPMENT.md`, `docs/ARCHITECTURE.md`, dan `audit/ui_evidence/`. Screenshot membuktikan versi website yang diuji sebelumnya; submit browser untuk routing `chat-v8` belum diuji ulang. |
-| Dataset | 20% | Dataset kustom bersih yang memenuhi kebutuhan jumlah untuk kasus, format JSONL/tokenized, analisis dan proses pemeriksaan data | Kandidat final siap tahap training: 1.181 train + 148 validation; validator dan preflight terdokumentasi. Kurasi memakai `owner_delegated_ai`, bukan review manusia/ahli hukum. Detail dan batas di Bagian 2 serta `docs/PRE_FINETUNING_READINESS.md`. |
-| Fine-tuning | 25% | Konfigurasi LoRA/QLoRA, log, kurva loss, checkpoint/adapter, penjelasan hasil | **Belum dijalankan**, sesuai batas tahap saat ini. Konfigurasi dan preflight tersedia; smoke training, log/loss, checkpoint/adapter, dan hasil pasca-training masih belum ada. |
-| Deployment dan demo | 20% | Aplikasi lokal yang bisa dicoba, contoh perbandingan sebelum/sesudah | Website lokal dan demo `base` tersedia; bukti model serta UI sebelumnya dicatat di `docs/AUDIT.md`. Perbandingan dengan adapter menunggu fine-tuning; submit UI browser terbaru `chat-v8` belum diulang. |
-| Kontribusi kelompok | 10% | Peran dan bukti kerja keempat anggota | **Belum lengkap di repo.** PRD mencatat kelompok empat anggota, tetapi belum ada matriks nama, peran, dan bukti untuk semuanya. Riwayat Git memuat dua identitas penulis dan tidak cukup untuk menyimpulkan kontribusi empat anggota; isinya perlu dilengkapi berdasarkan catatan tim. |
+| Tutorial | 25% | README/laporan langkah demi langkah, arsitektur, tangkapan layar, cara mengatasi kesalahan | Panduan setup website, Colab, notebook, arsitektur, error handling, dan screenshot tersedia. Screenshot UI yang ada menunjukkan base/versi yang diuji sebelumnya; demo browser adapter untuk versi terbaru belum direkam. |
+| Dataset | 20% | Dataset kustom bersih yang memenuhi kebutuhan jumlah untuk kasus, format JSONL/tokenized, analisis dan proses pemeriksaan data | `final/v2`: 1.165 train + 161 validation, JSONL, validator deterministik PASS, analisis split dan pengecualian tercatat. Panduan tidak menyebut angka minimum tertentu. Contoh behavior direview `owner_delegated_ai`, bukan manusia/ahli hukum; kualitas semantik dan lisensi sumber masih perlu perhatian. |
+| Fine-tuning | 25% | Konfigurasi LoRA/QLoRA, log, kurva loss, checkpoint/adapter, penjelasan hasil | **Selesai secara teknis.** QLoRA NF4, LoRA `r=8`/`alpha=16`, run Colab 292/292 step, log, kurva, dan adapter tersedia. A/B selesai dengan hasil campuran; analisisnya ada di `docs/FINETUNING_EXPERIMENT.md` dan laporan A/B v2. |
+| Deployment dan demo | 20% | Aplikasi lokal yang bisa dicoba, contoh perbandingan sebelum/sesudah | Web lokal berjalan dengan mode base; adapter telah diuji lewat evaluasi lokal dan aplikasi mendukung opsi `--adapter`. Bukti demo interaktif terbaru yang menunjukkan base dan adapter berdampingan belum tersedia. |
+| Kontribusi kelompok | 10% | Peran dan bukti kerja keempat anggota | **Belum lengkap di repo.** Belum ada matriks nama, peran, dan bukti kontribusi keempat anggota; riwayat Git saja tidak cukup untuk menyimpulkannya. |
 
-Matriks ini adalah status artefak yang tersedia, bukan pernyataan bahwa seluruh tugas sudah selesai. Bagian fine-tuning sengaja tetap tertunda pada tahap ini; jangan membuat bukti eksperimen atau kontribusi anggota yang belum tersedia.
+Matriks ini adalah status artefak yang tersedia, bukan pernyataan bahwa seluruh tugas sudah selesai. Fine-tuning telah dijalankan, tetapi hasil A/B campuran, demo adapter dan bukti kontribusi kelompok masih perlu dilengkapi sebelum paket tugas diserahkan. Jangan membuat bukti kontribusi anggota yang belum tersedia.
 
 Panduan meminta dataset memenuhi kebutuhan jumlah untuk kasus, tetapi tidak menyebut angka minimum, tidak mewajibkan backbone tertentu, dan tidak menetapkan tenggat dalam dokumen yang diperiksa. Angka dan ambang di PRD ini adalah **target internal tim**, bukan ketentuan dosen.
 
-**Backbone target:** Qwen/Qwen3-4B, fine-tuning QLoRA 4-bit, dengan enable_thinking=False saat demo. **Cadangan memori:** Qwen/Qwen3-1.7B yang saat ini ada di cache lokal; Qwen/Qwen2.5-1.5B-Instruct tetap alternatif. Komputer yang diperiksa memiliki RTX 5060 Laptop dengan VRAM 8 GB; kemampuan training Qwen3-4B tetap harus dibuktikan lewat uji satu langkah. Pemilihan dan kapasitas final dicatat dari hasil uji, bukan diasumsikan berhasil.
+**Backbone terpilih:** Qwen/Qwen3-4B, fine-tuning QLoRA NF4 di Colab dengan LoRA `r=8` dan `alpha=16`; demo menggunakan `enable_thinking=False`. Training lokal penuh di RTX 5060 Laptop 8 GB pernah dihentikan setelah 3 dari 296 langkah karena durasi, sedangkan run Colab v2 selesai. Inferensi adapter dan batas perbandingan dicatat di laporan eksperimen; v2 tidak otomatis menjadi model default.
 
 ### Status implementasi data — 17 Desember 2026
 

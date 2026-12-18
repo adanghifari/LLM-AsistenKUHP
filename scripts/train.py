@@ -19,8 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-FINAL_SFT = ROOT / "data" / "sft" / "final" / "v1"
-FINAL_MANIFEST = FINAL_SFT / "manifest.json"
+FINAL_SFT = ROOT / "data" / "sft" / "final" / "v2"
+DEFAULT_MANIFEST = FINAL_SFT / "manifest.json"
 DEFAULT_MODEL = ROOT / ".models" / "Qwen3-4B"
 TRAIN_BATCH_SIZE = 1
 EVAL_BATCH_SIZE = 1
@@ -175,7 +175,8 @@ def main() -> None:
     parser.add_argument("--model", type=Path, default=DEFAULT_MODEL)
     parser.add_argument("--train", type=Path, default=FINAL_SFT / "train.jsonl")
     parser.add_argument("--valid", type=Path, default=FINAL_SFT / "valid.jsonl")
-    parser.add_argument("--output", type=Path, default=ROOT / "checkpoints" / "kuhp-sft-final-v1")
+    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument("--output", type=Path, default=ROOT / "checkpoints" / "kuhp-sft-behavior-v2")
     parser.add_argument(
         "--audit-dir",
         type=Path,
@@ -215,15 +216,19 @@ def main() -> None:
 
     require_nonempty_jsonl(args.train, "Training")
     require_nonempty_jsonl(args.valid, "Validation")
-    if not FINAL_MANIFEST.is_file():
-        raise SystemExit(f"Final SFT manifest not found: {FINAL_MANIFEST}")
-    final_manifest = json.loads(FINAL_MANIFEST.read_text(encoding="utf-8"))
+    manifest_path = args.manifest.resolve()
+    if not manifest_path.is_file():
+        raise SystemExit(f"Final SFT manifest not found: {manifest_path}")
+    final_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if final_manifest.get("status") != "ready_for_training" or final_manifest.get("training_ready") is not True:
         raise SystemExit("Final SFT manifest has not passed the data-readiness gate.")
     if final_manifest.get("approval_mode") != "owner_delegated_ai" or final_manifest.get("owner_accepted_ai_review") is not True:
         raise SystemExit("Final SFT manifest is missing the owner-delegated AI review record.")
     if args.max_length != final_manifest.get("token_budget", {}).get("trainer_max_length"):
         raise SystemExit("Trainer max_length differs from the validated final SFT dataset.")
+    expected_system_prompt_sha256 = final_manifest.get("provenance", {}).get("system_prompt_sha256")
+    if not isinstance(expected_system_prompt_sha256, str):
+        raise SystemExit("Final SFT manifest has no system-prompt hash.")
     for split, path in (("train", args.train), ("valid", args.valid)):
         split_meta = final_manifest.get("files", {}).get(path.name, {})
         if split_meta.get("sha256") != hashlib.sha256(path.read_bytes()).hexdigest():
@@ -241,6 +246,9 @@ def main() -> None:
                 raise SystemExit(f"{split} JSONL line {line_number} exceeds max_length.")
             if [message.get("role") for message in row.get("messages", [])] != ["system", "user", "assistant"]:
                 raise SystemExit(f"{split} JSONL line {line_number} has an invalid chat schema.")
+            system_prompt = row["messages"][0].get("content")
+            if not isinstance(system_prompt, str) or hashlib.sha256(system_prompt.encode("utf-8")).hexdigest() != expected_system_prompt_sha256:
+                raise SystemExit(f"{split} JSONL line {line_number} system prompt differs from final manifest.")
             rows.append(row)
         if len(rows) != split_meta.get("record_count"):
             raise SystemExit(f"{split} row count differs from final manifest.")
@@ -256,6 +264,8 @@ def main() -> None:
         "training_ready_data": True,
         "model_revision": model_revision,
         "model_snapshot_manifest_sha256": model_manifest_hash,
+        "final_manifest_sha256": sha256_file(manifest_path),
+        "system_prompt_sha256": expected_system_prompt_sha256,
         "train_records": final_manifest["files"]["train.jsonl"]["record_count"],
         "valid_records": final_manifest["files"]["valid.jsonl"]["record_count"],
         "max_length": args.max_length,
@@ -316,8 +326,9 @@ def main() -> None:
     }
     heldout_cases_path = ROOT / final_manifest["heldout_test"]["benchmark_path"]
     heldout_manifest_path = ROOT / final_manifest["heldout_test"]["benchmark_manifest_path"]
-    candidate_validation_path = ROOT / "audit" / "sft_curation_v2" / "validation.json"
     rag_chunks_path = ROOT / "data" / "rag" / "v2" / "chunks.jsonl"
+    if sha256_file(rag_chunks_path) != final_manifest.get("provenance", {}).get("rag_chunks_sha256"):
+        raise SystemExit("Active RAG chunks hash differs from final SFT provenance.")
     run_config: dict[str, object] = {
         "schema_version": 1,
         "run_id": str(uuid.uuid4()),
@@ -329,6 +340,7 @@ def main() -> None:
             "model": recorded_path(args.model),
             "train": recorded_path(args.train),
             "valid": recorded_path(args.valid),
+            "manifest": recorded_path(manifest_path),
             "output": recorded_path(output_dir),
             "audit_dir": recorded_path(audit_dir),
             "epochs": args.epochs,
@@ -346,11 +358,13 @@ def main() -> None:
             else None,
         },
         "data_and_model": {
-            "final_manifest_sha256": sha256_file(FINAL_MANIFEST),
+            "dataset_id": final_manifest.get("dataset_id"),
+            "dataset_version": final_manifest.get("version"),
+            "final_manifest_sha256": sha256_file(manifest_path),
             "train_sha256": sha256_file(args.train),
             "valid_sha256": sha256_file(args.valid),
-            "candidate_manifest_sha256": sha256_file(ROOT / "data" / "sft" / "candidate" / "v2" / "manifest.json"),
-            "candidate_validation_sha256": sha256_file(candidate_validation_path),
+            "candidate_manifest_sha256": final_manifest.get("provenance", {}).get("candidate_manifest_sha256"),
+            "candidate_validation_sha256": final_manifest.get("provenance", {}).get("candidate_validation_sha256"),
             "rag_chunks_sha256": sha256_file(rag_chunks_path),
             "heldout_cases_sha256": sha256_file(heldout_cases_path),
             "heldout_manifest_sha256": sha256_file(heldout_manifest_path),

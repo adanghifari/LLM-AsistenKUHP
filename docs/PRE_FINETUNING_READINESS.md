@@ -1,6 +1,6 @@
 # Kesiapan dan status fine-tuning
 
-Status diperbarui 18 Desember 2026. Dokumen ini tetap mencatat gerbang pra-training sebagai riwayat; training Colab attempt-003, impor handoff, dan evaluasi A/B kini selesai. Pada heldout utama hasil berpasangan adalah base 144/148 dan adapter 146/148; pada broad v1 base 126/137 dan adapter 124/137. Hasil campuran, dan kualitas hukum belum ditinjau manusia/ahli. Rincian ada di laporan eksperimen dan laporan A/B.
+Status diperbarui 18 Desember 2026. Run Colab behavior v2 selesai pada 292/292 step, handoff telah diverifikasi dan diimpor, serta A/B pada dua benchmark telah selesai. Heldout utama: base 144/148, adapter 148/148; behavior holdout: base 29/30, adapter 28/30. Hasil campuran; belum ada review jawaban oleh manusia/ahli hukum.
 
 ## Ringkasan status
 
@@ -9,16 +9,22 @@ Status diperbarui 18 Desember 2026. Dokumen ini tetap mencatat gerbang pra-train
 | Dataset RAG KUHP | Siap untuk eksperimen RAG lokal | Snapshot v2 berisi 623 pasal, 937 penjelasan, 5 efek hukum, dan 1.929 chunk; validator paket PASS. Pemeriksaan sumber tercatat single-pass. |
 | Dataset Q&A sumber | Sudah tersedia | 2.012 baris di `data/sft/source/v1/`. |
 | Data SFT hasil kurasi | Siap secara teknis untuk tahap training | Kandidat v2: 1.477 contoh; train 1.181, validation 148, test 148. Validator kandidat dan final PASS. |
+| Dataset behavior final v2 | PASS kontrak data; sudah dipakai training | 1.165 train + 161 validation; system prompt diselaraskan ke runtime; 233 record yang melampaui 1.024 token dikecualikan; ditambah masing-masing 100 train `needs_facts` dan `out_of_scope`. Validator v2 PASS. |
 | Pemisahan evaluasi | Siap | Test 148 contoh dibekukan sebagai heldout; 55 pasalnya tidak ada pada train/validation. Benchmark broad v1 disisihkan dari semua split SFT. |
-| Preflight trainer | PASS pada 18 Desember tanpa training | Di checkout `main` saat ini, `scripts/train.py --preflight-only` memeriksa hash/record data dan revision model, tidak memuat bobot dan tidak melakukan update parameter. |
+| Benchmark behavior holdout v2 | Frozen, supplemental | 30 kasus baru: 10 `needs_facts` dan 20 `out_of_scope`; tidak overlap kelompok pasal dengan train/validation v2; semua 10 gold evidence terambil oleh retriever default. Bukan benchmark hukum yang direview ahli atau ukuran statistik. |
+| Preflight trainer | PASS untuk v2 pada 18 Desember tanpa training | `scripts/train.py --preflight-only --model .models/Qwen3-4B` memeriksa manifest, 1.165/161 record, prompt, hash, dan revision `1cfa9a…`; hasil `training_started=false`. Preflight tidak memuat bobot atau mengubah parameter. |
 | Baseline utama base + RAG (historis) | Selesai | Run terdokumentasi sebelum training: heldout 143/148 (96,62%). Baseline base pada run A/B terbaru adalah 144/148; metadata run historis berbeda/tidak lengkap sehingga angka 143 tidak dipakai sebagai pasangan utama. |
 | Regression broad v1 base (guardfix2 historis) | Selesai | Run baseline terpisah: 129/137 status benar. Pada evaluasi A/B terbaru, base mendapat 126/137 dan adapter 124/137; jangan samakan angka dari run berbeda. |
-| Smoke QLoRA | PASS terbatas | Dua optimizer step selesai tanpa OOM; loss finite 1,5555 dan 0,7905; adapter smoke tersimpan. Runtime sekitar 145,5 detik; puncak allocator PyTorch 4.738.843.136 byte. Smoke memakai gradient accumulation 1 agar lebih singkat. |
+| Smoke QLoRA dataset v1 | PASS historis terbatas | Dua optimizer step selesai tanpa OOM; loss finite 1,5555 dan 0,7905; adapter smoke tersimpan. Ini tidak memeriksa dataset final v2. |
+| Compatibility smoke Colab v2 | PASS | Dua optimizer step selesai sebelum run penuh. Smoke memverifikasi jalur training/dtype pada T4; bukan evaluasi kualitas adapter. |
 | Training penuh lokal QLoRA | INTERRUPTED | Langkah 3/296 tercatat, loss terakhir `0.9545758`; run dihentikan atas instruksi. Tidak ada checkpoint Trainer atau adapter; update lokal tidak dapat dilanjutkan. |
 | Training penuh Colab attempt-003 | COMPLETED | `global_step=296`, epoch 2, `failure=null`, T4 CC 7.5/FP16. Adapter validation-best step 296 dengan `eval_loss=0.0019725389`; hasil objective training tercatat, bukan bukti mutu jawaban hukum. Rincian ada di `docs/FINETUNING_EXPERIMENT.md`. |
+| Training penuh Colab behavior v2 | COMPLETED | Run `776c2996-f250-4229-8543-0b542ceebb82`; 292/292 step, 2 epoch, T4 CC 7.5, FP16, `failure=null`. Best adapter step 292; `eval_loss=0.03148806467652321`; `train_loss=0.13037334838387724`. Metadata dan log lokal ada di `audit/sft_training_runs/kuhp-sft-colab-776c2996/`. |
 | Paket training dan transfer Colab | HANDOFF DIIMPOR DENGAN MISMATCH TERCATAT | ZIP run ID `52bedf0b-d07d-4703-865c-d8f1fb0224ca`; berkas handoff cocok ukuran/hash. Revision cocok. Hash manifest Colab `1a8579eb...` tidak sama dengan lokal `074d9213...`; importer memakai pemeriksaan eksplisit pin revision dan file LFS, lalu mencatat batas di `IMPORT_RECEIPT.json`. Adapter dan audit lokal tersedia. |
+| Paket training dan transfer Colab behavior v2 | IMPORTED AND VERIFIED; MISMATCH TERCATAT | ZIP `kuhp-sft-colab-handoff-776c2996.zip`; semua hash handoff, data, dan source bundle cocok. Revision `1cfa9a7208912126459214e8b04321603b3df60c` cocok. Hash manifest Colab `1a8579eb...` berbeda dari cache lokal `074d9213...`; pemeriksaan eksplisit pin revision/ukuran/LFS/shard dijalankan dan mismatch tetap tercatat pada receipt. |
 | Kompatibilitas runtime | FULL RUN PASS; MISMATCH MANIFEST TERCATAT | Training penuh berjalan di Tesla T4 (CC 7.5), compute/model load dtype FP16, output head setelah persiapan k-bit FP32; status completed. Run memakai Torch `2.14.1+cu130`, sementara `requirements.lock` mematok `2.9.0+cu129`, jadi ini bukti pada runtime Colab aktual, bukan replikasi lock lokal. |
-| Evaluasi pasca-SFT A/B | SELESAI; HASIL CAMPURAN | Run berpasangan saat ini: heldout base 144/148, adapter 146/148; broad base 126/137, adapter 124/137. Baseline historis 143/148 berasal dari run/config berbeda dan tidak dipakai sebagai pasangan utama. Metrik otomatis bukan review hukum; groundedness manual belum dilakukan. |
+| Evaluasi pasca-SFT v1 (historis) | SELESAI; HASIL CAMPURAN | Heldout base 144/148, adapter 146/148; broad v1 base 126/137, adapter 124/137. Hasil dan konfigurasi run itu tetap dipisahkan dari eksperimen behavior v2. |
+| Evaluasi A/B behavior v2 | SELESAI; HASIL CAMPURAN | Heldout base 144/148, adapter 148/148; validation failures 2→0, tetapi citation recall 94,59%→86,49%. Behavior 30 kasus base 29/30, adapter 28/30; `needs_facts` tetap 9/10, `out_of_scope` turun 20/20→19/20 dengan satu validation failure. Tidak ada review groundedness manual. Laporan: `results/evaluation/colab_behavior_v2_776c2996_ab_report.md`. |
 
 Dataset dan pipeline ini disiapkan untuk eksperimen, bukan jaminan nasihat hukum yang selalu benar. Review hukum sumber tercatat single-pass dan persetujuan kurasi data memakai `owner_delegated_ai`; tidak ada review manusia atau ahli hukum yang diklaim.
 
@@ -30,6 +36,8 @@ Dataset dan pipeline ini disiapkan untuk eksperimen, bukan jaminan nasihat hukum
 - `data/sft/source/v1/README.md`: provenance Q&A sumber.
 - `data/sft/candidate/v2/README.md`: proses kurasi dan pembagian split.
 - `data/sft/final/v1/README.md`: berkas train/validation yang dibaca trainer.
+- `data/sft/final/v2/README.md`: dataset behavior aktif untuk run baru.
+- `audit/sft_behavior_v2/`: laporan build, validator, dan daftar pengecualian prompt/token budget.
 - `audit/sft_curation_v2/REPORT.md`: audit seleksi, pengecualian, hash, dan hasil validator.
 - `data/eval/README.md`: jenis benchmark, konfigurasi run, dan batas interpretasi.
 
@@ -53,6 +61,16 @@ Sumber berisi 2.012 contoh. Kurasi v2 mencocokkan setiap jawaban dengan teks pas
 Split dibuat per kelompok pasal agar satu pasal tidak tersebar antara train, validation, dan test. Seluruh pasal broad benchmark v1 dikecualikan dari split SFT. Test tidak disalin ke `data/sft/final/v1/`; file yang dibaca trainer adalah `train.jsonl` dan `valid.jsonl` saja. Delapan draft perilaku terpisah ditandai dan dikecualikan. Rincian pengecualian dan validator ada di laporan audit.
 
 Status `ready_for_training` berarti pemeriksaan deterministik data dan trainer preflight lulus dengan kebijakan kurasi owner-delegated AI. Itu bukan persetujuan manusia/ahli hukum atau bukti bahwa seluruh tafsir hukumnya benar.
+
+### Dataset behavior v2 yang dipakai pada run Colab
+
+Run attempt-003 memakai final v1 yang dominan `supported` exact lookup. Hasil broad menunjukkan regresi pada `needs_facts` (4/6 menjadi 2/6) dan `out_of_scope` (8/9 menjadi 5/9), sehingga dataset behavior v2 menambah contoh untuk dua keluaran tersebut. Ini hipotesis perbaikan yang perlu diuji, bukan jaminan bahwa jumlah contoh adalah satu-satunya penyebab regresi.
+
+V2 mempertahankan contoh supported yang muat, memperbarui system prompt menjadi hash runtime aktif, dan mengeluarkan 233 baris yang menjadi lebih dari batas 1.024 token setelah prompt diselaraskan. Hasilnya 965 supported + 100 `needs_facts` + 100 `out_of_scope` pada train; validation berisi 131 supported + 10 `needs_facts` + 20 `out_of_scope`. Sebelas contoh dasar dipindah dari train ke validation untuk menjaga lima kelompok pasal validation tetap terpisah. Heldout utama 148 kasus dan file v1 tidak diubah.
+
+Estimasi dua epoch dengan batch 1 dan gradient accumulation 8 adalah 292 optimizer step (`ceil(1.165/8) × 2`). Preflight lokal dan compatibility smoke dua langkah lulus. Run penuh dimulai dari base Qwen3-4B pada direktori Drive behavior v2 yang terpisah dari attempt-003; `run_config.json` mencatat penyelesaian 292 step di Tesla T4 dengan FP16.
+
+Evaluasi berpasangan telah dijalankan pada heldout exact-lookup dan benchmark behavior v2. Heldout utama meningkat dari 144/148 ke 148/148 status benar, sedangkan behavior tambahan turun dari 29/30 ke 28/30. Benchmark tambahan hanya 30 kasus dan 10 di antaranya menguji `needs_facts`; hasil per kategori serta semua batas tercatat di laporan A/B. Review jawaban dan sitasi oleh manusia/ahli tetap diperlukan.
 
 ## Benchmark dan alasan angka 137
 
@@ -139,3 +157,9 @@ $bestAdapter = "checkpoints\kuhp-sft-final-v1-colab-$runIdShort\best_adapter"
 ```
 
 Smoke lokal membuat `run_config.json` dan `training_log.json` pada folder audit. Adapter Colab, config, receipt, log, dan plot kini sudah ada pada path lokal yang dicatat di `IMPORT_RECEIPT.json`. Hasil pasangan base-versus-adapter pada hash benchmark yang sama tercatat di `results/evaluation/finetuning_colab_52bedf0b_ab_report.md`; angka per kategori dari run berbeda tetap dipisahkan.
+
+## Keputusan setelah audit dataset behavior v2
+
+Audit read-only setelah A/B tidak menemukan alasan untuk mengulang fine-tune sekarang. Validator data lulus secara struktural, tetapi audit menemukan contoh OOS hanya dilatih dengan satu distractor sementara evaluasi memakai top-5; satu kegagalan adapter mengikuti pola itu. Contoh `needs_facts` masih sempit dan belum ditinjau ahli. Sebagian citation recall yang turun berasal dari ID alternatif untuk pasal yang sama dan memerlukan pemeriksaan isi manual. Lihat [laporan audit dataset v2](../results/evaluation/colab_behavior_v2_776c2996_dataset_audit.md) untuk rincian.
+
+Untuk eksperimen berikutnya, pertahankan v2 dan heldout yang sudah dibuka sebagai arsip. Setelah review manusia/ahli, siapkan v3 terpisah dengan konteks top-5 OOS yang realistis, variasi missing-fact lebih luas, validation/test baru, dan metrik per kategori. Jangan mengubah label hukum atau menyatakan citation alternatif benar tanpa pemeriksaan sumber.
