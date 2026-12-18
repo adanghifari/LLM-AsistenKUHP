@@ -49,7 +49,7 @@ Sel training notebook menampilkan event bertimestamp melalui `training_log.json`
 
 Pembaruan ini mengganti sel training/status pada notebook saja. `scripts/train.py`, hash trainer dalam bundle, dataset, hyperparameter, pemilihan checkpoint, dan tujuan evaluasi tidak berubah. Notebook versi baru perlu dibuka/diunggah setelah sel Colab aktif dihentikan; runtime tidak memuat ulang isi notebook secara otomatis. Pada 18 Desember, pengguna melaporkan attempt-003 sudah melewati smoke dua langkah dan full run mulai berjalan. Perubahan tampilan log ini belum dijalankan di Colab.
 
-Setelah monitor pertama dicoba saat resume attempt-003, subprocess berakhir dengan exit code 1 setelah output monitor menampilkan step 45/46. Cuplikan yang tersedia tidak menyertakan traceback atau `run_config.failure`, sehingga penyebab training gagal belum dapat dipastikan. Sel diperbarui untuk mengikat pembacaan log pada session ID baru, memulai ETA dari session tersebut, serta menangkap dan menampilkan traceback subprocess bersama metadata error yang disimpan trainer. Pembaruan ini tidak mengubah script trainer maupun checkpoint.
+Setelah monitor pertama dicoba saat resume attempt-003, subprocess berakhir dengan exit code 1 setelah output monitor menampilkan step 45/46. Pembacaan metadata oleh pengguna kemudian menunjukkan `status=training`, `global_step=46`, dan `failure=null`; penyebab training gagal belum dapat dipastikan. Sel diperbarui untuk mengikat pembacaan log pada session ID baru, memulai ETA dari session tersebut, serta menangkap dan menampilkan traceback subprocess bersama metadata error yang disimpan trainer. Pembaruan ini tidak mengubah script trainer maupun checkpoint.
 
 ## Evaluasi setelah training
 
