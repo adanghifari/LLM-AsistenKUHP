@@ -1,18 +1,11 @@
 {
   "schema_version": 1,
   "bundle_id": "kuhp-sft-qwen3-4b-colab-v1",
-  "generated_at_utc": "2026-12-18T08:18:15.900612+00:00",
+  "generated_at_utc": "2026-12-18T08:24:04.804369+00:00",
   "source": {
-    "commit": "861bec9b0f3a9d17308c4e9c5209db37f43fd3f9",
-    "working_tree_dirty": true,
-    "changed_paths": [
-      "README.md",
-      "colab/README.md",
-      "docs/FINETUNING_EXPERIMENT.md",
-      "scripts/package_colab_bundle.py",
-      "scripts/train.py",
-      "scripts/resume_compatibility.json"
-    ]
+    "commit": "45c44d83634b8bdc41603dd932910a812a2a06ae",
+    "working_tree_dirty": false,
+    "changed_paths": []
   },
   "model": {
     "repo_id": "Qwen/Qwen3-4B",
