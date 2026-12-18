@@ -354,6 +354,7 @@ def main() -> None:
                 "load_in_4bit": True,
                 "bnb_4bit_quant_type": "nf4",
                 "bnb_4bit_use_double_quant": True,
+                "model_load_dtype": None,
             },
             "lora": {
                 "r": LORA_RANK,
@@ -381,7 +382,15 @@ def main() -> None:
                 "report_to": "none",
             },
         },
-        "hardware": {"cuda_available": None, "gpu_before_model_load": None},
+        "hardware": {
+            "cuda_available": None,
+            "gpu_before_model_load": None,
+            "gpu_name": None,
+            "gpu_compute_capability": None,
+            "model_dtype": None,
+            "output_head_weight_dtype": None,
+            "output_head_weight_dtype_after_kbit_prepare": None,
+        },
         "trainer": {"global_step": None, "best_metric": None, "best_model_checkpoint": None, "metrics": None},
         "memory": {"peak_cuda_allocator": None, "after_run": None},
         "output_artifact_sha256": {},
@@ -508,10 +517,12 @@ def main() -> None:
             "torch_cuda_runtime": torch.version.cuda,
             "cuda_is_available": torch.cuda.is_available(),
         }
-        run_config["hardware"] = {
-            "cuda_available": torch.cuda.is_available(),
-            "gpu_before_model_load": cuda_memory_snapshot(torch),
-        }
+        run_config["hardware"].update(
+            {
+                "cuda_available": torch.cuda.is_available(),
+                "gpu_before_model_load": cuda_memory_snapshot(torch),
+            }
+        )
         if not torch.cuda.is_available():
             raise RuntimeError("CUDA GPU is required for the configured 4-bit QLoRA training")
 
@@ -533,6 +544,7 @@ def main() -> None:
             }
         )
         run_config["configuration"]["quantization"]["compute_dtype"] = str(compute_dtype)
+        run_config["configuration"]["quantization"]["model_load_dtype"] = str(compute_dtype)
         run_config["configuration"]["quantization"]["compute_dtype_selection"] = (
             "native_bf16_supported" if bf16_native_supported else "fp16_fallback"
         )
@@ -550,13 +562,41 @@ def main() -> None:
         tokenizer = AutoTokenizer.from_pretrained(str(args.model), local_files_only=True)
         model = AutoModelForCausalLM.from_pretrained(
             str(args.model),
+            # Qwen3-4B's config declares BF16. Override it so unquantized
+            # modules and the assistant-only loss head also use the GPU-safe dtype.
+            dtype=compute_dtype,
             quantization_config=quantization,
             device_map="auto",
             use_kernels=False,
             local_files_only=True,
         )
+        output_embeddings = model.get_output_embeddings()
+        output_weight = getattr(output_embeddings, "weight", None)
+        output_head_dtype = getattr(output_weight, "dtype", None)
+        run_config["hardware"]["model_dtype"] = str(model.dtype)
+        run_config["hardware"]["output_head_weight_dtype"] = (
+            str(output_head_dtype) if output_head_dtype is not None else None
+        )
+        persist_run_config()
+        if not bf16_native_supported and model.dtype == torch.bfloat16:
+            raise RuntimeError(
+                "The loaded model still reports BF16 on a GPU without native BF16 GEMM support. "
+                "Check whether the model load dtype override was applied."
+            )
         model.config.use_cache = False
         model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+        output_embeddings = model.get_output_embeddings()
+        output_weight = getattr(output_embeddings, "weight", None)
+        output_head_dtype = getattr(output_weight, "dtype", None)
+        run_config["hardware"]["output_head_weight_dtype_after_kbit_prepare"] = (
+            str(output_head_dtype) if output_head_dtype is not None else None
+        )
+        if not bf16_native_supported and output_head_dtype == torch.bfloat16:
+            raise RuntimeError(
+                "The model output head is still BF16 on a GPU without native BF16 GEMM support. "
+                "Check the model load dtype before starting training."
+            )
+        persist_run_config()
         lora = LoraConfig(
             r=LORA_RANK,
             lora_alpha=LORA_ALPHA,
