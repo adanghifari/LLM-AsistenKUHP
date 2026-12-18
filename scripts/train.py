@@ -33,6 +33,7 @@ LORA_ALPHA = 16
 LORA_DROPOUT = 0.05
 LORA_TARGET_MODULES = ["q_proj", "v_proj"]
 PACKAGE_NAMES = ["torch", "transformers", "datasets", "trl", "peft", "accelerate", "bitsandbytes"]
+BF16_MIN_COMPUTE_CAPABILITY = (8, 0)
 
 
 def sha256_file(path: Path) -> str:
@@ -78,6 +79,11 @@ def installed_packages() -> dict[str, str | None]:
         except importlib.metadata.PackageNotFoundError:
             versions[name] = None
     return versions
+
+
+def native_bf16_supported(compute_capability: tuple[int, int], reported_supported: bool) -> bool:
+    """Require native Ampere-or-newer BF16 math support, not just BF16 tensors."""
+    return tuple(compute_capability) >= BF16_MIN_COMPUTE_CAPABILITY and reported_supported
 
 
 def git_context() -> dict[str, object]:
@@ -501,7 +507,6 @@ def main() -> None:
             **run_config["software"],
             "torch_cuda_runtime": torch.version.cuda,
             "cuda_is_available": torch.cuda.is_available(),
-            "cuda_bf16_supported": torch.cuda.is_bf16_supported() if torch.cuda.is_available() else False,
         }
         run_config["hardware"] = {
             "cuda_available": torch.cuda.is_available(),
@@ -512,8 +517,25 @@ def main() -> None:
 
         device = torch.cuda.current_device()
         torch.cuda.reset_peak_memory_stats(device)
-        compute_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        capability = tuple(torch.cuda.get_device_capability(device))
+        bf16_reported_supported = bool(torch.cuda.is_bf16_supported())
+        # Some PyTorch builds report BF16 tensor support on older GPUs even when
+        # their CUDA math kernels cannot execute BF16 GEMMs. Require native
+        # Ampere-or-newer hardware support before selecting BF16 for training.
+        bf16_native_supported = native_bf16_supported(capability, bf16_reported_supported)
+        compute_dtype = torch.bfloat16 if bf16_native_supported else torch.float16
+        run_config["software"]["cuda_bf16_supported"] = bf16_reported_supported
+        run_config["software"]["cuda_bf16_native_supported"] = bf16_native_supported
+        run_config["hardware"].update(
+            {
+                "gpu_name": torch.cuda.get_device_name(device),
+                "gpu_compute_capability": list(capability),
+            }
+        )
         run_config["configuration"]["quantization"]["compute_dtype"] = str(compute_dtype)
+        run_config["configuration"]["quantization"]["compute_dtype_selection"] = (
+            "native_bf16_supported" if bf16_native_supported else "fp16_fallback"
+        )
         run_config["configuration"]["training"]["bf16"] = compute_dtype == torch.bfloat16
         run_config["configuration"]["training"]["fp16"] = compute_dtype == torch.float16
         run_config["status"] = "loading_model"

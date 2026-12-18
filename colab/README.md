@@ -1,6 +1,6 @@
 # Menjalankan fine-tuning Qwen3-4B di Google Colab
 
-Status paket ini: disiapkan secara lokal; sesi Colab belum dimulai dan tidak ada training Colab yang diklaim selesai.
+Status paket ini: attempt-001 sudah dicoba di Colab dan gagal pada global step 0 karena pemilihan BF16 di GPU T4. Skrip telah diperbaiki dan bundle perlu diunggah ulang sebelum percobaan berikutnya; belum ada training Colab yang selesai.
 
 ## Artefak
 
@@ -23,7 +23,7 @@ Notebook memeriksa seluruh hash di dalam `COLAB_BUNDLE.json` sebelum menggunakan
 1. Unggah `kuhp_colab_training_bundle.zip` ke `MyDrive/kuhp_colab_training_bundle.zip`.
 2. Buka `colab_finetune_qwen3_4b.ipynb` di Google Colab. Pilih GPU pada **Runtime → Change runtime type**; notebook akan berhenti sebelum training jika CUDA tidak tersedia atau pemeriksaan konservatif melihat memori di bawah 12 GiB total / 10 GiB bebas. Angka ini adalah pagar operasional, bukan jaminan kebutuhan VRAM yang telah diuji di Colab.
 3. Jalankan sel dari atas. Sel mount Drive akan meminta otorisasi Google di UI Colab. Model Qwen3-4B diunduh pada revision `1cfa9a7208912126459214e8b04321603b3df60c`; bobot tidak masuk bundle.
-4. Training baru memakai dua epoch dan diperkirakan 296 optimizer step. Notebook menyimpan checkpoint setiap 4 step, mencatat log tiap step, dan melakukan evaluasi validation pada akhir tiap epoch. Checkpoint, log, konfigurasi, dan adapter berada di folder eksperimen Google Drive yang sama.
+4. Trainer memilih dtype dari compute capability GPU: BF16 hanya untuk GPU dengan dukungan native (CC 8.0 atau lebih baru); GPU T4 (CC 7.5) memakai FP16. Dtype, nama GPU, dan compute capability dicatat di `run_config.json`. Training baru memakai dua epoch dan diperkirakan 296 optimizer step. Notebook menyimpan checkpoint setiap 4 step, mencatat log tiap step, dan melakukan evaluasi validation pada akhir tiap epoch. Checkpoint, log, konfigurasi, dan adapter berada di folder eksperimen Google Drive yang sama.
 5. Jika runtime habis/terputus, buka runtime baru, pasang GPU lagi, jalankan notebook dari awal dengan bundle dan folder Drive yang sama. Sel training memilih checkpoint Trainer paling baru yang lengkap. Langkah setelah checkpoint terakhir dapat terulang; log dari langkah yang diulang tetap dicatat pada `resume_events` di run config.
 6. Setelah selesai, sel ekspor membuat `kuhp-sft-colab-handoff-<run-id>.zip` di folder `handoff` pada Drive dan mengunduhnya lewat browser. ZIP hanya berisi adapter validation-terbaik, `run_config.json`, `training_log.json`, manifest bundle, serta `HANDOFF.json` yang mengikat hash; checkpoint optimizer dan bobot base tidak disertakan. Jalankan sel ekspor lagi jika runtime sempat putus setelah training completed.
 7. Di repo lokal, simpan ZIP yang terunduh lalu verifikasi dan impor:
@@ -37,7 +37,7 @@ Notebook memeriksa seluruh hash di dalam `COLAB_BUNDLE.json` sebelum menggunakan
    Importer menolak jika hash dataset/benchmark/RAG, revision base model, skrip, adapter, atau metadata run tidak cocok; ia juga menolak menimpa hasil impor lama. File akan ditempatkan di `checkpoints/kuhp-sft-final-v1-colab-<id>/best_adapter/` dan metadata/log di `audit/sft_training_runs/kuhp-sft-colab-<id>/`. `IMPORT_RECEIPT.json` mencatat hash arsip dan path lokal.
 8. Gunakan path `local_adapter_path` dari receipt dengan `scripts/evaluate_snapshot.py` pada heldout yang sama. Evaluator lokal memakai base Qwen3-4B lokal yang revision-nya dipatok dan memuat adapter dari path hasil impor. Adapter di folder root output Colab adalah bobot epoch terakhir; gunakan adapter validation-terbaik yang diekspor.
 
-Run lokal sebelumnya dihentikan atas instruksi pengguna pada **3/296 step**, loss terakhir `0.9545758`. Tidak ada checkpoint Trainer atau bobot adapter lokal, sehingga 3 update itu tidak dapat dilanjutkan. Colab akan memulai run baru dari base Qwen3-4B, bukan berpura-pura melanjutkan state lokal.
+Run lokal sebelumnya dihentikan atas instruksi pengguna pada **3/296 step**, loss terakhir `0.9545758`. Tidak ada checkpoint Trainer atau bobot adapter lokal, sehingga 3 update itu tidak dapat dilanjutkan. Colab attempt-001 juga gagal pada **global step 0**: runtime T4 menerima konfigurasi BF16 dan berhenti pada operasi GEMM sebelum optimizer update. Log training kosong dan tidak ada checkpoint; run tersebut tidak dapat dilanjutkan. Setelah mengganti ZIP bundle di Drive, restart runtime Colab sebelum menjalankan notebook dari atas agar folder sumber lama di `/content/LLM-AsistenKUHP` dibersihkan dan skrip FP16 terbaru diekstrak. Attempt berikutnya mulai dari base Qwen3-4B.
 
 Jalur handoff lokal sudah disiapkan, tetapi belum dapat diuji ujung-ke-ujung sebelum ada hasil training Colab nyata. Importer menyediakan mode `--check-only` untuk memvalidasi ZIP dan kesesuaian provenance sebelum menyalin artefak.
 

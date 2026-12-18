@@ -1,6 +1,6 @@
 # Kesiapan dan status fine-tuning
 
-Status diperbarui 18 Desember 2026. Dataset final dan benchmark tetap dibekukan. Smoke QLoRA dua langkah lulus. Run lokal penuh dihentikan atas instruksi pengguna pada 3/296 langkah tanpa checkpoint; paket Colab siap, tetapi run Colab belum dimulai.
+Status diperbarui 18 Desember 2026. Dataset final dan benchmark tetap dibekukan. Smoke QLoRA dua langkah lulus. Run lokal penuh dihentikan atas instruksi pengguna pada 3/296 langkah tanpa checkpoint. Colab attempt-001 gagal pada global step 0 akibat dtype BF16 di GPU T4; skrip pemilihan dtype sudah diperbaiki, tetapi belum dicoba ulang di Colab.
 
 ## Ringkasan status
 
@@ -15,8 +15,8 @@ Status diperbarui 18 Desember 2026. Dataset final dan benchmark tetap dibekukan.
 | Regression broad v1 | Selesai | Pipeline terkini: 129/137 status benar; 7/137 validation failure; full raw output, alasan error, revision, hash, dan metrics tersimpan. |
 | Smoke QLoRA | PASS terbatas | Dua optimizer step selesai tanpa OOM; loss finite 1,5555 dan 0,7905; adapter smoke tersimpan. Runtime sekitar 145,5 detik; puncak allocator PyTorch 4.738.843.136 byte. Smoke memakai gradient accumulation 1 agar lebih singkat. |
 | Training penuh lokal QLoRA | INTERRUPTED | Langkah 3/296 tercatat, loss terakhir `0.9545758`; run dihentikan atas instruksi. Tidak ada checkpoint Trainer atau adapter; update lokal tidak dapat dilanjutkan. Run baru akan dimulai dari base model di Colab. |
-| Paket training dan transfer Colab | SIAP, BELUM DIJALANKAN | Notebook, bundle ber-hash, checkpoint/resume, ekspor handoff adapter/log, dan importer lokal yang memeriksa provenance sudah disiapkan. Ketersediaan GPU/waktu Colab dan uji dengan hasil Colab nyata belum tersedia. |
-| Kompatibilitas runtime | PARTIAL | Smoke lokal berjalan pada RTX 5060 Laptop 8 GB, CUDA aktif, `torch 2.14.1+cu130`; `requirements.lock` mematok `torch 2.9.0+cu129`. Belum ada bukti run penuh lokal atau Colab. |
+| Paket training dan transfer Colab | SIAP; ATTEMPT-001 GAGAL PADA STEP 0 | Notebook, bundle ber-hash, checkpoint/resume, ekspor handoff adapter/log, dan importer lokal tersedia. Attempt pertama berhenti sebelum optimizer update akibat BF16 pada T4; bundle dengan pemilihan FP16 untuk CC 7.5 sudah dibuat ulang. Eksekusi ulang dan transfer hasil nyata belum diverifikasi. |
+| Kompatibilitas runtime | PARTIAL | Smoke lokal berjalan pada RTX 5060 Laptop 8 GB, CUDA aktif, `torch 2.14.1+cu130`; `requirements.lock` mematok `torch 2.9.0+cu129`. Colab T4 (CC 7.5) gagal sebelum optimizer update karena trainer memilih BF16. `scripts/train.py` kini memakai BF16 hanya dengan dukungan native CC ≥ 8.0 dan fallback FP16; metadata mencatat kemampuan/dtype. Perbaikan perlu dijalankan dengan bundle terbaru di Colab; kompatibilitas training penuh belum terbukti. |
 
 Dataset dan pipeline ini disiapkan untuk eksperimen, bukan jaminan nasihat hukum yang selalu benar. Review hukum sumber tercatat single-pass dan persetujuan kurasi data memakai `owner_delegated_ai`; tidak ada review manusia atau ahli hukum yang diklaim.
 
