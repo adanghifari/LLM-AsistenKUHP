@@ -1,0 +1,11 @@
+﻿benchmark,cases,model,status_accuracy_pct,citation_precision_pct,citation_recall_pct,exact_text_match_pct,answer_token_f1_pct,validation_failed_cases,source
+benchmark_v2_sft_holdout,148,Baseline,97.3,83.33,94.59,0.0,58.82,2,paired base in v1 report
+benchmark_v2_sft_holdout,148,SFT v1 52bedf0b,98.65,85.09,92.57,91.84,97.1,2,52bedf0b report
+benchmark_v2_sft_holdout,148,SFT v2 776c2996,100.0,83.12,86.49,92.57,96.69,0,776c2996 report
+benchmark_v2_sft_holdout,148,SFT v3 132d6a58,98.65,89.81,95.27,43.92,79.94,1,132d6a58 report
+benchmark_v1_frozen_broad,137,Baseline,91.97,,,,,,paired A/B run
+benchmark_v1_frozen_broad,137,SFT v1 52bedf0b,90.51,,,,,,paired A/B run
+benchmark_v2_behavior_holdout,30,Baseline,96.67,,,,,,paired A/B run
+benchmark_v2_behavior_holdout,30,SFT v2 776c2996,93.33,,,,,,paired A/B run
+benchmark_v2_behavior_holdout,30,Baseline,96.67,,,,,,paired A/B run
+benchmark_v2_behavior_holdout,30,SFT v3 132d6a58,100.0,,,,,,paired A/B run

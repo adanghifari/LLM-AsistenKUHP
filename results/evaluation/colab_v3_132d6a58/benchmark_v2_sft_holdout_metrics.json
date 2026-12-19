@@ -1,0 +1,130 @@
+{
+  "base": {
+    "cases": 148,
+    "status_scored_cases": 148,
+    "status_accuracy": 0.973,
+    "retrieval_gold_hit_rate_at_k": 1.0,
+    "retrieval_gold_recall_at_k": 1.0,
+    "retrieval_mrr_at_k": 1.0,
+    "citation_scored_cases": 144,
+    "citation_scored_citations": 168,
+    "citation_precision": 0.8333,
+    "citation_recall": 0.9459,
+    "median_answer_latency_seconds": 9.111,
+    "p90_answer_latency_seconds": 11.583,
+    "manual_groundedness_reviewed": 0,
+    "model_generation_attempts": 148,
+    "validation_failed_cases": 2,
+    "validation_failure_rate": 0.0135,
+    "validation_error_counts": {
+      "ValueError: Invented article number": 1,
+      "ValueError: Invented or unverified evidence ID": 1
+    },
+    "answer_text_expected_cases": 148,
+    "answer_text_scored_cases": 148,
+    "answer_text_parse_failures": 0,
+    "answer_text_exact_match": 0.0,
+    "answer_text_token_f1": 0.5882,
+    "by_category": {
+      "sft_holdout_exact_lookup": {
+        "cases": 148,
+        "status_scored_cases": 148,
+        "status_accuracy": 0.973,
+        "retrieval_gold_hit_rate_at_k": 1.0,
+        "retrieval_gold_recall_at_k": 1.0,
+        "retrieval_mrr_at_k": 1.0,
+        "citation_scored_cases": 144,
+        "citation_scored_citations": 168,
+        "citation_precision": 0.8333,
+        "citation_recall": 0.9459,
+        "median_answer_latency_seconds": 9.111,
+        "p90_answer_latency_seconds": 11.583,
+        "manual_groundedness_reviewed": 0,
+        "model_generation_attempts": 148,
+        "validation_failed_cases": 2,
+        "validation_failure_rate": 0.0135,
+        "validation_error_counts": {
+          "ValueError: Invented article number": 1,
+          "ValueError: Invented or unverified evidence ID": 1
+        },
+        "answer_text_expected_cases": 148,
+        "answer_text_scored_cases": 148,
+        "answer_text_parse_failures": 0,
+        "answer_text_exact_match": 0.0,
+        "answer_text_token_f1": 0.5882
+      }
+    },
+    "macro_by_category": {
+      "status_accuracy": 0.973,
+      "retrieval_gold_hit_rate_at_k": 1.0,
+      "retrieval_gold_recall_at_k": 1.0,
+      "retrieval_mrr_at_k": 1.0,
+      "citation_precision": 0.8333,
+      "citation_recall": 0.9459
+    },
+    "macro_category_status_accuracy": 0.973
+  },
+  "finetuned": {
+    "cases": 148,
+    "status_scored_cases": 148,
+    "status_accuracy": 0.9865,
+    "retrieval_gold_hit_rate_at_k": 1.0,
+    "retrieval_gold_recall_at_k": 1.0,
+    "retrieval_mrr_at_k": 1.0,
+    "citation_scored_cases": 146,
+    "citation_scored_citations": 157,
+    "citation_precision": 0.8981,
+    "citation_recall": 0.9527,
+    "median_answer_latency_seconds": 7.532,
+    "p90_answer_latency_seconds": 15.978,
+    "manual_groundedness_reviewed": 0,
+    "model_generation_attempts": 148,
+    "validation_failed_cases": 1,
+    "validation_failure_rate": 0.0068,
+    "validation_error_counts": {
+      "ValueError: Invented or unverified evidence ID": 1
+    },
+    "answer_text_expected_cases": 148,
+    "answer_text_scored_cases": 148,
+    "answer_text_parse_failures": 0,
+    "answer_text_exact_match": 0.4392,
+    "answer_text_token_f1": 0.7994,
+    "by_category": {
+      "sft_holdout_exact_lookup": {
+        "cases": 148,
+        "status_scored_cases": 148,
+        "status_accuracy": 0.9865,
+        "retrieval_gold_hit_rate_at_k": 1.0,
+        "retrieval_gold_recall_at_k": 1.0,
+        "retrieval_mrr_at_k": 1.0,
+        "citation_scored_cases": 146,
+        "citation_scored_citations": 157,
+        "citation_precision": 0.8981,
+        "citation_recall": 0.9527,
+        "median_answer_latency_seconds": 7.532,
+        "p90_answer_latency_seconds": 15.978,
+        "manual_groundedness_reviewed": 0,
+        "model_generation_attempts": 148,
+        "validation_failed_cases": 1,
+        "validation_failure_rate": 0.0068,
+        "validation_error_counts": {
+          "ValueError: Invented or unverified evidence ID": 1
+        },
+        "answer_text_expected_cases": 148,
+        "answer_text_scored_cases": 148,
+        "answer_text_parse_failures": 0,
+        "answer_text_exact_match": 0.4392,
+        "answer_text_token_f1": 0.7994
+      }
+    },
+    "macro_by_category": {
+      "status_accuracy": 0.9865,
+      "retrieval_gold_hit_rate_at_k": 1.0,
+      "retrieval_gold_recall_at_k": 1.0,
+      "retrieval_mrr_at_k": 1.0,
+      "citation_precision": 0.8981,
+      "citation_recall": 0.9527
+    },
+    "macro_category_status_accuracy": 0.9865
+  }
+}

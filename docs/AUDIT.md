@@ -642,3 +642,42 @@ Interpretasi terbatas: adapter v2 membaik pada status benchmark exact-lookup, te
 **Keputusan audit:** belum ada dasar untuk mengulang fine-tune atau mengganti seluruh QnA sekarang. Minta review manusia/ahli atas target hukum dan citation alternatif terlebih dahulu. Jika eksperimen baru memang dipilih, buat versi data dan benchmark baru: OOS dengan campuran konteks top-5 yang realistis dan distractor bervariasi, lebih banyak pola fakta hilang untuk `needs_facts`, serta metrik per kategori dan aturan checkpoint yang ditetapkan sebelum training. Jangan memasukkan prompt benchmark yang sudah dibuka sebagai test independen ke train.
 
 Rincian hash, pembacaan raw output, distribusi contoh, dan metode ada di [laporan audit dataset behavior v2](../results/evaluation/colab_behavior_v2_776c2996_dataset_audit.md). Lisensi sumber QnA masih unresolved; dataset sintetis dan target hukum belum mendapat review manusia/ahli. Status UU 1/2023 yang diubah oleh UU 1/2026 tercatat pada [halaman resmi BPK](https://peraturan.bpk.go.id/Details/234935/uu-no-1-tahun-2023); audit tidak melakukan analisis dampak amendemen secara menyeluruh.
+
+## 39. Handoff fine-tune v3 dan benchmark A/B lokal
+
+**Tanggal:** 20 Desember 2026. **Run ID:** `132d6a58-18aa-45fe-82ba-0e05b72d366d`. **Status:** integritas handoff lulus; exact-lookup 148 kasus dan behavior 30 kasus selesai pada base dan adapter.
+
+| Area | Hasil | Batas |
+| --- | --- | --- |
+| Handoff | `kuhp-sft-colab-handoff-132d6a58.zip`, SHA-256 `377859CB5B790B98E3D207C47A520198CDAF87A71DA1028DDA15E0100B8FF27A`; 16 file yang terdaftar di `HANDOFF.json` cocok ukuran dan SHA-256. | Source commit training tidak tersedia. Adapter diekstrak lokal ke `checkpoints/kuhp-sft-v3-reviewed-colab-132d6a58/best_adapter/`; notebook dan bundle training tidak diperlukan untuk inferensi. |
+| Training | `full`, `completed`, 372/372 optimizer step, 2 epoch; best step 372, `eval_loss=0.4755029082298279`; dataset v3 1.488 train/177 validation. | Loss Trainer bukan akurasi jawaban hukum. |
+| Exact-lookup 148 | Status benar 144/148 (97,30%) → 146/148 (98,65%); precision/recall citation 83,33%/94,59% → 89,81%/95,27%; token F1 0,5882 → 0,7994; validation failure 2 → 1. Retrieval gold tetap 148/148. | Benchmark lama, diperlakukan sebagai regresi. Median latensi turun 9,111 → 7,532 detik, tetapi p90 naik 11,583 → 15,978 detik. |
+| Behavior 30 | Status benar 29/30 (96,67%) → 30/30 (100%); `needs_facts` 9/10 → 10/10; `out_of_scope` tetap 20/20; validation failure tetap 0. | Citation precision 55,56% → 64,29%; recall turun 100% → 90%. Benchmark kecil, sintetis, owner-delegated AI. |
+| Integritas evaluasi | Tiap mode memiliki 148/148 dan 30/30 ID unik; tidak ada pasangan hilang atau duplikat. Kedua mode menggunakan snapshot Qwen3-4B revision yang sama, RAG v2, runtime prompt, top-k 5, greedy decoding, dan max 512 token. | Prompt saat training (`f1964a0b…`) berbeda dari runtime lokal (`91777ef…`); training memakai RAG v3, inferensi lokal RAG v2. A/B mencerminkan perilaku adapter di stack lokal dan tidak mengisolasi seluruh perbedaan training. |
+| Review kualitas | `manual_groundedness_reviewed=0`; tidak ada review ahli hukum. | Skor otomatis bukan jaminan kebenaran atau kelayakan hukum. |
+
+Base/adapter dipasangkan pada kasus yang sama. `sft-holdout-0020` membaik dari `out_of_scope` menjadi `supported`; `sft-holdout-0049` tidak lagi gagal karena nomor artikel rekaan; `sft-holdout-0100` tetap validation failure akibat evidence ID yang tidak terverifikasi. Pada behavior, `behavior-v2-needs-006` berubah dari `supported` menjadi `needs_facts` sesuai label.
+
+Angka lengkap, hash benchmark, caveat prompt/RAG, dan JSONL mentah serta metrics ada di [laporan A/B handoff v3](../results/evaluation/colab_v3_132d6a58_ab_report.md). Tidak ada dataset beku atau kode trainer yang diubah dan tidak ada training ulang pada evaluasi ini.
+
+## 40. Sintesis A/B tiga fine-tune terhadap baseline
+
+**Tanggal:** 20 Desember 2026. **Status:** sintesis read-only atas laporan dan metrics v1 `52bedf0b`, v2 `776c2996`, v3 `132d6a58`; tidak ada inferensi/training tambahan pada langkah sintesis ini.
+
+| Metrik exact-lookup 148 kasus | Baseline | V1 | V2 | V3 | Interpretasi |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Status benar | 144/148 | 146/148 | **148/148** | 146/148 | V2 tertinggi pada tugas lookup sempit. |
+| Citation precision / recall | 83,33% / 94,59% | 85,09% / 92,57% | 83,12% / 86,49% | **89,81% / 95,27%** | V3 tertinggi pada kedua metrik sitasi. |
+| Exact text match | 0% | 91,84%* | **92,57%** | 43,92% | Skor teks otomatis, bukan akurasi hukum. |
+| Token F1 | 58,82% | **97,10%*** | 96,69% | 79,94% | *V1 hanya dapat diskor pada 147 jawaban. |
+| Validation failure | 2 | 2 | **0** | 1 | V2 terendah pada heldout utama. |
+
+| Suite tambahan per run | Base | Adapter | Catatan |
+| --- | ---: | ---: | --- |
+| V1 broad v1 (137) | 126/137 (91,97%) | 124/137 (90,51%) | Regresi 2 kasus; `needs_facts` dan `out_of_scope` turun. |
+| V2 behavior v2 (30) | 29/30 (96,67%) | 28/30 (93,33%) | Regresi 1 kasus; ada 1 validation failure adapter. |
+| V3 behavior v2 (30) | 29/30 (96,67%) | 30/30 (100%) | Naik 1; `needs_facts` 9/10→10/10; tanpa validation failure. |
+
+**Kesimpulan terbatas:** V3 adalah kandidat paling seimbang dari bukti yang ada untuk dicoba lebih lanjut pada stack lokal; V2 paling baik untuk exact lookup saja. Pada 10 kasus behavior `needs_facts`, citation recall V3 turun 100%→90%. V1 tidak menunjukkan peningkatan menyeluruh karena broad v1 turun. Suite tambahan tidak sama untuk V1 dibanding V2/V3, jadi angka lintas baris tersebut tidak membentuk leaderboard langsung.
+
+Tiga benchmark menggunakan skor otomatis; review groundedness manual dan ahli hukum belum dilakukan. Heldout 148 kasus telah dibuka pada eksperimen terdahulu. V3 juga dilatih dengan snapshot RAG dan hash system prompt berbeda dari runtime lokal; hasilnya menunjukkan kompatibilitas pada stack yang diuji, bukan isolasi efek fine-tuning atau validasi hukum. [Laporan sintesis dan grafik A/B](../results/evaluation/three_finetune_comparison.md) memuat angka, suite, caveat, [PNG](../results/evaluation/three_finetunes_vs_baseline.png), dan [CSV](../results/evaluation/three_finetunes_vs_baseline.csv).
