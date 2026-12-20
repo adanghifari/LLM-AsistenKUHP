@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "handoff_id": "kuhp-sft-colab-132d6a58-18aa-45fe-82ba-0e05b72d366d",
+  "created_at_utc": "2026-12-19T16:12:33.358969+00:00",
+  "run_id": "132d6a58-18aa-45fe-82ba-0e05b72d366d",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "best_global_step": 372,
+  "best_validation_loss": 0.4755029082298279,
+  "files": [
+    {
+      "path": "COLAB_BUNDLE.json",
+      "size_bytes": 7783,
+      "sha256": "24cb8593f36b0b6410f1133bd77ef14f180b73f1706516cdb5e70c6d821cc40f"
+    },
+    {
+      "path": "audit/run_config.json",
+      "size_bytes": 9680,
+      "sha256": "f30f4c91a95bde3663858e216800a07c3bb2358b3df47c439564342a29bc3bce"
+    },
+    {
+      "path": "audit/training_log.json",
+      "size_bytes": 105551,
+      "sha256": "81ac45b311e76aaecfec3584edcc958b5b48ab398274f3a64cfa96c777d907f4"
+    },
+    {
+      "path": "best_adapter/README.md",
+      "size_bytes": 5214,
+      "sha256": "9b4b51bef4c0edbb2f58cc048b69d61e0437d657e8119181492730166bc5adae"
+    },
+    {
+      "path": "best_adapter/adapter_config.json",
+      "size_bytes": 1126,
+      "sha256": "891387ffcca78160eaed4663cba3e4cc712f6e93e5af33730db05314321f0110"
+    },
+    {
+      "path": "best_adapter/adapter_model.safetensors",
+      "size_bytes": 11815504,
+      "sha256": "9a1d8c2aee87a7f221823bf02007cbf2dcb6dbb085dd5a6321b10511f2121f09"
+    },
+    {
+      "path": "best_adapter/chat_template.jinja",
+      "size_bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "path": "best_adapter/tokenizer.json",
+      "size_bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    {
+      "path": "best_adapter/tokenizer_config.json",
+      "size_bytes": 692,
+      "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95"
+    },
+    {
+      "path": "data/sft/final/v3/diagnostic_routing.jsonl",
+      "size_bytes": 40633,
+      "sha256": "b0b755e4d3c62e90268cefdc4920d3bdd7b9e76e18f144120e88b4c29c96a61a"
+    },
+    {
+      "path": "data/sft/final/v3/excluded_over_budget.jsonl",
+      "size_bytes": 2516,
+      "sha256": "ae32052d952a3e9e1e5340db384ea8f7bec4d1989ebaa9605bc7e6ca64f2e231"
+    },
+    {
+      "path": "data/sft/final/v3/manifest.json",
+      "size_bytes": 2386,
+      "sha256": "ea0587d58a8b3dd0700438e9db858b890459eac3958eee7aa048aa793fc8e2f4"
+    },
+    {
+      "path": "data/sft/final/v3/token_ledger.jsonl",
+      "size_bytes": 242247,
+      "sha256": "081987b9876f8ffd5fe5a6720021f5ead115eff23e8bf8ed2a812942a3be7b85"
+    },
+    {
+      "path": "data/sft/final/v3/train.jsonl",
+      "size_bytes": 16136826,
+      "sha256": "f208ab1633ec22d3578f6fc3c56454a07b1a1e2e0d3884e09d85f981f2b6edc7"
+    },
+    {
+      "path": "data/sft/final/v3/valid.jsonl",
+      "size_bytes": 1891679,
+      "sha256": "27f6dfb8e438ac85ef60bd1b932b4c6e1c19bc3bb9212d6092c6393c71245c0e"
+    },
+    {
+      "path": "data/sft/final/v3/validation.json",
+      "size_bytes": 1966,
+      "sha256": "18b35e4c2bf9a28c4664cfd2c0aedb3b02bcfeedab22a91d5c6143d5516dd921"
+    }
+  ]
+}

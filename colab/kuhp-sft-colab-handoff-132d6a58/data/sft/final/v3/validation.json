@@ -1,0 +1,66 @@
+{
+  "status": "PASS_TECHNICAL_OWNER_AI_EXPERIMENT",
+  "records": 1868,
+  "production_function_checks": {
+    "validate_model_output": 1868,
+    "validate_chat_model_output": 1868,
+    "invented_evidence_negative_control": 1
+  },
+  "runtime_inference_executed": false,
+  "hybrid_retrieval_executed": false,
+  "independent_legal_review": false,
+  "overlap": {
+    "counts": {
+      "train": {
+        "records": 1506,
+        "article": 0,
+        "gold": 0,
+        "question": 0,
+        "context": 0,
+        "any": 0
+      },
+      "validation": {
+        "records": 177,
+        "article": 0,
+        "gold": 0,
+        "question": 0,
+        "context": 0,
+        "any": 0
+      },
+      "test_candidate": {
+        "records": 185,
+        "article": 177,
+        "gold": 166,
+        "question": 0,
+        "context": 181,
+        "any": 183
+      }
+    },
+    "benchmark_hashes": {
+      "benchmark_v1_frozen.jsonl": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f",
+      "benchmark_v2_sft_holdout.jsonl": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+      "benchmark_v2_behavior_holdout.jsonl": "c26a2c3b8055effbb9a6e4ef25bf8c51042bc2060a3880bad45df029d4ba70bd"
+    },
+    "policy": "All test_candidate rows diagnostic only; no independent legal test claimed."
+  },
+  "training_started": false,
+  "system_prompt": {
+    "path": "data/sft/candidate/v3_colab/system_prompt.txt",
+    "sha256": "f1964a0ba71463129e4c4b4b24664677c497a68684e8dc8bbc376938afa6f2d6",
+    "scope": "Frozen reviewed V3 dataset prompt; runtime prompt equivalence not verified."
+  },
+  "runtime_prompt_equivalence_verified": false,
+  "selected_counts": {
+    "train": 1488,
+    "valid": 177
+  },
+  "excluded_over_budget": 18,
+  "tokenized_records": 1868,
+  "max_length": 3072,
+  "independent_test_available": false,
+  "pending": [
+    "independent legal review",
+    "model inference/retrieval evaluation",
+    "new independent legal test"
+  ]
+}

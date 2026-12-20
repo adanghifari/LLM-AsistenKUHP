@@ -176,6 +176,8 @@ def main() -> None:
     parser.add_argument("--train", type=Path, default=FINAL_SFT / "train.jsonl")
     parser.add_argument("--valid", type=Path, default=FINAL_SFT / "valid.jsonl")
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument("--rag-chunks", type=Path, default=ROOT / "data/rag/v2/chunks.jsonl",
+                        help="Read-only source chunks bound by the selected dataset manifest.")
     parser.add_argument("--output", type=Path, default=ROOT / "checkpoints" / "kuhp-sft-behavior-v2")
     parser.add_argument(
         "--audit-dir",
@@ -227,6 +229,8 @@ def main() -> None:
     if args.max_length != final_manifest.get("token_budget", {}).get("trainer_max_length"):
         raise SystemExit("Trainer max_length differs from the validated final SFT dataset.")
     expected_system_prompt_sha256 = final_manifest.get("provenance", {}).get("system_prompt_sha256")
+    if not args.rag_chunks.is_file() or sha256_file(args.rag_chunks) != final_manifest.get("provenance", {}).get("rag_chunks_sha256"):
+        raise SystemExit("RAG chunks hash differs from final SFT provenance.")
     if not isinstance(expected_system_prompt_sha256, str):
         raise SystemExit("Final SFT manifest has no system-prompt hash.")
     for split, path in (("train", args.train), ("valid", args.valid)):
@@ -326,7 +330,7 @@ def main() -> None:
     }
     heldout_cases_path = ROOT / final_manifest["heldout_test"]["benchmark_path"]
     heldout_manifest_path = ROOT / final_manifest["heldout_test"]["benchmark_manifest_path"]
-    rag_chunks_path = ROOT / "data" / "rag" / "v2" / "chunks.jsonl"
+    rag_chunks_path = args.rag_chunks.resolve()
     if sha256_file(rag_chunks_path) != final_manifest.get("provenance", {}).get("rag_chunks_sha256"):
         raise SystemExit("Active RAG chunks hash differs from final SFT provenance.")
     run_config: dict[str, object] = {
@@ -341,6 +345,7 @@ def main() -> None:
             "train": recorded_path(args.train),
             "valid": recorded_path(args.valid),
             "manifest": recorded_path(manifest_path),
+            "rag_chunks": recorded_path(rag_chunks_path),
             "output": recorded_path(output_dir),
             "audit_dir": recorded_path(audit_dir),
             "epochs": args.epochs,

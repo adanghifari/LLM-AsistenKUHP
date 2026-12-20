@@ -1,0 +1,43 @@
+{
+    "dataset_id":  "kuhp_sft_v3_p0_source_grounded_rewrite",
+    "status":  "draft_pending_semantic_review",
+    "training_ready":  false,
+    "count":  2000,
+    "source_manifest_sha256":  "b294ad98ede151d84dab07de93475fc9ba8982df2f720c03e5a946dcc3944633",
+    "source_chunks_sha256":  "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+    "rewritten_p0":  331,
+    "remaining_p0":  0,
+    "question_only_rewrites":  148,
+    "conceptual_question_rewrites":  144,
+    "plain_language_question_rewrites":  4,
+    "needs_facts_question_and_missing_facts_rewrites":  183,
+    "pilot_targets_changed":  0,
+    "token_validation":  false,
+    "runtime_validator_executed":  false,
+    "human_or_legal_review":  false,
+    "files":  {
+                  "train.jsonl":  {
+                                      "sha256":  "62e5aadfa05a15671d89173d7f693fdc76be74fe4e462b8e4e12225bd702424d",
+                                      "bytes":  17818410,
+                                      "count":  1600
+                                  },
+                  "validation.jsonl":  {
+                                           "sha256":  "246a9cf1d4dcf16ebd2d8b4b4148e65a2ac7bfba541bb308ea5dccc3c5613142",
+                                           "bytes":  2215316,
+                                           "count":  200
+                                       },
+                  "test_candidate.jsonl":  {
+                                               "sha256":  "a20206f71b954fe57aac426ca189532ba250475d5d020756494a7402191bce04",
+                                               "bytes":  2142908,
+                                               "count":  200
+                                           }
+              },
+    "change_ledger_sha256":  "0ed77e125fac01b801fdeb40a22876485b577796dd6bfc9725e45d541d567d54",
+    "notes":  [
+                  "331 P0 questions rewritten from selected RAG evidence and article locators, with source-specific concepts and fact gaps.",
+                  "The 183 needs_facts questions also received source-derived missing_facts and reason to align the question with the existing needs_facts label.",
+                  "The other 148 P0 records are question-only rewrites: 144 conceptual and 4 plain-language questions.",
+                  "All non-P0 questions and all other target fields are preserved.",
+                  "This is a candidate iteration, not final/v3; no tokenizer, model, retrieval, runtime or project test was run."
+              ]
+}

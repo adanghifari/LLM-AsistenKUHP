@@ -91,6 +91,19 @@ $env:PYTHONPATH = "src"
 $env:KUHP_CHAT_DB = "var/demo_sandbox.sqlite3"
 ~~~
 
+### Demo model final V3
+
+Setelah prasyarat model lokal, embedding, environment Python dan build frontend tersedia, gunakan adapter validation-best dari handoff V3 yang sudah ada (tidak perlu menyalin bobot):
+
+~~~powershell
+$env:PYTHONPATH = "src"
+$env:KUHP_CHAT_DB = "var/demo_v3.sqlite3"
+$adapter = "colab/kuhp-sft-colab-handoff-132d6a58/best_adapter"
+.\.venv\Scripts\python.exe -m kuhp_assistant.web --adapter $adapter --port 8000
+~~~
+
+Buka http://127.0.0.1:8000/; tunggu health menyatakan mode finetuned siap sebelum memilihnya. Gunakan pertanyaan sintetis yang sama untuk base dan finetuned, cek sumber dan follow-up, lalu rekam bukti demo. Jangan memulai proses model kedua. Pada checkout 20 Desember 2026, model dasar lokal, environment Python dan build belum tersedia; perintah ini belum dieksekusi atau diverifikasi dengan V3. Default CLI tetap tanpa adapter. Lihat [status final V3](FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
+
 **B. Mode development frontend (`Vite` hot-reload):**
 
 Terminal 1 (backend `--dev`):

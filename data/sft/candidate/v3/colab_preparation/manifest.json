@@ -1,0 +1,10 @@
+{
+  "status": "prepared_for_user_executed_colab_validation",
+  "training_ready": false,
+  "parent_p2_manifest_sha256": "acf45eb10d1c7b23ca2a4c319af8a21b25cb5bcac184d93156efcf060c2dc74c",
+  "files": {
+    "field_patch.jsonl": "efae68bb57a27b7635f390eb0e37d758d1af6f2432d5bcd5e9c500a462f4c2a0",
+    "validation.json": "c26a494ea728090d11a5ef71763edb920a0205d358a14c70a16d127061e8d0fb",
+    "diagnostic_routing.jsonl": "b0b755e4d3c62e90268cefdc4920d3bdd7b9e76e18f144120e88b4c29c96a61a"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "draft_p1_excluded_p2_review_complete_pending_readiness",
+  "training_ready": false,
+  "parent_p1_manifest_sha256": "a1da96cfa858680b420e1393e0dc80728f702965208ed1f35a0a4515d0e7d6fd",
+  "excluded_p1": 99,
+  "excluded_total": 132,
+  "candidate_records": 1868,
+  "field_patch_apply_order": [
+    "field_patch.jsonl"
+  ],
+  "files": {
+    "candidate.py": "580052f8378ca88db920b5a2c29695b3c2c2011faf1b1b0fc90cd2665de08f59",
+    "review.py": "c848cdf4e35d2cb288afe7e62aa22441d67688f20bc4d991e8e4bf025c86af0f",
+    "plans.psv": "6c28c9a749b43d12ab1f1a02207101d51105d29b69e3d763e252b10a58599372",
+    "exclusions.jsonl": "dcc9542aab573bcf8a417df3554feefb3da4489a38cb6cee4012eec5c9d87d45",
+    "field_patch.jsonl": "f7bb09431da08d073db5ef322e5fe6d4316b64d9a7c62a9d8d739b7aaf43a1bc",
+    "review_ledger.jsonl": "80dd5e0b3132289887c469418e963974a18053a55dc0841f69b6cdaa878965a4",
+    "summary.json": "d629358b52df77fd2c987710994d6abe7cf2622382a9e18ca7b1b12e189b0d6d"
+  },
+  "materialization_rule": "Load parent P1 virtual candidate; apply field patches in order, checking before/after fingerprints; delete excluded IDs; then globally rebase snapshot_chunks_sha256 to parent source_chunks_sha256. No full split files written.",
+  "active_snapshot_or_final_promoted": false,
+  "excluded_p2": 10,
+  "excluded_source_dependencies": 23
+}

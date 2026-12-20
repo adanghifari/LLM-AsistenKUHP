@@ -1,5 +1,9 @@
 # Kesiapan dan status fine-tuning
 
+**V3 — status 20 Desember 2026:** training Colab selesai 372/372 step; manifest final dalam handoff mencatat 1.488 train, 177 validation, max_length 3.072, dan persetujuan review AI oleh pemilik. Handoff 16/16 file terverifikasi. V3 dipilih sebagai model final eksperimen dan iterasi dihentikan sementara. Arsip evaluasi raw telah diverifikasi (630 baris, seluruh metrics dan CSV cocok); demo lokal dan review hukum independen masih terbuka; lihat [finalisasi V3](FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
+
+**V3 — riwayat persiapan 19 Desember 2026:** [paket eksekusi Colab V3](../colab/V3_RUN_GUIDE.md) membawa 1.506 kandidat train dan 177 validation, sebelum filter token aktual. Tujuh koreksi kompatibilitas meloloskan seluruh 1.868 record dari kedua fungsi validator produksi. Tokenizer/template/mask, preflight, smoke dan training V3 belum dijalankan; pengguna mengeksekusinya di Colab. Seluruh 185 test_candidate hanya diagnostik. Review ahli hukum dan evaluasi inferensi/retrieval V3 belum tersedia. Gate Colab dapat menetapkan kelulusan teknis untuk eksperimen owner-delegated AI setelah pengguna menerimanya, tanpa menyatakan persetujuan ahli hukum. Status/run V2 berikut adalah riwayat terpisah.
+
 Status diperbarui 18 Desember 2026. Run Colab behavior v2 selesai pada 292/292 step, handoff telah diverifikasi dan diimpor, serta A/B pada dua benchmark telah selesai. Heldout utama: base 144/148, adapter 148/148; behavior holdout: base 29/30, adapter 28/30. Hasil campuran; belum ada review jawaban oleh manusia/ahli hukum.
 
 ## Ringkasan status

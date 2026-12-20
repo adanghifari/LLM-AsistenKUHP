@@ -1,0 +1,55 @@
+{
+  "parent_p2_manifest_sha256": "acf45eb10d1c7b23ca2a4c319af8a21b25cb5bcac184d93156efcf060c2dc74c",
+  "records": 1868,
+  "split_counts": {
+    "train": 1506,
+    "validation": 177,
+    "test_candidate": 185
+  },
+  "runtime_compatibility_fixes": 7,
+  "production_function_checks": {
+    "validate_model_output": 1868,
+    "validate_chat_model_output": 1868,
+    "invented_evidence_negative_control": 1
+  },
+  "validator_loading": "Unmodified production functions executed via AST; full application/model imports not executed.",
+  "benchmark_overlap": {
+    "counts": {
+      "train": {
+        "records": 1506,
+        "article": 0,
+        "gold": 0,
+        "question": 0,
+        "context": 0,
+        "any": 0
+      },
+      "validation": {
+        "records": 177,
+        "article": 0,
+        "gold": 0,
+        "question": 0,
+        "context": 0,
+        "any": 0
+      },
+      "test_candidate": {
+        "records": 185,
+        "article": 177,
+        "gold": 166,
+        "question": 0,
+        "context": 181,
+        "any": 183
+      }
+    },
+    "benchmark_hashes": {
+      "benchmark_v1_frozen.jsonl": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f",
+      "benchmark_v2_sft_holdout.jsonl": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+      "benchmark_v2_behavior_holdout.jsonl": "c26a2c3b8055effbb9a6e4ef25bf8c51042bc2060a3880bad45df029d4ba70bd"
+    },
+    "policy": "All test_candidate rows diagnostic only; no independent legal test claimed."
+  },
+  "training_started": false,
+  "token_validation": "pending_in_colab",
+  "model_inference": "not_executed",
+  "independent_legal_review": false,
+  "training_ready": false
+}

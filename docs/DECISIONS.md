@@ -2,7 +2,7 @@
 
 **Status:** keputusan rancangan disetujui; website lokal telah diimplementasikan. Keputusan D-20 menjelaskan routing `chat-v8`; hasil smoke dan batas runtime dicatat di [AUDIT.md](AUDIT.md). Run fine-tuning final v1 dan behavior v2 telah selesai; hasil A/B behavior v2 tercatat pada [audit](AUDIT.md) dan [laporan eksperimen](FINETUNING_EXPERIMENT.md).
 
-**Pembaruan:** 18 Desember 2026.
+**Pembaruan:** 20 Desember 2026.
 
 Keputusan produk mengacu pada [PRD.md](PRD.md). Perubahan keputusan dicatat sebagai entri baru yang menyebut entri yang digantikan; jangan menghapus alasan lama. Implementasi yang menyimpang harus menyelaraskan kontrak terkait dalam perubahan yang sama.
 
@@ -31,6 +31,10 @@ Keputusan produk mengacu pada [PRD.md](PRD.md). Perubahan keputusan dicatat seba
 | D-21 | Dataset behavior SFT final v2 sebagai eksperimen baru | Pertahankan dataset/adapter v1 serta heldout utama apa adanya. Selaraskan prompt SFT dengan prompt runtime aktif; keluarkan 233 contoh yang melampaui 1.024 token setelah prompt diperbarui, bukan memotongnya diam-diam. Tambahkan 100 contoh train `needs_facts` dan 100 `out_of_scope`, dengan validation perilaku terpisah; gunakan benchmark behavior v2 30 kasus sebagai evaluasi tambahan dan tetap lindungi heldout 148 kasus. Alasan: evaluasi v1 menunjukkan regresi perilaku tersebut, sedangkan data SFT v1 didominasi lookup `supported`. Run baru harus mulai dari base Qwen3-4B melalui bundle Colab v2; jangan resume checkpoint atau adapter attempt-003. Seluruh contoh sintetis hanya mendapat review owner-delegated AI, bukan review manusia/ahli hukum; efek pada kualitas belum diketahui sampai run/evaluasi berpasangan dilakukan. |
 
 **Hasil evaluasi D-21:** run behavior v2 selesai dan hasil A/B dicatat pada [laporan run 776c2996](../results/evaluation/colab_behavior_v2_776c2996_ab_report.md). Status exact-lookup naik dari 144/148 ke 148/148, tetapi citation recall turun 8,10 poin; behavior holdout turun dari 29/30 ke 28/30 dengan satu validation failure di `out_of_scope`. Bukti ini mendukung memperlakukan dataset/adapter sebagai eksperimen yang perlu review manusia, bukan menyimpulkan regresi perilaku sudah teratasi.
+
+## D-22 — Pemilihan model final V3 (20 Desember 2026)
+
+Pemilik menyetujui Qwen3-4B + adapter V3 run `132d6a58`, best step 372, sebagai model final eksperimen tugas besar dan menghentikan iterasi fine-tuning sementara. Ini menggantikan kebutuhan melanjutkan iterasi setelah D-21 tanpa menghapus bukti V1/V2. Dasar: training aktual selesai dan grafik regresi yang diperlihatkan pemilik mendukung pemilihan V3; hasil raw telah diverifikasi lokal, dengan batas provenance dan review hukum yang tercatat. Gunakan `--adapter` eksplisit untuk demo; default CLI tanpa adapter, RAG v2, dataset/benchmark dan guardrail tetap. Tidak ada pelatihan baru tanpa izin pemilik. Rincian: [finalisasi V3](FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
 
 ## Dasar teknis
 

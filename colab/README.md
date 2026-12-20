@@ -1,5 +1,9 @@
 # Menjalankan fine-tuning Qwen3-4B di Google Colab
 
+**Status V3 — 20 Desember 2026:** training selesai dan adapter best step 372 ditetapkan sebagai model final eksperimen. Jangan memulai training/resume ulang. Simpan hasil evaluasi dari `MyDrive/kuhp_eval_v3/<timestamp>/` untuk audit dan laporan. [Catatan finalisasi](../docs/FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
+
+**Riwayat persiapan V3 — 19 Desember 2026:** gunakan [panduan V3](V3_RUN_GUIDE.md), [notebook V3](colab_finetune_qwen3_4b_v3.ipynb) dan `kuhp_colab_v3_bundle.zip`. Paket memuat 1.506 kandidat train dan 177 validation sebelum validasi token di Colab; seluruh 185 test_candidate hanya diagnostik. Pengguna menjalankan sendiri gate, smoke dan training; persiapan lokal tidak memulai model/training. Bagian di bawah merekam prosedur V2.
+
 **Status 18 Desember 2026:** v1 attempt-003 tetap sebagai riwayat terpisah. Run behavior v2 `776c2996-f250-4229-8543-0b542ceebb82` selesai 292/292 step; handoff sudah diverifikasi dan diimpor. A/B: heldout utama 148/148 vs base 144/148, tetapi citation recall turun 94,59% ke 86,49%; behavior holdout 28/30 vs base 29/30, dengan satu validation failure pada jawaban `out_of_scope`. Hasil campuran, bukan bukti kebenaran hukum. Rincian ada di [laporan A/B v2](../results/evaluation/colab_behavior_v2_776c2996_ab_report.md).
 
 ## Prosedur yang digunakan untuk run final behavior v2

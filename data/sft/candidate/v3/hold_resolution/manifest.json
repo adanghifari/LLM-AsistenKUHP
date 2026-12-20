@@ -1,0 +1,29 @@
+{
+  "status": "draft_blocked_source_corrections_and_independent_review",
+  "training_ready": false,
+  "base_manifest_sha256": "d4b6818eac2806d4f9cca033788b7d5659ae34be163d4a69a87e56613a304945",
+  "source_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "reviewed": 16,
+  "replacement_records": 12,
+  "unmodified_records": 1988,
+  "dispositions": {
+    "resolved_scoped": 3,
+    "source_hold": 5,
+    "resolved": 8
+  },
+  "source_correction_proposals": 4,
+  "split_counts": {
+    "train.jsonl": 1600,
+    "validation.jsonl": 200,
+    "test_candidate.jsonl": 200
+  },
+  "exact_question_duplicates": 0,
+  "runtime_validator_executed": false,
+  "human_or_legal_review": false,
+  "files": {
+    "record_overlay.jsonl": "0a1253965df50cf6c6c41966028e7b2a9dedb02e8b58c38a27569c5e934aa913",
+    "review_ledger.jsonl": "4871a4a9c670ee5b19e27a3d75195c0f3728ad80cc6eab8985cb5b274bbc4de5",
+    "source_correction_proposals.jsonl": "ffb35f4b7060798f0fd738e5a751a9d99bd9bb67ec61a1fb3ff84bd105d69092",
+    "remaining_source_holds.jsonl": "346f27a1ad75fb05dab85ea82ea22efda09becff0c48031cbf11892ac1482702"
+  }
+}

@@ -1,8 +1,66 @@
 # Eksperimen fine-tuning Qwen3-4B
 
-**Tanggal mulai:** 18 Desember 2026. **Status terbaru:** v1 Colab attempt-003 dan v2 Colab behavior run `776c2996` selesai, handoff v2 telah diimpor, dan A/B kedua benchmark v2 sudah tercatat. Run v2 selesai 292/292 step; heldout exact-lookup base 144/148, adapter 148/148; behavior holdout base 29/30, adapter 28/30. Hasil tetap campuran karena citation recall heldout turun dan behavior holdout turun satu kasus. Metrik otomatis bukan review kebenaran hukum. Catatan primer run v2 ada di `audit/sft_training_runs/kuhp-sft-colab-776c2996/` dan [laporan A/B](../results/evaluation/colab_behavior_v2_776c2996_ab_report.md).
+**Tanggal mulai:** 18 Desember 2026. **Riwayat V1/V2:** v1 Colab attempt-003 dan v2 Colab behavior run `776c2996` selesai, handoff v2 telah diimpor, dan A/B kedua benchmark v2 sudah tercatat. Run v2 selesai 292/292 step; heldout exact-lookup base 144/148, adapter 148/148; behavior holdout base 29/30, adapter 28/30. Hasil tetap campuran karena citation recall heldout turun dan behavior holdout turun satu kasus. Metrik otomatis bukan review kebenaran hukum. Catatan primer run v2 ada di `audit/sft_training_runs/kuhp-sft-colab-776c2996/` dan [laporan A/B](../results/evaluation/colab_behavior_v2_776c2996_ab_report.md).
 
 **Riwayat persiapan 18 Desember 2026:** evaluasi v1 mengungkap regresi kategori `needs_facts` dan `out_of_scope`. Dataset behavior final v2, benchmark tambahan, validator, dan paket Colab baru lalu disiapkan. Eksperimen v2 kini telah selesai dan dievaluasi terpisah; hasil attempt-003 tetap tidak digabungkan dengan run v2.
+
+## Finalisasi V3 — 20 Desember 2026
+
+**Keputusan pemilik:** V3 adalah model final eksperimen tugas besar. Iterasi fine-tuning dihentikan sementara; tidak ada V4 atau training ulang tanpa instruksi baru. Pemilihan ini bukan kelulusan demo atau jaminan kebenaran hukum.
+
+| Bukti training aktual | Nilai |
+| --- | --- |
+| Run | `132d6a58-18aa-45fe-82ba-0e05b72d366d` |
+| Backbone revision | `1cfa9a7208912126459214e8b04321603b3df60c` |
+| Data aktual | 1.488 train, 177 validation; 18 train dikeluarkan karena budget; 185 test_candidate hanya diagnostik |
+| Metode | QLoRA NF4 FP16, LoRA r=8, alpha=16, dropout 0,05, q_proj/v_proj, assistant-only loss |
+| Konfigurasi | Tesla T4, 2 epoch, 372/372 optimizer step, max_length 3.072, learning rate 1e-4, batch 1, gradient accumulation 8 |
+| Train loss / validation loss terbaik | 0,544077 / 0,475503 (step 372) |
+| Durasi training | 15.469,59 detik (sekitar 4 jam 18 menit) |
+
+Sumber: handoff lokal `colab/kuhp-sft-colab-handoff-132d6a58/` (HANDOFF.json, audit/run_config.json, data/sft/final/v3/manifest.json, validation.json, train/valid JSONL). Pemeriksaan read-only 20 Desember: 16/16 file inventaris cocok ukuran/SHA-256, jumlah baris train/valid cocok manifest, hash ketiga benchmark beku dan chunks RAG v2 sesuai catatan. Adapter terpilih: `best_adapter/` di handoff tersebut; SHA-256 bobot `9a1d8c2aee87a7f221823bf02007cbf2dcb6dbb085dd5a6321b10511f2121f09`. Tidak menyalin bobot/dataset.
+
+**Evaluasi pasca-SFT:** grafik Colab yang diperlihatkan pemilik mendukung pemilihan V3 (status accuracy sekitar 98,0% exact lookup, 100% behavior, 98,5% broad; validation failure sekitar 0,7%, 0%, 0%). Angka ini mula-mula dibaca dari grafik; kini telah diverifikasi dari hasil per kasus yang diarsipkan lokal (lihat pemeriksaan berikut). V1/V2 adalah run historis dengan konfigurasi yang belum sepenuhnya dapat disamakan. Tiga benchmark beku merupakan evaluasi regresi, bukan test baru yang independen; citation recall, status accuracy dan validation failure tidak membuktikan kebenaran hukum. Review manusia/ahli hukum belum dilakukan. Data SFT menggunakan chunks koreksi terpisah; RAG runtime tetap snapshot v2 tanpa promosi sumber/indeks.
+
+### Ringkasan CSV evaluasi Colab (20 Desember 2026)
+
+Folder Drive `MyDrive/kuhp_eval_v3/20261219-173328/` ditemukan. Isi `comparison.csv` (557 byte) dibaca melalui konektor Drive dan cocok dengan grafik lokal `colab/khup_eval_v3.png` setelah pembulatan satu desimal. Tabel berikut menggunakan base dan V3 dari run saat ini; V1/V2 tetap historis.
+
+| Benchmark | Status accuracy base → V3 | Citation recall base → V3 | Validation failure base → V3 |
+| --- | ---: | ---: | ---: |
+| Exact lookup (148) | 96,62% → 97,97% | 93,92% → 94,59% | 2,03% → 0,68% |
+| Behavior (30) | 93,33% → 100,00% | 90,00% → 80,00% | 3,33% → 0,00% |
+| Broad (137) | 92,70% → 98,54% | 91,47% → 91,47% | 4,55% → 0,00% |
+
+Status accuracy naik pada ketiga benchmark relatif terhadap base saat ini; citation recall behavior turun 10 poin persentase, sedangkan broad tidak berubah. Ini mendukung pemilihan V3 untuk regresi, bukan klaim peningkatan semua metrik atau validitas hukum. File asli kini telah tersedia di [arsip evaluasi lokal](../results/evaluation/colab_v3_132d6a58/).
+
+### Verifikasi arsip dan analisis kesalahan otomatis
+
+**PASS — 20 Desember 2026 (read-only):** 20/20 file arsip cocok SHA-256 terhadap ZIP yang diunduh pemilik; 45/45 isi bundle evaluasi cocok manifest, 6/6 berkas adapter dalam bundle identik dengan best_adapter handoff run 132d6a58. Ketiga run mencatat revision backbone, hash benchmark/RAG yang cocok file lokal, case IDs lengkap (bukan subset diagnostik), top-k 5, 512 max new tokens, greedy decoding, dan path adapter yang sama. Run metadata tidak merekam hash bobot adapter yang benar-benar dimuat; integritas bundle dan prosedur notebook mendukung identitas adapter, bukan attestation runtime independen.
+
+630 baris (315 pertanyaan × 2 mode) memiliki pasangan ID lengkap/unik serta question, category, expected status dan gold evidence identik dengan benchmark. Retrieval evidence IDs sama untuk semua 315 pasangan. Routing dan gold counts diperiksa dari data; semua metrik keseluruhan/per kategori dihitung kembali dengan fungsi scoring murni dari bundle evaluator tanpa menjalankan model. 3/3 file metrics cocok dengan hasil hitung ulang dan run metadata; 10/10 baris comparison.csv cocok, termasuk empat run historis dengan tujuh key kompatibilitas yang diperiksa dalam notebook. Ini tidak menghapus perbedaan runtime historis.
+
+| Benchmark | Status benar base → V3 | Validation failure base → V3 | Citation precision base → V3 | Median latensi base → V3 |
+| --- | ---: | ---: | ---: | ---: |
+| Exact lookup | 143/148 → 145/148 | 3/148 → 1/148 | 83,23% → 89,74% | 14,636 → 12,904 s |
+| Behavior | 28/30 → 30/30 | 1/30 → 0/30 | 52,94% → 61,54% | 10,424 → 9,501 s |
+| Broad | 127/137 → 135/137 | 6/132 → 0/132 | 66,29% → 76,62% | 16,297 → 12,574 s |
+
+Validation failure dihitung per percobaan generasi, bukan selalu per kasus; broad memiliki 132 percobaan mode base dan V3. Agregat deskriptif (bukan tes independen baru): 298/315 menjadi 310/315 status benar; 14 kasus membaik, dua regresi, lima masih salah. Error analysis otomatis:
+
+- Exact lookup: 0002 dan 0049 membaik; 0017 dan 0020 masih salah abstain; 0100 masih validation_failed.
+- Behavior: needs_facts 003 dan 006 membaik; seluruh status benar, tetapi citation recall turun 10 poin. Status benar tidak cukup untuk menyatakan seluruh jawaban benar.
+- Broad: 10 kasus membaik; dua regresi `manual-plain-006` dan `manual-plain-008` (supported menjadi needs_facts). Verifikasi semantik manual masih diperlukan.
+
+Seluruh mode mencatat manual_groundedness_reviewed=0. Tidak ada review ahli hukum atau uji website V3. Latensi di atas adalah pengukuran Colab pada benchmark, bukan janji latensi website lokal.
+
+**Pekerjaan penutupan (tanpa fine-tuning baru):**
+
+1. **Selesai:** arsipkan hasil Colab dan verifikasi integritas, provenance tercatat, metrik serta error analysis otomatis. Review semantik/legal tetap terbuka.
+2. Jalankan [demo V3](DEVELOPMENT.md#demo-model-final-v3) setelah prasyarat tersedia, simpan bukti mode base dan finetuned.
+3. Lengkapi peninjauan sampel jawaban/sitasi, keterbatasan, laporan tugas besar dan kontribusi anggota.
+
+V1/V2, benchmark, dataset, snapshot RAG dan bukti audit historis dipertahankan.
 
 ## Data dan model yang dibekukan
 

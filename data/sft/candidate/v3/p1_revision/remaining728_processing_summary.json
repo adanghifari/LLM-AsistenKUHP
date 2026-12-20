@@ -1,0 +1,47 @@
+{
+  "requested": 728,
+  "statically_checked": 728,
+  "partial_target_revisions": 205,
+  "completed_individual_semantic_revisions": 0,
+  "remaining_individual_revisions": 728,
+  "batch_sizes": [
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    50,
+    28
+  ],
+  "category_counts": {
+    "plain_language": 270,
+    "conceptual_explanation": 64,
+    "article_comparison": 106,
+    "hypothetical_scenario": 151,
+    "incomplete_facts": 85,
+    "insufficient_evidence": 52
+  },
+  "artifact_bytes_written": 3326566,
+  "checks": [
+    "manifest_and_source_hashes",
+    "context_chunk_prompt_binding",
+    "target_evidence_membership",
+    "unchanged_status_missing_facts_context_split",
+    "2000_unique_questions"
+  ],
+  "limitations": [
+    "All 728 still need individual question/target/context semantic review.",
+    "No new legal paraphrase is generated for sources without an authored draft.",
+    "Question leakage, hypothetical facts, comparisons and missing facts are not resolved by target reuse.",
+    "Earlier AI-reviewed drafts reused here are not independently legally approved."
+  ],
+  "training_ready": false
+}

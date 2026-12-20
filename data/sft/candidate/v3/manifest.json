@@ -1,0 +1,23 @@
+{
+  "dataset_id": "kuhp_sft_v3_pilot",
+  "version": "candidate-v3-pilot-01",
+  "prepared_date": "2026-12-19",
+  "status": "draft_pending_review",
+  "training_ready": false,
+  "review": {"human_review_performed": false, "legal_expert_review_performed": false, "tokenizer_validation_performed": false, "runtime_validator_executed": false},
+  "source": {"snapshot_date": "2026-12-15", "chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe", "policy": "verified_source, in_force_as_of_snapshot, existing final/v2 supported training groups only; validation and frozen benchmark expected evidence groups excluded", "source_article_count": 50},
+  "context_method": "simulated_topic_cluster_not_actual_retrieval",
+  "prompt_version": "chat-v8-answer-static-reconstruction",
+  "record_count": 140,
+  "question_type_counts": {"exact_article_lookup": 20, "plain_language": 20, "conceptual_explanation": 20, "article_comparison": 20, "hypothetical_scenario": 20, "incomplete_facts": 20, "insufficient_evidence": 20},
+  "status_counts": {"supported": 100, "needs_facts": 20, "out_of_scope": 20},
+  "context_chunk_counts": {"0": 7, "1": 35, "2": 22, "3": 27, "4": 27, "5": 22},
+  "context_block_count": 378,
+  "files": {
+    "pilot_specs.jsonl": {"record_count": 140, "sha256": "c1a3175d023343ba437fb220b3c53c8a2b0a0fe5405aa5addb35e8d9147c9c5d"},
+    "pilot.jsonl": {"record_count": 140, "sha256": "5d18341618aae528e51856b3cd114c99e6a41cf0e0d9991b92c3c2c3138ec229"}
+  },
+  "static_readback": {"status": "pass_structural_subset", "duplicate_exact_questions_within_pilot_or_v1_v2_train_valid": 0, "duplicate_ids": 0, "source_context_match": true, "target_evidence_present_in_context": true, "exact_lookup_excerpt_match": true, "legal_semantic_review": "pending", "target_token_count": null},
+  "planned_full_dataset": {"train": 1600, "validation": 200, "independent_test": 200, "requires_pilot_approval": true},
+  "use_for_training": false
+}
