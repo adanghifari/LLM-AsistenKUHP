@@ -364,6 +364,7 @@ class ConversationService:
                     generator = HFGenerator(
                         self.config.model_path,
                         self.config.adapter_path,
+                        max_new_tokens=512,
                         local_files_only=True,
                     )
                     mem = generator.memory_stats()

@@ -1,8 +1,8 @@
 # Perilaku AI dan RAG dalam percakapan
 
-**Status:** orkestrasi model-led `chat-v8` diimplementasikan dan mendapat smoke test terbatas dengan Qwen nyata. Belum menjadi evaluasi kualitas atau benchmark; ringkasan unsur hukum masih perlu dinilai lebih luas.
+**Status:** orkestrasi model-led `chat-v10` (penyebutan pasal/ayat relevan di awal `summary`, `out_of_scope` alami tervalidasi, metadata pasal di riwayat chat, multi-pasal exact lookup, perbaikan RRF zero-score, `max_new_tokens=512`) diimplementasikan dan lulus seluruh unit test lokal serta diselaraskan 100% dengan paket dataset SFT V5. Hasil live `chat-v9` V4 dan audit persiapan V5 tercatat di [AUDIT.md](AUDIT.md).
 
-**Pembaruan:** 17 Desember 2026.
+**Pembaruan:** 20 Desember 2026.
 
 **Acuan:** [PRD.md](PRD.md), [ARCHITECTURE.md](ARCHITECTURE.md), [API.md](API.md).
 
@@ -40,7 +40,7 @@ Default awal website, yang harus dibuktikan pada mesin demo:
 | Budget | Nilai |
 | --- | --- |
 | Batas keseluruhan prompt + keluaran | 4.096 token, dibatasi lagi oleh kapasitas tokenizer/model aktif |
-| Cadangan keluaran | 320 token, mengikuti default generator saat ini |
+| Cadangan keluaran | 512 token (`DEFAULT_OUTPUT_RESERVE_TOKENS = 512`, `max_new_tokens = 512` pada runtime website `chat-v10`) |
 | Riwayat | Maksimal empat pasangan completed dan 1.024 token |
 | Retrieval | Maksimal lima evidence; pilih blok utuh beserta efek hukum |
 
@@ -52,7 +52,7 @@ context_truncated true bila riwayat yang tersedia tidak seluruhnya dimasukkan ka
 
 ## 4. Generasi, validasi dan sumber
 
-Alur mode `base`/`finetuned`: validasi input → pilih konteks aktif → generasi router yang menafsirkan maksud dan menulis query → untuk percakapan/meta/luar-cakupan, validasi respons tanpa retrieval → untuk hukum, cek waktu/rujukan → retrieval → generasi jawaban dengan bukti → validasi status, sumber, nomor pasal, URL, dan angka → DTO dari registri bukti. `source_only` tetap lewat pemeriksaan waktu/rujukan dan retrieval saja. Simpan `prompt_version` untuk setiap jawaban. Versi aktif pada working tree: `chat-v8`. Parser melengkapi `missing_facts` menjadi daftar kosong hanya jika model menghilangkan kolom itu pada status `supported`/`out_of_scope`; `needs_facts` tetap wajib berisi pertanyaan. Smoke test menunjukkan sapaan/identitas tanpa sumber, penolakan permintaan resep, jawaban hukum dan follow-up yang mengambil sumber; beberapa ringkasan unsur masih terlalu padat. Ini bukan benchmark atau review hukum. Hasil `chat-v1`/`chat-v2`/`chat-v3` tetap historis.
+Alur mode `base`/`finetuned`: validasi input → pilih konteks aktif (riwayat menyertakan `Pasal yang sempat dirujuk` berlabel non-bukti) → generasi router (`KUHP_INTENT_AND_QUERY_REWRITE_V3`) yang menafsirkan maksud dan mengabstraksikan cerita awam menjadi kueri semantik → untuk percakapan/meta/luar-cakupan, validasi respons tanpa retrieval (`out_of_scope` menampilkan ringkasan empatik/alami LLM ≤ 600 karakter yang memahami maksud pengguna lebih dulu sebelum menjelaskan batas cakupan KUHP, selama lolos validator anti-pasal/URL/sanksi) → untuk hukum, cek waktu/rujukan → retrieval hibrida (BM25 berskor `0.0` tidak masuk RRF; kueri multi-pasal mengambil semua pasal secara seimbang) → generasi jawaban semi-formal dengan penyebutan pasal relevan di awal (serta pemisahan perdata/kelalaian vs unsur delik KUHP pada cerita abu-abu, atau `out_of_scope` empatik bila bukti tidak cocok) → validasi status, sumber, nomor pasal, URL, dan angka → DTO dari registri bukti. `source_only` tetap lewat pemeriksaan waktu/rujukan dan retrieval saja. Simpan `prompt_version` untuk setiap jawaban. Versi aktif pada working tree: `chat-v10`. Hasil `chat-v1`..`chat-v9` tetap historis.
 
 - **Penafsiran semantik dilakukan LLM.** Model membaca pesan terbaru beserta konteks percakapan untuk membedakan penjelasan norma umum/hipotetis dari permintaan menerapkan hukum pada kejadian konkret. Kata seperti “kalau”, “jika”, “misalnya”, atau penyebutan orang tidak otomatis menentukan status needs_facts.
 - Model juga membedakan sapaan/obrolan ringan dan pertanyaan tentang identitas atau kemampuan asisten dari permintaan hukum. Keluaran percakapan memakai `small_talk` atau `assistant_info`, tanpa evidence ID dan tanpa sumber yang ditampilkan. Fakta tentang produk hanya boleh berasal dari profil backend.

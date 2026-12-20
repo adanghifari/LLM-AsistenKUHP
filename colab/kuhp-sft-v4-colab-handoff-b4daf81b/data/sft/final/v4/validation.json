@@ -1,0 +1,84 @@
+{
+  "status": "PASS_TECHNICAL_OWNER_AI_EXPERIMENT",
+  "dataset_id": "kuhp-sft-v4-multitask",
+  "prompt_version": "chat-v9",
+  "loss_mask_mode": "final_assistant_completion_only",
+  "records": 2585,
+  "split_counts": {
+    "train": 2284,
+    "validation": 301
+  },
+  "task_counts": {
+    "legal_answer": 2071,
+    "router": 514
+  },
+  "multi_turn_rows": 403,
+  "production_function_checks": {
+    "validate_model_output": 2071,
+    "validate_chat_model_output": 2071,
+    "validate_intent_route": 514,
+    "validate_chat_model_output_conversational": 56,
+    "negative_control_invented_evidence": 1,
+    "negative_control_small_talk_legal_claim": 1
+  },
+  "unique_source_articles": 296,
+  "split_article_leakage": 0,
+  "benchmark_overlap": {
+    "counts": {
+      "train": {
+        "records": 2284,
+        "article": 0,
+        "gold": 0,
+        "question": 0,
+        "context": 0,
+        "any": 0
+      },
+      "valid": {
+        "records": 301,
+        "article": 0,
+        "gold": 0,
+        "question": 0,
+        "context": 0,
+        "any": 0
+      }
+    },
+    "benchmark_hashes": {
+      "benchmark_v1_frozen.jsonl": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f",
+      "benchmark_v2_sft_holdout.jsonl": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+      "benchmark_v2_behavior_holdout.jsonl": "c26a2c3b8055effbb9a6e4ef25bf8c51042bc2060a3880bad45df029d4ba70bd"
+    }
+  },
+  "system_prompt_sha256_by_task": {
+    "router": "a55603d1e67887d7f7bd88c22870e3659a9294d819a04ca571b87b6513d2d454",
+    "legal_answer": "638265765c2ec04adbf402221667edc456adb3d4545e5f84dfa56d8ad5b2987e"
+  },
+  "runtime_prompt_equivalence_verified": true,
+  "runtime_inference_executed": false,
+  "hybrid_retrieval_executed": false,
+  "independent_legal_review": false,
+  "training_started": false,
+  "selected_counts": {
+    "train": 2284,
+    "valid": 301
+  },
+  "selected_task_counts": {
+    "train": {
+      "legal_answer": 1843,
+      "router": 441
+    },
+    "valid": {
+      "legal_answer": 228,
+      "router": 73
+    }
+  },
+  "excluded_over_budget": 0,
+  "tokenized_records": 2585,
+  "max_length": 3072,
+  "selected_max_token_count": 3071,
+  "independent_test_available": false,
+  "pending": [
+    "independent legal expert review",
+    "Colab training & adapter handoff",
+    "post-training live chat-v9 and frozen benchmark evaluation"
+  ]
+}

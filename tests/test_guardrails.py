@@ -381,6 +381,47 @@ class ExpandedSnapshotScopeTests(unittest.TestCase):
         self.assertNotIn("validation_error", answer.as_dict())
         self.assertNotIn("raw_model_output", answer.as_dict())
 
+    def test_hybrid_rrf_ignores_zero_bm25_scores(self):
+        import numpy as np
+        from kuhp_assistant.hybrid_retrieval import HybridRetriever
+
+        retriever = HybridRetriever.__new__(HybridRetriever)
+        retriever.top_k = 2
+        ev_match = SimpleNamespace(id="UU-1-2023:476", article="476", text="pencurian barang milik orang lain")
+        ev_zero_a = SimpleNamespace(id="UU-1-2023:606", article="606", text="ketentuan lain tidak berkaitan")
+        ev_zero_b = SimpleNamespace(id="UU-1-2023:607", article="607", text="aturan lain sama sekali")
+        retriever.evidence = (ev_zero_a, ev_zero_b, ev_match)
+
+        class FakeBM25:
+            def get_scores(self, _tokens):
+                return [0.0, 0.0, 4.8]
+
+        class FakeEncoder:
+            def encode(self, _texts, **_kwargs):
+                return np.asarray([[1.0, 0.0]], dtype=np.float32)
+
+        retriever.bm25 = FakeBM25()
+        retriever.model = FakeEncoder()
+        # Semantic ranks zero-BM25 docs slightly above ev_match; only ev_match has positive BM25.
+        retriever.vectors = np.asarray([[0.77, 0.0], [0.76, 0.0], [0.75, 0.0]], dtype=np.float32)
+
+        hits = retriever.search("pencurian handphone", limit=2)
+        self.assertEqual(hits[0].article, "476")
+
+    def test_hybrid_multi_article_explicit_lookup_interleaves_all_mentioned_articles(self):
+        from kuhp_assistant.hybrid_retrieval import HybridRetriever
+
+        retriever = HybridRetriever.__new__(HybridRetriever)
+        retriever.top_k = 4
+        ev_476_a = SimpleNamespace(id="476-a", article="476", locator={}, text="pencurian biasa")
+        ev_476_b = SimpleNamespace(id="476-b", article="476", locator={}, text="penjelasan pencurian")
+        ev_477_a = SimpleNamespace(id="477-a", article="477", locator={}, text="pencurian pemberatan 1")
+        ev_477_b = SimpleNamespace(id="477-b", article="477", locator={}, text="pencurian pemberatan 2")
+        retriever.evidence = (ev_476_a, ev_476_b, ev_477_a, ev_477_b)
+
+        hits = retriever.search("Apa perbedaan Pasal 476 dan Pasal 477 KUHP?", limit=4)
+        self.assertEqual([h.id for h in hits], ["476-a", "477-a", "476-b", "477-b"])
+
 
 if __name__ == "__main__":
     unittest.main()

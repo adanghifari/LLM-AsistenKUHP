@@ -57,10 +57,43 @@ Seluruh mode mencatat manual_groundedness_reviewed=0. Tidak ada review ahli huku
 **Pekerjaan penutupan (tanpa fine-tuning baru):**
 
 1. **Selesai:** arsipkan hasil Colab dan verifikasi integritas, provenance tercatat, metrik serta error analysis otomatis. Review semantik/legal tetap terbuka.
-2. Jalankan [demo V3](DEVELOPMENT.md#demo-model-final-v3) setelah prasyarat tersedia, simpan bukti mode base dan finetuned.
+2. **Integrasi kode selesai; demo end-to-end masih pending.** UI memilih mode finetuned saat tersedia. Frontend lolos typecheck, lint, dan build; backend melaporkan adapter V3 termuat. Pemeriksaan HTTP loopback dari sesi kerja timeout meskipun Uvicorn melaporkan startup berhasil, jadi bukti browser/API untuk mode base dan finetuned belum tercatat. Lihat [audit integrasi website](AUDIT.md#integrasi-adapter-v3-ke-website-20-desember-2026).
 3. Lengkapi peninjauan sampel jawaban/sitasi, keterbatasan, laporan tugas besar dan kontribusi anggota.
 
 V1/V2, benchmark, dataset, snapshot RAG dan bukti audit historis dipertahankan.
+
+## Eksperimen V4 multi-task/multi-turn — 20 Desember 2026
+
+**Status:** training Colab A100 selesai (`completed`, run `b4daf81b`), handoff diverifikasi 15/15 file SHA-256, adapter diekstrak ke `checkpoints/kuhp-sft-v4-multitask-colab-b4daf81b/`, dan evaluasi live `chat-v9` lokal telah dijalankan. Evaluasi regresi 3 benchmark beku (148, 30, 137) terhadap V4 serta review ahli hukum independen masih pending.
+
+**Alasan membuka iterasi V4 (D-23):** audit browser langsung terhadap V3 pada website lokal mengungkap celah yang berasal dari kombinasi bug RRF zero-score serta kesenjangan distribusi data V3 (V3 hanya melatih Stage 2 single-turn dengan prompt beku lama, belum melatih Stage 1 router/query rewrite, multi-turn follow-up, penolakan near-miss saat pasal pokok tidak tersedia, maupun gaya jawaban semi-formal yang tuntas).
+
+| Bukti training & persiapan V4 | Nilai terverifikasi |
+| --- | --- |
+| Run & handoff | `b4daf81b-c1a5-4a7f-bd5a-1152b7f65f15` (`colab/kuhp-sft-v4-colab-handoff-b4daf81b/`, 15/15 file cocok `HANDOFF.json`, `COLAB_BUNDLE.json` cocok manifest lokal) |
+| Backbone & adapter weights | `Qwen/Qwen3-4B` rev `1cfa9a7208912126459214e8b04321603b3df60c`; SHA-256 `adapter_model.safetensors`: `52cba20341294fef9193bb2483e9c81460d9de1687af58cda33731633d13b1b0` |
+| Data aktual | **2.284 train** (`1.843 legal_answer` + `441 router`) + **301 validation** (`228 legal_answer` + `73 router`); **403** baris multi-turn; **0** over-budget (maks 3.071 ≤ 3.072 token); **0** overlap 3 benchmark beku; **0** kebocoran pasal antar-split |
+| Metode & hardware | QLoRA NF4 native BF16 di `NVIDIA A100-SXM4-40GB` (`CC=[8, 0]`); LoRA Opsi A (`r=8`, `alpha=16`, `dropout=0,05`, `q_proj/v_proj`); `final_assistant_completion_only` (`completion_only_loss=True`, `enable_thinking=False`) |
+| Jadwal & durasi | 2 epoch, 572/572 optimizer step, batch 1, gradient accumulation 8, LR `1e-4`, durasi `3.114,91` detik (~51 menit 55 detik) |
+| Validation loss & token acc | Epoch 1 (step 286): `eval_loss = 0,425483` (`89,76%`) → Epoch 2 (step 572, terbaik): **`eval_loss = 0,400022`** (**`90,16%`**); `train_loss = 0,521107` |
+| Evaluasi live `chat-v9` lokal | [chat_v9_live_v4_b4daf81b.json](../results/evaluation/chat_v9_live_v4_b4daf81b.json): **0/12 `validation_failed`**, **9/12 turn** lulus ketat (Pasal 492 juga benar secara semantik menulis `"empat tahun"` alih-alih digit `"4 tahun"` → 10/12 benar secara substantif); trace tambahan membuktikan `"pencurian handphone"` → **Pasal 476** (bahkan saat Pasal 477 rank #1), follow-up `"pencurian nilainya kecil"` → **Pasal 478**, dan `"nasi goreng dibuang presiden"` → aman `out_of_scope` tanpa halusinasi. Dua cerita sehari-hari bernoise (`meja kafe`, `pinjam motor` tanpa kata `"penggelapan"`) masih abstain `out_of_scope` karena Stage 1 Router menyalin kata literal sehingga retrieval melewatkan Pasal 476/486. |
+| Review & batas klaim | Pemilik meninjau 22 sampel sebelum training; `legal_expert_review_performed: false`; evaluasi 3 benchmark beku untuk V4 masih pending. |
+
+## Persiapan eksperimen V5 Final (`chat-v10`, LoRA Opsi B) — 20 Desember 2026
+
+**Status:** siap diunggah dan dijalankan mandiri oleh pemilik di Google Colab (`training_started: false`).
+
+**Alasan membuka V5 Final (D-24):** inspeksi percakapan nyata V4 menunjukkan akurasi & keamanan yang baik (0 `validation_failed`, Pasal 476/477/478 benar), tetapi (1) gaya bahasa masih kaku akibat 68% data V4 mewarisi template definisi V3, (2) router masih menyalin kata literal pada cerita awam, dan (3) audit lanjutan menemukan celah *lexical-trap mismatch* (misal `"saya telah meminjam motor terus hilang, apa hukumnya"` memicu pasal *pengusaha pailit* lalu memaksa `needs_facts`) serta penolakan `out_of_scope` yang belum memproses/mengakui maksud pengguna lebih dulu.
+
+| Komponen persiapan V5 | Nilai terverifikasi lokal |
+| --- | --- |
+| Kandidat dataset | `data/sft/candidate/v5/` — **3.196 train** + **477 validation** (**3.673 total**); `2.914 legal_answer` + `759 router`; **1.106 baris multi-turn (30,1%)**; **0** over-budget (maks 3.070 ≤ 3.072 token) |
+| Anti-mismatch, red-team & empati OOS | **200 `near_miss`** (`131+27` jebakan perdata/non-KUHP + `36+6` delik KUHP asli dengan pasal pokok dikecualikan; **1.347/1.490 = 90,4% chunk hasil mining `HybridRetriever` nyata** termasuk jebakan *pailit/Pasal 511*, *berkendaraan/Pasal 277*); **104 `router_out_of_scope`** empatik bervariasi (dominasi pembukaan tunggal ≤ 5,3%; `"Saya paham/mengerti/memahami"` hanya 1,3%); **63 baris disambiguasi perdata/kelalaian vs pidana** (`34` router + `29` Stage 2 single/multi-turn; rasio kata jebakan `meminjam` di Stage 2 tepat `12:12` agar bebas *over-refusal*) |
+| Gaya & kualitas teks | **95,0% semi-formal** (`2.767`) + **5,0% formal presisi** (`147`); **100,0%** (`2.308/2.308`) menyebut seluruh pasal relevan di awal `summary`; **0** boilerplate V3; **0** spasi ganda/artefak PDF; **0** pertanyaan identik lintas train/valid |
+| Uji retrieval & isolasi | **11/11** query disambiguasi perdata-vs-pidana Router V5 (serta 9/9 uji flagship sebelumnya) lulus `HybridRetriever` nyata (`pinjam motor hilang → #1 Pasal 486`, `sengaja rusak barang → #1 Pasal 521`, `utang bohong → #1 Pasal 492`, `kuitansi palsu → #1 Pasal 391`, `jual curang valid → #1 Pasal 493/495`); **0** overlap 3 benchmark beku; **0** kebocoran pasal antar-split (**297 pasal sumber unik**) |
+| LoRA & loss masking | **Opsi B** (`r=16`, `alpha=32`, `dropout=0,05`, `q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj`); `final_assistant_completion_only` (`completion_only_loss=True`, `enable_thinking=False`) terverifikasi langsung pada TRL `1.20.0` (0 `<think>` leak) |
+| Artefak Colab V5 | [kuhp_colab_v5_bundle.zip](../colab/kuhp_colab_v5_bundle.zip) (`3,13 MB`, 39 file, SHA-256 `32338011...`), [colab_finetune_qwen3_4b_v5.ipynb](../colab/colab_finetune_qwen3_4b_v5.ipynb), [V5_RUN_GUIDE.md](../colab/V5_RUN_GUIDE.md); bebas error `rank_bm25` |
+| Review & batas klaim | Pemilik menyetujui penguatan anti-mismatch, empati OOS, serta perbaikan 4 temuan red-team audit; `legal_expert_review_performed: false`; training Colab V5 & evaluasi pasca-training masih pending |
 
 ## Data dan model yang dibekukan
 

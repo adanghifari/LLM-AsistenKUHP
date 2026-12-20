@@ -93,16 +93,24 @@ $env:KUHP_CHAT_DB = "var/demo_sandbox.sqlite3"
 
 ### Demo model final V3
 
-Setelah prasyarat model lokal, embedding, environment Python dan build frontend tersedia, gunakan adapter validation-best dari handoff V3 yang sudah ada (tidak perlu menyalin bobot):
+Setelah prasyarat model lokal, embedding, environment Python dan build frontend tersedia, gunakan adapter validation-best V3 pada folder checkpoint lokal:
 
 ~~~powershell
 $env:PYTHONPATH = "src"
 $env:KUHP_CHAT_DB = "var/demo_v3.sqlite3"
-$adapter = "colab/kuhp-sft-colab-handoff-132d6a58/best_adapter"
+$adapter = "checkpoints/kuhp-sft-v3-reviewed-colab-132d6a58/best_adapter"
+$expectedAdapterHash = "9a1d8c2aee87a7f221823bf02007cbf2dcb6dbb085dd5a6321b10511f2121f09"
+$adapterModel = Join-Path $adapter "adapter_model.safetensors"
+if (!(Test-Path $adapterModel)) { throw "Adapter V3 belum tersedia: $adapterModel" }
+if ((Get-FileHash $adapterModel -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expectedAdapterHash) {
+    throw "Hash bobot adapter V3 tidak cocok dengan handoff 132d6a58."
+}
 .\.venv\Scripts\python.exe -m kuhp_assistant.web --adapter $adapter --port 8000
 ~~~
 
-Buka http://127.0.0.1:8000/; tunggu health menyatakan mode finetuned siap sebelum memilihnya. Gunakan pertanyaan sintetis yang sama untuk base dan finetuned, cek sumber dan follow-up, lalu rekam bukti demo. Jangan memulai proses model kedua. Pada checkout 20 Desember 2026, model dasar lokal, environment Python dan build belum tersedia; perintah ini belum dieksekusi atau diverifikasi dengan V3. Default CLI tetap tanpa adapter. Lihat [status final V3](FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
+Buka http://127.0.0.1:8000/ dan tunggu health menunjukkan `finetuned` tersedia. UI memilih mode terlatih sebagai mode awal bila adapter berhasil dimuat; mode `base` tetap bisa dipilih untuk perbandingan. Gunakan pertanyaan sintetis yang sama untuk kedua mode, periksa sumber dan follow-up, lalu rekam bukti demo. Jalankan hanya satu proses model pada satu waktu.
+
+Branch Git menyertakan metadata/tokenizer V3 tetapi tidak melacak `adapter_model.safetensors`. Untuk komputer baru, ambil bobot dari handoff resmi `132d6a58`, verifikasi SHA-256 `9a1d8c2aee87a7f221823bf02007cbf2dcb6dbb085dd5a6321b10511f2121f09`, lalu letakkan bersama berkas adapter lain di path checkpoint di atas. Bobot lokal saat ini sudah cocok dengan hash handoff. Lihat [status final V3](FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
 
 **B. Mode development frontend (`Vite` hot-reload):**
 

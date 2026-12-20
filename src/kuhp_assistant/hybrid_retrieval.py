@@ -69,15 +69,42 @@ class HybridRetriever:
 
         article_matches = re.findall(r"\bpasal\s+(\d{1,3}\s*[a-z]?)\b", question, flags=re.IGNORECASE)
         if article_matches:
-            article = re.sub(r"\s+", "", article_matches[-1]).upper()
-            explicit = [item for item in self.evidence if item.article.upper() == article]
-            paragraph_match = re.search(r"\bayat\s*\(?\s*(\d+)\s*\)?", question, flags=re.IGNORECASE)
-            if paragraph_match:
-                paragraph = int(paragraph_match.group(1))
-                exact = [item for item in explicit if item.locator.get("paragraph") == paragraph]
-                if exact:
-                    return exact[:count]
-            return explicit[:count]
+            unique_articles: list[str] = []
+            for raw_article in article_matches:
+                normalized = re.sub(r"\s+", "", raw_article).upper()
+                if normalized not in unique_articles:
+                    unique_articles.append(normalized)
+            if len(unique_articles) == 1:
+                article = unique_articles[0]
+                explicit = [item for item in self.evidence if item.article.upper() == article]
+                paragraph_match = re.search(r"\bayat\s*\(?\s*(\d+)\s*\)?", question, flags=re.IGNORECASE)
+                if paragraph_match:
+                    paragraph = int(paragraph_match.group(1))
+                    exact = [item for item in explicit if item.locator.get("paragraph") == paragraph]
+                    if exact:
+                        return exact[:count]
+                return explicit[:count]
+
+            # Multiple explicit articles (e.g. "beda Pasal 476 dan Pasal 477"): interleave chunks
+            # across all mentioned articles so none are silently dropped.
+            buckets = [
+                [item for item in self.evidence if item.article.upper() == art]
+                for art in unique_articles
+            ]
+            selected_explicit: list[Evidence] = []
+            depth = 0
+            while len(selected_explicit) < count:
+                added_any = False
+                for bucket in buckets:
+                    if depth < len(bucket):
+                        selected_explicit.append(bucket[depth])
+                        added_any = True
+                        if len(selected_explicit) >= count:
+                            break
+                if not added_any:
+                    break
+                depth += 1
+            return selected_explicit
 
         # Search every verified snapshot chunk; the evidence gate classifies relevance later.
         candidates = range(len(self.evidence))
@@ -90,10 +117,14 @@ class HybridRetriever:
         semantic_order = np.argsort(-semantic)
         rank_constant = 60.0
         fused = np.zeros(len(self.evidence), dtype=np.float64)
-        for rank, idx in enumerate(lexical_order, 1):
-            fused[idx] += 1.0 / (rank_constant + rank)
+        lexical_rank = 0
+        for idx in lexical_order:
+            if lexical[int(idx)] <= 0.0:
+                break
+            lexical_rank += 1
+            fused[int(idx)] += 1.0 / (rank_constant + lexical_rank)
         for rank, idx in enumerate(semantic_order, 1):
-            fused[idx] += 1.0 / (rank_constant + rank)
+            fused[int(idx)] += 1.0 / (rank_constant + rank)
         order = sorted(candidates, key=lambda idx: -fused[idx])
 
         selected: list[Evidence] = []

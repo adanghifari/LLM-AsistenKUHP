@@ -1,0 +1,57 @@
+{
+  "dataset_id": "kuhp-sft-v5-conversational",
+  "version": "5",
+  "status": "candidate_pending_owner_sample_review",
+  "training_ready": false,
+  "prompt_version": "chat-v10",
+  "loss_mask_mode": "final_assistant_completion_only",
+  "recommended_lora": {
+    "option": "B",
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "rag_chunks_path": "data/rag/v2/chunks.jsonl",
+  "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "system_prompts": {
+    "router": {
+      "path": "data/sft/candidate/v5/system_prompt_router.txt",
+      "sha256": "947348a71826a19613a76bd6cc31ff01a590c0c5ffd1a103a35d313cfbc2c164"
+    },
+    "legal_answer": {
+      "path": "data/sft/candidate/v5/system_prompt_legal_answer.txt",
+      "sha256": "6c653fc2b1553188fb59fa83a4296cc3672f7a9fa1e70fe311d5e6eaa090bce5"
+    }
+  },
+  "files": {
+    "train.jsonl": {
+      "sha256": "a9dde0df03a0e170d5dce1236a2e81bd32e30f58295e74e32efe6e1dbc978cd8",
+      "size_bytes": 25551255
+    },
+    "validation.jsonl": {
+      "sha256": "48467049c9b038f85cee4b02cb820a9a1f41e08a4ed806564655e5c0f84c44d8",
+      "size_bytes": 3705467
+    },
+    "validation.json": {
+      "sha256": "ff8221bf942522720e103f6d7f20c8b13100ffcae47eabba5dc6d31c7a0cf6e6",
+      "size_bytes": 4708
+    },
+    "system_prompt_router.txt": {
+      "sha256": "947348a71826a19613a76bd6cc31ff01a590c0c5ffd1a103a35d313cfbc2c164",
+      "size_bytes": 3556
+    },
+    "system_prompt_legal_answer.txt": {
+      "sha256": "6c653fc2b1553188fb59fa83a4296cc3672f7a9fa1e70fe311d5e6eaa090bce5",
+      "size_bytes": 4699
+    }
+  }
+}

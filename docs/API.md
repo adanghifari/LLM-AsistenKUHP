@@ -1,8 +1,8 @@
 # Kontrak API website v1
 
-**Status:** kontrak endpoint dan DTO dipakai oleh website lokal. Orkestrasi `chat-v8` sudah diuji terbatas dengan Qwen nyata; hasil parsial dan batasnya ada di [AUDIT.md](AUDIT.md#22-routing-semantik-dan-query-rewrite-llm-chat-v8).
+**Status:** kontrak endpoint dan DTO dipakai oleh website lokal. Orkestrasi aktif pada working tree diperbarui ke `chat-v10` (`max_new_tokens=512`, `out_of_scope` alami tervalidasi, multi-pasal exact lookup, metadata pasal di riwayat chat, perbaikan RRF zero-score) tanpa mengubah skema endpoint maupun DTO v1; hasil audit V4 dan persiapan V5 tercatat di [AUDIT.md](AUDIT.md#persiapan-eksperimen-v5-final-chat-v10-lora-opsi-b-20-desember-2026).
 
-**Pembaruan:** 17 Desember 2026.
+**Pembaruan:** 20 Desember 2026.
 
 **Acuan:** [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_MODEL.md](DATA_MODEL.md), [AI_BEHAVIOR.md](AI_BEHAVIOR.md).
 

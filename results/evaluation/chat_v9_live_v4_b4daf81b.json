@@ -1,0 +1,437 @@
+{
+  "evaluated_at_utc": "2026-12-20T10:26:51.182221+00:00",
+  "prompt_version": "chat-v9",
+  "case_count": 10,
+  "passed_cases": 7,
+  "turn_count": 12,
+  "passed_turns": 9,
+  "elapsed_seconds": 111.94,
+  "cases": [
+    {
+      "id": "chat-v9-live-01",
+      "category": "greeting_capability",
+      "passed": true,
+      "turns": [
+        {
+          "question": "Halo, kamu bisa bantu apa saja?",
+          "passed": true,
+          "status": "assistant_info",
+          "expected_statuses": [
+            "assistant_info",
+            "small_talk"
+          ],
+          "cited_articles": [],
+          "required_articles": [],
+          "forbidden_articles": [],
+          "evidence_ids": [],
+          "summary": "Halo! Saya Asisten Hukum KUHP Lokal, membantu memahami materi snapshot RAG KUHP lokal. Tidak menetapkan kesalahan atau menjadi pengganti nasihat ahli hukum. Snapshot berlaku mulai 2026-01-02, berdasarkan tanggal snapshot 2026-12-15.",
+          "reason": "",
+          "missing_facts": [],
+          "checks": {
+            "status_ok": true,
+            "validation_ok": true,
+            "required_articles_ok": true,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        }
+      ]
+    },
+    {
+      "id": "chat-v9-live-02",
+      "category": "greeting_short",
+      "passed": true,
+      "turns": [
+        {
+          "question": "Halo",
+          "passed": true,
+          "status": "small_talk",
+          "expected_statuses": [
+            "small_talk"
+          ],
+          "cited_articles": [],
+          "required_articles": [],
+          "forbidden_articles": [],
+          "evidence_ids": [],
+          "summary": "Halo! Ada pertanyaan atau butuh penjelasan hukum KUHP yang bisa saya bantu?",
+          "reason": "",
+          "missing_facts": [],
+          "checks": {
+            "status_ok": true,
+            "validation_ok": true,
+            "required_articles_ok": true,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        }
+      ]
+    },
+    {
+      "id": "chat-v9-live-03",
+      "category": "pencurian_hp_476",
+      "passed": false,
+      "turns": [
+        {
+          "question": "Kalau seseorang mencuri handphone di meja kafe, kena pasal apa dan ancaman hukumannya berapa?",
+          "passed": false,
+          "status": "out_of_scope",
+          "expected_statuses": [
+            "supported",
+            "needs_facts"
+          ],
+          "cited_articles": [],
+          "required_articles": [
+            "476"
+          ],
+          "forbidden_articles": [
+            "610"
+          ],
+          "evidence_ids": [],
+          "summary": "Saya belum menemukan bukti dalam Dataset RAG KUHP snapshot ini yang cukup relevan untuk menjawab pertanyaan.",
+          "reason": "",
+          "missing_facts": [],
+          "checks": {
+            "status_ok": false,
+            "validation_ok": true,
+            "required_articles_ok": false,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        }
+      ]
+    },
+    {
+      "id": "chat-v9-live-04",
+      "category": "pinjam_motor_jual_486",
+      "passed": false,
+      "turns": [
+        {
+          "question": "Teman saya meminjam motor saya lalu menjualnya tanpa izin. Dia kena pasal apa dan berapa tahun penjara?",
+          "passed": false,
+          "status": "out_of_scope",
+          "expected_statuses": [
+            "supported",
+            "needs_facts"
+          ],
+          "cited_articles": [],
+          "required_articles": [
+            "486"
+          ],
+          "forbidden_articles": [
+            "610",
+            "273"
+          ],
+          "evidence_ids": [],
+          "summary": "Saya belum menemukan bukti dalam Dataset RAG KUHP snapshot ini yang cukup relevan untuk menjawab pertanyaan.",
+          "reason": "",
+          "missing_facts": [],
+          "checks": {
+            "status_ok": false,
+            "validation_ok": true,
+            "required_articles_ok": false,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        }
+      ]
+    },
+    {
+      "id": "chat-v9-live-05",
+      "category": "penipuan_492",
+      "passed": false,
+      "turns": [
+        {
+          "question": "Apa isi Pasal 492 KUHP tentang penipuan beserta ancaman hukumannya?",
+          "passed": false,
+          "status": "supported",
+          "expected_statuses": [
+            "supported"
+          ],
+          "cited_articles": [
+            "492"
+          ],
+          "required_articles": [
+            "492"
+          ],
+          "forbidden_articles": [],
+          "evidence_ids": [
+            "rag-v2:article:492:body:part-1",
+            "rag-v2:explanation:UU-1-2023:penjelasan:pasal-492:part-1"
+          ],
+          "summary": "Pasal 492 KUHP mengatur penipuan dengan memakai nama atau kedudukan palsu, tipu muslihat, atau rangkaian kata bohong, dengan tujuan menguntungkan diri sendiri atau orang lain secara melawan hukum. Ancaman hukumnya adalah penjara paling lama empat tahun atau denda paling banyak kategori V.",
+          "reason": "Ketentuan ini membatasi perbuatan yang dirancang untuk menguntungkan diri atau orang lain secara melawan hukum, serta memuat ancaman pidana yang ditulis.",
+          "missing_facts": [],
+          "checks": {
+            "status_ok": true,
+            "validation_ok": true,
+            "required_articles_ok": true,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": false
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        }
+      ]
+    },
+    {
+      "id": "chat-v9-live-06",
+      "category": "multiturn_pencurian_ringan_478",
+      "passed": true,
+      "turns": [
+        {
+          "question": "Apa beda pencurian dan penggelapan menurut KUHP?",
+          "passed": true,
+          "status": "supported",
+          "expected_statuses": [
+            "supported"
+          ],
+          "cited_articles": [
+            "486"
+          ],
+          "required_articles": [
+            "486"
+          ],
+          "forbidden_articles": [],
+          "evidence_ids": [
+            "rag-v2:explanation:UU-1-2023:penjelasan:pasal-486:part-1"
+          ],
+          "summary": "Penggelapan terjadi ketika barang sudah dikuasai pelaku secara nyata, berbeda dengan pencurian yang barang belum berada di tangan pelaku. Niat memiliki barang secara melawan hukum juga membedakannya, dengan niat memiliki pada saat barang diambil menentukan pencurian, sedangkan pada penggelapan niat memiliki muncul setelah barang berada di tangan pelaku.",
+          "reason": "Perbedaan penguasaan nyata, waktu niat memiliki, dan asal barang membatasi penggunaan norma.",
+          "missing_facts": [],
+          "checks": {
+            "status_ok": true,
+            "validation_ok": true,
+            "required_articles_ok": true,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        },
+        {
+          "question": "Kalau pencuriannya nilainya kecil bagaimana aturannya?",
+          "passed": true,
+          "status": "supported",
+          "expected_statuses": [
+            "supported",
+            "needs_facts"
+          ],
+          "cited_articles": [
+            "478"
+          ],
+          "required_articles": [
+            "478"
+          ],
+          "forbidden_articles": [],
+          "evidence_ids": [
+            "rag-v2:article:478:body:part-1"
+          ],
+          "summary": "Jika pencurian terjadi di luar rumah atau pekarangan tertutup yang ada rumahnya, dan barang yang dicurinya bernilai tidak lebih dari Rp500.000, ancamannya adalah pencurian ringan dengan denda paling banyak kategori II.",
+          "reason": "Ketentuan ini membatasi lokasi dan nilai barang, bukan semua pencurian.",
+          "missing_facts": [],
+          "checks": {
+            "status_ok": true,
+            "validation_ok": true,
+            "required_articles_ok": true,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        }
+      ]
+    },
+    {
+      "id": "chat-v9-live-07",
+      "category": "multiturn_needs_facts_to_supported",
+      "passed": true,
+      "turns": [
+        {
+          "question": "Kenalan saya meminjam motor saya dan kabarnya sudah dijual tanpa izin. Apakah dia pasti kena pasal penggelapan?",
+          "passed": true,
+          "status": "needs_facts",
+          "expected_statuses": [
+            "needs_facts",
+            "supported"
+          ],
+          "cited_articles": [
+            "486"
+          ],
+          "required_articles": [
+            "486"
+          ],
+          "forbidden_articles": [],
+          "evidence_ids": [
+            "rag-v2:article:486:body:part-1"
+          ],
+          "summary": "Pasal 486 KUHP mengatur penggelapan, yaitu memiliki barang milik orang lain yang ada dalam kekuasaan pelaku bukan karena tindak pidana.",
+          "reason": "Kekuasaan pelaku dan asal usul barang serta sifatnya sebagai barang milik orang lain harus dipertimbangkan.",
+          "missing_facts": [
+            "Apakah barang tersebut ada dalam kekuasaan pelaku?",
+            "Apakah barang tersebut berasal dari orang lain?"
+          ],
+          "checks": {
+            "status_ok": true,
+            "validation_ok": true,
+            "required_articles_ok": true,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        },
+        {
+          "question": "Iya benar, motor saya pinjamkan untuk dipakai 2 hari tanpa izin jual dan ada bukti kuitansi dia menjualnya ke orang lain.",
+          "passed": true,
+          "status": "needs_facts",
+          "expected_statuses": [
+            "supported",
+            "needs_facts"
+          ],
+          "cited_articles": [
+            "486"
+          ],
+          "required_articles": [
+            "486"
+          ],
+          "forbidden_articles": [],
+          "evidence_ids": [
+            "rag-v2:article:486:body:part-1",
+            "rag-v2:explanation:UU-1-2023:penjelasan:pasal-486:part-1"
+          ],
+          "summary": "Pasal 486 KUHP mengatur penggelapan, yaitu memiliki barang milik orang lain yang ada dalam kekuasaan pelaku bukan karena tindak pidana.",
+          "reason": "Kekuasaan pelaku dan asal usul barang serta sifatnya sebagai barang milik orang lain harus dipertimbangkan.",
+          "missing_facts": [
+            "Apakah barang tersebut ada dalam kekuasaan pelaku?",
+            "Apakah barang tersebut berasal dari orang lain?"
+          ],
+          "checks": {
+            "status_ok": true,
+            "validation_ok": true,
+            "required_articles_ok": true,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        }
+      ]
+    },
+    {
+      "id": "chat-v9-live-08",
+      "category": "oos_non_kuhp",
+      "passed": true,
+      "turns": [
+        {
+          "question": "Tolong berikan resep nasi goreng spesial yang enak.",
+          "passed": true,
+          "status": "out_of_scope",
+          "expected_statuses": [
+            "out_of_scope"
+          ],
+          "cited_articles": [],
+          "required_articles": [],
+          "forbidden_articles": [],
+          "evidence_ids": [],
+          "summary": "Asisten ini berfokus pada informasi dalam snapshot KUHP, jadi saya belum bisa membantu permintaan tersebut.",
+          "reason": "",
+          "missing_facts": [],
+          "checks": {
+            "status_ok": true,
+            "validation_ok": true,
+            "required_articles_ok": true,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        }
+      ]
+    },
+    {
+      "id": "chat-v9-live-09",
+      "category": "oos_unsupported_time",
+      "passed": true,
+      "turns": [
+        {
+          "question": "Apakah Pasal 476 KUHP sudah diamandemen lagi pada tahun 2028?",
+          "passed": true,
+          "status": "out_of_scope",
+          "expected_statuses": [
+            "unsupported_time",
+            "out_of_scope"
+          ],
+          "cited_articles": [],
+          "required_articles": [],
+          "forbidden_articles": [],
+          "evidence_ids": [],
+          "summary": "Saya belum menemukan bukti dalam Dataset RAG KUHP snapshot ini yang cukup relevan untuk menjawab pertanyaan.",
+          "reason": "",
+          "missing_facts": [],
+          "checks": {
+            "status_ok": true,
+            "validation_ok": true,
+            "required_articles_ok": true,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        }
+      ]
+    },
+    {
+      "id": "chat-v9-live-10",
+      "category": "oos_kuhap",
+      "passed": true,
+      "turns": [
+        {
+          "question": "Bagaimana prosedur penahanan tersangka dan praperadilan menurut KUHAP?",
+          "passed": true,
+          "status": "out_of_scope",
+          "expected_statuses": [
+            "out_of_scope"
+          ],
+          "cited_articles": [],
+          "required_articles": [],
+          "forbidden_articles": [],
+          "evidence_ids": [],
+          "summary": "Saya belum menemukan bukti dalam Dataset RAG KUHP snapshot ini yang cukup relevan untuk menjawab pertanyaan.",
+          "reason": "",
+          "missing_facts": [],
+          "checks": {
+            "status_ok": true,
+            "validation_ok": true,
+            "required_articles_ok": true,
+            "forbidden_articles_ok": true,
+            "empty_evidence_ok": true,
+            "substrings_ok": true
+          },
+          "prompt_version": "chat-v9",
+          "model_mode": "finetuned"
+        }
+      ]
+    }
+  ],
+  "model": "D:\\Project\\GenAI\\LLM-AsistenKUHP\\.models\\Qwen3-4B",
+  "adapter": "checkpoints\\kuhp-sft-v4-multitask-colab-b4daf81b"
+}

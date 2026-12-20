@@ -187,6 +187,14 @@ def main() -> None:
     parser.add_argument("--epochs", type=float, default=2.0)
     parser.add_argument("--max-length", type=int, default=1024)
     parser.add_argument("--max-steps", type=int, default=-1, help="Use 2 for a quick end-to-end smoke run")
+    parser.add_argument("--lora-rank", type=int, default=LORA_RANK, help="LoRA rank r (default 8; 16 for Option B)")
+    parser.add_argument("--lora-alpha", type=int, default=LORA_ALPHA, help="LoRA alpha (default 16; 32 for Option B)")
+    parser.add_argument(
+        "--lora-target-modules",
+        type=str,
+        default=",".join(LORA_TARGET_MODULES),
+        help="Comma-separated LoRA target modules (default q_proj,v_proj)",
+    )
     parser.add_argument(
         "--save-steps",
         type=int,
@@ -207,6 +215,11 @@ def main() -> None:
 
     if args.epochs <= 0:
         raise SystemExit("--epochs must be positive.")
+    if args.lora_rank <= 0 or args.lora_alpha <= 0:
+        raise SystemExit("--lora-rank and --lora-alpha must be positive.")
+    lora_target_modules = [m.strip() for m in args.lora_target_modules.split(",") if m.strip()]
+    if not lora_target_modules:
+        raise SystemExit("--lora-target-modules must specify at least one target module.")
     if args.max_steps == 0 or args.max_steps < -1:
         raise SystemExit("--max-steps must be -1 (all epochs) or a positive step count.")
     if args.save_steps < 0:
@@ -229,9 +242,14 @@ def main() -> None:
     if args.max_length != final_manifest.get("token_budget", {}).get("trainer_max_length"):
         raise SystemExit("Trainer max_length differs from the validated final SFT dataset.")
     expected_system_prompt_sha256 = final_manifest.get("provenance", {}).get("system_prompt_sha256")
+    system_prompt_hashes_by_task = final_manifest.get("provenance", {}).get("system_prompt_sha256_by_task")
+    use_multi_prompt = isinstance(system_prompt_hashes_by_task, dict) and bool(system_prompt_hashes_by_task)
+    loss_mask_mode = final_manifest.get("token_budget", {}).get("loss_mask_mode") or "assistant_only_loss"
+    if loss_mask_mode not in {"assistant_only_loss", "final_assistant_completion_only"}:
+        raise SystemExit(f"Unsupported loss_mask_mode in final manifest: {loss_mask_mode}")
     if not args.rag_chunks.is_file() or sha256_file(args.rag_chunks) != final_manifest.get("provenance", {}).get("rag_chunks_sha256"):
         raise SystemExit("RAG chunks hash differs from final SFT provenance.")
-    if not isinstance(expected_system_prompt_sha256, str):
+    if not use_multi_prompt and not isinstance(expected_system_prompt_sha256, str):
         raise SystemExit("Final SFT manifest has no system-prompt hash.")
     for split, path in (("train", args.train), ("valid", args.valid)):
         split_meta = final_manifest.get("files", {}).get(path.name, {})
@@ -248,10 +266,28 @@ def main() -> None:
                 raise SystemExit(f"{split} JSONL line {line_number} has invalid split/review metadata.")
             if row.get("target_token_count", args.max_length + 1) > args.max_length:
                 raise SystemExit(f"{split} JSONL line {line_number} exceeds max_length.")
-            if [message.get("role") for message in row.get("messages", [])] != ["system", "user", "assistant"]:
+            roles = [message.get("role") for message in row.get("messages", [])]
+            if loss_mask_mode == "final_assistant_completion_only":
+                valid_roles = (
+                    len(roles) >= 3
+                    and len(roles) % 2 == 1
+                    and roles[0] == "system"
+                    and all(role == "user" for role in roles[1::2])
+                    and all(role == "assistant" for role in roles[2::2])
+                )
+            else:
+                valid_roles = roles == ["system", "user", "assistant"]
+            if not valid_roles:
                 raise SystemExit(f"{split} JSONL line {line_number} has an invalid chat schema.")
             system_prompt = row["messages"][0].get("content")
-            if not isinstance(system_prompt, str) or hashlib.sha256(system_prompt.encode("utf-8")).hexdigest() != expected_system_prompt_sha256:
+            if use_multi_prompt:
+                task_type = row.get("task_type")
+                expected_hash = system_prompt_hashes_by_task.get(task_type)
+                if not isinstance(expected_hash, str):
+                    raise SystemExit(f"{split} JSONL line {line_number} has unknown task_type: {task_type}")
+            else:
+                expected_hash = expected_system_prompt_sha256
+            if not isinstance(system_prompt, str) or hashlib.sha256(system_prompt.encode("utf-8")).hexdigest() != expected_hash:
                 raise SystemExit(f"{split} JSONL line {line_number} system prompt differs from final manifest.")
             rows.append(row)
         if len(rows) != split_meta.get("record_count"):
@@ -270,9 +306,17 @@ def main() -> None:
         "model_snapshot_manifest_sha256": model_manifest_hash,
         "final_manifest_sha256": sha256_file(manifest_path),
         "system_prompt_sha256": expected_system_prompt_sha256,
+        "system_prompt_sha256_by_task": system_prompt_hashes_by_task if use_multi_prompt else None,
+        "loss_mask_mode": loss_mask_mode,
         "train_records": final_manifest["files"]["train.jsonl"]["record_count"],
         "valid_records": final_manifest["files"]["valid.jsonl"]["record_count"],
         "max_length": args.max_length,
+        "lora": {
+            "r": args.lora_rank,
+            "alpha": args.lora_alpha,
+            "dropout": LORA_DROPOUT,
+            "target_modules": lora_target_modules,
+        },
         "training_started": False,
     }
     if args.preflight_only:
@@ -376,7 +420,9 @@ def main() -> None:
             "model_revision": model_revision,
             "model_snapshot_manifest_sha256": model_manifest_hash,
             "training_template_sha256": final_manifest["tokenizer_and_template"]["training_template_sha256"],
-            "system_prompt_sha256": final_manifest["provenance"]["system_prompt_sha256"],
+            "system_prompt_sha256": final_manifest["provenance"].get("system_prompt_sha256"),
+            "system_prompt_sha256_by_task": final_manifest["provenance"].get("system_prompt_sha256_by_task"),
+            "loss_mask_mode": loss_mask_mode,
             "train_records": final_manifest["files"]["train.jsonl"]["record_count"],
             "valid_records": final_manifest["files"]["valid.jsonl"]["record_count"],
             "heldout_records": final_manifest["heldout_test"]["record_count"],
@@ -398,10 +444,10 @@ def main() -> None:
                 "model_load_dtype": None,
             },
             "lora": {
-                "r": LORA_RANK,
-                "alpha": LORA_ALPHA,
+                "r": args.lora_rank,
+                "alpha": args.lora_alpha,
                 "dropout": LORA_DROPOUT,
-                "target_modules": LORA_TARGET_MODULES,
+                "target_modules": lora_target_modules,
                 "bias": "none",
                 "task_type": "CAUSAL_LM",
             },
@@ -419,7 +465,9 @@ def main() -> None:
                 "warmup_steps": None,
                 "logging_steps": 1,
                 "seed": SEED,
-                "assistant_only_loss": True,
+                "loss_mask_mode": loss_mask_mode,
+                "assistant_only_loss": loss_mask_mode == "assistant_only_loss",
+                "completion_only_loss": loss_mask_mode == "final_assistant_completion_only",
                 "report_to": "none",
             },
         },
@@ -520,6 +568,8 @@ def main() -> None:
         ):
             if existing_training.get(key) != expected_training.get(key):
                 raise SystemExit(f"Cannot resume: training setting {key} differs from the recorded run.")
+        if existing_config.get("configuration", {}).get("lora") != run_config["configuration"]["lora"]:
+            raise SystemExit("Cannot resume: LoRA configuration differs from the recorded run.")
         if existing_config.get("run_kind") != "full" or existing_config.get("status") == "completed":
             raise SystemExit("Only an incomplete full-training run can be resumed.")
         trainer_state = json.loads((resume_checkpoint / "trainer_state.json").read_text(encoding="utf-8"))
@@ -683,14 +733,28 @@ def main() -> None:
             )
         persist_run_config()
         lora = LoraConfig(
-            r=LORA_RANK,
-            lora_alpha=LORA_ALPHA,
+            r=args.lora_rank,
+            lora_alpha=args.lora_alpha,
             lora_dropout=LORA_DROPOUT,
-            target_modules=LORA_TARGET_MODULES,
+            target_modules=lora_target_modules,
             bias="none",
             task_type="CAUSAL_LM",
         )
         dataset = load_dataset("json", data_files={"train": str(args.train), "validation": str(args.valid)})
+        use_completion_only = loss_mask_mode == "final_assistant_completion_only"
+        if use_completion_only:
+            def _to_prompt_completion(example: dict[str, object]) -> dict[str, object]:
+                msgs = example["messages"]  # type: ignore[index]
+                return {
+                    "prompt": msgs[:-1],
+                    "completion": msgs[-1:],
+                    "chat_template_kwargs": {"enable_thinking": False},
+                }
+
+            dataset = dataset.map(
+                _to_prompt_completion,
+                remove_columns=dataset["train"].column_names,
+            )
         is_smoke = args.max_steps > 0
         gradient_accumulation_steps = 1 if is_smoke else GRADIENT_ACCUMULATION_STEPS
         updates_per_epoch = math.ceil(
@@ -734,7 +798,8 @@ def main() -> None:
             metric_for_best_model="eval_loss" if load_best_model_at_end else None,
             bf16=compute_dtype == torch.bfloat16,
             fp16=compute_dtype == torch.float16,
-            assistant_only_loss=True,
+            assistant_only_loss=not use_completion_only,
+            completion_only_loss=True if use_completion_only else None,
             report_to="none",
             seed=SEED,
         )

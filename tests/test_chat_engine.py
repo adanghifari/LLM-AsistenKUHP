@@ -8,6 +8,8 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 
 from kuhp_assistant.chat_engine import (
+    INTENT_PROMPT_MARKER,
+    PROMPT_VERSION,
     ChatEngine,
     ChatHistoryPair,
     ContextBudgetExceededError,
@@ -87,7 +89,7 @@ class FakeGenerator:
 
     def generate_messages(self, messages: list[dict[str, str]], mode: str = "base") -> str:
         self.calls.append((messages, mode))
-        if "KUHP_INTENT_AND_QUERY_REWRITE_V1" in messages[0]["content"]:
+        if INTENT_PROMPT_MARKER in messages[0]["content"]:
             return json.dumps(self.route_fn(messages, mode), ensure_ascii=False)
         return self.response_fn(messages, mode)
 
@@ -137,7 +139,7 @@ class ChatEngineTests(unittest.TestCase):
         self.assertEqual(answer["status"], "small_talk")
         self.assertEqual(answer["sources"], [])
         self.assertEqual(answer["summary"], "Halo! Saya Asisten KUHP. Ada yang bisa saya bantu?")
-        self.assertEqual(answer["prompt_version"], "chat-v8")
+        self.assertEqual(answer["prompt_version"], PROMPT_VERSION)
         self.assertEqual(answer["model_revision"], generator.model_revision)
         self.assertEqual(len(generator.calls), 1)
         self.assertEqual(retriever.seen_queries, [])
@@ -317,6 +319,15 @@ class ChatEngineTests(unittest.TestCase):
         payload["summary"] = "Halo! Pasal 476 mengatur sanksi pidana."
         with self.assertRaises(ValueError):
             validate_chat_model_output(payload, [], "Halo!")
+
+        payload.update({
+            "status": "small_talk",
+            "summary": "Halo! Saya bisa membantu menjawab pertanyaan seputar hukum pidana KUHP lokal.",
+        })
+        self.assertEqual(
+            validate_chat_model_output(payload, [], "Halo!")["status"],
+            "small_talk",
+        )
 
         payload.update({
             "status": "assistant_info",
@@ -507,7 +518,7 @@ class ChatEngineTests(unittest.TestCase):
         self.assertEqual(ans1["status"], "supported")
         self.assertIn("492", retriever.seen_queries[-1])
         self.assertEqual([s["article"] for s in ans1["sources"]], ["492"])
-        self.assertEqual(ans1["prompt_version"], "chat-v8")
+        self.assertEqual(ans1["prompt_version"], PROMPT_VERSION)
 
         # 2. Explicit article switch (476 wins, 492 is NOT mixed into retrieval query).
         ans2 = engine.answer_turn(
@@ -973,6 +984,57 @@ class ChatEngineTests(unittest.TestCase):
                 done_timeout = wait_turn_terminal(client, t_timeout)
                 self.assertEqual(done_timeout["state"], "failed")
                 self.assertEqual(done_timeout["error"]["code"], "timeout")
+
+    def test_chat_v10_out_of_scope_natural_summary_guard_and_history_article_hint(self):
+        from kuhp_assistant.chat_engine import format_history_assistant_message
+
+        # History includes cited articles metadata for follow-up grounding.
+        hist_text = format_history_assistant_message(
+            {
+                "status": "supported",
+                "summary": "Ringkasan pencurian.",
+                "sources": [{"article": "476"}],
+            }
+        )
+        self.assertIn("Pasal yang sempat dirujuk: Pasal 476", hist_text)
+
+        # Safe natural out_of_scope summary (including longer empathetic explanation up to 600 chars) is preserved.
+        retriever = FakeRetriever(default=[make_evidence("476")])
+        empathetic_oos = (
+            "Saya memahami kekhawatiran Anda soal keterlambatan pembayaran cicilan motor ke leasing. "
+            "Persoalan gagal bayar atau keterlambatan cicilan pada dasarnya termasuk urusan perjanjian "
+            "utang-piutang (perdata/pembiayaan) yang berada di luar cakupan snapshot KUHP lokal saya. "
+            "Jika ada tindakan tertentu yang Anda khawatirkan berkaitan dengan unsur pidana—seperti "
+            "pengalihan kendaraan jaminan tanpa izin pemiliknya—silakan ceritakan kronologi lengkapnya agar saya bantu cek di KUHP."
+        )
+        self.assertGreater(len(empathetic_oos), 450)
+        self.assertLessEqual(len(empathetic_oos), 600)
+        safe_gen = FakeGenerator(
+            lambda *_: self.fail("router OOS skips legal generation"),
+            route_fn=lambda *_: {
+                "intent": "out_of_scope",
+                "summary": empathetic_oos,
+                "retrieval_query": "",
+            },
+        )
+        engine = ChatEngine(corpus=make_corpus(), retriever=retriever, generator=safe_gen, token_counter=whitespace_token_counter)
+        ans_safe = engine.answer_turn("Saya telat bayar cicilan motor ke leasing, gimana?", mode="base")
+        self.assertEqual(ans_safe["status"], "out_of_scope")
+        self.assertEqual(ans_safe["summary"], empathetic_oos)
+
+        # Unsafe out_of_scope summary citing a Pasal falls back to fixed safe text.
+        unsafe_gen = FakeGenerator(
+            lambda *_: self.fail("router OOS skips legal generation"),
+            route_fn=lambda *_: {
+                "intent": "out_of_scope",
+                "summary": "Itu masuk Pasal 999 dan diancam pidana penjara.",
+                "retrieval_query": "",
+            },
+        )
+        engine_unsafe = ChatEngine(corpus=make_corpus(), retriever=retriever, generator=unsafe_gen, token_counter=whitespace_token_counter)
+        ans_unsafe = engine_unsafe.answer_turn("Buang sampah?", mode="base")
+        self.assertEqual(ans_unsafe["status"], "out_of_scope")
+        self.assertNotIn("Pasal 999", ans_unsafe["summary"])
 
 
 if __name__ == "__main__":
