@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "handoff_id": "kuhp-sft-v5-colab-883c24aa-5602-46d2-a5ca-c517eebb1994",
+  "created_at_utc": "2026-12-20T16:46:43.720803+00:00",
+  "run_id": "883c24aa-5602-46d2-a5ca-c517eebb1994",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "best_global_step": 400,
+  "best_validation_loss": 0.3937526345252991,
+  "files": [
+    {
+      "path": "COLAB_BUNDLE.json",
+      "size_bytes": 8336,
+      "sha256": "d4e3d2947f13d3f984727e8af8cb5a66a925aca1c8f4a9093241773f300b02e2"
+    },
+    {
+      "path": "audit/run_config.json",
+      "size_bytes": 10234,
+      "sha256": "c3ce1c8f4317f9051e89862d63f06799f3824ee88056d94150a07e5154b7a17a"
+    },
+    {
+      "path": "audit/training_log.json",
+      "size_bytes": 218895,
+      "sha256": "209e9a9d51a59222f17fd7324b116a16ed58d43208545fd09ca4abe30b7ee227"
+    },
+    {
+      "path": "best_adapter/README.md",
+      "size_bytes": 5214,
+      "sha256": "9b4b51bef4c0edbb2f58cc048b69d61e0437d657e8119181492730166bc5adae"
+    },
+    {
+      "path": "best_adapter/adapter_config.json",
+      "size_bytes": 1204,
+      "sha256": "fca7059549f46e7a788e88d0fcd204cf4376ef2fb420235647ed2b0e0e2fae7a"
+    },
+    {
+      "path": "best_adapter/adapter_model.safetensors",
+      "size_bytes": 66127776,
+      "sha256": "2a7f2fdc7c0ee0da6be1f647b19c1cf51129414fa6129ed1f9b5eb5f67d26ae0"
+    },
+    {
+      "path": "best_adapter/chat_template.jinja",
+      "size_bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "path": "best_adapter/tokenizer.json",
+      "size_bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    {
+      "path": "best_adapter/tokenizer_config.json",
+      "size_bytes": 692,
+      "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95"
+    },
+    {
+      "path": "data/sft/final/v5/excluded_over_budget.jsonl",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/sft/final/v5/manifest.json",
+      "size_bytes": 2742,
+      "sha256": "42b6ae41cee5aeb5b0dafea82549903e53b22922d8f1b549a2bba65d3e06a494"
+    },
+    {
+      "path": "data/sft/final/v5/token_ledger.jsonl",
+      "size_bytes": 582727,
+      "sha256": "f771524c69de816d013f4dd87868bf078ccca154e2c27b20ddcf69b4a8dfd675"
+    },
+    {
+      "path": "data/sft/final/v5/train.jsonl",
+      "size_bytes": 25918795,
+      "sha256": "32e669a9c1cf769136156c4e0be0ea651b0723d20fd43017b3002ac328026b4a"
+    },
+    {
+      "path": "data/sft/final/v5/valid.jsonl",
+      "size_bytes": 3757937,
+      "sha256": "2180b9840390b2d75b519175b3afff9cac612a4ad8b87f118e1240a11887796b"
+    },
+    {
+      "path": "data/sft/final/v5/validation.json",
+      "size_bytes": 2628,
+      "sha256": "b82dcdead018a7cad4ab9e8a240a7e4e25ae22e4742fa158d44c1c9eb2d15851"
+    }
+  ]
+}

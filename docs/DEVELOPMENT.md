@@ -91,7 +91,24 @@ $env:PYTHONPATH = "src"
 $env:KUHP_CHAT_DB = "var/demo_sandbox.sqlite3"
 ~~~
 
-### Demo model final V3
+### Demo model final V5 (`chat-v10`, LoRA Opsi B — aktif)
+
+Setelah prasyarat model lokal, embedding, environment Python, dan build frontend tersedia, jalankan website dengan adapter validation-best V5 (`best_adapter_step_400`, `eval_loss = 0,3938`) pada folder checkpoint lokal:
+
+~~~powershell
+$env:PYTHONPATH = "src"
+$env:KUHP_EMBED_DEVICE = "cpu"
+$adapter = "checkpoints/kuhp-sft-v5-conversational-colab-883c24aa"
+$expectedAdapterHash = "2a7f2fdc7c0ee0da6be1f647b19c1cf51129414fa6129ed1f9b5eb5f67d26ae0"
+$adapterModel = Join-Path $adapter "adapter_model.safetensors"
+if (!(Test-Path $adapterModel)) { throw "Adapter V5 belum tersedia: $adapterModel" }
+if ((Get-FileHash $adapterModel -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expectedAdapterHash) {
+    throw "Hash bobot adapter V5 tidak cocok dengan handoff 883c24aa."
+}
+.\.venv\Scripts\python.exe -m kuhp_assistant.web --model .models/Qwen3-4B --adapter $adapter --port 8000
+~~~
+
+### Demo model final V3 (historis)
 
 Setelah prasyarat model lokal, embedding, environment Python dan build frontend tersedia, gunakan adapter validation-best V3 pada folder checkpoint lokal:
 

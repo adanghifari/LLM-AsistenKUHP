@@ -1,0 +1,92 @@
+{
+  "status": "PASS_TECHNICAL_OWNER_AI_EXPERIMENT",
+  "dataset_id": "kuhp-sft-v5-conversational",
+  "prompt_version": "chat-v10",
+  "loss_mask_mode": "final_assistant_completion_only",
+  "records": 3673,
+  "split_counts": {
+    "train": 3196,
+    "validation": 477
+  },
+  "task_counts": {
+    "legal_answer": 2914,
+    "router": 759
+  },
+  "multi_turn_rows": 1106,
+  "style_counts": {
+    "semi_formal": 2767,
+    "formal_exact": 147
+  },
+  "explicit_article_mention_ratio": 1.0,
+  "banned_v3_boilerplate_matches": 0,
+  "production_function_checks": {
+    "validate_model_output": 2914,
+    "validate_chat_model_output": 2914,
+    "validate_legal_oos_natural": 606,
+    "validate_intent_route": 759,
+    "validate_router_oos_natural": 163,
+    "validate_chat_model_output_conversational": 44,
+    "negative_control_invented_evidence": 1,
+    "negative_control_small_talk_legal_claim": 1
+  },
+  "unique_source_articles": 297,
+  "split_article_leakage": 0,
+  "benchmark_overlap": {
+    "counts": {
+      "train": {
+        "records": 3196,
+        "article": 0,
+        "gold": 0,
+        "question": 0,
+        "context": 0,
+        "any": 0
+      },
+      "valid": {
+        "records": 477,
+        "article": 0,
+        "gold": 0,
+        "question": 0,
+        "context": 0,
+        "any": 0
+      }
+    },
+    "benchmark_hashes": {
+      "benchmark_v1_frozen.jsonl": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f",
+      "benchmark_v2_sft_holdout.jsonl": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+      "benchmark_v2_behavior_holdout.jsonl": "c26a2c3b8055effbb9a6e4ef25bf8c51042bc2060a3880bad45df029d4ba70bd"
+    }
+  },
+  "system_prompt_sha256_by_task": {
+    "router": "947348a71826a19613a76bd6cc31ff01a590c0c5ffd1a103a35d313cfbc2c164",
+    "legal_answer": "6c653fc2b1553188fb59fa83a4296cc3672f7a9fa1e70fe311d5e6eaa090bce5"
+  },
+  "runtime_prompt_equivalence_verified": true,
+  "runtime_inference_executed": false,
+  "hybrid_retrieval_executed": false,
+  "independent_legal_review": false,
+  "training_started": false,
+  "selected_counts": {
+    "train": 3196,
+    "valid": 477
+  },
+  "selected_task_counts": {
+    "train": {
+      "legal_answer": 2542,
+      "router": 654
+    },
+    "valid": {
+      "legal_answer": 372,
+      "router": 105
+    }
+  },
+  "excluded_over_budget": 0,
+  "tokenized_records": 3673,
+  "max_length": 3072,
+  "selected_max_token_count": 3070,
+  "independent_test_available": false,
+  "pending": [
+    "independent legal expert review",
+    "Colab V5 training & adapter handoff",
+    "post-training live chat-v10 and frozen benchmark evaluation"
+  ]
+}
