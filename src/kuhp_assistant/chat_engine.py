@@ -98,7 +98,7 @@ NON_LEGAL_HISTORY_STATUSES = {"small_talk", "assistant_info", "out_of_scope"}
 # On data/eval/lay_dev_v1.jsonl it reaches 81% of the legal questions and 6% of the V5 router refusals.
 # The final suite must not be used to change it.
 REFUSAL_RECHECK_RELEVANCE = 0.5
-FINE_QUESTION_RE = re.compile(r"\b(?:denda\w*|didenda|rupiah|bayar\s+berapa|berapa\s+(?:juta|ribu))\b", re.IGNORECASE)
+FINE_QUESTION_RE = re.compile(r"\b(?:denda(?:nya|an)?|didenda|rupiah|bayar\s+berapa|berapa\s+(?:juta|ribu))\b", re.IGNORECASE)
 
 # Start of a validator message -> what the second attempt must fix.
 REPAIR_HINTS = (
