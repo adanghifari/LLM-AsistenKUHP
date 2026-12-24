@@ -64,6 +64,19 @@ Masalah yang dituju: pertanyaan awam sering tidak menemukan pasal yang tepat, ro
 
 Dasar pemilihan: 43 pertanyaan hukum pada set pengembangan; pasal yang tepat masuk lima besar naik dari 19 menjadi 37. Setelan dipilih dari banyak kombinasi pada set yang sama, jadi angka ini cenderung optimistis; penilaian akhir memakai set `lay_final_v1`. Pada ambang 0,5, 81% pertanyaan hukum pengembangan dan 6% penolakan router V5 lolos ke tahap jawaban.
 
+## D-26 — Data V6 dari V5 dan tabel tim, hanya dengan aturan tetap (24 Desember 2026)
+
+Masalah yang dituju: V5 penuh kalimat template (alasan yang sama di 1.554 baris dan dua kalimat penutup yang berulang ratusan kali), sebagian kueri router V5 hanya berisi kata acak, dan data hampir tidak berisi cerita awam.
+
+1. **Tidak ada teks jawaban baru.** `scripts/build_sft_v6_candidate.py` hanya membuang, memindah, atau menyalin teks. Jawaban tabel tim (`data/sft/source/v6/lay_qa_team_v1.jsonl`) dipecah per kalimat dengan urutan tim: kalimat pertama serta kalimat yang menyebut delik, ancaman, atau pasal ke `summary`; kalimat lain ke `reason`; pertanyaan ke `missing_facts`. Yang ditambahkan hanya rujukan "Menurut/Berdasarkan Pasal N KUHP" pada kalimat pertama, berisi semua pasal yang dikutip (mis. 476 dan 478 bila klaimnya batas Rp500 ribu, 155 bila klaimnya luka berat), dan hanya bila jawaban belum menyebut pasal. Jawaban yang hanya berisi "tergantung" tanpa aturan tidak dipakai. Denda rupiah diganti kategori sesuai teks pasal, kecuali bila pengguna bertanya soal denda; dalam hal itu Pasal 79 ikut dikutip, seperti di aplikasi.
+2. **Soal tes tetap di luar training.** Baris tim dibuang bila kemiripan makna E5 dengan soal tes awam ≥ 0,92, atau ≥ 0,90 bila memakai pasal yang sama, atau bila review AI menilai kasusnya sama dengan suatu giliran tes (`data/sft/source/v6/lay_test_overlap_review.json`). Baris yang hanya berbagi titik penentu dengan cerita lain tetap dipakai dan dicatat. Baris V5 dibuang bila mirip soal tes awam atau mirip kata (≥ 0,6) dengan soal benchmark lama. Pasal benchmark lama 476, 478, 487, 494, 79, dan 262 kini boleh diajarkan karena paling sering ditanya orang awam. Soal benchmark lama tetap dilarang, dan regresinya dicek setelah training.
+3. **Konteks seperti aplikasi.** Jawaban `supported`/`needs_facts` mendapat hasil `search_many` sampai 5 chunk, selama baris muat 3.584 token. Penolakan `out_of_scope` V5 tidak ditambah apa pun, karena hasil pencarian bisa memuat pasal yang sengaja dihilangkan; begitu pula jawaban yang menyatakan suatu ayat/huruf tidak tersedia tidak diberi chunk dari pasal itu. Alasan V5 dikosongkan hanya bila dipakai untuk ≥ 3 pasal (template), dan baris `needs_facts` yang kalimat penghubungnya dibuang tetap memegang alasannya.
+4. **Pemilihan checkpoint dengan soal dev, bukan validation loss saja.** Trainer menyimpan 3 adapter dengan validation loss terendah; `lay_dev_v1` memilih satu, dan `lay_final_v1` dipakai sekali untuk perbandingan akhir.
+
+5. **Perbaikan aplikasi.** `FINE_QUESTION_RE` tidak lagi cocok dengan kata "dendam", sehingga tabel denda Pasal 79 tidak ditambahkan pada pertanyaan pembunuhan karena dendam.
+
+Batas: tabel tim ditulis AI menurut file sumbernya dan tidak ditinjau ahli hukum; pemeriksaan otomatis hanya memastikan angka pidana ada di pasal yang dikutip, bukan bahwa kesimpulan hukumnya benar.
+
 ## Dasar teknis
 
 Dokumentasi berikut diakses melalui Context7 saat perencanaan/penyusunan pada 16 Desember 2026; ini dasar rancangan, bukan bukti library sudah dipasang:

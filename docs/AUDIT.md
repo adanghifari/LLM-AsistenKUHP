@@ -825,3 +825,12 @@ Adapter weights tetap lokal di folder `checkpoints/` yang diabaikan Git; checkou
 | Batas penilai otomatis | **DICATAT** | Penilai menolak angka pidana yang tidak ada pada pasal yang dikutip, termasuk jawaban benar yang menghitung pengurangan pidana atau menyebut angka lama hanya sebagai pembanding. |
 | Tampilan web `legal_basis` | **PARSIAL** | Pemeriksaan tipe TypeScript lulus; build dan pemeriksaan browser belum dijalankan. |
 | Temuan pada korpus (tidak diubah) | **PERLU REVIEW** | Penulis istilah awam menandai isi pasal dan penjelasan yang tampak tidak selaras pada Pasal 37, 69, 103, dan 133, serta beberapa ayat yang tergabung dalam chunk berlabel ayat 1. |
+
+### Data dan paket Colab V6 (24 Desember 2026)
+
+| Pemeriksaan | Status | Bukti aktual dan batas |
+| --- | --- | --- |
+| Build data V6 | **PASS** | Revisi 25 Desember 2026 setelah review AI (3 reviewer atas notebook, aturan tabel tim, dan pembersihan V5; 2 reviewer atas kemiripan kasus dengan tes). `scripts/build_sft_v6_candidate.py`: 2.975 train + 410 validation. Dari tabel tim (200 baris): 25 mirip makna soal tes, 5 kasus sama dengan tes, 3 klaim tanpa dasar teks, 17 hanya "tergantung"; 150 lolos validator aplikasi. Laporan: `data/sft/candidate/v6/build_report.json`. |
+| Pemeriksaan data | **PASS** | `scripts/validate_sft_v6.py --tokenizer .models/Qwen3-4B`: 0 soal tes awam atau soal benchmark lama, 0 pasal benchmark lama di luar daftar D-26, 0 pasal lintas split, 0 filler V5, token maksimum 3.583/3.584. 8 baris tim mengutip pasal pendukung yang tidak disebut di ringkasan (dicatat di `team_cited_articles_not_named`). Hasil: `data/sft/candidate/v6/validation.json`. |
+| Simulasi Colab | **PASS** | ZIP diekstrak ke folder kosong dengan `rank_bm25` dan `sentence_transformers` diblokir: `prepare_sft_v6_colab.py` (2.975/410, 0 baris di atas batas) dan `train.py --preflight-only` dengan argumen notebook (r16/alpha32, 3.584 token) berstatus PASS. Notebook kini melewati checkpoint yang adapternya belum lengkap dan menulis ZIP hasil ke file sementara lebih dulu. Training, resume, dan ekspor belum dijalankan. |
+| Isi tabel tim | **BATAS** | Menurut file sumbernya, pertanyaan dan jawaban ditulis AI dan belum ditinjau ahli hukum. Pemeriksaan otomatis hanya memastikan angka pidana ada di pasal yang dikutip. |
