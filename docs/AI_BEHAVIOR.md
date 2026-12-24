@@ -1,8 +1,8 @@
 # Perilaku AI dan RAG dalam percakapan
 
-**Status:** orkestrasi model-led `chat-v10` (penyebutan pasal/ayat relevan di awal `summary`, `out_of_scope` alami tervalidasi, metadata pasal di riwayat chat, multi-pasal exact lookup, perbaikan RRF zero-score, `max_new_tokens=512`) diimplementasikan dan lulus seluruh unit test lokal serta diselaraskan 100% dengan paket dataset SFT V5. Hasil live `chat-v9` V4 dan audit persiapan V5 tercatat di [AUDIT.md](AUDIT.md).
+**Status:** versi aktif `chat-v11` memakai system prompt `chat-v10` dengan alur pencarian dan pemeriksaan baru ([D-25](DECISIONS.md)). Dasarnya, orkestrasi model-led `chat-v10` (penyebutan pasal/ayat relevan di awal `summary`, `out_of_scope` alami tervalidasi, metadata pasal di riwayat chat, multi-pasal exact lookup, perbaikan RRF zero-score, `max_new_tokens=512`) diimplementasikan dan lulus seluruh unit test lokal serta diselaraskan 100% dengan paket dataset SFT V5. Hasil live `chat-v9` V4 dan audit persiapan V5 tercatat di [AUDIT.md](AUDIT.md).
 
-**Pembaruan:** 20 Desember 2026.
+**Pembaruan:** 24 Desember 2026.
 
 **Acuan:** [PRD.md](PRD.md), [ARCHITECTURE.md](ARCHITECTURE.md), [API.md](API.md).
 
@@ -14,7 +14,7 @@ Target tetap Qwen3-4B dengan generator lokal yang ada; mode base/finetuned memak
 
 Website tidak menampilkan chain of thought, prompt internal, token mentah, atau raw JSON model. Hanya AnswerDTO yang telah dibentuk backend boleh menjadi jawaban.
 
-Pada mode `base`/`finetuned`, generasi pertama LLM menafsirkan maksud pesan secara semantik. Sapaan, pertanyaan tentang asisten, dan permintaan di luar cakupan selesai setelah generasi itu tanpa retrieval. Untuk pertanyaan hukum, generasi pertama juga menulis kueri pencarian berdasarkan pesan dan konteks; backend mencari sumber, lalu generasi kedua menyusun jawaban dari bukti terpilih. Jawaban percakapan tidak menampilkan sumber hukum, dan pertanyaan campuran dengan bagian hukum tetap memakai RAG. Profil asisten dibatasi pada nama, fungsi, cakupan snapshot, tanggal, dan batas kemampuan yang diberikan backend. `source_only` tetap tidak menjalankan LLM dan hanya menampilkan kandidat retrieval.
+Pada mode `base`/`finetuned`, generasi pertama LLM menafsirkan maksud pesan secara semantik. Sapaan dan pertanyaan tentang asisten selesai setelah generasi itu tanpa retrieval. Penolakan `out_of_scope` atau keluaran router yang tidak terbaca dicek dengan pencarian: bila reranker menemukan sumber yang cocok (skor ≥ 0,5), pertanyaan diteruskan ke tahap jawaban; bila tidak, penolakan berlaku. Untuk pertanyaan hukum, generasi pertama juga menulis kueri pencarian berdasarkan pesan dan konteks; backend mencari sumber, lalu generasi kedua menyusun jawaban dari bukti terpilih. Jawaban percakapan tidak menampilkan sumber hukum, dan pertanyaan campuran dengan bagian hukum tetap memakai RAG. Profil asisten dibatasi pada nama, fungsi, cakupan snapshot, tanggal, dan batas kemampuan yang diberikan backend. `source_only` tetap tidak menjalankan LLM dan hanya menampilkan kandidat retrieval.
 
 ## 2. Riwayat dan rujukan lanjutan
 
@@ -27,7 +27,7 @@ Pada mode `base`/`finetuned`, generasi pertama LLM menafsirkan maksud pesan seca
 
 Klarifikasi rujukan/waktu oleh aplikasi memakai status needs_facts, reason kosong, missing_facts berisi satu pertanyaan, sources kosong, dan clarification_origin application. Ini bukan klaim hukum. Jalur tersebut tidak melewati validator keluaran model; jawaban needs_facts dari LLM tetap memerlukan sumber dan pertanyaan fakta yang spesifik.
 
-Riwayat tidak diringkas atau ditulis ulang oleh model. Query rewrite adalah bagian dari generasi router yang sama dengan klasifikasi maksud; tidak ada model/provider kedua. Pertanyaan mandiri tetap dapat diajukan setelah konteks lama terpotong.
+Riwayat tidak diringkas atau ditulis ulang oleh model. Query rewrite adalah bagian dari generasi router yang sama dengan klasifikasi maksud; tidak ada model/provider kedua yang menulis teks. Reranker lokal hanya mengurutkan sumber. Pertanyaan mandiri tetap dapat diajukan setelah konteks lama terpotong.
 
 ## 3. Waktu kejadian dan budget
 
@@ -48,11 +48,13 @@ Hitung token setelah chat template dengan tokenizer aktif, bukan perkiraan karak
 
 Jika system + pertanyaan + satu evidence relevan lengkap tidak muat, hentikan dengan turn failed/context_budget_exceeded; jangan menjalankan LLM tanpa sumber atau menyebutnya out_of_scope. source_only tidak memerlukan budget prompt LLM, tetapi tetap mengikuti resolusi rujukan dan batas input.
 
+Percobaan perbaikan menambah satu catatan pendek pada pesan terakhir setelah budget dihitung, sehingga prompt-nya dapat sedikit melewati batas di atas.
+
 context_truncated true bila riwayat yang tersedia tidak seluruhnya dimasukkan karena batas pasangan/token. UI dapat menampilkan “Sebagian riwayat tidak digunakan untuk jawaban ini.” Ini tidak berarti pesan di database terhapus.
 
 ## 4. Generasi, validasi dan sumber
 
-Alur mode `base`/`finetuned`: validasi input → pilih konteks aktif (riwayat menyertakan `Pasal yang sempat dirujuk` berlabel non-bukti) → generasi router (`KUHP_INTENT_AND_QUERY_REWRITE_V3`) yang menafsirkan maksud dan mengabstraksikan cerita awam menjadi kueri semantik → untuk percakapan/meta/luar-cakupan, validasi respons tanpa retrieval (`out_of_scope` menampilkan ringkasan empatik/alami LLM ≤ 600 karakter yang memahami maksud pengguna lebih dulu sebelum menjelaskan batas cakupan KUHP, selama lolos validator anti-pasal/URL/sanksi) → untuk hukum, cek waktu/rujukan → retrieval hibrida (BM25 berskor `0.0` tidak masuk RRF; kueri multi-pasal mengambil semua pasal secara seimbang) → generasi jawaban semi-formal dengan penyebutan pasal relevan di awal (serta pemisahan perdata/kelalaian vs unsur delik KUHP pada cerita abu-abu, atau `out_of_scope` empatik bila bukti tidak cocok) → validasi status, sumber, nomor pasal, URL, dan angka → DTO dari registri bukti. `source_only` tetap lewat pemeriksaan waktu/rujukan dan retrieval saja. Simpan `prompt_version` untuk setiap jawaban. Versi aktif pada working tree: `chat-v10`. Hasil `chat-v1`..`chat-v9` tetap historis.
+Alur mode `base`/`finetuned`: validasi input → pilih konteks aktif (riwayat menyertakan `Pasal yang sempat dirujuk` berlabel non-bukti) → generasi router (`KUHP_INTENT_AND_QUERY_REWRITE_V3`) yang menafsirkan maksud dan mengabstraksikan cerita awam menjadi kueri semantik → untuk percakapan/meta, validasi respons tanpa retrieval; untuk luar-cakupan, cek ulang dengan pencarian (`out_of_scope` menampilkan ringkasan empatik/alami LLM ≤ 600 karakter yang memahami maksud pengguna lebih dulu sebelum menjelaskan batas cakupan KUHP, selama lolos validator anti-pasal/URL/sanksi) → untuk hukum, cek waktu/rujukan → retrieval hibrida (BM25 berskor `0.0` tidak masuk RRF; kueri multi-pasal mengambil semua pasal secara seimbang; kueri router dan pertanyaan asli dicari bersama istilah awam per pasal lalu diurutkan reranker; pasal yang tidak ada di snapshot tidak diganti pasal lain) → generasi jawaban semi-formal dengan penyebutan pasal relevan di awal (serta pemisahan perdata/kelalaian vs unsur delik KUHP pada cerita abu-abu, atau `out_of_scope` empatik bila bukti tidak cocok) → validasi status, sumber, nomor pasal, URL, dan angka → DTO dari registri bukti. `source_only` tetap lewat pemeriksaan waktu/rujukan dan retrieval saja. Simpan `prompt_version` untuk setiap jawaban. Versi aktif pada working tree: `chat-v11`. Hasil `chat-v1`..`chat-v10` tetap historis.
 
 - **Penafsiran semantik dilakukan LLM.** Model membaca pesan terbaru beserta konteks percakapan untuk membedakan penjelasan norma umum/hipotetis dari permintaan menerapkan hukum pada kejadian konkret. Kata seperti “kalau”, “jika”, “misalnya”, atau penyebutan orang tidak otomatis menentukan status needs_facts.
 - Model juga membedakan sapaan/obrolan ringan dan pertanyaan tentang identitas atau kemampuan asisten dari permintaan hukum. Keluaran percakapan memakai `small_talk` atau `assistant_info`, tanpa evidence ID dan tanpa sumber yang ditampilkan. Fakta tentang produk hanya boleh berasal dari profil backend.
@@ -61,10 +63,10 @@ Alur mode `base`/`finetuned`: validasi input → pilih konteks aktif (riwayat me
 
 - Model mengembalikan status, summary, reason, missing_facts dan evidence_ids sesuai kontrak mesin yang ada.
 - ID bukti harus ada pada kandidat yang benar-benar masuk prompt. Pasal dalam prosa harus didukung oleh evidence yang dipilih, bukan sekadar ditemukan pada kandidat lain.
-- Pertahankan larangan URL buatan, angka ancaman pidana/denda dari prosa model, dan klaim seseorang pasti bersalah. Angka hukum ditampilkan melalui teks sumber terverifikasi.
+- Pertahankan larangan URL buatan, angka ancaman pidana/denda dari prosa model, dan klaim seseorang pasti bersalah. Angka hukum ditampilkan melalui teks sumber terverifikasi, termasuk `legal_basis` yang disalin backend. Lama pidana, nominal, kategori denda, dan pecahan dalam prosa harus ada pada bukti yang dikutip.
 - Validasi needs_facts model tetap membutuhkan missing_facts dan evidence_ids. out_of_scope mengembalikan sources kosong dan pesan keterbatasan tetap.
 - Metadata legal_status dan related_effects ikut pada prompt dan tampilan. Teks tidak mengikat tidak disajikan sebagai ketentuan yang berlaku.
-- Gagal parsing/validasi → validation_failed dengan pesan aplikasi tetap serta kandidat sumber yang dapat diperiksa; jangan simpan/menampilkan prosa yang gagal. Tidak ada retry generasi otomatis.
+- Gagal parsing/validasi → validation_failed dengan pesan aplikasi tetap serta kandidat sumber yang dapat diperiksa; jangan simpan/menampilkan prosa yang gagal. Sebelum itu ada tepat satu percobaan ulang yang menyebut alasan kegagalan, selama waktu turn masih cukup.
 - Exception retrieval, kehabisan memori, penyimpanan atau timeout menjadi kegagalan teknis turn, bukan jawaban hukum.
 
 Serializer website membaca Evidence penuh untuk citation_label, locator, record_type, official_urls, review_status dan efek; sumber tidak dibentuk dari Markdown model. Menahan jawaban tidak membuktikan seluruh tafsir hukum lain benar; penilaian manusia tetap diperlukan.

@@ -52,6 +52,18 @@ Berdasarkan inspeksi percakapan 8 turn pada website lokal dengan adapter V4 (`b4
 2. **Dataset V5 konversasional & anti-mismatch (`data/sft/candidate/v5/`):** 3.196 train + 477 validation (**3.673 baris**; 2.914 `legal_answer` + 759 `router`; **30,1% multi-turn**; **95,0% semi-formal / 5,0% formal presisi**; **100% menyebut semua pasal relevan di awal `summary`**; **0 boilerplate V3**; **0 spasi ganda/artefak PDF**; **0 overlap benchmark**; **0 kebocoran pasal/pertanyaan lintas split**; **200 `near_miss`** terdiri dari `158` jebakan perdata/non-KUHP + `42` delik KUHP asli tanpa pasal pokok dengan **90,4% chunk hasil mining `HybridRetriever` nyata**; **104 `router_out_of_scope`** empatik bervariasi; **63 baris disambiguasi perdata/kelalaian vs pidana** dengan keseimbangan kata jebakan `meminjam` tepat `12:12` dan **11/11 uji `HybridRetriever` nyata lulus**).
 3. **LoRA Opsi B (`scripts/train.py`):** menambahkan flag opsional `--lora-rank 16 --lora-alpha 32 --lora-target-modules q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj` (default CLI tetap Opsi A untuk kompatibilitas mundur V1–V4). Pemilik menjalankan training Colab V5 secara mandiri via `colab/kuhp_colab_v5_bundle.zip` & `colab/colab_finetune_qwen3_4b_v5.ipynb`.
 
+## D-25 — Alur `chat-v11`: pencarian awam, reranker, cek ulang penolakan, dan ancaman dari sumber (24 Desember 2026)
+
+Masalah yang dituju: pertanyaan awam sering tidak menemukan pasal yang tepat, router menolak sebelum ada pencarian, dan jawaban dapat menyebut nomor pasal yang benar dengan penjelasan atau angka yang salah. System prompt `chat-v10` tidak diubah; yang berubah adalah alur di sekitarnya.
+
+1. **Pencarian (`search_many`):** kueri router dan pertanyaan asli dicari bersama; indeks istilah awam per pasal (`data/retrieval/lay_v1`, 623 pasal) ikut memberi peringkat; penjelasan “Cukup jelas” dilewati; lalu `BAAI/bge-reranker-v2-m3` mengurutkan 40 kandidat. Istilah awam hanya membantu menemukan pasal, tidak pernah menjadi bukti atau masuk prompt. `search()` lama tetap untuk benchmark beku. **Mengganti** “tanpa kamus sinonim” pada D-23. Kamus ini ditulis AI dari teks korpus dan belum ditinjau manusia.
+2. **Penolakan router dicek ulang:** `out_of_scope` atau keluaran router yang tidak terbaca baru berlaku jika reranker juga tidak menemukan sumber yang cocok (skor < 0,5). **Mengganti** “luar cakupan tanpa retrieval” pada D-20. Reranker adalah model lokal kedua, tetapi tidak menulis teks dan tidak menentukan status jawaban. Tanpa bobot reranker, perilaku penolakan lama berlaku.
+3. **Satu percobaan perbaikan:** jawaban yang gagal validasi diulang satu kali dengan alasan kegagalannya. Teks yang ditolak tidak disimpan. **Mengganti** “tidak ada retry generasi” pada D-11 untuk kegagalan validasi saja.
+4. **Ancaman dari sumber:** field `legal_basis` menampilkan kalimat ancaman dan nilai rupiah kategori denda yang disalin backend dari teks pasal dan Pasal 79. Angka pidana, denda, dan pecahan dalam prosa diperiksa terhadap bukti yang benar-benar dikutip.
+5. **Memori:** prompt dibaca bertahap (`prefill_chunk_size=512`) agar Qwen dan reranker muat bersama pada GPU 6 GB. Benchmark beku tetap memakai pembacaan penuh.
+
+Dasar pemilihan: 43 pertanyaan hukum pada set pengembangan; pasal yang tepat masuk lima besar naik dari 19 menjadi 37. Setelan dipilih dari banyak kombinasi pada set yang sama, jadi angka ini cenderung optimistis; penilaian akhir memakai set `lay_final_v1`. Pada ambang 0,5, 81% pertanyaan hukum pengembangan dan 6% penolakan router V5 lolos ke tahap jawaban.
+
 ## Dasar teknis
 
 Dokumentasi berikut diakses melalui Context7 saat perencanaan/penyusunan pada 16 Desember 2026; ini dasar rancangan, bukan bukti library sudah dipasang:

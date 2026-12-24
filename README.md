@@ -94,7 +94,7 @@ docs/RAG_DATASET.md                     konteks persiapan Dataset RAG
 ## Model dan library
 
 - Backbone lokal: Qwen3-4B, revision dipatok pada manifest.
-- Retrieval: BM25 + intfloat/multilingual-e5-small + NumPy.
+- Retrieval: BM25 + intfloat/multilingual-e5-small + istilah awam per pasal, diurutkan BAAI/bge-reranker-v2-m3 (opsional).
 - Fine-tuning yang digunakan: QLoRA NF4 melalui PyTorch, Transformers, Datasets, TRL, PEFT, Accelerate, dan bitsandbytes.
 - UI lama dan grafik: Gradio dan Matplotlib.
 - Website lokal: React, TypeScript, Vite, FastAPI, dan SQLite.
@@ -114,7 +114,10 @@ Unduh bobot ke direktori lokal yang diabaikan Git:
 ~~~powershell
 hf download intfloat/multilingual-e5-small --revision 614241f622f53c4eeff9890bdc4f31cfecc418b3 --local-dir .models/multilingual-e5-small
 hf download Qwen/Qwen3-4B --revision 1cfa9a7208912126459214e8b04321603b3df60c --local-dir .models/Qwen3-4B
+hf download BAAI/bge-reranker-v2-m3 --revision 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e --local-dir .models/bge-reranker-v2-m3
 ~~~
+
+Reranker (sekitar 2,3 GB unduhan, 1,1 GB VRAM) sangat memengaruhi ketepatan pencarian. Tanpa bobot ini website tetap berjalan, tetapi urutan sumber lebih lemah dan penolakan router tidak dicek ulang.
 
 Data dan indeks RAG sudah dibundel, jadi tidak perlu membangun ulang indeks untuk demo.
 

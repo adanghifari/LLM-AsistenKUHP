@@ -1,6 +1,6 @@
 # Kontrak API website v1
 
-**Status:** kontrak endpoint dan DTO dipakai oleh website lokal. Orkestrasi aktif pada working tree diperbarui ke `chat-v10` (`max_new_tokens=512`, `out_of_scope` alami tervalidasi, multi-pasal exact lookup, metadata pasal di riwayat chat, perbaikan RRF zero-score) tanpa mengubah skema endpoint maupun DTO v1; hasil audit V4 dan persiapan V5 tercatat di [AUDIT.md](AUDIT.md#persiapan-eksperimen-v5-final-chat-v10-lora-opsi-b-20-desember-2026).
+**Status:** kontrak endpoint dan DTO dipakai oleh website lokal. Orkestrasi aktif adalah `chat-v11`, yang menambah field `legal_basis` pada AnswerDTO ([D-25](DECISIONS.md)). Sebelumnya, orkestrasi diperbarui ke `chat-v10` (`max_new_tokens=512`, `out_of_scope` alami tervalidasi, multi-pasal exact lookup, metadata pasal di riwayat chat, perbaikan RRF zero-score) tanpa mengubah skema endpoint maupun DTO v1; hasil audit V4 dan persiapan V5 tercatat di [AUDIT.md](AUDIT.md#persiapan-eksperimen-v5-final-chat-v10-lora-opsi-b-20-desember-2026).
 
 **Pembaruan:** 20 Desember 2026.
 
@@ -82,6 +82,7 @@ Field ConversationSummary ditambah `messages: Message[]` urut sequence ascending
 | summary, reason | string; reason boleh kosong |
 | missing_facts | string[] |
 | sources | SourceDTO[] dari registri backend; boleh kosong sesuai status |
+| legal_basis | Hanya pada supported/needs_facts; daftar `{evidence_id, article, citation_label, legal_status, sanctions[], fines[]}` untuk sumber yang memuat ancaman. `sanctions` berisi `{label, paragraph, text, condition}`; `fines` berisi `{category, maximum, text, source_label, source_evidence_id}`. Semua isinya disalin backend dari teks sumber, bukan dari model. Jawaban lama tidak memiliki field ini |
 | snapshot_date | Tanggal korpus yang digunakan |
 | model_mode | Mode yang diminta dan benar-benar digunakan |
 | model_revision | Revision/config model atau null untuk source_only |
@@ -91,7 +92,7 @@ Field ConversationSummary ditambah `messages: Message[]` urut sequence ascending
 | context_truncated | boolean, menandai riwayat tidak seluruhnya masuk prompt |
 | clarification_origin | application, model, atau null; application untuk klarifikasi rujukan tanpa klaim hukum |
 
-Dalam mode `base`/`finetuned`, satu generasi router menentukan maksud secara semantik. Sapaan, pertanyaan identitas/kemampuan asisten, dan permintaan di luar cakupan selesai tanpa retrieval; pertanyaan hukum memakai kueri hasil rewrite, retrieval, lalu generasi kedua untuk jawaban berbukti. `small_talk` dan `assistant_info` tidak mengembalikan sumber; jawaban hukum tetap memerlukan bukti yang lolos validasi. Nomor pasal yang hanya disisipkan model ke query tidak memaksa exact lookup; nomor yang disebut pengguna atau diselesaikan dari rujukan riwayat tetap dipertahankan. `source_only` tidak memanggil model dan tetap mengembalikan kandidat retrieval.
+Dalam mode `base`/`finetuned`, satu generasi router menentukan maksud secara semantik. Sapaan dan pertanyaan identitas/kemampuan asisten selesai tanpa retrieval; penolakan luar cakupan dicek ulang dengan pencarian; pertanyaan hukum memakai kueri hasil rewrite, retrieval, lalu generasi kedua untuk jawaban berbukti. `small_talk` dan `assistant_info` tidak mengembalikan sumber; jawaban hukum tetap memerlukan bukti yang lolos validasi. Nomor pasal yang hanya disisipkan model ke query tidak memaksa exact lookup; nomor yang disebut pengguna atau diselesaikan dari rujukan riwayat tetap dipertahankan. `source_only` tidak memanggil model dan tetap mengembalikan kandidat retrieval.
 
 **SourceDTO**
 
