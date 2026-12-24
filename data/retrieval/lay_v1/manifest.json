@@ -1,0 +1,13 @@
+{
+  "index_id": "kuhp-lay-terms-v1",
+  "purpose": "Search aid only. Never shown as evidence and never placed in a prompt.",
+  "authoring": "AI-written from the verified article text; not reviewed by a legal expert.",
+  "article_count": 623,
+  "passage_count": 2326,
+  "corpus_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "terms_sha256": "5e6ae47b3c0ff3a36baf924fd0e789276f172dcb63f1763d3250ec2ff18072c0",
+  "vectors_sha256": "42c3481fc70c2886703b70d9aa72d69fd2f77433e9190dba1556f58a13cab483",
+  "model_id": "intfloat/multilingual-e5-small",
+  "model_weights_sha256": "1a55775f53449dac10a2bcbc312469fac40b96d53198c407081a831f81c98477",
+  "dimension": 384
+}

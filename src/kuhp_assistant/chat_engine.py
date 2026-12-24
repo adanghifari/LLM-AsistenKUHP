@@ -11,11 +11,14 @@ from datetime import date
 from typing import Any, Callable, Sequence
 from urllib.parse import urlparse
 
+from .claim_checks import unsupported_claims
 from .engine import SYSTEM_PROMPT, parse_json, validate_model_output
+from .legal_basis import FINE_CATEGORY_RE, build_legal_basis, fine_table_evidence, load_fine_categories
 from .rag_snapshot import Evidence, SnapshotCorpus
 
 
-PROMPT_VERSION = "chat-v10"
+# chat-v11 keeps the chat-v10 system prompts and changes the flow around them (D-25).
+PROMPT_VERSION = "chat-v11"
 INTENT_PROMPT_MARKER = "KUHP_INTENT_AND_QUERY_REWRITE_V3"
 INTENT_ROUTER_PROMPT = (
     f"{INTENT_PROMPT_MARKER}. Anda memahami maksud percakapan untuk Asisten Hukum KUHP Lokal. "
@@ -91,6 +94,30 @@ MAX_TOTAL_TOKENS = 4096
 DEFAULT_OUTPUT_RESERVE_TOKENS = 512
 MAX_RETRIEVAL_EVIDENCE = 5
 NON_LEGAL_HISTORY_STATUSES = {"small_talk", "assistant_info", "out_of_scope"}
+# A routed refusal is reconsidered when the best source fits the question at least this well (0-1).
+# On data/eval/lay_dev_v1.jsonl it reaches 81% of the legal questions and 6% of the V5 router refusals.
+# The final suite must not be used to change it.
+REFUSAL_RECHECK_RELEVANCE = 0.5
+FINE_QUESTION_RE = re.compile(r"\b(?:denda\w*|didenda|rupiah|bayar\s+berapa|berapa\s+(?:juta|ribu))\b", re.IGNORECASE)
+
+# Start of a validator message -> what the second attempt must fix.
+REPAIR_HINTS = (
+    ("Model did not return", "keluaran bukan satu objek JSON utuh, jadi tulis lebih ringkas"),
+    ("Model JSON", "keluaran bukan satu objek JSON utuh, jadi tulis lebih ringkas"),
+    ("Missing model fields", "ada key wajib yang hilang"),
+    ("Invalid answer status", "status harus supported, needs_facts, atau out_of_scope"),
+    ("Legal answer phase", "status harus supported, needs_facts, atau out_of_scope"),
+    ("Out-of-scope answer", "evidence_ids harus kosong bila status out_of_scope"),
+    ("No evidence IDs", "evidence_ids harus memuat ID bukti yang mendukung jawaban"),
+    ("Needs-facts answer", "missing_facts harus memuat pertanyaan fakta bila status needs_facts"),
+    ("Invented or unverified", "evidence_ids memuat ID yang tidak ada pada konteks sumber"),
+    ("Invented article", "jawaban menyebut pasal yang tidak ada pada bukti"),
+    ("Prose cited an article", "jawaban menyebut pasal yang ID buktinya tidak dicantumkan di evidence_ids"),
+    ("Unsupported measure", "jawaban memuat angka pidana, denda, atau nominal yang tidak ada pada bukti terpilih"),
+    ("Model generated a URL", "jawaban memuat URL"),
+    ("Definitive guilt", "jawaban memastikan seseorang bersalah atau dipenjara"),
+)
+DEFAULT_REPAIR_HINT = "keluaran tidak mengikuti format JSON yang diminta, jadi tulis lebih ringkas"
 
 MONTH_MAP = {
     "januari": 1,
@@ -329,6 +356,20 @@ def _safe_out_of_scope_summary(raw_summary: str, fallback: str) -> str:
     if OUT_OF_SCOPE_FORBIDDEN_RE.search(cleaned):
         return fallback
     return cleaned
+
+
+def repair_hint(error: Exception) -> str:
+    message = str(error)
+    return next((hint for start, hint in REPAIR_HINTS if message.startswith(start)), DEFAULT_REPAIR_HINT)
+
+
+def build_repair_messages(messages: Sequence[dict[str, str]], hint: str) -> list[dict[str, str]]:
+    """Ask again with the same evidence plus the failed check. The rejected text is not repeated."""
+    note = (
+        f"\n\nCatatan pemeriksaan aplikasi: jawaban sebelumnya ditolak karena {hint}. "
+        "Susun ulang satu objek JSON yang memenuhi semua aturan di atas."
+    )
+    return [*messages[:-1], {"role": messages[-1]["role"], "content": messages[-1]["content"] + note}]
 
 
 def resolve_follow_up(
@@ -604,7 +645,7 @@ def validate_chat_model_output(
             raise ValueError("Assistant-info answer contains a legal conclusion or citation")
         return value
 
-    validated = validate_model_output(value, included_evidence)  # type: ignore[arg-type]
+    validated = validate_model_output(value, included_evidence, check_amounts=False)  # type: ignore[arg-type]
     if validated["status"] == "out_of_scope":
         return validated
 
@@ -622,6 +663,11 @@ def validate_chat_model_output(
     cited_articles = set(re.findall(r"\bPasal\s+(\d{1,4})\b", prose, flags=re.IGNORECASE))
     if cited_articles - {item.article for item in selected_evidence}:
         raise ValueError("Prose cited an article not included in selected evidence_ids")
+
+    # Penalties must come from the evidence the answer cites, not from another candidate in the prompt.
+    cited_text = " ".join(item.prompt_block() for item in selected_evidence)
+    if unsupported := unsupported_claims(prose, cited_text, latest_question):
+        raise ValueError(f"Unsupported measure in prose: {', '.join(unsupported)}")
 
     # Model prose must never fabricate URLs or dangerous URI schemes.
     if re.search(r"(?:https?://|www\.|javascript:|data:|file:)", prose, flags=re.IGNORECASE):
@@ -684,6 +730,8 @@ class ChatEngine:
         self.prompt_version = prompt_version
         self._model_revision = model_revision
         self._adapter_id = adapter_id
+        self._fine_categories = load_fine_categories(corpus.evidence)
+        self._fine_table = fine_table_evidence(corpus.evidence)
 
     def _build_system_prompt(self) -> str:
         """Build the website prompt while keeping the frozen SFT/legacy prompt unchanged."""
@@ -760,6 +808,10 @@ class ChatEngine:
             "reason": reason,
             "missing_facts": list(missing_facts),
             "sources": [serialize_source(item) for item in sources],
+            # Copied from the cited articles by the backend; the model does not write this part.
+            "legal_basis": (
+                build_legal_basis(sources, self._fine_categories) if status in {"supported", "needs_facts"} else []
+            ),
             "snapshot_date": self.corpus.snapshot_date,
             "model_mode": mode,
             "model_revision": self._resolve_model_revision(mode),
@@ -948,6 +1000,75 @@ class ChatEngine:
             )
         return str(self.generator(system, user_content, mode))
 
+    def _generate(
+        self,
+        messages: list[dict[str, str]],
+        mode: str,
+        cancel_event: threading.Event | None,
+        deadline: float | None,
+    ) -> str:
+        """Call the model and report its failures as turn errors."""
+        self._check_abort(cancel_event, deadline)
+        try:
+            return self._invoke_generator(messages, mode, cancel_event=cancel_event, deadline=deadline)
+        except TimeoutError as exc:
+            raise TurnTimeoutError("Pemrosesan jawaban model melebihi batas waktu.") from exc
+        except Exception as exc:
+            if exc.__class__.__name__ == "GenerationCancelledError":
+                raise TurnCancelledError("Generasi model dihentikan.") from exc
+            raise GenerationExecutionError("Pemrosesan jawaban oleh model lokal gagal.") from exc
+
+    def _retrieve(self, queries: Sequence[str], question: str) -> tuple[list[Evidence], float | None]:
+        """Search every wording of the question. Plain retrievers get the wordings as one query."""
+        queries = list(dict.fromkeys(text.strip() for text in queries if text.strip()))
+        search_many = getattr(self.retriever, "search_many", None)
+        try:
+            if callable(search_many):
+                result = search_many(queries, question=question)
+                return list(result.evidence)[: self.max_evidence], result.relevance
+            return list(self.retriever.search("\n".join(queries)))[: self.max_evidence], None
+        except Exception as exc:
+            raise RetrievalExecutionError("Pencarian sumber pada snapshot gagal diproses.") from exc
+
+    def _with_fine_table(self, question: str, evidence: list[Evidence]) -> list[Evidence]:
+        """Add the rupiah table when the user asks about a fine that the sources state as a category."""
+        table = self._fine_table
+        if table is None or not FINE_QUESTION_RE.search(question) or any(item.id == table.id for item in evidence):
+            return evidence
+        if not any(FINE_CATEGORY_RE.search(item.text) for item in evidence):
+            return evidence
+        return [*evidence[: self.max_evidence - 1], table]
+
+    def _draft_legal_answer(
+        self,
+        messages: list[dict[str, str]],
+        evidence: list[Evidence],
+        question: str,
+        mode: str,
+        cancel_event: threading.Event | None,
+        deadline: float | None,
+        trace: dict[str, Any],
+    ) -> dict[str, Any] | None:
+        """Return a validated answer. A rejected draft gets one more attempt that names the failed check."""
+        drafts = trace.setdefault("drafts", [])
+        for attempt in (1, 2):
+            started = time.monotonic()
+            raw = self._generate(messages, mode, cancel_event, deadline)
+            try:
+                validated = validate_chat_model_output(parse_json(raw), evidence, question)
+                if validated["status"] in {"small_talk", "assistant_info"}:
+                    raise ValueError("Legal answer phase returned a conversational status")
+                drafts.append({"raw": raw, "rejected": None})
+                return validated
+            except (ValueError, KeyError, TypeError) as exc:
+                drafts.append({"raw": raw, "rejected": str(exc)})
+                now = time.monotonic()
+                no_time_left = deadline is not None and deadline - now < now - started
+                if attempt == 2 or no_time_left:
+                    return None
+                messages = build_repair_messages(messages, repair_hint(exc))
+        return None
+
     def answer_turn(
         self,
         question: str,
@@ -956,8 +1077,14 @@ class ChatEngine:
         *,
         cancel_event: threading.Event | None = None,
         deadline: float | None = None,
+        trace: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Process one user turn with authoritative conversation history and return an AnswerDTO dict."""
+        """Process one user turn with authoritative conversation history and return an AnswerDTO dict.
+
+        `trace` is for local evaluation only: it receives the raw model texts and search results of
+        the turn. The web server never passes it, so none of this is stored or logged.
+        """
+        trace = {} if trace is None else trace
         self._check_abort(cancel_event, deadline)
         trimmed = question.strip()
         if not trimmed:
@@ -1021,11 +1148,7 @@ class ChatEngine:
                     clarification_origin="application",
                 )
             self._check_abort(cancel_event, deadline)
-            try:
-                evidence = list(self.retriever.search(resolution.retrieval_query))[: self.max_evidence]
-            except Exception as exc:
-                raise RetrievalExecutionError("Pencarian sumber pada snapshot gagal diproses.") from exc
-
+            evidence, _ = self._retrieve([resolution.retrieval_query], resolution.retrieval_query)
             if not evidence:
                 return self._build_answer(
                     status="out_of_scope",
@@ -1056,25 +1179,15 @@ class ChatEngine:
             resolved_query=trimmed,
         )
 
-        self._check_abort(cancel_event, deadline)
-        try:
-            raw_route = self._invoke_generator(
-                router_messages,
-                mode,
-                cancel_event=cancel_event,
-                deadline=deadline,
-            )
-        except TimeoutError as exc:
-            raise TurnTimeoutError("Pemrosesan jawaban model melebihi batas waktu.") from exc
-        except Exception as exc:
-            if exc.__class__.__name__ == "GenerationCancelledError":
-                raise TurnCancelledError("Generasi model dihentikan.") from exc
-            raise GenerationExecutionError("Pemrosesan jawaban oleh model lokal gagal.") from exc
-
+        raw_route = self._generate(router_messages, mode, cancel_event, deadline)
+        trace["raw_route"] = raw_route
+        # Set when the router gives no legal route; the answer to return unless the search disagrees.
+        refusal: dict[str, Any] | None = None
         try:
             route = validate_intent_route(parse_json(raw_route))
         except (ValueError, KeyError, TypeError):
-            return self._build_answer(
+            route = {"intent": "unreadable", "summary": "", "retrieval_query": ""}
+            refusal = self._build_answer(
                 status="validation_failed",
                 summary="Saya belum bisa memahami maksud pertanyaan dengan cukup pasti. Coba jelaskan kembali dengan singkat.",
                 sources=(),
@@ -1110,12 +1223,19 @@ class ChatEngine:
                 clarification_origin=None,
             )
 
+        resolution = resolve_follow_up(trimmed, router_pairs)
+        question_in_context = resolution.retrieval_query.strip() or trimmed
+        route_query = route["retrieval_query"]
+        if not extract_articles(trimmed):
+            route_query = _strip_model_article_hints(route_query)
+
+        evidence: list[Evidence] | None = None
         if route["intent"] == "out_of_scope":
             fallback_oos = (
                 "Asisten ini berfokus pada informasi dalam snapshot KUHP, jadi saya belum bisa membantu "
                 "permintaan tersebut."
             )
-            return self._build_answer(
+            refusal = self._build_answer(
                 status="out_of_scope",
                 summary=_safe_out_of_scope_summary(route.get("summary", ""), fallback_oos),
                 sources=(),
@@ -1123,6 +1243,16 @@ class ChatEngine:
                 context_truncated=context_truncated,
                 clarification_origin=None,
             )
+        if refusal is not None:
+            # The router decides before anyone has looked at the law. Its refusal stands only when the
+            # search also finds nothing that fits; without a relevance score it cannot be overruled.
+            if resolution.clarify_summary is not None or getattr(self.retriever, "reranker", None) is None:
+                return refusal
+            self._check_abort(cancel_event, deadline)
+            evidence, relevance = self._retrieve([question_in_context], question_in_context)
+            trace.update(refusal_relevance=relevance, evidence_ids=[item.id for item in evidence])
+            if relevance is None or relevance < REFUSAL_RECHECK_RELEVANCE:
+                return refusal
 
         user_messages_in_window = [pair.user_content for pair in router_pairs] + [trimmed]
         time_eval = evaluate_event_time(user_messages_in_window, self.corpus.effective_from)
@@ -1150,7 +1280,6 @@ class ChatEngine:
                 clarification_origin=None,
             )
 
-        resolution = resolve_follow_up(trimmed, router_pairs)
         if resolution.clarify_summary is not None:
             return self._build_answer(
                 status="needs_facts",
@@ -1163,21 +1292,13 @@ class ChatEngine:
                 clarification_origin="application",
             )
 
-        retrieval_query = route["retrieval_query"]
-        if not extract_articles(trimmed):
-            retrieval_query = _strip_model_article_hints(retrieval_query)
-        if resolution.retrieval_query.strip() != trimmed:
-            retrieval_query = f"{retrieval_query}\n{resolution.retrieval_query.strip()}"
-        elif extract_articles(trimmed):
-            # User-stated article references remain authoritative for exact lookup.
-            retrieval_query = f"{retrieval_query}\n{trimmed}"
-        if not retrieval_query.strip():
-            retrieval_query = resolution.retrieval_query.strip() or trimmed
-        self._check_abort(cancel_event, deadline)
-        try:
-            evidence = list(self.retriever.search(retrieval_query))[: self.max_evidence]
-        except Exception as exc:
-            raise RetrievalExecutionError("Pencarian sumber pada snapshot gagal diproses.") from exc
+        if evidence is None:
+            self._check_abort(cancel_event, deadline)
+            # A follow-up such as "Kalau malam hari?" means little alone; the routed query adds its topic.
+            ranking_text = f"{route_query}\n{question_in_context}" if router_pairs else question_in_context
+            evidence, relevance = self._retrieve([route_query, question_in_context], ranking_text)
+            trace.update(relevance=relevance, evidence_ids=[item.id for item in evidence])
+        evidence = self._with_fine_table(trimmed, evidence)
 
         messages, included_evidence, context_truncated = self._apply_prompt_budget(
             selected_pairs=router_pairs,
@@ -1185,40 +1306,13 @@ class ChatEngine:
             latest_question=trimmed,
             evidence=evidence,
         )
-
-        self._check_abort(cancel_event, deadline)
-        try:
-            raw = self._invoke_generator(
-                messages,
-                mode,
-                cancel_event=cancel_event,
-                deadline=deadline,
-            )
-        except TimeoutError as exc:
-            raise TurnTimeoutError("Pemrosesan jawaban model melebihi batas waktu.") from exc
-        except Exception as exc:
-            if exc.__class__.__name__ == "GenerationCancelledError":
-                raise TurnCancelledError("Generasi model dihentikan.") from exc
-            raise GenerationExecutionError("Pemrosesan jawaban oleh model lokal gagal.") from exc
-
-        try:
-            validated = validate_chat_model_output(parse_json(raw), included_evidence, trimmed)
-            if validated["status"] in {"small_talk", "assistant_info"}:
-                raise ValueError("Legal answer phase returned a conversational status")
-            if validated["status"] == "out_of_scope":
-                fallback_legal_oos = (
-                    "Saya belum menemukan bukti dalam Dataset RAG KUHP snapshot ini "
-                    "yang cukup relevan untuk menjawab pertanyaan."
-                )
-                return self._build_answer(
-                    status="out_of_scope",
-                    summary=_safe_out_of_scope_summary(validated.get("summary", ""), fallback_legal_oos),
-                    sources=(),
-                    mode=mode,
-                    context_truncated=context_truncated,
-                    clarification_origin=None,
-                )
-        except (ValueError, KeyError, TypeError):
+        trace["prompt_evidence_ids"] = [item.id for item in included_evidence]
+        validated = self._draft_legal_answer(
+            messages, included_evidence, trimmed, mode, cancel_event, deadline, trace
+        )
+        if validated is None and refusal is not None:
+            return refusal
+        if validated is None:
             if included_evidence:
                 summary = (
                     "Saya menemukan kandidat sumber, tetapi belum bisa menyusun jawaban yang lolos pemeriksaan bukti. "
@@ -1235,6 +1329,20 @@ class ChatEngine:
                 reason="",
                 missing_facts=(),
                 sources=included_evidence,
+                mode=mode,
+                context_truncated=context_truncated,
+                clarification_origin=None,
+            )
+        if validated["status"] == "out_of_scope":
+            routed_refusal = refusal is not None and refusal["status"] == "out_of_scope"
+            fallback_legal_oos = refusal["summary"] if routed_refusal else (
+                "Saya belum menemukan bukti dalam Dataset RAG KUHP snapshot ini "
+                "yang cukup relevan untuk menjawab pertanyaan."
+            )
+            return self._build_answer(
+                status="out_of_scope",
+                summary=_safe_out_of_scope_summary(validated.get("summary", ""), fallback_legal_oos),
+                sources=(),
                 mode=mode,
                 context_truncated=context_truncated,
                 clarification_origin=None,

@@ -79,7 +79,38 @@ def parse_json(raw: str) -> dict:
     return value
 
 
-def validate_model_output(value: dict, evidence: list[Article]) -> dict:
+def _reject_unsupported_amounts(prose: str, evidence: list[Article]) -> None:
+    # Do not mistake legal citation years (e.g. UU No. 1 Tahun 2023) for
+    # punishment durations. Flag number + duration unit, including a common
+    # parenthesized Indonesian number, unless followed by a four-digit year.
+    duration_pattern = re.compile(
+        r"\b(?P<value>\d+)\s*(?:\(\s*[a-z]+(?:\s+[a-z]+)*\s*\)\s*)?"
+        r"(?P<unit>tahun|bulan|hari)\b(?!\s+20\d{2}\b)",
+        flags=re.IGNORECASE,
+    )
+    source_text = " ".join(
+        item.prompt_block()
+        if callable(getattr(item, "prompt_block", None))
+        else str(getattr(item, "text", ""))
+        for item in evidence
+    )
+    normalize_source_text = lambda text: re.sub(r"\s+", " ", text).strip().casefold()
+    source_durations = {
+        (int(match.group("value")), match.group("unit").casefold())
+        for match in duration_pattern.finditer(source_text)
+    }
+    for duration in duration_pattern.finditer(prose):
+        duration_key = (int(duration.group("value")), duration.group("unit").casefold())
+        if duration_key not in source_durations:
+            raise ValueError("Model generated a numeric legal duration not present in evidence")
+    money_pattern = re.compile(r"\bRp\s*[\d.,]+", flags=re.IGNORECASE)
+    for amount in money_pattern.finditer(prose):
+        if normalize_source_text(amount.group(0)) not in normalize_source_text(source_text):
+            raise ValueError("Model generated a monetary amount not present in evidence")
+
+
+def validate_model_output(value: dict, evidence: list[Article], check_amounts: bool = True) -> dict:
+    """Validate one answer. The chat engine turns `check_amounts` off because it runs a stricter check."""
     required = {"status", "summary", "reason", "missing_facts", "evidence_ids"}
     if not required.issubset(value):
         raise ValueError(f"Missing model fields: {required - set(value)}")
@@ -123,33 +154,8 @@ def validate_model_output(value: dict, evidence: list[Article]) -> dict:
     }
     if cited_articles - evidence_articles - source_references:
         raise ValueError("Invented article number")
-    # Do not mistake legal citation years (e.g. UU No. 1 Tahun 2023) for
-    # punishment durations. Flag number + duration unit, including a common
-    # parenthesized Indonesian number, unless followed by a four-digit year.
-    duration_pattern = re.compile(
-        r"\b(?P<value>\d+)\s*(?:\(\s*[a-z]+(?:\s+[a-z]+)*\s*\)\s*)?"
-        r"(?P<unit>tahun|bulan|hari)\b(?!\s+20\d{2}\b)",
-        flags=re.IGNORECASE,
-    )
-    source_text = " ".join(
-        item.prompt_block()
-        if callable(getattr(item, "prompt_block", None))
-        else str(getattr(item, "text", ""))
-        for item in evidence
-    )
-    normalize_source_text = lambda text: re.sub(r"\s+", " ", text).strip().casefold()
-    source_durations = {
-        (int(match.group("value")), match.group("unit").casefold())
-        for match in duration_pattern.finditer(source_text)
-    }
-    for duration in duration_pattern.finditer(prose):
-        duration_key = (int(duration.group("value")), duration.group("unit").casefold())
-        if duration_key not in source_durations:
-            raise ValueError("Model generated a numeric legal duration not present in evidence")
-    money_pattern = re.compile(r"\bRp\s*[\d.,]+", flags=re.IGNORECASE)
-    for amount in money_pattern.finditer(prose):
-        if normalize_source_text(amount.group(0)) not in normalize_source_text(source_text):
-            raise ValueError("Model generated a monetary amount not present in evidence")
+    if check_amounts:
+        _reject_unsupported_amounts(prose, evidence)
     if re.search(r"\b(?:pasti bersalah|pasti dipenjara|pasti dihukum)\b", prose, re.IGNORECASE):
         raise ValueError("Definitive guilt/sentence claim")
     return value

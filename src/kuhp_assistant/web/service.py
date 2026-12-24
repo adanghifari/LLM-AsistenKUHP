@@ -16,8 +16,8 @@ from kuhp_assistant.chat_engine import (
     TurnCancelledError,
     TurnTimeoutError,
 )
-from kuhp_assistant.hybrid_retrieval import HybridRetriever
-from kuhp_assistant.rag_snapshot import index_dir, load_snapshot, snapshot_dir
+from kuhp_assistant.hybrid_retrieval import load_search_stack
+from kuhp_assistant.rag_snapshot import load_snapshot, snapshot_dir
 
 from .config import WebConfig
 from .repository import (
@@ -335,7 +335,7 @@ class ConversationService:
     def _load_runtime_resources(self) -> None:
         try:
             corpus = load_snapshot(snapshot_dir())
-            retriever = HybridRetriever(corpus, index_dir())
+            retriever = load_search_stack(corpus)
         except (FileNotFoundError, ValueError, OSError, RuntimeError) as exc:
             logger.error("runtime_retrieval_load_failed exc_type=%s", type(exc).__name__)
             self.health_service.set_retrieval_error(
@@ -366,6 +366,7 @@ class ConversationService:
                         self.config.adapter_path,
                         max_new_tokens=512,
                         local_files_only=True,
+                        prefill_chunk_size=512,
                     )
                     mem = generator.memory_stats()
                     logger.info(

@@ -54,12 +54,40 @@ export interface SourceDTO {
   related_legal_effects: LegalEffectDTO[];
 }
 
+/** One penalty clause copied by the backend from the text of a cited article. */
+export interface SanctionDTO {
+  label: string;
+  paragraph: number | null;
+  text: string;
+  /** When the penalty applies; empty if the source has only one penalty. */
+  condition: string;
+}
+
+export interface FineCategoryDTO {
+  category: string;
+  maximum: string;
+  text: string;
+  source_label: string;
+  source_evidence_id: string;
+}
+
+export interface LegalBasisDTO {
+  evidence_id: string;
+  article: string;
+  citation_label: string;
+  legal_status: string;
+  sanctions: SanctionDTO[];
+  fines: FineCategoryDTO[];
+}
+
 export interface AnswerDTO {
   status: AnswerStatus;
   summary: string;
   reason: string;
   missing_facts: string[];
   sources: SourceDTO[];
+  /** Missing in answers stored before chat-v11. */
+  legal_basis?: LegalBasisDTO[];
   snapshot_date: string;
   model_mode: Mode;
   model_revision: string | null;

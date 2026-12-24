@@ -3,7 +3,9 @@ import type { AnswerDTO, MessageDTO, TurnDTO } from "../types/api";
 import {
   ANSWER_STATUS_LABELS,
   TURN_ERROR_LABELS,
+  fineCategoriesOf,
   formatCopyableAnswer,
+  legalBasisOf,
   parseValidAnswer,
 } from "../utils/format";
 import { CheckIcon, ChevronDownIcon, CopyIcon } from "./Icons";
@@ -66,6 +68,8 @@ function AssistantTurn({
     );
   }
 
+  const basis = legalBasisOf(answer);
+  const fines = fineCategoriesOf(basis);
   const isArchivedSnapshot =
     activeSnapshotDate !== null &&
     answer.snapshot_date &&
@@ -145,6 +149,29 @@ function AssistantTurn({
               <li key={fact}>{fact}</li>
             ))}
           </ul>
+        </div>
+      )}
+
+      {basis.length > 0 && (
+        <div className={styles.sectionBlock}>
+          <h3 className={styles.sectionHeading}>Ancaman pidana menurut teks pasal</h3>
+          <ul className={styles.factList}>
+            {basis.flatMap((item) =>
+              item.sanctions.map((sanction, index) => (
+                <li key={`${item.evidence_id}-${index}`}>
+                  <strong className={styles.basisLabel}>{sanction.label}.</strong> {sanction.text}
+                  {sanction.condition && (
+                    <span className={styles.basisCondition}>Berlaku untuk: {sanction.condition}</span>
+                  )}
+                </li>
+              )),
+            )}
+          </ul>
+          <p className={styles.basisNote}>
+            {fines.map((fine) => `${fine.text} (${fine.source_label}). `)}
+            Disalin dari teks pasal yang dikutip. Ini batas ancaman menurut undang-undang, bukan
+            putusan untuk kasus Anda.
+          </p>
         </div>
       )}
 

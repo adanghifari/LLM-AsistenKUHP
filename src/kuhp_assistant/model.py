@@ -79,12 +79,18 @@ class HFGenerator:
         adapter: str | Path | None = None,
         max_new_tokens: int = 320,
         local_files_only: bool = False,
+        prefill_chunk_size: int | None = None,
     ):
+        """`prefill_chunk_size` reads long prompts in pieces so that a 6 GB card also fits the reranker.
+
+        It changes rounding, so greedy answers can differ slightly. The frozen benchmarks leave it off.
+        """
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
         self.torch = torch
         self.max_new_tokens = max_new_tokens
+        self.prefill_chunk_size = prefill_chunk_size
         model_ref = str(model_id)
         self.model_revision = _safe_model_label(model_id)
         self.adapter_id = _safe_model_label(adapter) if adapter else None
@@ -208,6 +214,8 @@ class HFGenerator:
             "do_sample": False,
             "pad_token_id": self.tokenizer.eos_token_id,
         }
+        if self.prefill_chunk_size is not None:
+            generate_kwargs["prefill_chunk_size"] = self.prefill_chunk_size
         if stopping_criteria is not None:
             generate_kwargs["stopping_criteria"] = stopping_criteria
 

@@ -260,7 +260,8 @@ class ChatEngineTests(unittest.TestCase):
         answer = engine.answer_turn("Apa isi Pasal 476?", mode="base")
 
         self.assertEqual(answer["status"], "validation_failed")
-        self.assertEqual(len(generator.calls), 2)
+        # One routing call, one answer, and the single repair attempt.
+        self.assertEqual(len(generator.calls), 3)
 
     def test_standalone_greeting_is_not_answered_by_llm_in_source_only_mode(self):
         evidence = make_evidence("476")

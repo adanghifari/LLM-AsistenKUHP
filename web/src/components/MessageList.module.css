@@ -157,6 +157,25 @@
   overflow-wrap: anywhere;
 }
 
+.basisLabel {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.basisCondition {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.basisNote {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-caption);
+  overflow-wrap: anywhere;
+}
+
 .actionsRow {
   display: flex;
   flex-wrap: wrap;
