@@ -1,5 +1,7 @@
 # Menjalankan fine-tuning Qwen3-4B di Google Colab
 
+**Status V6 — 24 Desember 2026:** paket training berikutnya adalah `kuhp_colab_v6_bundle.zip` dengan notebook `colab_finetune_qwen3_4b_v6.ipynb`; ikuti [panduan V6](V6_RUN_GUIDE.md). Training belum dijalankan. Alasan dan aturan data ada di [D-26](../docs/DECISIONS.md).
+
 **Status V3 — 20 Desember 2026:** training selesai dan adapter best step 372 ditetapkan sebagai model final eksperimen. Jangan memulai training/resume ulang. Simpan hasil evaluasi dari `MyDrive/kuhp_eval_v3/<timestamp>/` untuk audit dan laporan. [Catatan finalisasi](../docs/FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
 
 **Riwayat persiapan V3 — 19 Desember 2026:** gunakan [panduan V3](V3_RUN_GUIDE.md), [notebook V3](colab_finetune_qwen3_4b_v3.ipynb) dan `kuhp_colab_v3_bundle.zip`. Paket memuat 1.506 kandidat train dan 177 validation sebelum validasi token di Colab; seluruh 185 test_candidate hanya diagnostik. Pengguna menjalankan sendiri gate, smoke dan training; persiapan lokal tidak memulai model/training. Bagian di bawah merekam prosedur V2.
