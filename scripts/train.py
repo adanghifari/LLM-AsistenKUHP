@@ -9,6 +9,7 @@ import json
 import math
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -160,6 +161,26 @@ def top_level_output_hashes(directory: Path) -> dict[str, str]:
     }
 
 
+def evaluation_losses(log_history: list[dict[str, object]]) -> dict[int, float]:
+    """Validation loss per optimizer step. The history is part of every checkpoint, so it survives a resume."""
+    return {
+        int(entry["step"]): float(entry["eval_loss"])  # type: ignore[arg-type]
+        for entry in log_history
+        if "eval_loss" in entry and "step" in entry
+    }
+
+
+def evaluations_since_best(losses: dict[int, float]) -> int:
+    """How many evaluations have passed since the lowest finite validation loss."""
+    ordered = [losses[step] if math.isfinite(losses[step]) else math.inf for step in sorted(losses)]
+    return len(ordered) - 1 - ordered.index(min(ordered)) if ordered else 0
+
+
+def best_steps(losses: dict[int, float], keep: int) -> list[int]:
+    finite = [step for step in losses if math.isfinite(losses[step])]
+    return sorted(finite, key=lambda step: (losses[step], step))[:keep]
+
+
 def require_nonempty_jsonl(path: Path, label: str) -> None:
     if not path.is_file():
         raise SystemExit(
@@ -202,6 +223,24 @@ def main() -> None:
         help="Save resumable checkpoints every N optimizer steps; 0 saves at each epoch for full runs.",
     )
     parser.add_argument(
+        "--eval-steps",
+        type=int,
+        default=0,
+        help="Evaluate every N optimizer steps; 0 evaluates at each epoch. Needs --save-steps.",
+    )
+    parser.add_argument(
+        "--early-stopping-patience",
+        type=int,
+        default=0,
+        help="Stop after this many evaluations in a row without a lower validation loss; 0 never stops early.",
+    )
+    parser.add_argument(
+        "--keep-eval-adapters",
+        type=int,
+        default=0,
+        help="Keep the N evaluated adapters with the lowest validation loss as eval_adapter_step_<step>.",
+    )
+    parser.add_argument(
         "--resume-from-checkpoint",
         type=Path,
         help="Resume an existing full run from a Trainer checkpoint inside --output.",
@@ -226,6 +265,12 @@ def main() -> None:
         raise SystemExit("--save-steps must be zero (epoch saves) or a positive step count.")
     if args.max_steps > 0 and args.save_steps:
         raise SystemExit("--save-steps is for full runs; smoke runs do not save Trainer checkpoints.")
+    if min(args.eval_steps, args.early_stopping_patience, args.keep_eval_adapters) < 0:
+        raise SystemExit("--eval-steps, --early-stopping-patience, and --keep-eval-adapters cannot be negative.")
+    if args.eval_steps and not args.save_steps:
+        raise SystemExit("--eval-steps needs --save-steps so that an interrupted run can resume.")
+    if (args.early_stopping_patience or args.keep_eval_adapters) and not args.eval_steps:
+        raise SystemExit("--early-stopping-patience and --keep-eval-adapters need --eval-steps.")
     if args.resume_from_checkpoint and args.max_steps > 0:
         raise SystemExit("Smoke runs cannot resume from a Trainer checkpoint.")
 
@@ -456,6 +501,9 @@ def main() -> None:
                 "max_steps": args.max_steps,
                 "max_length": args.max_length,
                 "checkpoint_save_steps": args.save_steps,
+                "evaluation_every_steps": args.eval_steps,
+                "early_stopping_patience": args.early_stopping_patience,
+                "keep_eval_adapters": args.keep_eval_adapters,
                 "per_device_train_batch_size": TRAIN_BATCH_SIZE,
                 "per_device_eval_batch_size": EVAL_BATCH_SIZE,
                 "gradient_accumulation_steps": GRADIENT_ACCUMULATION_STEPS,
@@ -561,6 +609,9 @@ def main() -> None:
             "num_train_epochs",
             "max_length",
             "checkpoint_save_steps",
+            "evaluation_every_steps",
+            "early_stopping_patience",
+            "keep_eval_adapters",
             "per_device_train_batch_size",
             "gradient_accumulation_steps",
             "learning_rate",
@@ -789,8 +840,8 @@ def main() -> None:
             learning_rate=LEARNING_RATE,
             warmup_steps=warmup_steps,
             logging_steps=1,
-            eval_strategy="no" if is_smoke else "epoch",
-            eval_steps=None,
+            eval_strategy="no" if is_smoke else "steps" if args.eval_steps else "epoch",
+            eval_steps=args.eval_steps or None,
             save_strategy=save_strategy,
             save_steps=args.save_steps if args.save_steps else None,
             save_total_limit=3 if args.save_steps else 2,
@@ -860,7 +911,31 @@ def main() -> None:
                         current_session["best_validation_loss"] = float(eval_loss)
                         current_session["best_global_step"] = state.global_step
                         persist_run_config()
+                losses = evaluation_losses(state.log_history)
+                if args.keep_eval_adapters:
+                    keep_best_eval_adapters(losses, state.global_step, kwargs.get("model") or trainer.model)
+                if args.early_stopping_patience and evaluations_since_best(losses) >= args.early_stopping_patience:
+                    run_config["trainer"]["stopped_early_at_step"] = state.global_step
+                    persist_run_config()
+                    control.should_training_stop = True
                 return control
+
+        def keep_best_eval_adapters(losses, step, active_model) -> None:
+            """Validation loss is only a filter; the dev suite picks one of the kept adapters."""
+            wanted = best_steps(losses, args.keep_eval_adapters)
+            if step in wanted:
+                folder = output_dir / f"eval_adapter_step_{step}"
+                active_model.save_pretrained(str(folder))
+                tokenizer.save_pretrained(str(folder))
+            for folder in output_dir.glob("eval_adapter_step_*"):
+                if int(folder.name.rsplit("_", 1)[1]) not in wanted:
+                    shutil.rmtree(folder)
+            run_config["trainer"]["eval_adapters"] = [
+                {"step": kept, "eval_loss": losses[kept], "directory": recorded_path(folder)}
+                for kept in wanted
+                if (folder := output_dir / f"eval_adapter_step_{kept}").is_dir()
+            ]
+            persist_run_config()
 
         trainer = SFTTrainer(
             model=model,

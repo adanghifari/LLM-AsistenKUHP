@@ -218,7 +218,8 @@ class ColabV5PreparationTests(unittest.TestCase):
                     self.assertNotEqual(node.module, "rank_bm25")
 
         nb = json.loads(nb_path.read_text(encoding="utf-8"))
-        train_sha = v5_common.sha256_file(ROOT / "scripts" / "train.py")
+        # The V5 notebook belongs to the trainer inside its own bundle; scripts/train.py has moved on.
+        train_sha = next(item["sha256"] for item in manifest["files"] if item["path"] == "scripts/train.py")
         all_code = ""
         for idx, cell in enumerate(nb["cells"]):
             if cell["cell_type"] != "code":
