@@ -1,0 +1,102 @@
+{
+  "prompt_version": "chat-v11",
+  "checks": {
+    "legal_supported": 1721,
+    "legal_needs_facts": 286,
+    "legal_out_of_scope": 472,
+    "router_small_talk": 28,
+    "router_assistant_info": 15,
+    "router_out_of_scope": 161,
+    "router_legal": 702
+  },
+  "rows": {
+    "train:legal_answer": 2174,
+    "train:router": 801,
+    "valid:legal_answer": 305,
+    "valid:router": 105
+  },
+  "rows_by_source": {
+    "v5": 3085,
+    "team_table_lay_qa_v1": 300
+  },
+  "summary_names_cited_article": {
+    "v5": "1857/1857",
+    "team_table_lay_qa_v1": "150/150"
+  },
+  "team_cited_articles_not_named": {
+    "sft-v6-train-team-legal-022": [
+      "478"
+    ],
+    "sft-v6-train-team-legal-046": [
+      "476"
+    ],
+    "sft-v6-train-team-legal-047": [
+      "476"
+    ],
+    "sft-v6-train-team-legal-051": [
+      "476"
+    ],
+    "sft-v6-train-team-legal-065": [
+      "476"
+    ],
+    "sft-v6-train-team-legal-066": [
+      "476"
+    ],
+    "sft-v6-train-team-legal-069": [
+      "476"
+    ],
+    "sft-v6-train-team-legal-161": [
+      "165"
+    ]
+  },
+  "articles": {
+    "train": 260,
+    "valid": 39
+  },
+  "train_valid_article_overlap": 0,
+  "old_benchmark": {
+    "blocked_articles_found": 0,
+    "question_matches": 0,
+    "wording_limit": 0.6,
+    "close_questions": 0,
+    "allowed_articles_used": {
+      "262": 2,
+      "476": 86,
+      "478": 42,
+      "487": 12,
+      "494": 11,
+      "79": 6
+    },
+    "benchmark_hashes": {
+      "benchmark_v1_frozen.jsonl": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f",
+      "benchmark_v2_sft_holdout.jsonl": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+      "benchmark_v2_behavior_holdout.jsonl": "c26a2c3b8055effbb9a6e4ef25bf8c51042bc2060a3880bad45df029d4ba70bd"
+    }
+  },
+  "lay_tests": {
+    "wording_limit": 0.4,
+    "close_questions": 0,
+    "suite_sha256": {
+      "lay_dev_v1.jsonl": "d8b069b8d043f2bba46398b6ddff7c08b8dd674a9c363501cd38e841519951c2",
+      "lay_final_v1.jsonl": "0eae2184132c54680c005d458547b9255d355c3a8814562684aa9f89a0d0f75b"
+    }
+  },
+  "filler": {
+    "scope": "V5 rows",
+    "sentences_repeated": 0,
+    "reasons_repeated": 0,
+    "team_sentences_repeated_10_or_more": {
+      "penjara paling lama 5 tahun atau denda paling banyak kategori v.": 32,
+      "denda paling banyak kategori ii.": 30,
+      "penjara paling lama 4 tahun atau denda paling banyak kategori v.": 19,
+      "penjara paling lama 15 tahun.": 16,
+      "penjara paling lama 7 tahun atau denda paling banyak kategori v.": 14
+    }
+  },
+  "tokens": {
+    "max_length": 3584,
+    "max_total": 3583,
+    "mean_total": 2341.9,
+    "completion_tokens_train": 317761
+  }
+}

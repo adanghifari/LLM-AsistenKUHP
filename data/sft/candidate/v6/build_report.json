@@ -1,0 +1,151 @@
+{
+  "v5_close_to_tests_or_benchmarks": {
+    "sft-v5-train-legal-civil-0018": "meaning 0.921",
+    "sft-v5-train-legal-oos-0007": "benchmark wording 0.764",
+    "sft-v5-train-legal-oos-0069": "meaning 0.952",
+    "sft-v5-train-router-0017": "meaning 0.921",
+    "sft-v5-train-router-0043": "benchmark wording 0.764",
+    "sft-v5-train-router-0105": "meaning 0.952"
+  },
+  "v5_rejected_by_app_validator": {
+    "sft-v5-train-legal-flagship-0022": "Unsupported measure in prose: sepertiga"
+  },
+  "v5": {
+    "rows_in": 3673,
+    "rows_out": 3085,
+    "filler_reason_removed": 802,
+    "context_filled_from_search": 1819,
+    "router_query_replaced_by_question": 429,
+    "filler_sentence_removed": 643,
+    "context_fill_skips_missing_part": 72,
+    "same_refusal_dropped": 132,
+    "context_fill_limited_by_length": 7,
+    "dropped_close_to_tests_or_benchmarks": 6,
+    "quote_request_dropped": 449,
+    "dropped_by_app_validator": 1
+  },
+  "team": {
+    "rows": 200,
+    "close_to_tests": {
+      "11": "meaning 0.901 same article",
+      "13": "meaning 0.907 same article",
+      "14": "meaning 0.909 same article",
+      "21": "meaning 0.922",
+      "27": "meaning 0.928",
+      "38": "meaning 0.901 same article",
+      "44": "meaning 0.902 same article",
+      "61": "meaning 0.908 same article",
+      "108": "meaning 0.918 same article",
+      "114": "meaning 0.902 same article",
+      "123": "meaning 0.901 same article",
+      "125": "meaning 0.901 same article",
+      "129": "meaning 0.917 same article",
+      "130": "meaning 0.921",
+      "133": "meaning 0.905 same article",
+      "144": "meaning 0.924",
+      "149": "meaning 0.927",
+      "163": "meaning 0.921 same article",
+      "176": "meaning 0.901 same article",
+      "186": "meaning 0.922 same article",
+      "190": "meaning 0.901 same article",
+      "193": "meaning 0.915 same article",
+      "195": "meaning 0.901 same article",
+      "196": "meaning 0.924 same article",
+      "200": "meaning 0.919 same article"
+    },
+    "same_case_as_test": {
+      "143": "orang-14#1",
+      "156": "harta-15#1",
+      "167": "lintas-08#3",
+      "170": "harta-02#1",
+      "199": "orang-13#1"
+    },
+    "unsupported_claim": {
+      "59": "the judge weighing the reason is not in the cited text",
+      "94": "the judge weighing the surrender is not in the cited text",
+      "142": "the intent requirement is not in the cited text; Penjelasan Pasal 466 leaves the term to the judge"
+    },
+    "kept_sharing_deciding_point_with_tests": [
+      "107~harta-24#1",
+      "10~lintas-29#3",
+      "112~lintas-29#2",
+      "127~harta-24#1",
+      "132~orang-14#1",
+      "147~lintas-30#1",
+      "150~orang-10#1",
+      "155~harta-15#1",
+      "157~harta-34#1",
+      "157~lintas-08#3",
+      "158~harta-34#1",
+      "164~harta-34#1",
+      "165~harta-15#1",
+      "169~harta-02#1",
+      "169~harta-29#1",
+      "175~harta-02#1",
+      "183~harta-02#1",
+      "185~harta-27#1",
+      "192~lintas-29#1",
+      "22~harta-30#1",
+      "36~harta-25#1",
+      "42~harta-30#1",
+      "42~lintas-08#2",
+      "53~harta-30#1",
+      "55~harta-27#1",
+      "58~harta-30#1",
+      "65~harta-27#1"
+    ],
+    "no_statement_to_train": [
+      30,
+      177,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      187,
+      188,
+      189,
+      191,
+      192,
+      194,
+      197,
+      198
+    ],
+    "rejected_by_app_validator": {},
+    "kept": {
+      "team_lay_story": 150
+    }
+  },
+  "output": {
+    "train": {
+      "rows": 2975,
+      "by_task": {
+        "legal_answer": 2174,
+        "router": 801
+      },
+      "sha256": "01305666377b39828a0148f0bb091873cac8ce6956689ea4229d8240677fb7fa"
+    },
+    "valid": {
+      "rows": 410,
+      "by_task": {
+        "legal_answer": 305,
+        "router": 105
+      },
+      "sha256": "51df09478e018d3187e3d83412c872a5271b2eea43288c9ccd5e270ce7f2069d"
+    }
+  },
+  "inputs": {
+    "v5_train_sha256": "32e669a9c1cf769136156c4e0be0ea651b0723d20fd43017b3002ac328026b4a",
+    "v5_valid_sha256": "2180b9840390b2d75b519175b3afff9cac612a4ad8b87f118e1240a11887796b",
+    "team_table_sha256": "0cde66e3f6edc9f328a59b7b30a1aa797d73260b5f36ec1e6da21c65c2cd4a0d",
+    "overlap_review_sha256": "d01d7d02220e53532c10d8dae1692b0ac4df444545cb5b1c794d0243fb1add5c",
+    "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+    "lay_suites_sha256": {
+      "lay_dev_v1.jsonl": "d8b069b8d043f2bba46398b6ddff7c08b8dd674a9c363501cd38e841519951c2",
+      "lay_final_v1.jsonl": "0eae2184132c54680c005d458547b9255d355c3a8814562684aa9f89a0d0f75b"
+    },
+    "builder_sha256": "8e0f7cb07288684147ca30c3c6056a9a1e1db04ecdcef9f7c823d5eb85bb7e45"
+  }
+}

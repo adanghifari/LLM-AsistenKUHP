@@ -1,0 +1,37 @@
+{
+  "dataset_id": "kuhp-sft-v6-conversational",
+  "version": "6",
+  "status": "candidate",
+  "training_ready": false,
+  "prompt_version": "chat-v11",
+  "sources": {
+    "v5_final": "colab/kuhp-sft-v5-colab-handoff-883c24aa/data/sft/final/v5 (cleaned by fixed rules)",
+    "team_table": "data/sft/source/v6/lay_qa_team_v1.jsonl (AI-written per the file, not legal-expert reviewed)"
+  },
+  "human_review_performed": false,
+  "legal_expert_review_performed": false,
+  "files": {
+    "train.jsonl": {
+      "sha256": "01305666377b39828a0148f0bb091873cac8ce6956689ea4229d8240677fb7fa",
+      "record_count": 2975
+    },
+    "valid.jsonl": {
+      "sha256": "51df09478e018d3187e3d83412c872a5271b2eea43288c9ccd5e270ce7f2069d",
+      "record_count": 410
+    }
+  },
+  "inputs": {
+    "v5_train_sha256": "32e669a9c1cf769136156c4e0be0ea651b0723d20fd43017b3002ac328026b4a",
+    "v5_valid_sha256": "2180b9840390b2d75b519175b3afff9cac612a4ad8b87f118e1240a11887796b",
+    "team_table_sha256": "0cde66e3f6edc9f328a59b7b30a1aa797d73260b5f36ec1e6da21c65c2cd4a0d",
+    "overlap_review_sha256": "d01d7d02220e53532c10d8dae1692b0ac4df444545cb5b1c794d0243fb1add5c",
+    "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+    "lay_suites_sha256": {
+      "lay_dev_v1.jsonl": "d8b069b8d043f2bba46398b6ddff7c08b8dd674a9c363501cd38e841519951c2",
+      "lay_final_v1.jsonl": "0eae2184132c54680c005d458547b9255d355c3a8814562684aa9f89a0d0f75b"
+    },
+    "builder_sha256": "8e0f7cb07288684147ca30c3c6056a9a1e1db04ecdcef9f7c823d5eb85bb7e45"
+  },
+  "validation_sha256": "132014829c9caab50ce7306e90a0c7ad0f2e20b5f22bc607751686d011e2b40c",
+  "trainer_max_length": 3584
+}
