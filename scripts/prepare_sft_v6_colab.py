@@ -45,6 +45,46 @@ def verify_candidate(candidate_dir: Path) -> dict[str, Any]:
     return manifest
 
 
+# The trainer reads the final files with `datasets.load_dataset("json")`, which takes its columns from the
+# first block of the file and fails on a later row that has a column the first block lacks. Every final row
+# therefore has exactly these columns. The team row number stays in the id and in the hashed candidate data.
+FINAL_COLUMNS = (
+    "id", "split", "task_type", "style", "question_type", "question", "source_article_ids", "context",
+    "messages", "target_token_count", "completion_token_count", "review_status", "reviewer_type",
+    "reviewed_by", "training_ready",
+)
+FINAL_DEFAULTS: dict[str, Any] = {"style": "", "source_article_ids": [], "context": []}
+CANDIDATE_ONLY_COLUMNS = {"source", "source_row"}
+
+
+def final_row(row: dict[str, Any], total_tokens: int, completion_tokens: int) -> dict[str, Any]:
+    unknown = set(row) - set(FINAL_COLUMNS) - CANDIDATE_ONLY_COLUMNS
+    if unknown:
+        raise AssertionError(f"{row['id']} has columns the final files do not keep: {sorted(unknown)}")
+    full = {
+        **FINAL_DEFAULTS,
+        **row,
+        "target_token_count": total_tokens,
+        "completion_token_count": completion_tokens,
+        "review_status": "ai_pre_review_pass",
+        "reviewer_type": "ai",
+        "reviewed_by": "owner-delegated-ai",
+        "training_ready": True,
+    }
+    return {column: full[column] for column in FINAL_COLUMNS}
+
+
+def check_trainer_can_load(paths: dict[str, Path]) -> dict[str, int]:
+    """Load the final files the way scripts/train.py does, so a schema error stops here and not in training."""
+    import tempfile
+
+    from datasets import load_dataset
+
+    with tempfile.TemporaryDirectory() as cache:
+        dataset = load_dataset("json", data_files={name: str(path) for name, path in paths.items()}, cache_dir=cache)
+        return {name: len(split) for name, split in dataset.items()}
+
+
 def write_json(path: Path, value: Any) -> None:
     write_bytes_if_changed(path, (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
 
@@ -89,18 +129,14 @@ def main() -> None:
     by_id = {entry["id"]: entry for entry in tokens}
     selected: dict[str, list[dict[str, Any]]] = {"train": [], "valid": []}
     for row in records:
-        selected[row["split"]].append({
-            **row,
-            "target_token_count": by_id[row["id"]]["total_tokens"],
-            "completion_token_count": by_id[row["id"]]["completion_tokens"],
-            "review_status": "ai_pre_review_pass",
-            "reviewer_type": "ai",
-            "reviewed_by": "owner-delegated-ai",
-            "training_ready": True,
-        })
+        entry = by_id[row["id"]]
+        selected[row["split"]].append(final_row(row, entry["total_tokens"], entry["completion_tokens"]))
     FINAL_DIR.mkdir(parents=True, exist_ok=True)
     for split, rows in selected.items():
         write_bytes_if_changed(FINAL_DIR / f"{split}.jsonl", b"".join(serialize_jsonl_row(row) for row in rows))
+    loaded = check_trainer_can_load({"train": FINAL_DIR / "train.jsonl", "validation": FINAL_DIR / "valid.jsonl"})
+    if loaded != {"train": len(selected["train"]), "validation": len(selected["valid"])}:
+        raise AssertionError(f"load_dataset read {loaded}, expected {len(selected['train'])}/{len(selected['valid'])}")
     write_bytes_if_changed(FINAL_DIR / "token_ledger.jsonl", b"".join(serialize_jsonl_row(entry) for entry in tokens))
     validation = {
         "status": "PASS_TECHNICAL_OWNER_AI_EXPERIMENT",
@@ -108,6 +144,7 @@ def main() -> None:
         "selected_counts": {split: len(rows) for split, rows in selected.items()},
         "selected_task_counts": {split: dict(Counter(r["task_type"] for r in rows)) for split, rows in selected.items()},
         "excluded_over_budget": 0,
+        "trainer_loader_check": {"loader": "datasets.load_dataset('json')", "rows": loaded},
         "training_started": False,
     }
     write_json(FINAL_DIR / "validation.json", validation)

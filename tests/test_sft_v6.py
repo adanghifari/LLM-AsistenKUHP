@@ -207,6 +207,35 @@ class TeamTableTests(unittest.TestCase):
             self.assertEqual(read_xlsx_rows(path), [["No", "Pertanyaan", "", ""], ["1", "", "", "476 atau 486"]])
 
 
+class FinalFileTests(unittest.TestCase):
+    def test_every_final_row_has_the_same_columns_and_the_trainer_loader_reads_them(self):
+        from prepare_sft_v6_colab import FINAL_COLUMNS, check_trainer_can_load, final_row
+
+        messages = [{"role": "system", "content": "s"}, {"role": "user", "content": "u"},
+                    {"role": "assistant", "content": "a"}]
+        common = {"split": "train", "question_type": "q", "question": "q", "messages": messages,
+                  "review_status": "ai_pre_review_pass", "reviewer_type": "ai", "reviewed_by": "x",
+                  "training_ready": True}
+        v5_router = {"id": "sft-v5-train-router-0001", "task_type": "router", **common}
+        context = [{"evidence_id": "e", "article": "476", "record_type": "statute_article", "role": "gold",
+                    "source_text_sha256": "h"}]
+        team_legal = {"id": "sft-v6-train-team-legal-001", "task_type": "legal_answer", "style": "semi_formal",
+                      "source_article_ids": ["476"], "context": context, "source": "team_table_lay_qa_v1",
+                      "source_row": 1, **common}
+        rows = [final_row(v5_router, 10, 2)] * 1500 + [final_row(team_legal, 12, 3)] * 5
+        self.assertTrue(all(tuple(row) == FINAL_COLUMNS for row in rows))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "train.jsonl"
+            path.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+            self.assertEqual(check_trainer_can_load({"train": path}), {"train": len(rows)})
+
+    def test_an_unknown_column_stops_the_prepare_step(self):
+        from prepare_sft_v6_colab import final_row
+
+        with self.assertRaises(AssertionError):
+            final_row({"id": "x", "new_field": 1}, 1, 1)
+
+
 class NotebookTests(unittest.TestCase):
     def test_v6_notebook_uses_v6_settings_and_keeps_both_gates(self):
         from package_colab_v6 import build_notebook
