@@ -2,7 +2,7 @@
   "schema_version": 1,
   "bundle_id": "kuhp-sft-qwen3-4b-colab-v6-lay",
   "source": {
-    "commit": "def41a132ca594b86aefbe07fba4594981b20a37",
+    "commit": "8bf5a4decff384602583c8f60b23b3971d5b7453",
     "working_tree_dirty": true
   },
   "model": {
@@ -182,8 +182,8 @@
     },
     {
       "path": "scripts/prepare_sft_v6_colab.py",
-      "size_bytes": 8227,
-      "sha256": "ec602317d43a89ab8b5ccda2d9d7d74e3607ef7f821161331acd41bc3236e4fc"
+      "size_bytes": 10261,
+      "sha256": "66acddae5725be4b121a41eacb67bce15f1f9f65d3e1caf6af3c880d6de56af4"
     },
     {
       "path": "scripts/resume_compatibility.json",
