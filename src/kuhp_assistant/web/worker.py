@@ -6,13 +6,14 @@ import logging
 import sqlite3
 import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field, replace
 from typing import Any, Callable
 
 from .repository import ConversationRepository
 
 
 logger = logging.getLogger("kuhp_assistant.web.worker")
+PROGRESS_PHASES = frozenset({"preparing", "understanding", "retrieving", "generating", "validating"})
 
 VALID_WORKER_ERROR_CODES = frozenset(
     {
@@ -41,6 +42,7 @@ class TurnTask:
     conversation_id: str
     content: str
     mode: str
+    on_progress: Callable[[str], None] | None = field(default=None, repr=False, compare=False)
 
 
 TurnProcessor = Callable[[TurnTask, threading.Event, float], dict[str, Any]]
@@ -64,6 +66,7 @@ class TurnWorker:
         self._slot_occupied = False
         self._active_conversation_id: str | None = None
         self._active_turn_id: str | None = None
+        self._active_phase: str | None = None
         self._active_thread: threading.Thread | None = None
         self._cancel_event: threading.Event | None = None
         self._timeout_event: threading.Event | None = None
@@ -98,13 +101,29 @@ class TurnWorker:
             self._slot_occupied = True
             self._active_conversation_id = conversation_id
             self._active_turn_id = turn_id
+            self._active_phase = "preparing"
             return True
+
+    def get_progress(self, turn_id: str) -> str | None:
+        with self._state_lock:
+            return self._active_phase if self._active_turn_id == turn_id else None
+
+    def report_progress(self, turn_id: str, phase: str) -> None:
+        """Keep only allowlisted operational labels in memory, never model text."""
+        if phase not in PROGRESS_PHASES:
+            return
+        with self._state_lock:
+            if self._active_turn_id == turn_id and not (
+                self._cancel_event is not None and self._cancel_event.is_set()
+            ):
+                self._active_phase = phase
 
     def release_slot(self) -> None:
         with self._state_lock:
             self._slot_occupied = False
             self._active_conversation_id = None
             self._active_turn_id = None
+            self._active_phase = None
             self._active_thread = None
             self._cancel_event = None
             self._timeout_event = None
@@ -129,6 +148,7 @@ class TurnWorker:
             daemon=True,
         )
         with self._state_lock:
+            self._active_turn_id = task.turn_id
             self._active_thread = thread
             self._cancel_event = cancel_event
             self._timeout_event = timeout_event
@@ -210,7 +230,10 @@ class TurnWorker:
                     "Layanan pemrosesan jawaban belum tersedia.",
                 )
 
-            answer = self.processor(task, cancel_event, deadline)
+            task_with_progress = replace(
+                task, on_progress=lambda phase: self.report_progress(task.turn_id, phase)
+            )
+            answer = self.processor(task_with_progress, cancel_event, deadline)
 
             if timeout_event.is_set() or time.monotonic() >= deadline:
                 self._safe_fail(

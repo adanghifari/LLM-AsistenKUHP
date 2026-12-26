@@ -930,6 +930,7 @@ class ChatEngine:
         *,
         cancel_event: threading.Event | None = None,
         deadline: float | None = None,
+        on_progress: Callable[[str], None] | None = None,
     ) -> dict[str, Any]:
         """Process one user turn with authoritative conversation history and return an AnswerDTO dict."""
         self._check_abort(cancel_event, deadline)
@@ -995,6 +996,8 @@ class ChatEngine:
                     clarification_origin="application",
                 )
             self._check_abort(cancel_event, deadline)
+            if on_progress is not None:
+                on_progress("retrieving")
             try:
                 evidence = list(self.retriever.search(resolution.retrieval_query))[: self.max_evidence]
             except Exception as exc:
@@ -1031,6 +1034,8 @@ class ChatEngine:
         )
 
         self._check_abort(cancel_event, deadline)
+        if on_progress is not None:
+            on_progress("understanding")
         try:
             raw_route = self._invoke_generator(
                 router_messages,
@@ -1058,6 +1063,8 @@ class ChatEngine:
             )
 
         if route["intent"] in {"small_talk", "assistant_info"}:
+            if on_progress is not None:
+                on_progress("validating")
             conversational_payload = {
                 "status": route["intent"],
                 "summary": route["summary"],
@@ -1147,6 +1154,8 @@ class ChatEngine:
         if not retrieval_query.strip():
             retrieval_query = resolution.retrieval_query.strip() or trimmed
         self._check_abort(cancel_event, deadline)
+        if on_progress is not None:
+            on_progress("retrieving")
         try:
             evidence = list(self.retriever.search(retrieval_query))[: self.max_evidence]
         except Exception as exc:
@@ -1160,6 +1169,8 @@ class ChatEngine:
         )
 
         self._check_abort(cancel_event, deadline)
+        if on_progress is not None:
+            on_progress("generating")
         try:
             raw = self._invoke_generator(
                 messages,
@@ -1174,6 +1185,8 @@ class ChatEngine:
                 raise TurnCancelledError("Generasi model dihentikan.") from exc
             raise GenerationExecutionError("Pemrosesan jawaban oleh model lokal gagal.") from exc
 
+        if on_progress is not None:
+            on_progress("validating")
         try:
             validated = validate_chat_model_output(parse_json(raw), included_evidence, trimmed)
             if validated["status"] in {"small_talk", "assistant_info"}:

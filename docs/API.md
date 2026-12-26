@@ -72,6 +72,7 @@ Field ConversationSummary ditambah `messages: Message[]` urut sequence ascending
 - state: `pending | completed | failed`; ID pesan asisten/answer hanya terisi pada completed, error hanya pada failed.
 - error: null atau {code, message}; detail teknis tidak diekspos.
 - started_at null sampai worker mulai; finished_at null selama pending.
+- `progress_phase`: `preparing | understanding | retrieving | generating | validating | null`. Field respons tambahan, hanya berisi tahap operasional aktual untuk turn pending yang sedang aktif. Nilai null pada turn terminal atau bila tahap tidak tersedia. Disediakan pada polling turn dan `ConversationDetail.active_turn`; tidak diterima dari browser, tidak menyimpan teks model, dan tidak mengubah state/domain status. Tahap disimpan sementara dalam memori worker, bukan SQLite. Polling dapat melewati tahap yang selesai dalam kurang dari satu interval; tidak ada jaminan semua tahap tampil pada setiap pertanyaan.
 - failed merupakan kegagalan teknis. completed dengan status domain validation_failed/out_of_scope tetap jawaban terminal yang valid sebagai respons aplikasi.
 
 **AnswerDTO**

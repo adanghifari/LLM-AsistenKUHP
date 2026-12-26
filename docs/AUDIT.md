@@ -1,5 +1,35 @@
 # Audit dan register bukti website
 
+## Indikator proses aktual pada chat — 26 Desember 2026
+
+**IMPLEMENTED:** kartu pending memuat tiga titik/skeleton beranimasi opacity, timer dari timestamp server, nama mode, dan tahap aktual. Setelah 45 detik ditambahkan keterangan pemrosesan lokal. Timer tidak diumumkan per detik oleh screen reader; animasi dimatikan lewat reduced-motion. Prosa jawaban tetap tampil hanya setelah validasi. Engine melaporkan tahap melalui callback ke worker; worker hanya menerima enum allowlist dan memaparkannya melalui `Turn.progress_phase` pada polling/detail chat. Tidak menyimpan progress ke SQLite, tidak mengubah prompt/retrieval/validator, tidak menambahkan model atau streaming token.
+
+**PASS:** 41 tes backend (`test_turn_progress`, `test_chat_engine`, `test_web_turns`, `test_web_foundation`) dengan embedding stub yang menolak model load dan DB sementara. Empat tes progress membuktikan urutan tahap hukum, sapaan melewati retrieval, source_only melewati generasi, serta polling/detail memuat fase tanpa raw output dan menghilangkannya pada completed/failed. Termasuk regresi watchdog/slot inferensi. Frontend typecheck, lint dan production build lulus; `git diff --check` lulus.
+
+**Batas visual:** server fixture terpisah di port 8010 sempat dijalankan dengan generator/retriever sintetis dan DB sementara. Browser otomatis gagal attach; belum ada pemeriksaan visual desktop/mobile, timer di browser, atau reduced-motion secara live. Server fixture dihentikan setelah pemeriksaan; server utama dan DB pengguna tidak disentuh. Pengguna perlu restart backend dan refresh browser untuk menerima kontrak progress yang baru. Ini bukan uji inferensi atau evaluasi hukum V6.
+
+## Timeout demo V6 dapat dikonfigurasi — 26 Desember 2026
+
+Atas persetujuan pemilik setelah pesan timeout, tambahkan `--turn-timeout SECONDS` ke CLI backend dan launcher V6. Default CLI umum tetap 180 detik; launcher V6 memakai 600 detik. Nilai harus integer positif. Backend meneruskan nilai ke `WebConfig.turn_timeout_seconds`, sehingga deadline worker yang sudah ada tetap berlaku pada keseluruhan turn, termasuk router dan jawaban; pembatalan, loopback, serta slot inferensi tunggal tidak diubah.
+
+Pemeriksaan read-only sebelum perubahan: health backend `ready=true`, model/retrieval/database siap, mode base/finetuned/source_only tersedia, `inference_busy=false`. RTX 4050 Laptop melaporkan VRAM 5.584/6.141 MiB saat pemeriksaan. Angka tersebut bukan bukti penyebab timeout atau ukuran VRAM puncak saat permintaan gagal. Model V6 sudah dimuat oleh proses pengguna; kualitas jawaban belum dinilai.
+
+**PASS (17 tes terarah):** 7 tes launcher, termasuk penerusan default 600/nilai kustom dan penolakan nilai tidak valid; 9 tes foundation backend, termasuk default 180/nilai kustom ke konfigurasi; 1 tes watchdog timeout dengan worker terlambat yang tetap mempertahankan slot dan membuang hasil terlambat. Tes backend memakai stub `sentence_transformers` yang menolak pemuatan model serta DB sementara; tidak memuat bobot atau mengakses DB pengguna. `git diff --check` lulus. Percobaan awal suite backend tertahan pada import dependensi; pemilihan nama kelas worker pada percobaan isolasi pertama salah, lalu diperbaiki dan suite akhir 10/10 lulus.
+
+Server pengguna tidak dihentikan/dijalankan ulang oleh agen. Nilai 600 detik baru berlaku setelah pengguna restart dengan launcher yang diperbarui; belum ada inferensi nyata dengan deadline baru. Perubahan tidak memerlukan unduhan, instalasi, training atau build frontend.
+
+## Persiapan integrasi adapter V6 — 26 Desember 2026
+
+**PASS (statis dan integritas):** handoff `colab/kuhp-sft-v6-colab-handoff-34977143/` memuat 32/32 file yang cocok ukuran/SHA-256. Run ID `34977143-1d4b-447b-9c27-2a5c49ce195b`, metadata `status=completed`, step terakhir 744, best step 700, best validation loss `0.4146094024181366`; 2.975 train dan 410 validation. Revision `1cfa9a7208912126459214e8b04321603b3df60c` dan SHA-256 chunks RAG `701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe` cocok dengan proyek. Adapter LoRA untuk causal-LM; hash best adapter identik dengan adapter evaluasi step 700. Hash adalah pemeriksaan integritas terhadap manifest paket, bukan autentikasi penerbit.
+
+Launcher [start_v6_web.py](../scripts/start_v6_web.py) memilih adapter di tempat, memeriksa handoff/RAG sebelum start, mensyaratkan snapshot model pinned, menjalankan CLI lama dengan `--adapter` dan database demo V6 terpisah. Tidak memodifikasi prompt/validator, korpus, dataset aktif, indeks atau benchmark; tidak menyalin bobot atau memakai importer V1/V2 untuk mempromosikan data V6.
+
+**PASS (tes terarah):** `python -B -m unittest discover -s tests -p test_start_v6_web.py`: 5 tes lulus (paket valid, adapter rusak ditolak, RAG berbeda ditolak, prasyarat hilang tidak menjalankan server, check-only tidak menjalankan server). `python -B scripts/start_v6_web.py --check-only` lulus integritas 32/32 lalu melaporkan BLOCKED karena prasyarat lokal hilang. Tes memakai fixture sintetis dan folder sementara, tanpa model atau DB pengguna.
+
+**Batas prompt:** pemeriksaan teks system prompt pada data training menemukan tugas `legal_answer` dan `router` dengan prompt berbeda dari `chat-v8`; kontrak key JSON dasarnya sesuai jalur runtime, tetapi prompt tidak identik. V6 meminta gaya percakapan, sitasi eksplisit dan ancaman pidana dari bukti. Validator kode saat ini mengizinkan durasi/nominal yang ada di bukti; pernyataan awal bahwa semua angka ditahan telah dikoreksi. Belum ada perubahan prompt atau klaim paritas Colab.
+
+**Runtime BLOCKED:** `.models/Qwen3-4B`, `.models/multilingual-e5-small`, `.venv/Scripts/python.exe` dan build `web/dist/index.html` belum tersedia. Tidak menjalankan unduhan/instalasi/training/inferensi/server atau menilai mutu V6. Setup dan unduhan menunggu konfirmasi pengguna. Keputusan model final V3 dan bukti historis tetap terpisah. [Panduan demo V6](DEVELOPMENT.md#demo-adapter-v6).
+
 ## Verifikasi arsip evaluasi V3 (tahap 1 selesai) — 20 Desember 2026
 
 **PASS (integritas dan scoring offline):** pemilik mengunduh `results/evaluation/colab_v3_132d6a58/` dan ZIP pendamping. 20/20 file cocok SHA-256 ZIP; 45/45 file bundle cocok manifest dan 6/6 file adapter cocok handoff. Hash benchmark/RAG, revision, case IDs, generation, top-k dan max tokens cocok; metadata tidak menyimpan hash adapter saat runtime. 630 baris pasangan base/V3 lengkap, retrieval IDs identik pada 315 pasangan; status, gold counts dan semua metrics dihitung ulang dari JSONL menggunakan fungsi scoring murni dari bundle (tanpa import aplikasi), 3/3 metrics/run serta 10/10 baris CSV cocok. V3 310/315 vs base 298/315 status benar, 14 perbaikan dan dua regresi plain language; review hukum/groundedness manual 0. [Rincian](FINETUNING_EXPERIMENT.md#verifikasi-arsip-dan-analisis-kesalahan-otomatis). Tidak ada training, inferensi, perubahan output, dataset atau indeks.

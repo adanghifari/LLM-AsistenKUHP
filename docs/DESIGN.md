@@ -153,7 +153,7 @@ Fondasi visual mengambil karakter monokrom editorial (permukaan bersih, border `
 
 ### F. Pemrosesan, Polling, dan Dialog (`WEB-08`, `WEB-11`)
 
-- Saat turn `pending`: tampilkan indikator proses di bawah pesan user dengan `role="status"` / `aria-live="polite"`.
+- Saat turn `pending`: tampilkan kartu proses di bawah pesan user dengan titik beranimasi, skeleton dekoratif dan durasi `mm:ss`. Judul tahap memakai `role="status"` / `aria-live="polite"`; timer memakai `role="timer"` dan `aria-live="off"` agar tidak diumumkan tiap detik. Tahap aktual mengikuti `Turn.progress_phase`: menyiapkan pemrosesan, memahami pertanyaan, mencari sumber KUHP, menyusun jawaban, atau memeriksa bukti dan jawaban. Tanpa metadata tahap, gunakan label menyiapkan pemrosesan. Tahap yang tidak dijalankan (misalnya retrieval untuk sapaan) tidak ditampilkan. Tidak ada persentase buatan, token mentah, atau penalaran internal. Setelah 45 detik tampilkan keterangan bahwa pemrosesan lokal dapat membutuhkan waktu lebih lama. Timer berhenti saat kartu dilepas pada completed/failed atau pindah chat; membuka kembali chat memakai timestamp server. Animasi/skeleton tidak mengukur kemajuan.
 - Polling `GET /api/v1/turns/{id}` setiap `1000 ms`; saat error jaringan gunakan backoff `1s, 2s, 4s, 10s`. Hentikan polling saat `completed`/`failed` atau pengguna berpindah ke chat lain; saat membuka chat yang masih punya `active_turn` atau koneksi pulih, muat detail chat dan lanjutkan polling.
 - **Dialog Konfirmasi Hapus & Dialog Pengaturan:** gunakan elemen `<dialog>` / `role="dialog" aria-modal="true"`, tutup via tombol Tutup/Batal atau tombol `Escape`, dan pastikan fokus keyboard kembali ke tombol pemicu setelah dialog atau drawer ditutup.
 
@@ -162,4 +162,4 @@ Fondasi visual mengambil karakter monokrom editorial (permukaan bersih, border `
 - Semua tombol ikon (buka sidebar, tutup drawer, kirim, salin, hapus, pengaturan) wajib memiliki `aria-label` yang jelas dalam bahasa Indonesia.
 - Navigasi keyboard penuh (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Escape`) tanpa jebakan fokus di luar modal terbuka.
 - Kontras teks terhadap latar minimal `4,5:1` di tema terang maupun tema gelap.
-- Animasi hanya memakai transisi `opacity`, `background-color`, dan `border-color` berdurasi `120–180 ms`, dan dinonaktifkan pada `@media (prefers-reduced-motion: reduce)`.
+- Interaksi memakai transisi `opacity`, `background-color`, dan `border-color` berdurasi `120-180 ms`. Indikator pending memakai pulse opacity berulang `1,4-1,8 s`; animasi dinonaktifkan pada `@media (prefers-reduced-motion: reduce)` dengan titik dan skeleton tetap terlihat statis.

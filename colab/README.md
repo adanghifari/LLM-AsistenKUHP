@@ -1,5 +1,7 @@
 # Menjalankan fine-tuning Qwen3-4B di Google Colab
 
+**Handoff V6 — 26 Desember 2026:** hasil training terbaru ada di `kuhp-sft-v6-colab-handoff-34977143/`. Training telah selesai di Colab (744 step; best step 700); tidak perlu training ulang. Integritas 32/32 file, revision model dan hash RAG sudah cocok. Jalur integrasi aplikasi tersedia lewat [launcher V6](../scripts/start_v6_web.py) dan [panduan demo V6](../docs/DEVELOPMENT.md#demo-adapter-v6). Runtime masih menunggu model dasar, embedding, environment dan build frontend lokal. Prompt V6 berbeda dari runtime `chat-v8`; belum ada inferensi/evaluasi V6 di aplikasi dan belum mengganti keputusan final V3.
+
 **Status V3 — 20 Desember 2026:** training selesai dan adapter best step 372 ditetapkan sebagai model final eksperimen. Jangan memulai training/resume ulang. Simpan hasil evaluasi dari `MyDrive/kuhp_eval_v3/<timestamp>/` untuk audit dan laporan. [Catatan finalisasi](../docs/FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
 
 **Riwayat persiapan V3 — 19 Desember 2026:** gunakan [panduan V3](V3_RUN_GUIDE.md), [notebook V3](colab_finetune_qwen3_4b_v3.ipynb) dan `kuhp_colab_v3_bundle.zip`. Paket memuat 1.506 kandidat train dan 177 validation sebelum validasi token di Colab; seluruh 185 test_candidate hanya diagnostik. Pengguna menjalankan sendiri gate, smoke dan training; persiapan lokal tidak memulai model/training. Bagian di bawah merekam prosedur V2.

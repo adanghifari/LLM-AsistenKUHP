@@ -1,6 +1,7 @@
 export type ComponentStatus = "loading" | "ready" | "error" | "disabled";
 export type Mode = "base" | "finetuned" | "source_only";
 export type TurnState = "pending" | "completed" | "failed";
+export type TurnPhase = "preparing" | "understanding" | "retrieving" | "generating" | "validating";
 export type MessageRole = "user" | "assistant";
 export type ClarificationOrigin = "application" | "model" | null;
 
@@ -88,6 +89,7 @@ export interface TurnDTO {
   created_at: string;
   started_at: string | null;
   finished_at: string | null;
+  progress_phase?: TurnPhase | null;
 }
 
 export interface MessageDTO {

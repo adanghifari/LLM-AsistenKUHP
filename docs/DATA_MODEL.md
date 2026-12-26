@@ -8,6 +8,8 @@
 
 ## 1. Lokasi dan format
 
+`Turn.progress_phase` pada API adalah metadata operasional sementara di memori worker. Ini bukan kolom SQLite dan tidak memerlukan migrasi skema. Selesai/gagal/restart menghilangkan tahap aktif; state turn dan pemulihan pending tetap mengikuti transaksi di bawah. Timer UI dihitung dari `started_at`, atau `created_at` bila worker belum mulai; timer tidak ditulis tiap detik ke database.
+
 Database SQLite default `var/chat.sqlite3` relatif terhadap root proyek, bukan working directory terminal. Pengaturan server `KUHP_CHAT_DB` boleh menunjuk lokasi lokal lain; browser tidak dapat memilihnya. Folder var, file SQLite beserta -wal/-shm, log, dan backup diabaikan Git dan tidak disajikan sebagai aset.
 
 Gunakan UUID untuk ID, TEXT untuk timestamp UTC, INTEGER untuk urutan/durasi, serta JSON UTF-8 pada TEXT untuk payload jawaban. Skema JSON memiliki `answer_schema_version=1`. Migrasi skema database memakai `PRAGMA user_version`; database baru dimulai versi 1. Versi yang lebih baru dari aplikasi ditolak tanpa menghapus data. Sebelum migrasi database berisi data, buat backup konsisten saat tidak ada worker aktif; jika backup gagal, jangan lanjut migrasi.

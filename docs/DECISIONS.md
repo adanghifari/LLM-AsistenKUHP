@@ -36,6 +36,18 @@ Keputusan produk mengacu pada [PRD.md](PRD.md). Perubahan keputusan dicatat seba
 
 Pemilik menyetujui Qwen3-4B + adapter V3 run `132d6a58`, best step 372, sebagai model final eksperimen tugas besar dan menghentikan iterasi fine-tuning sementara. Ini menggantikan kebutuhan melanjutkan iterasi setelah D-21 tanpa menghapus bukti V1/V2. Dasar: training aktual selesai dan grafik regresi yang diperlihatkan pemilik mendukung pemilihan V3; hasil raw telah diverifikasi lokal, dengan batas provenance dan review hukum yang tercatat. Gunakan `--adapter` eksplisit untuk demo; default CLI tanpa adapter, RAG v2, dataset/benchmark dan guardrail tetap. Tidak ada pelatihan baru tanpa izin pemilik. Rincian: [finalisasi V3](FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
 
+## D-23 - Jalur demo adapter V6 terpisah (26 Desember 2026)
+
+Atas persetujuan pemilik, siapkan launcher V6 yang memakai `best_adapter` step 700 dari handoff run `34977143` langsung melalui CLI `--adapter` yang sudah ada. Tidak menyalin bobot, menjalankan ulang training, mempromosikan dataset V6, atau mengganti default CLI/keputusan final V3. Gunakan database demo V6 terpisah dan periksa integritas/RAG serta snapshot model pinned sebelum start. Prompt training V6 berbeda dari `chat-v8`; pertahankan prompt/validator runtime sampai penyelarasan disetujui dan diuji. Runtime masih diblokir prasyarat lokal; unduhan/instalasi memerlukan konfirmasi pengguna. [Bukti](AUDIT.md#persiapan-integrasi-adapter-v6--26-desember-2026).
+
+## D-24 - Timeout demo V6 600 detik (26 Desember 2026)
+
+Pemilik menyetujui penambahan opsi timeout setelah pertanyaan kompleks melewati deadline awal. Tambahkan `--turn-timeout` integer positif, default launcher V6 600 detik dan CLI umum tetap 180 detik. Pakai deadline worker yang ada untuk keseluruhan turn; tidak menambah retry, antrean, proses model, atau mengubah validator. Perubahan baru aktif setelah restart oleh pengguna. Timeout lebih panjang bukan optimasi kecepatan; penyebab latensi masih perlu diagnosis jika masalah berulang. [Panduan](DEVELOPMENT.md#demo-adapter-v6).
+
+## D-25 - Indikator proses mengikuti tahap aktual (26 Desember 2026)
+
+Pemilik menyetujui animasi, durasi dan tahap pemrosesan pada chat. Gunakan callback engine ke worker yang menerima label allowlist; expose `progress_phase` pada polling/detail turn tanpa migrasi SQLite atau penulisan per tahap. Frontend menampilkan timer dari timestamp server, pulse dekoratif dan label tahap aktual; tidak mensimulasikan persentase atau streaming jawaban yang belum divalidasi. Pertahankan perbedaan alur sapaan, hukum, dan source_only. Tahap cepat boleh terlewati pada polling 1 detik. Animasi dinonaktifkan untuk reduced-motion. [Kontrak](API.md) dan [desain](DESIGN.md).
+
 ## Dasar teknis
 
 Dokumentasi berikut diakses melalui Context7 saat perencanaan/penyusunan pada 16 Desember 2026; ini dasar rancangan, bukan bukti library sudah dipasang:

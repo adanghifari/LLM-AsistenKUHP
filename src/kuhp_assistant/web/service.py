@@ -81,6 +81,7 @@ def build_chat_processor(
                 history_pairs=history_pairs,
                 cancel_event=cancel_event,
                 deadline=deadline,
+                on_progress=task.on_progress,
             )
         except ContextBudgetExceededError as exc:
             raise TurnExecutionError(
@@ -526,8 +527,7 @@ class ConversationService:
             updated_at=record.updated_at,
         )
 
-    @staticmethod
-    def _to_turn_dto(record: TurnRecord) -> TurnDTO:
+    def _to_turn_dto(self, record: TurnRecord) -> TurnDTO:
         return TurnDTO(
             id=record.id,
             conversation_id=record.conversation_id,
@@ -541,4 +541,5 @@ class ConversationService:
             created_at=record.created_at,
             started_at=record.started_at,
             finished_at=record.finished_at,
+            progress_phase=self.worker.get_progress(record.id) if record.state == "pending" else None,
         )

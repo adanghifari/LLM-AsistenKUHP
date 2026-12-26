@@ -10,6 +10,12 @@ Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan l
 - [Audit website](docs/AUDIT.md) · [prosedur pengujian](docs/TESTING.md)
 - [Kesiapan fine-tuning](docs/PRE_FINETUNING_READINESS.md) · [riwayat Dataset RAG](docs/RAG_DATASET.md)
 
+## Integrasi handoff V6 — 26 Desember 2026
+
+Handoff `colab/kuhp-sft-v6-colab-handoff-34977143/` sudah diperiksa: 32/32 file cocok ukuran/SHA-256, revision Qwen3-4B dan hash RAG sesuai proyek. Metadata menyatakan training selesai 744 step, adapter terbaik step 700. Launcher [start_v6_web.py](scripts/start_v6_web.py) memakai `best_adapter` langsung tanpa menyalin bobot atau training ulang. Panduan dan batas kompatibilitas prompt ada di [demo V6](docs/DEVELOPMENT.md#demo-adapter-v6).
+
+**Status runtime:** setelah setup oleh pemilik, health backend menyatakan model/retrieval siap dan mode base/finetuned/source_only tersedia. Launcher V6 kini memakai timeout 600 detik; indikator tahap aktual, animasi dan timer telah ditambahkan serta build frontend lulus. Perubahan indikator memerlukan restart backend/refresh oleh pemilik; pemeriksaan visual browser belum berhasil. Prompt training V6 berbeda dari `chat-v8`; kualitas jawaban V6 belum dievaluasi. Integrasi ini belum mengganti keputusan final V3 atau hasil evaluasi historis.
+
 ## Status proyek — 20 Desember 2026
 
 - **Model final tugas besar: Qwen3-4B + adapter V3.** Pemilik memilih run Colab `132d6a58` (best step 372) dan menghentikan iterasi fine-tuning sementara. Training selesai 372/372 step, 2 epoch, 1.488 train + 177 validation setelah 18 train dikeluarkan karena batas 3.072 token. Handoff 16/16 file cocok ukuran dan SHA-256. Evaluasi V3 telah diarsipkan di [results/evaluation/colab_v3_132d6a58](results/evaluation/colab_v3_132d6a58/): 20/20 file cocok ZIP; 630 baris base/adapter, seluruh metrics dan 10 baris comparison.csv terverifikasi. Status accuracy exact lookup 145/148, behavior 30/30, broad 135/137; citation recall behavior turun dari 90% ke 80%. Demo V3 belum diverifikasi. Lihat [finalisasi V3](docs/FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026). V1/V2 dipertahankan sebagai pembanding; snapshot RAG v2 tetap aktif.

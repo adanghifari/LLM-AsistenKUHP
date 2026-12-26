@@ -1,10 +1,14 @@
 import tempfile
 import unittest
+from unittest.mock import patch
+import contextlib
+import io
 from pathlib import Path
 
 from fastapi.testclient import TestClient
 
 from kuhp_assistant.web.__main__ import build_parser
+from kuhp_assistant.web.__main__ import main as web_main
 from kuhp_assistant.web.app import create_app
 from kuhp_assistant.web.config import WebConfig
 
@@ -13,6 +17,23 @@ CANONICAL_BASE_URL = "http://127.0.0.1:8000"
 
 
 class WebFoundationTests(unittest.TestCase):
+    def test_cli_default_timeout_and_explicit_timeout_reach_runtime_config(self):
+        with patch("kuhp_assistant.web.__main__.create_app") as create, patch(
+            "kuhp_assistant.web.__main__.uvicorn.run"
+        ):
+            for argv, expected in (([], 180), (["--turn-timeout", "600"], 600)):
+                with self.subTest(argv=argv):
+                    web_main(argv)
+                    self.assertEqual(create.call_args.args[0].turn_timeout_seconds, expected)
+
+    def test_cli_rejects_invalid_timeout_before_app_creation(self):
+        with patch("kuhp_assistant.web.__main__.create_app") as create, contextlib.redirect_stderr(io.StringIO()):
+            for value in ("0", "-1", "inf"):
+                with self.subTest(value=value), self.assertRaises(SystemExit) as error:
+                    web_main(["--turn-timeout", value])
+                self.assertEqual(error.exception.code, 2)
+            create.assert_not_called()
+
     def test_loopback_host_is_enforced_in_config(self):
         with self.assertRaises(ValueError):
             WebConfig(host="0.0.0.0")

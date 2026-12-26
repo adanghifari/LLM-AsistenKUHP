@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import type { AnswerDTO, MessageDTO, TurnDTO } from "../types/api";
+import type { AnswerDTO, MessageDTO, TurnDTO, TurnPhase } from "../types/api";
 import {
   ANSWER_STATUS_LABELS,
   TURN_ERROR_LABELS,
+  MODE_LABELS,
   formatCopyableAnswer,
   parseValidAnswer,
 } from "../utils/format";
@@ -198,6 +199,54 @@ function AssistantTurn({
   );
 }
 
+const PHASE_LABELS: Record<TurnPhase, string> = {
+  preparing: "Menyiapkan pemrosesan",
+  understanding: "Memahami pertanyaan",
+  retrieving: "Mencari sumber KUHP",
+  generating: "Menyusun jawaban",
+  validating: "Memeriksa bukti dan jawaban",
+};
+
+function ProcessingIndicator({ turn }: { turn: TurnDTO }) {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const start = Date.parse(turn.started_at ?? turn.created_at);
+  const elapsed = Number.isFinite(start) ? Math.max(0, Math.floor((now - start) / 1000)) : 0;
+  const duration = `${Math.floor(elapsed / 60).toString().padStart(2, "0")}:${(elapsed % 60).toString().padStart(2, "0")}`;
+  const phase = turn.progress_phase ?? "preparing";
+
+  return (
+    <section className={styles.processingCard} aria-label="Pemrosesan pertanyaan">
+      <div className={styles.processingHeader}>
+        <span className={styles.processingEyebrow}>
+          <span className={styles.processingDots} aria-hidden="true"><i /><i /><i /></span>
+          {turn.mode === "source_only" ? "Pencarian berlangsung" : "AI sedang bekerja"}
+        </span>
+        <span className={styles.processingTimer} role="timer" aria-live="off" aria-label={`Waktu berjalan ${duration}`}>
+          {duration}
+        </span>
+      </div>
+      <p className={styles.processingTitle} role="status" aria-live="polite" aria-atomic="true">
+        {PHASE_LABELS[phase]}<span aria-hidden="true">…</span>
+      </p>
+      <div className={styles.processingLines} aria-hidden="true"><span /><span /><span /></div>
+      <div className={styles.processingFooter}>
+        <span>{MODE_LABELS[turn.mode]}</span>
+        <span>{turn.mode === "source_only" ? "Mencari kandidat sumber" : "Jawaban tampil setelah pemeriksaan selesai"}</span>
+      </div>
+      {elapsed >= 45 && (
+        <p className={styles.processingHint}>
+          Pemrosesan masih berlangsung. Pertanyaan kompleks pada model lokal dapat memerlukan waktu lebih lama.
+        </p>
+      )}
+    </section>
+  );
+}
+
 export function MessageList({
   conversationKey,
   messages,
@@ -257,9 +306,7 @@ export function MessageList({
       })}
 
       {activeTurn?.state === "pending" && (
-        <div className={styles.pendingPill} role="status" aria-live="polite">
-          Sedang memproses pertanyaan ({activeTurn.mode})...
-        </div>
+        <ProcessingIndicator key={activeTurn.id} turn={activeTurn} />
       )}
     </div>
   );

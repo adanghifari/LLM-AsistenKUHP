@@ -63,8 +63,9 @@ Konfigurasi diimplementasikan oleh [WebConfig](../src/kuhp_assistant/web/config.
 | `--source-only` | Tidak memuat LLM; hanya mengaktifkan mode `source_only` (kandidat sumber) |
 | `--dev` | Mengaktifkan `/api/docs`, `/api/openapi.json`, dan tambahan origin `http://127.0.0.1:5173` (proxy Vite); **jangan dipakai untuk demo** |
 | `--port` | `8000` (bind tetap ke loopback `127.0.0.1`) |
+| `--turn-timeout` | Batas total pemrosesan satu pertanyaan, integer positif dalam detik; default CLI umum `180`, default launcher demo V6 `600` |
 
-Server tidak mengunduh model otomatis saat start dan tidak membuka bind `0.0.0.0`. Batas timeout satu turn adalah `180 s` dengan slot worker tunggal.
+Server tidak mengunduh model otomatis saat start dan tidak membuka bind `0.0.0.0`. Batas timeout default satu turn adalah `180 s` dengan slot worker tunggal; dapat dikonfigurasi lewat `--turn-timeout`. Nilainya berlaku untuk keseluruhan turn termasuk routing, retrieval, dan generasi jawaban.
 
 ## 3. Langkah menjalankan website, mode development, dan pengujian
 
@@ -90,6 +91,38 @@ $env:PYTHONPATH = "src"
 ~~~powershell
 $env:KUHP_CHAT_DB = "var/demo_sandbox.sqlite3"
 ~~~
+
+### Demo adapter V6
+
+Handoff terbaru `colab/kuhp-sft-v6-colab-handoff-34977143/` berasal dari training Colab yang sudah selesai, bukan input untuk training ulang. Gunakan `best_adapter` (step 700), bukan adapter epoch terakhir step 744. Pada 26 Desember 2026, 32/32 file cocok ukuran/SHA-256; revision model dan hash RAG v2 cocok dengan checkout.
+
+Dari root repo, launcher khusus V6 dapat dijalankan dengan Python yang sudah tersedia. Mode pemeriksaan memakai standard library saja:
+
+~~~powershell
+python -B scripts/start_v6_web.py --check-only
+~~~
+
+Exit code `0`: integritas handoff dan keberadaan file prasyarat lulus; bukan bukti dependensi/bobot/inferensi siap. Exit code `1`: handoff/RAG tidak valid. Exit code `2`: file prasyarat lokal belum tersedia. Pemeriksaan tidak memasang paket, mengunduh model, membuat database, menyalin adapter, atau memuat bobot.
+
+Setelah environment proyek, model dasar pinned, embedding dan build frontend tersedia:
+
+~~~powershell
+python -B scripts/start_v6_web.py
+~~~
+
+Launcher V6 memakai timeout `600` detik (10 menit) secara default. Untuk menetapkannya eksplisit:
+
+~~~powershell
+.\.venv\Scripts\python.exe -B scripts/start_v6_web.py --turn-timeout 600
+~~~
+
+Hentikan server lama dengan `Ctrl+C`, lalu jalankan ulang agar nilai baru berlaku. Tidak perlu menginstal dependensi atau membangun frontend ulang. Nilai nol/negatif ditolak. Timeout lebih panjang memberi model waktu tambahan; ini tidak mempercepat inferensi atau membuktikan pertanyaan kompleks akan selesai. CLI langsung juga menerima flag yang sama.
+
+Launcher memeriksa snapshot model pinned dengan verifier yang sudah ada sebelum menjalankan CLI website. Adapter dibaca langsung dari handoff melalui `--adapter`; database demo memakai `var/demo_v6.sqlite3`, konfigurasi hanya berlaku pada proses anak, model berjalan offline, bind tetap loopback. Buka http://127.0.0.1:8000/ lalu pilih `finetuned` setelah health menyatakan siap. Jangan menjalankan proses inferensi kedua bersamaan. V3 tetap dapat dijalankan dengan perintah historis di bawah.
+
+**Batas kompatibilitas:** backbone, jenis adapter LoRA causal-LM dan skema JSON router/jawaban sesuai jalur aplikasi, tetapi teks system prompt training V6 berbeda dari `chat-v8`. V6 menambahkan gaya percakapan, arahan sitasi/ancaman pidana dan instruksi query rewrite. Integrasi ini tetap memakai prompt serta validator runtime yang ada; hasilnya belum setara dengan konfigurasi Colab. Validator kode mengizinkan durasi/nominal yang ada dalam bukti dan menolak yang tidak didukung; jangan mengubahnya hanya untuk meloloskan output. Kesetaraan prompt, budget token, inferensi, latensi dan kualitas jawaban masih perlu diuji terpisah. Ini bukan promosi V6 sebagai model final eksperimen.
+
+**Kondisi checkout 26 Desember 2026:** `.venv/Scripts/python.exe`, model dasar, embedding, dan `web/dist/index.html` belum tersedia. Launcher sudah diuji berhenti sebelum start pada kondisi ini. Tidak ada unduhan, instalasi, training atau demo model yang dilakukan.
 
 ### Demo model final V3
 

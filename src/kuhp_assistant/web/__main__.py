@@ -22,11 +22,18 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model", type=Path, default=DEFAULT_MODEL_DIR, help="Path lokal model dasar.")
     parser.add_argument("--adapter", type=Path, default=None, help="Path lokal adapter LoRA opsional.")
     parser.add_argument("--port", type=int, default=8000, help="Port loopback (default 8000).")
+    parser.add_argument(
+        "--turn-timeout", type=int, default=180, metavar="SECONDS",
+        help="Batas pemrosesan satu pertanyaan dalam detik (default 180; harus positif).",
+    )
     return parser
 
 
 def main(argv: list[str] | None = None) -> None:
-    args = build_parser().parse_args(argv)
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.turn_timeout <= 0:
+        parser.error("--turn-timeout harus lebih dari 0 detik.")
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(levelname)s %(name)s %(message)s",
@@ -38,6 +45,7 @@ def main(argv: list[str] | None = None) -> None:
         model_path=args.model,
         adapter_path=args.adapter,
         port=args.port,
+        turn_timeout_seconds=args.turn_timeout,
     )
     app = create_app(config)
     uvicorn.run(

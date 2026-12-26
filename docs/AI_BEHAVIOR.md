@@ -14,6 +14,8 @@ Target tetap Qwen3-4B dengan generator lokal yang ada; mode base/finetuned memak
 
 Website tidak menampilkan chain of thought, prompt internal, token mentah, atau raw JSON model. Hanya AnswerDTO yang telah dibentuk backend boleh menjadi jawaban.
 
+Selama pending, engine boleh mengirim enum tahap operasional (`understanding`, `retrieving`, `generating`, `validating`) ke worker untuk indikator UI, bukan isi penalaran. Tahap diterbitkan tepat sebelum pekerjaan terkait; sapaan tidak menjalankan tahap retrieval/generasi jawaban hukum, dan source_only tidak menampilkan generasi AI. Tidak ada streaming prosa sebelum validasi. Metadata tahap tidak disimpan sebagai riwayat, tidak mengubah prompt atau pemilihan evidence, dan bukan ukuran mutu/kemajuan jawaban.
+
 Pada mode `base`/`finetuned`, generasi pertama LLM menafsirkan maksud pesan secara semantik. Sapaan, pertanyaan tentang asisten, dan permintaan di luar cakupan selesai setelah generasi itu tanpa retrieval. Untuk pertanyaan hukum, generasi pertama juga menulis kueri pencarian berdasarkan pesan dan konteks; backend mencari sumber, lalu generasi kedua menyusun jawaban dari bukti terpilih. Jawaban percakapan tidak menampilkan sumber hukum, dan pertanyaan campuran dengan bagian hukum tetap memakai RAG. Profil asisten dibatasi pada nama, fungsi, cakupan snapshot, tanggal, dan batas kemampuan yang diberikan backend. `source_only` tetap tidak menjalankan LLM dan hanya menampilkan kandidat retrieval.
 
 ## 2. Riwayat dan rujukan lanjutan
