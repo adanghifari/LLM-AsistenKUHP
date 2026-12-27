@@ -2,7 +2,7 @@
 
 **Status:** versi aktif `chat-v11` memakai system prompt `chat-v10` dengan alur pencarian dan pemeriksaan baru ([D-25](DECISIONS.md)). Dasarnya, orkestrasi model-led `chat-v10` (penyebutan pasal/ayat relevan di awal `summary`, `out_of_scope` alami tervalidasi, metadata pasal di riwayat chat, multi-pasal exact lookup, perbaikan RRF zero-score, `max_new_tokens=512`) diimplementasikan dan lulus seluruh unit test lokal serta diselaraskan 100% dengan paket dataset SFT V5. Hasil live `chat-v9` V4 dan audit persiapan V5 tercatat di [AUDIT.md](AUDIT.md).
 
-**Pembaruan:** 24 Desember 2026.
+**Pembaruan:** 27 Desember 2026.
 
 **Acuan:** [PRD.md](PRD.md), [ARCHITECTURE.md](ARCHITECTURE.md), [API.md](API.md).
 
@@ -14,7 +14,9 @@ Target tetap Qwen3-4B dengan generator lokal yang ada; mode base/finetuned memak
 
 Website tidak menampilkan chain of thought, prompt internal, token mentah, atau raw JSON model. Hanya AnswerDTO yang telah dibentuk backend boleh menjadi jawaban.
 
-Pada mode `base`/`finetuned`, generasi pertama LLM menafsirkan maksud pesan secara semantik. Sapaan dan pertanyaan tentang asisten selesai setelah generasi itu tanpa retrieval. Penolakan `out_of_scope` atau keluaran router yang tidak terbaca dicek dengan pencarian: bila reranker menemukan sumber yang cocok (skor ≥ 0,5), pertanyaan diteruskan ke tahap jawaban; bila tidak, penolakan berlaku. Untuk pertanyaan hukum, generasi pertama juga menulis kueri pencarian berdasarkan pesan dan konteks; backend mencari sumber, lalu generasi kedua menyusun jawaban dari bukti terpilih. Jawaban percakapan tidak menampilkan sumber hukum, dan pertanyaan campuran dengan bagian hukum tetap memakai RAG. Profil asisten dibatasi pada nama, fungsi, cakupan snapshot, tanggal, dan batas kemampuan yang diberikan backend. `source_only` tetap tidak menjalankan LLM dan hanya menampilkan kandidat retrieval.
+Selama pending, engine dapat mengirim enum tahap operasional (`understanding`, `retrieving`, `generating`, `validating`) ke worker untuk indikator UI, bukan isi penalaran. Tahap diterbitkan tepat sebelum pekerjaan terkait; sapaan tidak menjalankan retrieval/generasi jawaban hukum, `source_only` tidak menampilkan generasi AI, dan bila terjadi percobaan perbaikan validasi (`chat-v11`), tahap `generating` dan `validating` dapat dilaporkan kembali secara aktual. Tidak ada streaming prosa sebelum validasi. Metadata tahap hanya disimpan sementara di memori worker, tidak mengubah prompt atau pemilihan evidence, dan bukan ukuran mutu/kemajuan jawaban.
+
+Pada mode `base`/`finetuned`, generasi pertama LLM menafsirkan maksud pesan secara semantik. Sapaan dan pertanyaan tentang asisten selesai setelah generasi itu tanpa retrieval. Penolakan `out_of_scope` atau keluaran router yang tidak terbaca dicek dengan pencarian: bila reranker menemukan sumber yang cocok (skor ≥ 0,5), pertanyaan diteruskan ke tahap jawaban; bila tidak, penolakan berlaku. Untuk pertanyaan hukum, generasi pertama juga menulis kueri pencarian berdasarkan pesan dan konteks; backend mencari sumber (`search_many`, dengan diversifikasi 1 `statute_article` per pasal berbeda untuk pertanyaan daftar/ragam pasal seperti *"pasal berapa aja"*), lalu generasi kedua menyusun jawaban dari bukti terpilih. Validator mengizinkan penyebutan nomor pasal rujukan silang yang tertulis eksplisit di dalam teks bukti terpilih (bukan dari kandidat yang tidak dikutip). Untuk `supported`/`needs_facts`, backend menyalin `legal_basis` (ancaman pidana & tabel denda Pasal 79) dan, bila pengguna meminta bunyi/isi/teks/rumusan pasal, menyalin teks asli `statute_quotes` langsung ke bagian utama jawaban. Jawaban percakapan tidak menampilkan sumber hukum, dan pertanyaan campuran dengan bagian hukum tetap memakai RAG. Profil asisten dibatasi pada nama, fungsi, cakupan snapshot, tanggal, dan batas kemampuan yang diberikan backend. `source_only` tetap tidak menjalankan LLM dan hanya menampilkan kandidat retrieval.
 
 ## 2. Riwayat dan rujukan lanjutan
 
@@ -40,7 +42,7 @@ Default awal website, yang harus dibuktikan pada mesin demo:
 | Budget | Nilai |
 | --- | --- |
 | Batas keseluruhan prompt + keluaran | 4.096 token, dibatasi lagi oleh kapasitas tokenizer/model aktif |
-| Cadangan keluaran | 512 token (`DEFAULT_OUTPUT_RESERVE_TOKENS = 512`, `max_new_tokens = 512` pada runtime website `chat-v10`) |
+| Cadangan keluaran | 512 token (`DEFAULT_OUTPUT_RESERVE_TOKENS = 512`, `max_new_tokens = 512` pada runtime website `chat-v10`/`chat-v11`) |
 | Riwayat | Maksimal empat pasangan completed dan 1.024 token |
 | Retrieval | Maksimal lima evidence; pilih blok utuh beserta efek hukum |
 

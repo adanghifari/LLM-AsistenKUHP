@@ -2,7 +2,7 @@
 
 **Status 20 Desember 2026:** V3 run `132d6a58` selesai dan dipilih sebagai model final eksperimen. Prosedur ini adalah riwayat/reproduksi; jangan jalankan ulang training tanpa instruksi baru. [Catatan finalisasi](../docs/FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
 
-**Setelah training selesai:** untuk handoff `132d6a58`, gunakan [bundle evaluasi](kuhp_colab_eval_v3.zip) dan [notebook evaluasi](colab_evaluate_v3.ipynb). Unggah ZIP ke MyDrive, buka notebook di runtime GPU, jalankan setup dan benchmark 148 kasus terlebih dahulu. Benchmark 30 dan 137 kasus melengkapi diagnosis. Sel terakhir menghasilkan CSV/PNG di MyDrive. V1/V2 memakai hasil historis; evaluasi tersebut bukan perbandingan ulang pada runtime yang identik. Tidak perlu training ulang.
+**Setelah training selesai:** untuk handoff `132d6a58`, gunakan bundle evaluasi (`kuhp_colab_eval_v3.zip`, arsip lokal di luar Git) dan [notebook evaluasi](colab_evaluate_v3.ipynb). Unggah ZIP ke MyDrive, buka notebook di runtime GPU, jalankan setup dan benchmark 148 kasus terlebih dahulu. Benchmark 30 dan 137 kasus melengkapi diagnosis. Sel terakhir menghasilkan CSV/PNG di MyDrive. V1/V2 memakai hasil historis; evaluasi tersebut bukan perbandingan ulang pada runtime yang identik. Tidak perlu training ulang.
 
 Paket disiapkan 19 Desember 2026. **Anda yang menjalankan semua sel Colab.** Belum ada tokenisasi Qwen3, pemuatan bobot, smoke atau training yang dijalankan pada persiapan lokal ini.
 

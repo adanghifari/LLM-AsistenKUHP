@@ -230,5 +230,69 @@ class LegalBasisTests(unittest.TestCase):
         self.assertGreater(len(with_penalty), 400)
 
 
+class CrossReferenceAndStatuteQuotesTests(unittest.TestCase):
+    def test_cross_references_inside_selected_evidence_are_allowed_but_unselected_rejected(self):
+        pasal_470 = make_evidence(
+            "470",
+            text=(
+                "UU No. 1 Tahun 2023 tentang KUHP, Pasal 470\n"
+                "Tindak Pidana sebagaimana dimaksud dalam Pasal 466 sampai dengan Pasal 469, "
+                "pidananya dapat ditambah 1/3 (satu per tiga), jika Tindak Pidana tersebut dilakukan "
+                "terhadap Pejabat."
+            ),
+        )
+        unselected_476 = make_evidence("476")
+        valid_payload = {
+            "status": "supported",
+            "summary": (
+                "Menurut Pasal 470 KUHP, tindak pidana pada Pasal 466 sampai Pasal 469 "
+                "pidananya dapat ditambah 1/3 jika dilakukan terhadap Pejabat."
+            ),
+            "reason": "",
+            "missing_facts": [],
+            "evidence_ids": [pasal_470.id],
+        }
+        validated = validate_chat_model_output(valid_payload, [pasal_470, unselected_476], "kalau bunyi pasal 470?")
+        self.assertEqual(validated["evidence_ids"], [pasal_470.id])
+
+        bad_payload = {
+            **valid_payload,
+            "summary": "Menurut Pasal 470 dan Pasal 476 KUHP, pidananya dapat ditambah 1/3.",
+        }
+        with self.assertRaisesRegex(ValueError, "selected evidence_ids"):
+            validate_chat_model_output(bad_payload, [pasal_470, unselected_476], "kalau bunyi pasal 470?")
+
+    def test_statute_quotes_appear_for_wording_requests_and_stay_empty_for_story_questions(self):
+        pasal_476 = make_evidence("476")
+        companion_477 = make_evidence("477")
+        engine, _ = make_engine(
+            RankedRetriever([pasal_476, companion_477], 0.9),
+            [
+                json.dumps(
+                    {
+                        "status": "supported",
+                        "summary": "Berdasarkan Pasal 476 KUHP, pencurian diatur dengan ancaman pidana.",
+                        "reason": "",
+                        "missing_facts": [],
+                        "evidence_ids": [pasal_476.id, companion_477.id],
+                    }
+                )
+            ],
+            LEGAL,
+        )
+        wording_answer = engine.answer_turn("bunyi pasal 476 tuh kaya gimana?")
+        self.assertEqual(len(wording_answer["statute_quotes"]), 1)
+        self.assertEqual(wording_answer["statute_quotes"][0]["article"], "476")
+        self.assertEqual(wording_answer["statute_quotes"][0]["text"], pasal_476.text)
+
+        engine2, _ = make_engine(
+            RankedRetriever([EMBEZZLEMENT], 0.9),
+            [supported(GOOD, EMBEZZLEMENT)],
+            LEGAL,
+        )
+        story_answer = engine2.answer_turn(STORY)
+        self.assertEqual(story_answer["statute_quotes"], [])
+
+
 if __name__ == "__main__":
     unittest.main()

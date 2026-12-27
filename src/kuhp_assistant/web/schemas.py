@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, field_validator
 ComponentStatus = Literal["loading", "ready", "error", "disabled"]
 Mode = Literal["base", "finetuned", "source_only"]
 TurnState = Literal["pending", "completed", "failed"]
+TurnPhase = Literal["preparing", "understanding", "retrieving", "generating", "validating"]
 MessageRole = Literal["user", "assistant"]
 
 
@@ -81,6 +82,7 @@ class TurnDTO(StrictModel):
     created_at: str
     started_at: str | None
     finished_at: str | None
+    progress_phase: TurnPhase | None = None
 
 
 class MessageDTO(StrictModel):

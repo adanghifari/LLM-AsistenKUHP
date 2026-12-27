@@ -1,6 +1,7 @@
 export type ComponentStatus = "loading" | "ready" | "error" | "disabled";
 export type Mode = "base" | "finetuned" | "source_only";
 export type TurnState = "pending" | "completed" | "failed";
+export type TurnPhase = "preparing" | "understanding" | "retrieving" | "generating" | "validating";
 export type MessageRole = "user" | "assistant";
 export type ClarificationOrigin = "application" | "model" | null;
 
@@ -80,6 +81,16 @@ export interface LegalBasisDTO {
   fines: FineCategoryDTO[];
 }
 
+/** Verbatim statute text copied by the backend when the user asks for an article's wording. */
+export interface StatuteQuoteDTO {
+  evidence_id: string;
+  article: string;
+  citation_label: string;
+  locator_label: string;
+  legal_status: string;
+  text: string;
+}
+
 export interface AnswerDTO {
   status: AnswerStatus;
   summary: string;
@@ -88,6 +99,8 @@ export interface AnswerDTO {
   sources: SourceDTO[];
   /** Missing in answers stored before chat-v11. */
   legal_basis?: LegalBasisDTO[];
+  /** Present when the user asks for the wording/text of cited statute articles. */
+  statute_quotes?: StatuteQuoteDTO[];
   snapshot_date: string;
   model_mode: Mode;
   model_revision: string | null;
@@ -116,6 +129,7 @@ export interface TurnDTO {
   created_at: string;
   started_at: string | null;
   finished_at: string | null;
+  progress_phase?: TurnPhase | null;
 }
 
 export interface MessageDTO {

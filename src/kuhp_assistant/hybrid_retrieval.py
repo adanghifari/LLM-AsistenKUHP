@@ -21,6 +21,10 @@ RRF_CONSTANT = 60.0
 RERANK_SOURCE_CHARS = 900
 ARTICLE_REFERENCE_RE = re.compile(r"\bpasal\s+(\d{1,3}\s*[a-z]?)\b", re.IGNORECASE)
 PARAGRAPH_REFERENCE_RE = re.compile(r"\bayat\s*\(?\s*(\d+)\s*\)?", re.IGNORECASE)
+BROAD_ARTICLE_QUERY_RE = re.compile(
+    r"\b(?:pasal[\s-]+pasal|pasal\s+(?:berapa|apa|mana)\s+(?:saja|aja)|daftar\s+pasal|apa\s+(?:saja|aja)\s+pasal)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -273,6 +277,29 @@ class HybridRetriever:
             pool = [pool[i] for i in sorted(range(len(pool)), key=lambda i: -scores[i])]
 
         selected: list[Evidence] = []
+        if BROAD_ARTICLE_QUERY_RE.search(question):
+            # When the user asks which articles cover a topic/case, maximize distinct statute articles first
+            # so Penjelasan chunks of one article do not crowd out core sibling articles from top-k.
+            seen_articles: set[str] = set()
+            seen_ids: set[str] = set()
+            for prefer_statute in (True, False):
+                for item in pool:
+                    if item.id in seen_ids:
+                        continue
+                    if prefer_statute and item.record_type != "statute_article":
+                        continue
+                    key = item.article or item.id
+                    if key in seen_articles:
+                        continue
+                    seen_articles.add(key)
+                    seen_ids.add(item.id)
+                    selected.append(item)
+            for item in pool:
+                if item.id not in seen_ids:
+                    seen_ids.add(item.id)
+                    selected.append(item)
+            return selected, relevance
+
         per_article = {}
         for item in pool:
             key = item.article or item.id

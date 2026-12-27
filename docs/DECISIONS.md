@@ -77,6 +77,18 @@ Masalah yang dituju: V5 penuh kalimat template (alasan yang sama di 1.554 baris 
 
 Batas: tabel tim ditulis AI menurut file sumbernya dan tidak ditinjau ahli hukum; pemeriksaan otomatis hanya memastikan angka pidana ada di pasal yang dikutip, bukan bahwa kesimpulan hukumnya benar.
 
+## D-27 — Jalur demo launcher adapter V6 di atas runtime `chat-v11` (27 Desember 2026)
+
+Siapkan launcher [start_v6_web.py](../scripts/start_v6_web.py) yang memverifikasi integritas 32/32 file handoff `colab/kuhp-sft-v6-colab-handoff-34977143/` (run `34977143`, `best_adapter` step 700), hash RAG v2, dan snapshot model pinned sebelum menjalankan CLI `--adapter` di atas runtime `chat-v11` (yang memiliki SHA-256 system prompt identik dengan training V6). Bobot adapter dipakai langsung di tempat tanpa menyalin bobot atau training ulang, memakai database demo terpisah `var/demo_v6.sqlite3`, dan menyetel default `KUHP_EMBED_DEVICE=cpu` bila belum ditentukan. Tanpa bobot opsional `bge-reranker-v2-m3`, pencarian tetap berjalan memakai hybrid + indeks awam (`lay_index`) dan perilaku penolakan router standar. Keputusan historis V3–V5 tetap tersimpan terpisah.
+
+## D-28 — Timeout pemrosesan turn dapat dikonfigurasi (`--turn-timeout`) (27 Desember 2026)
+
+Tambahkan flag `--turn-timeout SECONDS` (integer positif) pada CLI backend dan launcher V6. Default CLI umum tetap `180` detik, sedangkan default launcher demo V6 adalah `600` detik. Nilai diteruskan ke `WebConfig.turn_timeout_seconds` untuk deadline keseluruhan turn (router, retrieval, generasi, dan percobaan perbaikan validasi); slot inferensi tunggal, pembatalan, dan loopback tidak diubah. Timeout lebih panjang memberi waktu tambahan pada perangkat lokal, bukan optimasi latensi.
+
+## D-29 — Indikator proses aktual pada UI chat (`Turn.progress_phase`) (27 Desember 2026)
+
+Gunakan callback engine ke worker yang hanya menerima label allowlist (`preparing | understanding | retrieving | generating | validating`) dan memaparkannya melalui `Turn.progress_phase` pada polling/detail turn tanpa migrasi SQLite. Frontend (`MessageList.tsx`) menampilkan kartu proses beranimasi halus, durasi `mm:ss` dari timestamp server, label tahap aktual, serta keterangan tambahan setelah 45 detik (dengan dukungan `prefers-reduced-motion`). Tidak ada persentase buatan atau streaming prosa sebelum validasi.
+
 ## Dasar teknis
 
 Dokumentasi berikut diakses melalui Context7 saat perencanaan/penyusunan pada 16 Desember 2026; ini dasar rancangan, bukan bukti library sudah dipasang:

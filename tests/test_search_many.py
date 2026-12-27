@@ -109,6 +109,16 @@ class SearchManyTests(unittest.TestCase):
         self.assertTrue(any(text.endswith("Contoh: motor pinjaman digadaikan") for text in reranker.passages))
         self.assertNotIn("digadaikan", result.evidence[0].text)
 
+    def test_broad_article_list_query_prefers_distinct_statute_articles(self):
+        result = make_retriever().search_many(
+            ["pencurian barang orang lain"],
+            question="kalau pasal tentang pencurian ada di pasal berapa aja?",
+            limit=3,
+        )
+        articles = [item.article for item in result.evidence]
+        self.assertEqual(len(articles), len(set(articles)))
+        self.assertTrue(all(item.record_type == "statute_article" for item in result.evidence))
+
 
 if __name__ == "__main__":
     unittest.main()

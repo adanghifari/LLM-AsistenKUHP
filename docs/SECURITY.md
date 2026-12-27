@@ -50,7 +50,7 @@ localStorage hanya untuk tema. Draft tidak dipersistenkan ke browser; jangan men
 
 ## 5. Beban, log dan pemulihan
 
-Satu inferensi aktif; operasi yang baru saat busy ditolak sebelum pesan baru disimpan. Identitas request mencegah klik ganda/retry membuat generasi ganda. Deadline awal 180 detik, tanpa antrean tanpa batas. Slot tidak dilepas sampai worker berhenti walau turn telah timeout; mekanisme ada di ARCHITECTURE.
+Satu inferensi aktif; operasi yang baru saat busy ditolak sebelum pesan baru disimpan. Identitas request mencegah klik ganda/retry membuat generasi ganda. Deadline default CLI 180 detik (dapat dikonfigurasi lewat `--turn-timeout`, misalnya 600 detik pada launcher demo V6), tanpa antrean tanpa batas. Slot tidak dilepas sampai worker berhenti walau turn telah timeout; mekanisme ada di ARCHITECTURE.
 
 Log default hanya timestamp, correlation request_id, route template, tahap, code error, status HTTP dan durasi. Jangan mencatat body/query chat, judul, prompt, teks bukti, keluaran mentah, nilai field validasi, token atau path absolut. Matikan access log default yang membocorkan parameter; gunakan logger yang meredaksi. Traceback lengkap bukan respons pengguna dan tidak dicatat secara default bila berpotensi membawa isi prompt.
 

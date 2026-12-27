@@ -99,6 +99,10 @@ NON_LEGAL_HISTORY_STATUSES = {"small_talk", "assistant_info", "out_of_scope"}
 # The final suite must not be used to change it.
 REFUSAL_RECHECK_RELEVANCE = 0.5
 FINE_QUESTION_RE = re.compile(r"\b(?:denda(?:nya|an)?|didenda|rupiah|bayar\s+berapa|berapa\s+(?:juta|ribu))\b", re.IGNORECASE)
+ARTICLE_TEXT_REQUEST_RE = re.compile(
+    r"\b(?:bunyi(?:nya)?|isi(?:nya)?|teks(?:nya)?|rumusan(?:nya)?|redaksi(?:nya)?|kutipan(?:nya)?)\b",
+    re.IGNORECASE,
+)
 
 # Start of a validator message -> what the second attempt must fix.
 REPAIR_HINTS = (
@@ -112,7 +116,11 @@ REPAIR_HINTS = (
     ("Needs-facts answer", "missing_facts harus memuat pertanyaan fakta bila status needs_facts"),
     ("Invented or unverified", "evidence_ids memuat ID yang tidak ada pada konteks sumber"),
     ("Invented article", "jawaban menyebut pasal yang tidak ada pada bukti"),
-    ("Prose cited an article", "jawaban menyebut pasal yang ID buktinya tidak dicantumkan di evidence_ids"),
+    (
+        "Prose cited an article",
+        "jawaban menyebut pasal yang ID buktinya belum dicantumkan di evidence_ids; "
+        "cantumkan seluruh ID bukti yang relevan di evidence_ids atau sebut hanya pasal yang ID-nya ada di evidence_ids",
+    ),
     ("Unsupported measure", "jawaban memuat angka pidana, denda, atau nominal yang tidak ada pada bukti terpilih"),
     ("Model generated a URL", "jawaban memuat URL"),
     ("Definitive guilt", "jawaban memastikan seseorang bersalah atau dipenjara"),
@@ -602,6 +610,37 @@ def evaluate_event_time(
     return TimeEvaluation(status="ok")
 
 
+def build_statute_quotes(question: str, sources: Sequence[Evidence]) -> list[dict[str, Any]]:
+    """Copy verbatim statute article texts for main-section display when the user asks for an article's wording."""
+    if not question.strip() or not ARTICLE_TEXT_REQUEST_RE.search(question):
+        return []
+    statutes: list[Evidence] = []
+    seen_ids: set[str] = set()
+    for item in sources:
+        if item.record_type != "statute_article" or item.id in seen_ids:
+            continue
+        seen_ids.add(item.id)
+        statutes.append(item)
+    if not statutes:
+        return []
+    requested_articles = {article.upper() for article in extract_articles(question)}
+    if requested_articles:
+        matching = [item for item in statutes if item.article.upper() in requested_articles]
+        if matching:
+            statutes = matching
+    return [
+        {
+            "evidence_id": item.id,
+            "article": item.article,
+            "citation_label": item.citation_label,
+            "locator_label": item.locator_label,
+            "legal_status": item.legal_status,
+            "text": item.text,
+        }
+        for item in statutes
+    ]
+
+
 def validate_chat_model_output(
     value: dict[str, Any],
     included_evidence: list[Evidence],
@@ -659,9 +698,19 @@ def validate_chat_model_output(
         + " ".join(validated["missing_facts"])
     )
 
-    # Every Pasal cited in model prose must come from the selected evidence IDs, not merely unselected candidates.
-    cited_articles = set(re.findall(r"\bPasal\s+(\d{1,4})\b", prose, flags=re.IGNORECASE))
-    if cited_articles - {item.article for item in selected_evidence}:
+    # Every Pasal cited in model prose must come from the selected evidence IDs or cross-references
+    # explicitly written inside those selected evidence texts, never from unselected candidates.
+    cited_articles = {
+        article.upper()
+        for article in re.findall(r"\bPasal\s+(\d{1,4}[A-Za-z]?)\b", prose, flags=re.IGNORECASE)
+    }
+    selected_articles = {str(item.article).upper() for item in selected_evidence}
+    selected_source_references = {
+        article.upper()
+        for item in selected_evidence
+        for article in re.findall(r"\bPasal\s+(\d{1,4}[A-Za-z]?)\b", item.prompt_block(), flags=re.IGNORECASE)
+    }
+    if cited_articles - selected_articles - selected_source_references:
         raise ValueError("Prose cited an article not included in selected evidence_ids")
 
     # Penalties must come from the evidence the answer cites, not from another candidate in the prompt.
@@ -801,6 +850,7 @@ class ChatEngine:
         context_truncated: bool = False,
         clarification_origin: str | None = None,
         prompt_version: str | None = None,
+        question: str = "",
     ) -> dict[str, Any]:
         return {
             "status": status,
@@ -808,9 +858,12 @@ class ChatEngine:
             "reason": reason,
             "missing_facts": list(missing_facts),
             "sources": [serialize_source(item) for item in sources],
-            # Copied from the cited articles by the backend; the model does not write this part.
+            # Copied from the cited articles by the backend; the model does not write these parts.
             "legal_basis": (
                 build_legal_basis(sources, self._fine_categories) if status in {"supported", "needs_facts"} else []
+            ),
+            "statute_quotes": (
+                build_statute_quotes(question, sources) if status in {"supported", "needs_facts"} else []
             ),
             "snapshot_date": self.corpus.snapshot_date,
             "model_mode": mode,
@@ -1048,12 +1101,17 @@ class ChatEngine:
         cancel_event: threading.Event | None,
         deadline: float | None,
         trace: dict[str, Any],
+        on_progress: Callable[[str], None] | None = None,
     ) -> dict[str, Any] | None:
         """Return a validated answer. A rejected draft gets one more attempt that names the failed check."""
         drafts = trace.setdefault("drafts", [])
         for attempt in (1, 2):
             started = time.monotonic()
+            if on_progress is not None:
+                on_progress("generating")
             raw = self._generate(messages, mode, cancel_event, deadline)
+            if on_progress is not None:
+                on_progress("validating")
             try:
                 validated = validate_chat_model_output(parse_json(raw), evidence, question)
                 if validated["status"] in {"small_talk", "assistant_info"}:
@@ -1078,6 +1136,7 @@ class ChatEngine:
         cancel_event: threading.Event | None = None,
         deadline: float | None = None,
         trace: dict[str, Any] | None = None,
+        on_progress: Callable[[str], None] | None = None,
     ) -> dict[str, Any]:
         """Process one user turn with authoritative conversation history and return an AnswerDTO dict.
 
@@ -1148,6 +1207,8 @@ class ChatEngine:
                     clarification_origin="application",
                 )
             self._check_abort(cancel_event, deadline)
+            if on_progress is not None:
+                on_progress("retrieving")
             evidence, _ = self._retrieve([resolution.retrieval_query], resolution.retrieval_query)
             if not evidence:
                 return self._build_answer(
@@ -1179,6 +1240,8 @@ class ChatEngine:
             resolved_query=trimmed,
         )
 
+        if on_progress is not None:
+            on_progress("understanding")
         raw_route = self._generate(router_messages, mode, cancel_event, deadline)
         trace["raw_route"] = raw_route
         # Set when the router gives no legal route; the answer to return unless the search disagrees.
@@ -1197,6 +1260,8 @@ class ChatEngine:
             )
 
         if route["intent"] in {"small_talk", "assistant_info"}:
+            if on_progress is not None:
+                on_progress("validating")
             conversational_payload = {
                 "status": route["intent"],
                 "summary": route["summary"],
@@ -1249,6 +1314,8 @@ class ChatEngine:
             if resolution.clarify_summary is not None or getattr(self.retriever, "reranker", None) is None:
                 return refusal
             self._check_abort(cancel_event, deadline)
+            if on_progress is not None:
+                on_progress("retrieving")
             evidence, relevance = self._retrieve([question_in_context], question_in_context)
             trace.update(refusal_relevance=relevance, evidence_ids=[item.id for item in evidence])
             if relevance is None or relevance < REFUSAL_RECHECK_RELEVANCE:
@@ -1294,6 +1361,8 @@ class ChatEngine:
 
         if evidence is None:
             self._check_abort(cancel_event, deadline)
+            if on_progress is not None:
+                on_progress("retrieving")
             # A follow-up such as "Kalau malam hari?" means little alone; the routed query adds its topic.
             ranking_text = f"{route_query}\n{question_in_context}" if router_pairs else question_in_context
             evidence, relevance = self._retrieve([route_query, question_in_context], ranking_text)
@@ -1308,7 +1377,8 @@ class ChatEngine:
         )
         trace["prompt_evidence_ids"] = [item.id for item in included_evidence]
         validated = self._draft_legal_answer(
-            messages, included_evidence, trimmed, mode, cancel_event, deadline, trace
+            messages, included_evidence, trimmed, mode, cancel_event, deadline, trace,
+            on_progress=on_progress,
         )
         if validated is None and refusal is not None:
             return refusal
@@ -1360,4 +1430,5 @@ class ChatEngine:
             mode=mode,
             context_truncated=context_truncated,
             clarification_origin=clarification_origin,
+            question=trimmed,
         )

@@ -2,31 +2,32 @@
 
 **Status:** arsitektur website lokal telah diimplementasikan; pemeriksaan terbaru dan batas runtime ada di [AUDIT.md](AUDIT.md).
 
-**Pembaruan:** 17 Desember 2026.
+**Pembaruan:** 27 Desember 2026.
 
 **Acuan:** [PRD.md](PRD.md), [DECISIONS.md](DECISIONS.md).
 
 ## 1. Keadaan sekarang dan tujuan
 
-Kode sekarang mempertahankan `app.py`/`SnapshotAssistant` sebagai jalur Gradio single-turn, serta menyediakan website React/Vite + FastAPI/SQLite dengan percakapan multi-turn. `ChatEngine` mengatur konteks, routing semantik, query rewrite, retrieval, generasi jawaban hukum, guardrail, dan `SourceDTO`. `HFGenerator` tetap menjadi satu model lokal untuk router dan jawaban; aplikasi tidak memakai provider kedua. Serializer website membaca metadata `Evidence` penuh.
+Kode sekarang mempertahankan `app.py`/`SnapshotAssistant` sebagai jalur Gradio single-turn, serta menyediakan website React/Vite + FastAPI/SQLite dengan percakapan multi-turn (`chat-v11`). `ChatEngine` mengatur konteks, routing semantik, query rewrite, retrieval `search_many` (BM25 + `multilingual-e5-small` + indeks istilah awam `data/retrieval/lay_v1` + reranker lokal opsional `BAAI/bge-reranker-v2-m3`), cek ulang penolakan router (bila reranker aktif), generasi jawaban hukum dengan 1x percobaan perbaikan validasi, guardrail (termasuk `claim_checks` dan rujukan silang bukti terpilih), `legal_basis`, `statute_quotes`, dan `SourceDTO`. `HFGenerator` tetap menjadi satu-satunya generator teks lokal untuk router dan jawaban (`prefill_chunk_size=512`); reranker lokal hanya mengurutkan bukti dan tidak menulis teks. Serializer website membaca metadata `Evidence` penuh.
 
 Website menambahkan lapisan percakapan di atas mesin tersebut. Korpus aktif tetap snapshot `data/rag/v2/`. Jalur pilot delapan pasal bukan default dan bukan pengganti snapshot dalam pengujian website.
 
 ~~~mermaid
 flowchart TD
-    U[Browser: React / TypeScript] -->|JSON, satu origin| API[FastAPI /api/v1]
-    API --> C[Layanan percakapan dan turn]
-    C <--> DB[(SQLite lokal)]
-    C -->|satu pekerjaan aktif| W[Worker inferensi dalam proses]
-    W --> P[ChatEngine: konteks dan budget]
-    P --> I[HFGenerator: maksud dan query]
-    I -->|Sosial/meta/luar-cakupan| V[Validator dan DTO]
-    I -->|Pertanyaan hukum| R[Waktu/rujukan dan HybridRetriever]
-    R --> L[HFGenerator: jawaban dari bukti]
+    U["Browser: React / TypeScript"] -->|"JSON, satu origin"| API["FastAPI /api/v1"]
+    API --> C["Layanan percakapan dan turn"]
+    C <--> DB[("SQLite lokal")]
+    C -->|"satu pekerjaan aktif"| W["Worker inferensi + progress_phase"]
+    W --> P["ChatEngine: konteks dan budget"]
+    P --> I["HFGenerator: maksud dan query"]
+    I -->|"Sosial / meta"| V["Validator, legal_basis, statute_quotes & DTO"]
+    I -->|"Luar cakupan (cek ulang bila reranker aktif)"| R["Waktu/rujukan & search_many (+ lay_index / reranker)"]
+    I -->|"Pertanyaan hukum"| R
+    R --> L["HFGenerator: jawaban dari bukti (+ 1x repair)"]
     L --> V
-    V -->|transaksi final| DB
-    API -->|GET status turn| U
-    S[Build frontend statis] --> U
+    V -->|"transaksi final"| DB
+    API -->|"GET status turn & progress_phase"| U
+    S["Build frontend statis"] --> U
 ~~~
 
 ## 2. Batas komponen
@@ -60,11 +61,11 @@ Dasar: [lifespan FastAPI](https://fastapi.tiangolo.com/advanced/events/), [front
 1. Frontend memuat health dan daftar chat. Chat baru belum punya record; saat kirim pertama, buat conversation, lalu kirim turn dengan client_request_id UUID yang sama untuk setiap retry penerimaan.
 2. API memeriksa deduplikasi sebelum busy/readiness. Permintaan identik untuk turn yang sudah diterima mengembalikan turn lama. Perbedaan isi/mode pada ID sama ditolak.
 3. Dalam bagian kritis slot: periksa readiness dan chat, simpan turn pending beserta pesan pengguna satu kali dalam transaksi, lalu jadwalkan worker. Jika penjadwalan gagal, tandai failed dan lepaskan slot.
-4. Worker memuat hanya turn selesai sebelum turn ini dan membangun konteks menurut [AI_BEHAVIOR.md](AI_BEHAVIOR.md). Pada mode `base`/`finetuned`, router LLM menilai maksud; sosial/meta/luar-cakupan selesai tanpa retrieval. Pertanyaan hukum melewati cek waktu/rujukan, query rewrite, retrieval, generasi jawaban kedua, lalu validasi. `source_only` melewati cek waktu/rujukan dan retrieval saja.
-5. Transaksi final memasukkan satu pesan asisten dan menandai completed. Kegagalan teknis menandai failed tanpa menyimpan keluaran model mentah; slot dilepas dalam semua jalur.
-6. Frontend polling status setiap 1 detik dan berhenti pada status terminal; pindah chat menghentikan polling UI, pekerjaan server tetap berjalan. Refresh memuat active_turn dari detail chat dan meneruskan polling.
+4. Worker memuat hanya turn selesai sebelum turn ini dan membangun konteks menurut [AI_BEHAVIOR.md](AI_BEHAVIOR.md), sambil melaporkan tahap operasional aktual (`preparing`, `understanding`, `retrieving`, `generating`, `validating`) ke memori worker (`Turn.progress_phase`, tidak ditulis ke SQLite). Pada mode `base`/`finetuned`, router LLM menilai maksud; sapaan/meta selesai tanpa retrieval, sedangkan penolakan luar cakupan/keluaran tak terbaca dicek ulang oleh pencarian bila reranker aktif (`REFUSAL_RECHECK_RELEVANCE = 0.5`). Pertanyaan hukum melewati cek waktu/rujukan, query rewrite, `search_many`, generasi jawaban kedua (dengan 1x percobaan perbaikan bila gagal validasi), lalu penyalinan `legal_basis` dan `statute_quotes` dari bukti terpilih. `source_only` melewati cek waktu/rujukan dan retrieval saja.
+5. Transaksi final memasukkan satu pesan asisten dan menandai completed. Kegagalan teknis menandai failed tanpa menyimpan keluaran model mentah; slot dilepas dan `progress_phase` dikosongkan dalam semua jalur.
+6. Frontend polling status setiap 1 detik (memperbarui `progress_phase` selama `pending`) dan berhenti pada status terminal; pindah chat menghentikan polling UI, pekerjaan server tetap berjalan. Refresh memuat active_turn dari detail chat dan meneruskan polling.
 
-Batas pemrosesan awal 180 detik (termasuk retrieval/generasi setelah diterima). Worker memeriksa deadline antar tahap dan kondisi berhenti generasi. Jika operasi native belum berhenti pada deadline, UI dapat melihat failed/timeout tetapi slot tetap dikunci sampai worker benar-benar selesai; hasil terlambat dibuang. API menolak inferensi baru selama busy. Pembatalan request HTTP bukan pembatalan GPU.
+Batas pemrosesan default CLI 180 detik dan dapat dikonfigurasi melalui `--turn-timeout` (misalnya 600 detik pada launcher demo V6 `scripts/start_v6_web.py`), berlaku untuk keseluruhan turn termasuk routing, retrieval, generasi, dan percobaan perbaikan validasi. Worker memeriksa deadline antar tahap dan kondisi berhenti generasi. Jika operasi native belum berhenti pada deadline, UI dapat melihat failed/timeout tetapi slot tetap dikunci sampai worker benar-benar selesai; hasil terlambat dibuang. API menolak inferensi baru selama busy. Pembatalan request HTTP bukan pembatalan GPU.
 
 Penghapusan conversation dengan turn pending atau worker aktif pada conversation itu ditolak. Gunakan pengecekan atomik yang sama dengan penerimaan turn untuk mencegah balapan hapus/kirim. Health tetap responsif saat worker sibuk.
 

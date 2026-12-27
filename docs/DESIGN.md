@@ -153,7 +153,7 @@ Fondasi visual mengambil karakter monokrom editorial (permukaan bersih, border `
 
 ### F. Pemrosesan, Polling, dan Dialog (`WEB-08`, `WEB-11`)
 
-- Saat turn `pending`: tampilkan indikator proses di bawah pesan user dengan `role="status"` / `aria-live="polite"`.
+- Saat turn `pending`: tampilkan kartu proses di bawah pesan user dengan titik beranimasi, skeleton dekoratif, dan durasi `mm:ss`. Judul tahap memakai `role="status"` / `aria-live="polite"`; timer memakai `role="timer"` dan `aria-live="off"` agar tidak diumumkan tiap detik. Tahap aktual mengikuti `Turn.progress_phase`: menyiapkan pemrosesan, memahami pertanyaan, mencari sumber KUHP, menyusun jawaban, atau memeriksa bukti dan jawaban. Tanpa metadata tahap, gunakan label menyiapkan pemrosesan. Tahap yang tidak dijalankan (misalnya retrieval untuk sapaan) tidak ditampilkan. Tidak ada persentase buatan, token mentah, atau penalaran internal. Setelah 45 detik tampilkan keterangan bahwa pemrosesan lokal dapat membutuhkan waktu lebih lama. Timer berhenti saat kartu dilepas pada completed/failed atau pindah chat; membuka kembali chat memakai timestamp server. Animasi/skeleton tidak mengukur kemajuan.
 - Polling `GET /api/v1/turns/{id}` setiap `1000 ms`; saat error jaringan gunakan backoff `1s, 2s, 4s, 10s`. Hentikan polling saat `completed`/`failed` atau pengguna berpindah ke chat lain; saat membuka chat yang masih punya `active_turn` atau koneksi pulih, muat detail chat dan lanjutkan polling.
 - **Dialog Konfirmasi Hapus & Dialog Pengaturan:** gunakan elemen `<dialog>` / `role="dialog" aria-modal="true"`, tutup via tombol Tutup/Batal atau tombol `Escape`, dan pastikan fokus keyboard kembali ke tombol pemicu setelah dialog atau drawer ditutup.
 

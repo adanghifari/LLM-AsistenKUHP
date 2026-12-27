@@ -6,6 +6,7 @@ import type {
   LegalBasisDTO,
   Mode,
   SourceDTO,
+  StatuteQuoteDTO,
 } from "../types/api";
 
 const VALID_ANSWER_STATUSES: ReadonlySet<string> = new Set<AnswerStatus>([
@@ -131,6 +132,10 @@ export function legalBasisOf(answer: AnswerDTO): LegalBasisDTO[] {
   return Array.isArray(answer.legal_basis) ? answer.legal_basis : [];
 }
 
+export function statuteQuotesOf(answer: AnswerDTO): StatuteQuoteDTO[] {
+  return Array.isArray(answer.statute_quotes) ? answer.statute_quotes : [];
+}
+
 /** Each fine category once, even when several cited articles use it. */
 export function fineCategoriesOf(basis: readonly LegalBasisDTO[]): FineCategoryDTO[] {
   const byCategory = new Map<string, FineCategoryDTO>();
@@ -151,6 +156,13 @@ export function formatCopyableAnswer(answer: AnswerDTO): string {
     "",
     answer.summary,
   ];
+  const quotes = statuteQuotesOf(answer);
+  if (quotes.length > 0) {
+    lines.push("", "Bunyi pasal:");
+    for (const quote of quotes) {
+      lines.push(`[${quote.citation_label}]`, quote.text);
+    }
+  }
   if (answer.reason.trim()) {
     lines.push("", `Alasan: ${answer.reason}`);
   }

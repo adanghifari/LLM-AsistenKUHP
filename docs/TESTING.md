@@ -2,7 +2,7 @@
 
 **Status:** spesifikasi dan prosedur pengujian website. Hasil aktual, commit, dan batas verifikasi dicatat terpisah di [AUDIT.md](AUDIT.md).
 
-**Pembaruan:** 17 Desember 2026.
+**Pembaruan:** 27 Desember 2026.
 
 **Kebutuhan otoritatif:** [PRD.md](PRD.md).
 
@@ -49,6 +49,7 @@ Generator palsu membuktikan integrasi dan penanganan error, bukan kualitas model
 | T-21 | FR-05, FR-06 | Jawaban yang gagal validasi mendapat tepat satu percobaan ulang; angka pidana/denda harus ada pada bukti yang dikutip; `legal_basis` disalin dari teks sumber; pasal yang tidak ada menghasilkan sumber kosong. |
 | T-22 | FR-07, FR-08, FR-09 | Set pertanyaan awam beku `lay_dev_v1` (51 kasus, untuk penyetelan dan pemilihan checkpoint) dan `lay_final_v1` (101 kasus, hanya perbandingan akhir) dijalankan dengan `scripts/evaluate_lay.py`. Soal dan pemeriksaannya dibuat AI; belum ditinjau manusia atau ahli hukum. |
 | T-23 | FR-07, FR-08 | Data V6 (`scripts/validate_sft_v6.py`): setiap baris lolos validator aplikasi; tidak ada soal tes awam, soal benchmark lama (termasuk yang mirip kata ≥ 0,6), atau pasal benchmark lama di luar daftar D-26; tidak ada pasal di train dan validation sekaligus; tidak ada filler V5; semua baris muat 3.584 token. `tests/test_sft_v6.py` menguji aturan konversi tabel tim (penempatan rujukan, kalimat delik, jawaban "tergantung"), pemilihan chunk yang dikutip, kueri router, dan notebook V6 (cek checkpoint lengkap, ZIP sementara) tanpa model. |
+| T-24 | WEB-08, FR-05, FR-06 | Indikator proses aktual (`tests/test_turn_progress.py`): enum allowlist `progress_phase` tampil saat `pending`, hilang saat terminal, dan mencakup percobaan ulang perbaikan `chat-v11`. Flag `--turn-timeout` dan launcher V6 (`tests/test_web_foundation.py`, `tests/test_start_v6_web.py`): nilai positif diteruskan, nilai `≤ 0` ditolak, handoff/RAG terverifikasi. Rujukan silang di teks bukti terpilih diizinkan dan `statute_quotes` terisi verbatim saat diminta bunyi pasal (`tests/test_answer_flow.py`); pertanyaan daftar pasal memprioritaskan pasal berbeda (`tests/test_search_many.py`). |
 
 Tes model-output guardrail harus meliputi semua status Answer dan membedakan needs_facts aplikasi tanpa evidence dari needs_facts model yang wajib evidence. Tunjukkan bahwa sumber yang dicantumkan ada pada prompt, bukan hanya kandidat retrieval yang dikeluarkan karena budget.
 

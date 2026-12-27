@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "handoff_id": "kuhp-sft-v6-colab-34977143-1d4b-447b-9c27-2a5c49ce195b",
+  "created_at_utc": "2026-12-25T14:10:09.678050+00:00",
+  "run_id": "34977143-1d4b-447b-9c27-2a5c49ce195b",
+  "model_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "best_global_step": 700,
+  "best_validation_loss": 0.4146094024181366,
+  "stopped_early_at_step": null,
+  "eval_adapters": [
+    {
+      "step": 700,
+      "eval_loss": 0.4146094024181366
+    },
+    {
+      "step": 744,
+      "eval_loss": 0.4152407646179199
+    },
+    {
+      "step": 400,
+      "eval_loss": 0.42245548963546753
+    }
+  ],
+  "files": [
+    {
+      "path": "COLAB_BUNDLE.json",
+      "size_bytes": 10298,
+      "sha256": "5206281898f521f5717a71dd88046e25a2d9857fac12badf1a5e99853fa9684d"
+    },
+    {
+      "path": "audit/run_config.json",
+      "size_bytes": 10901,
+      "sha256": "033d4817b0a06d072024d53732672f6b48aab486651d5a22b3622713477f45bc"
+    },
+    {
+      "path": "audit/training_log.json",
+      "size_bytes": 206142,
+      "sha256": "e0d52d4bf34555a0b362933369dee1346886be70f50e161699a37b00f71cc018"
+    },
+    {
+      "path": "best_adapter/README.md",
+      "size_bytes": 5214,
+      "sha256": "9b4b51bef4c0edbb2f58cc048b69d61e0437d657e8119181492730166bc5adae"
+    },
+    {
+      "path": "best_adapter/adapter_config.json",
+      "size_bytes": 1204,
+      "sha256": "dd9733ffca6271b6c60ac785b08656ebc889d9c7c15f4da3c79e1615990102e1"
+    },
+    {
+      "path": "best_adapter/adapter_model.safetensors",
+      "size_bytes": 66127776,
+      "sha256": "624ada26ecb9fd6ee1f5a6111102a581a892daa41604dbe11279a79ba1a4e7fa"
+    },
+    {
+      "path": "best_adapter/chat_template.jinja",
+      "size_bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "path": "best_adapter/tokenizer.json",
+      "size_bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    {
+      "path": "best_adapter/tokenizer_config.json",
+      "size_bytes": 692,
+      "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95"
+    },
+    {
+      "path": "data/sft/final/v6/manifest.json",
+      "size_bytes": 2708,
+      "sha256": "20278cc0ea5e29e63ef4f7b786f24cdf389930dbe2ad7401301489c5dcdd8f25"
+    },
+    {
+      "path": "data/sft/final/v6/token_ledger.jsonl",
+      "size_bytes": 284102,
+      "sha256": "35f962c51a08fa63cabae50c72ca4d4d4c5d96f8c872858e57453feb84d8c737"
+    },
+    {
+      "path": "data/sft/final/v6/train.jsonl",
+      "size_bytes": 25757426,
+      "sha256": "f418ad800739ef64a7a9a2ac2f5f19cb8adb0432f996be4deb990db5554025b2"
+    },
+    {
+      "path": "data/sft/final/v6/valid.jsonl",
+      "size_bytes": 3503196,
+      "sha256": "512298621fb80e068b5b187c010d774c9268370a56c080b237249d5a68d1e5db"
+    },
+    {
+      "path": "data/sft/final/v6/validation.json",
+      "size_bytes": 3156,
+      "sha256": "5f2561f0383ca9f64c5d631fd5384d83aaccb6907cf04ac900c112ae60f549d8"
+    },
+    {
+      "path": "eval_adapters/step_400/README.md",
+      "size_bytes": 5214,
+      "sha256": "9b4b51bef4c0edbb2f58cc048b69d61e0437d657e8119181492730166bc5adae"
+    },
+    {
+      "path": "eval_adapters/step_400/adapter_config.json",
+      "size_bytes": 1204,
+      "sha256": "dd9733ffca6271b6c60ac785b08656ebc889d9c7c15f4da3c79e1615990102e1"
+    },
+    {
+      "path": "eval_adapters/step_400/adapter_model.safetensors",
+      "size_bytes": 66127776,
+      "sha256": "fcad0f1a47b50159b6776b62081509067ebcd93e265e334384e45f09e87726d4"
+    },
+    {
+      "path": "eval_adapters/step_400/chat_template.jinja",
+      "size_bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "path": "eval_adapters/step_400/tokenizer.json",
+      "size_bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    {
+      "path": "eval_adapters/step_400/tokenizer_config.json",
+      "size_bytes": 692,
+      "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95"
+    },
+    {
+      "path": "eval_adapters/step_700/README.md",
+      "size_bytes": 5214,
+      "sha256": "9b4b51bef4c0edbb2f58cc048b69d61e0437d657e8119181492730166bc5adae"
+    },
+    {
+      "path": "eval_adapters/step_700/adapter_config.json",
+      "size_bytes": 1204,
+      "sha256": "dd9733ffca6271b6c60ac785b08656ebc889d9c7c15f4da3c79e1615990102e1"
+    },
+    {
+      "path": "eval_adapters/step_700/adapter_model.safetensors",
+      "size_bytes": 66127776,
+      "sha256": "624ada26ecb9fd6ee1f5a6111102a581a892daa41604dbe11279a79ba1a4e7fa"
+    },
+    {
+      "path": "eval_adapters/step_700/chat_template.jinja",
+      "size_bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "path": "eval_adapters/step_700/tokenizer.json",
+      "size_bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    {
+      "path": "eval_adapters/step_700/tokenizer_config.json",
+      "size_bytes": 692,
+      "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95"
+    },
+    {
+      "path": "eval_adapters/step_744/README.md",
+      "size_bytes": 5214,
+      "sha256": "9b4b51bef4c0edbb2f58cc048b69d61e0437d657e8119181492730166bc5adae"
+    },
+    {
+      "path": "eval_adapters/step_744/adapter_config.json",
+      "size_bytes": 1204,
+      "sha256": "dd9733ffca6271b6c60ac785b08656ebc889d9c7c15f4da3c79e1615990102e1"
+    },
+    {
+      "path": "eval_adapters/step_744/adapter_model.safetensors",
+      "size_bytes": 66127776,
+      "sha256": "5470d1a26b4aa4cb0af86877aa50eab923ab78c8e8011a2ec78a436735764d7c"
+    },
+    {
+      "path": "eval_adapters/step_744/chat_template.jinja",
+      "size_bytes": 4168,
+      "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+    },
+    {
+      "path": "eval_adapters/step_744/tokenizer.json",
+      "size_bytes": 11422650,
+      "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+    },
+    {
+      "path": "eval_adapters/step_744/tokenizer_config.json",
+      "size_bytes": 692,
+      "sha256": "1cc816812993bff176eb4f7495433b736f06fba9b6e7b05cac7b4a1780650c95"
+    }
+  ]
+}
