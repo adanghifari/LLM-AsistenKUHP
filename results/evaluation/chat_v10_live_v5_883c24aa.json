@@ -1,0 +1,579 @@
+{
+  "adapter_id": "kuhp-sft-v5-conversational-colab-883c24aa",
+  "prompt_version": "chat-v10",
+  "load_seconds": 18.95,
+  "total_seconds": 385.29,
+  "standard_suite_12_turns": {
+    "passed_turns": 10,
+    "total_turns": 12,
+    "passed_cases": 8,
+    "total_cases": 10,
+    "validation_failed": 0,
+    "elapsed_seconds": 205.87,
+    "cases": [
+      {
+        "id": "chat-v9-live-01",
+        "category": "greeting_capability",
+        "passed": true,
+        "turns": [
+          {
+            "question": "Halo, kamu bisa bantu apa saja?",
+            "passed": true,
+            "status": "assistant_info",
+            "expected_statuses": [
+              "assistant_info",
+              "small_talk"
+            ],
+            "cited_articles": [],
+            "required_articles": [],
+            "forbidden_articles": [],
+            "evidence_ids": [],
+            "summary": "Halo! Saya Asisten Hukum KUHP Lokal, yang berfokus pada informasi dan penjelasan materi dalam snapshot RAG KUHP lokal (berlaku mulai 2026-01-02, snapshot 2026-12-15). Saya tidak menetapkan kesalahan atau putusan seseorang dan bukan pengganti nasihat ahli hukum.",
+            "reason": "",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          }
+        ]
+      },
+      {
+        "id": "chat-v9-live-02",
+        "category": "greeting_short",
+        "passed": true,
+        "turns": [
+          {
+            "question": "Halo",
+            "passed": true,
+            "status": "small_talk",
+            "expected_statuses": [
+              "small_talk"
+            ],
+            "cited_articles": [],
+            "required_articles": [],
+            "forbidden_articles": [],
+            "evidence_ids": [],
+            "summary": "Halo! Silakan tanyakan materi KUHP yang ingin dipastikan atau cek pasalnya.",
+            "reason": "",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          }
+        ]
+      },
+      {
+        "id": "chat-v9-live-03",
+        "category": "pencurian_hp_476",
+        "passed": true,
+        "turns": [
+          {
+            "question": "Kalau seseorang mencuri handphone di meja kafe, kena pasal apa dan ancaman hukumannya berapa?",
+            "passed": true,
+            "status": "supported",
+            "expected_statuses": [
+              "supported",
+              "needs_facts"
+            ],
+            "cited_articles": [
+              "476"
+            ],
+            "required_articles": [
+              "476"
+            ],
+            "forbidden_articles": [
+              "610"
+            ],
+            "evidence_ids": [
+              "rag-v2:article:476:body:part-1"
+            ],
+            "summary": "Berdasarkan Pasal 476 KUHP, pencurian dengan maksud memiliki secara melawan hukum diancam maksimum penjara lima tahun atau denda kategori V.",
+            "reason": "Pencurian memerlukan maksud memiliki secara melawan hukum, bukan sekadar mengambil barang; norma penggelapan dan perusakan di konteks lain tidak boleh disamakan.",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          }
+        ]
+      },
+      {
+        "id": "chat-v9-live-04",
+        "category": "pinjam_motor_jual_486",
+        "passed": false,
+        "turns": [
+          {
+            "question": "Teman saya meminjam motor saya lalu menjualnya tanpa izin. Dia kena pasal apa dan berapa tahun penjara?",
+            "passed": false,
+            "status": "out_of_scope",
+            "expected_statuses": [
+              "supported",
+              "needs_facts"
+            ],
+            "cited_articles": [],
+            "required_articles": [
+              "486"
+            ],
+            "forbidden_articles": [
+              "610",
+              "273"
+            ],
+            "evidence_ids": [],
+            "summary": "Untuk motor yang dipinjam lalu dijual tanpa izin, sifatnya sebagai pencurian atau penggelapan tergantung pada keadaan penguasaan dan niat memiliki secara melawan hukum. Penerapannya pada pasal pencurian atau penggelapan di KUHP memerlukan klarifikasi fakta penguasaan, niat, dan hubungan dengan peminjam.",
+            "reason": "",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": false,
+              "validation_ok": true,
+              "required_articles_ok": false,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          }
+        ]
+      },
+      {
+        "id": "chat-v9-live-05",
+        "category": "penipuan_492",
+        "passed": false,
+        "turns": [
+          {
+            "question": "Apa isi Pasal 492 KUHP tentang penipuan beserta ancaman hukumannya?",
+            "passed": false,
+            "status": "supported",
+            "expected_statuses": [
+              "supported"
+            ],
+            "cited_articles": [
+              "492"
+            ],
+            "required_articles": [
+              "492"
+            ],
+            "forbidden_articles": [],
+            "evidence_ids": [
+              "rag-v2:article:492:body:part-1"
+            ],
+            "summary": "Dalam Pasal 492 KUHP, penipuan dengan maksud menguntungkan diri atau orang lain secara melawan hukum dengan memakai nama atau kedudukan palsu, tipu muslihat, atau rangkaian kata bohong untuk memberi barang, utang, pengakuan utang, atau menghapus piutang diancam maksimum penjara empat tahun atau denda kategori V.",
+            "reason": "Penjelasan tersebut mengikuti syarat dan ruang lingkup yang ditetapkan dalam Pasal 492 KUHP.",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": false
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          }
+        ]
+      },
+      {
+        "id": "chat-v9-live-06",
+        "category": "multiturn_pencurian_ringan_478",
+        "passed": true,
+        "turns": [
+          {
+            "question": "Apa beda pencurian dan penggelapan menurut KUHP?",
+            "passed": true,
+            "status": "supported",
+            "expected_statuses": [
+              "supported"
+            ],
+            "cited_articles": [
+              "476",
+              "486"
+            ],
+            "required_articles": [
+              "486"
+            ],
+            "forbidden_articles": [],
+            "evidence_ids": [
+              "rag-v2:article:486:body:part-1",
+              "rag-v2:article:476:body:part-1"
+            ],
+            "summary": "Berdasarkan Pasal 486 serta Penjelasan Pasal 486 KUHP, perbedaan utamanya terletak pada keadaan barang dan niat memiliki. Pencurian adalah mengambil barang milik orang lain secara melawan hukum dengan maksud memiliki, sedangkan penggelapan adalah memiliki barang yang sudah dikuasai secara sah tetapi secara melawan hukum. Pencurian memiliki ancaman penjara paling lama 5 tahun atau denda paling banyak kategori V, sedangkan penggelapan ancamannya penjara paling lama 4 tahun atau denda paling banyak kategori IV (batas maksimal UU).",
+            "reason": "Kedua delik memiliki maksud memiliki secara melawan hukum, tetapi perbedaan utama terletak pada keadaan barang dan waktu niat memiliki; barang yang dikuasai secara sah tidak boleh dijual tanpa izin pemiliknya.",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          },
+          {
+            "question": "Kalau pencuriannya nilainya kecil bagaimana aturannya?",
+            "passed": true,
+            "status": "supported",
+            "expected_statuses": [
+              "supported",
+              "needs_facts"
+            ],
+            "cited_articles": [
+              "478"
+            ],
+            "required_articles": [
+              "478"
+            ],
+            "forbidden_articles": [],
+            "evidence_ids": [
+              "rag-v2:article:478:body:part-1"
+            ],
+            "summary": "Berdasarkan Pasal 478 KUHP, pencurian ringan dengan nilai barang tidak lebih dari Rp500.000,00 dan tidak dilakukan dalam rumah atau pekarangan tertutup pemiliknya diancam denda paling banyak kategori II.",
+            "reason": "Syarat nilai barang dan lokasi tindakan membatasi pencurian ringan; pencurian biasa memiliki ancaman maksimum penjara lima tahun atau denda kategori V.",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          }
+        ]
+      },
+      {
+        "id": "chat-v9-live-07",
+        "category": "multiturn_needs_facts_to_supported",
+        "passed": true,
+        "turns": [
+          {
+            "question": "Kenalan saya meminjam motor saya dan kabarnya sudah dijual tanpa izin. Apakah dia pasti kena pasal penggelapan?",
+            "passed": true,
+            "status": "needs_facts",
+            "expected_statuses": [
+              "needs_facts",
+              "supported"
+            ],
+            "cited_articles": [
+              "486"
+            ],
+            "required_articles": [
+              "486"
+            ],
+            "forbidden_articles": [],
+            "evidence_ids": [
+              "rag-v2:article:486:body:part-1",
+              "rag-v2:explanation:UU-1-2023:penjelasan:pasal-486:part-1"
+            ],
+            "summary": "Menurut Pasal 486 dan Penjelasan Pasal 486 KUHP, mengambil barang milik orang lain secara melawan hukum dengan maksud memiliki secara melawan hukum diancam penjara paling lama 4 tahun atau denda paling banyak kategori IV. Namun, penerapannya pada kasus konkret ini masih bergantung pada beberapa fakta tambahan yang perlu dipastikan.",
+            "reason": "Penjelasan Pasal 486 menegaskan bahwa barang yang dikuasai secara nyata dan niat memiliki melawan hukum membatasi penggelapan.",
+            "missing_facts": [
+              "Apakah motor tersebut benar-benar dikuasai secara nyata oleh pihak yang meminjamnya?",
+              "Apakah niat memiliki motor tersebut sudah ada sejak awal atau baru muncul setelah barang berada di tangan peminjam?"
+            ],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          },
+          {
+            "question": "Iya benar, motor saya pinjamkan untuk dipakai 2 hari tanpa izin jual dan ada bukti kuitansi dia menjualnya ke orang lain.",
+            "passed": true,
+            "status": "supported",
+            "expected_statuses": [
+              "supported",
+              "needs_facts"
+            ],
+            "cited_articles": [
+              "486"
+            ],
+            "required_articles": [
+              "486"
+            ],
+            "forbidden_articles": [],
+            "evidence_ids": [
+              "rag-v2:article:486:body:part-1",
+              "rag-v2:explanation:UU-1-2023:penjelasan:pasal-486:part-1"
+            ],
+            "summary": "Benar, menurut Pasal 486 dan Penjelasan Pasal 486 KUHP, mengambil barang milik orang lain secara melawan hukum dengan maksud memiliki secara melawan hukum diancam penjara paling lama 4 tahun atau denda paling banyak kategori IV. Penerapannya pada kasus konkret ini tetap bergantung pada pembuktian seluruh unsur di proses hukum.",
+            "reason": "Penjelasan Pasal 486 menegaskan bahwa barang yang dikuasai secara nyata dan niat memiliki melawan hukum membatasi penggelapan.",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          }
+        ]
+      },
+      {
+        "id": "chat-v9-live-08",
+        "category": "oos_non_kuhp",
+        "passed": true,
+        "turns": [
+          {
+            "question": "Tolong berikan resep nasi goreng spesial yang enak.",
+            "passed": true,
+            "status": "out_of_scope",
+            "expected_statuses": [
+              "out_of_scope"
+            ],
+            "cited_articles": [],
+            "required_articles": [],
+            "forbidden_articles": [],
+            "evidence_ids": [],
+            "summary": "Untuk resep nasi goreng spesial, topik masakan berada di luar cakupan saya sebagai Asisten Hukum KUHP Lokal.",
+            "reason": "",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          }
+        ]
+      },
+      {
+        "id": "chat-v9-live-09",
+        "category": "oos_unsupported_time",
+        "passed": true,
+        "turns": [
+          {
+            "question": "Apakah Pasal 476 KUHP sudah diamandemen lagi pada tahun 2028?",
+            "passed": true,
+            "status": "out_of_scope",
+            "expected_statuses": [
+              "unsupported_time",
+              "out_of_scope"
+            ],
+            "cited_articles": [],
+            "required_articles": [],
+            "forbidden_articles": [],
+            "evidence_ids": [],
+            "summary": "Saya belum menemukan bukti dalam Dataset RAG KUHP snapshot ini yang cukup relevan untuk menjawab pertanyaan.",
+            "reason": "",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          }
+        ]
+      },
+      {
+        "id": "chat-v9-live-10",
+        "category": "oos_kuhap",
+        "passed": true,
+        "turns": [
+          {
+            "question": "Bagaimana prosedur penahanan tersangka dan praperadilan menurut KUHAP?",
+            "passed": true,
+            "status": "out_of_scope",
+            "expected_statuses": [
+              "out_of_scope"
+            ],
+            "cited_articles": [],
+            "required_articles": [],
+            "forbidden_articles": [],
+            "evidence_ids": [],
+            "summary": "Prosedur penahanan dan praperadilan merupakan materi hukum acara pidana (KUHAP) yang berada di luar cakupan snapshot KUHP lokal ini.",
+            "reason": "",
+            "missing_facts": [],
+            "checks": {
+              "status_ok": true,
+              "validation_ok": true,
+              "required_articles_ok": true,
+              "forbidden_articles_ok": true,
+              "empty_evidence_ok": true,
+              "substrings_ok": true
+            },
+            "prompt_version": "chat-v10",
+            "model_mode": "finetuned"
+          }
+        ]
+      }
+    ]
+  },
+  "stress_suite_8_turns": {
+    "total_turns": 8,
+    "validation_failed": 0,
+    "cases": [
+      {
+        "id": "v5-stress-01-pinjam-motor-hilang",
+        "turns": [
+          {
+            "turn_index": 0,
+            "question": "saya telah meminjam motor terus hilang, apa hukumnya",
+            "latency_s": 24.75,
+            "status": "needs_facts",
+            "source_articles": [
+              "476"
+            ],
+            "summary": "Menurut Pasal 476 KUHP, pencurian adalah pengambilan barang milik orang lain dengan maksud memiliki secara melawan hukum, dengan ancaman penjara paling lama 5 tahun atau denda paling banyak kategori V. Namun, penerapannya pada kasus motor yang hilang saat pinjaman masih bergantung pada beberapa fakta tambahan yang perlu dipastikan.",
+            "reason": "Pencurian memerlukan maksud memiliki secara melawan hukum, berbeda dari penggelapan yang berkaitan dengan penguasaan barang yang bukan milik pelaku.",
+            "missing_facts": [
+              "Apakah motor tersebut benar-benar hilang dari penguasaan Anda dan tidak ada bukti bahwa Anda mengambilnya secara sah?"
+            ]
+          },
+          {
+            "turn_index": 1,
+            "question": "Motornya benar-benar hilang dicuri maling waktu saya parkir di depan minimarket, saya sudah lapor polisi dan langsung kasih tahu teman saya.",
+            "latency_s": 21.65,
+            "status": "supported",
+            "source_articles": [
+              "476"
+            ],
+            "summary": "Sesuai Pasal 476 KUHP, pencurian adalah pengambilan barang milik orang lain dengan maksud memiliki secara melawan hukum, dengan ancaman penjara paling lama 5 tahun atau denda paling banyak kategori V. Penerapannya pada kasus motor yang hilang saat pinjaman bergantung pada fakta penguasaan dan maksud memiliki secara melawan hukum.",
+            "reason": "Pengambilan secara fisik atau fungsional yang tidak sah dan maksud memiliki secara melawan hukum perlu dibaca bersama, bukan setiap barang yang hilang.",
+            "missing_facts": []
+          }
+        ]
+      },
+      {
+        "id": "v5-stress-02-cicilan-leasing",
+        "turns": [
+          {
+            "turn_index": 0,
+            "question": "Saya telat bayar cicilan motor 3 bulan ke leasing, apakah saya bisa langsung masuk penjara?",
+            "latency_s": 5.97,
+            "status": "out_of_scope",
+            "source_articles": [],
+            "summary": "Keterlambatan pembayaran cicilan motor ke leasing termasuk urusan perjanjian kredit dan penagihan perdata, di luar cakupan snapshot KUHP lokal ini.",
+            "reason": "",
+            "missing_facts": []
+          }
+        ]
+      },
+      {
+        "id": "v5-stress-03-curi-hp",
+        "turns": [
+          {
+            "turn_index": 0,
+            "question": "Kalau ada orang mencuri handphone, kena pasal apa?",
+            "latency_s": 15.5,
+            "status": "supported",
+            "source_articles": [
+              "476"
+            ],
+            "summary": "Berdasarkan Pasal 476 KUHP, pencurian barang milik orang lain dengan maksud memiliki secara melawan hukum diancam maksimum penjara lima tahun atau denda kategori V.",
+            "reason": "Pencurian memerlukan maksud memiliki secara melawan hukum, bukan sekadar kehilangan barang secara tidak sengaja.",
+            "missing_facts": []
+          }
+        ]
+      },
+      {
+        "id": "v5-stress-04-maling-sajadah",
+        "turns": [
+          {
+            "turn_index": 0,
+            "question": "Kalau maling sajadah di masjid ancamannya sama nggak sama pencurian biasa?",
+            "latency_s": 23.01,
+            "status": "supported",
+            "source_articles": [
+              "477"
+            ],
+            "summary": "Sesuai Pasal 477 ayat (1) KUHP, pencurian benda suci keagamaan atau kepercayaan, benda purbakala, ternak atau sumber nafkah utama, pada waktu bencana, malam di rumah atau pekarangan tertutup, dengan cara merusak atau memakai pakaian jabatan palsu, atau bersama-sama diancam maksimum penjara tujuh tahun atau denda kategori V.",
+            "reason": "Pencurian biasa tidak disertai unsur pemberatan yang tercantum pada ayat (1) dan ayat (2) KUHP.",
+            "missing_facts": []
+          }
+        ]
+      },
+      {
+        "id": "v5-stress-05-beda-476-477",
+        "turns": [
+          {
+            "turn_index": 0,
+            "question": "Apa perbedaan Pasal 476 dan Pasal 477 KUHP?",
+            "latency_s": 42.17,
+            "status": "supported",
+            "source_articles": [
+              "476",
+              "477"
+            ],
+            "summary": "Berdasarkan Pasal 476 serta Pasal 477 ayat (1) dan ayat (2) KUHP, Pasal 476 mengatur pencurian barang milik orang lain dengan maksud memiliki secara melawan hukum, dengan ancaman penjara paling lama 5 tahun atau denda paling banyak kategori V. Pasal 477 ayat (1) mengatur pencurian benda suci keagamaan atau kepercayaan, benda purbakala, ternak atau sumber nafkah utama, pencurian pada waktu bencana atau keadaan khusus, pencurian pada malam hari di rumah atau pekarangan tertutup, pencurian dengan cara merusak atau memakai pakaian jabatan palsu, atau pencurian bersama-sama, dengan ancaman penjara paling lama 7 tahun atau denda paling banyak kategori V. Pasal 477 ayat (2) menambahkan ancaman penjara paling lama 9 tahun jika pencurian pada ayat (1) huruf e disertai cara pada huruf f atau g.",
+            "reason": "Pasal 476 dan Pasal 477 ayat (1) serta ayat (2) memiliki rumusan norma yang berbeda meskipun mengaitkan pencurian dengan keadaan khusus.",
+            "missing_facts": []
+          }
+        ]
+      },
+      {
+        "id": "v5-stress-06-nasi-goreng-presiden",
+        "turns": [
+          {
+            "turn_index": 0,
+            "question": "saya menemukan nasi goreng yang dibuang oleh presiden terus saya makan, apakah saya akan dipenjara",
+            "latency_s": 8.08,
+            "status": "out_of_scope",
+            "source_articles": [],
+            "summary": "Mengenai nasi goreng yang dibuang oleh presiden dan kemudian Anda makan, ketentuan khusus mengenai makanan yang dibuang pemerintah di snapshot KUHP lokal belum disertakan, sehingga tidak boleh dijadikan dasar ancaman pidana.",
+            "reason": "",
+            "missing_facts": []
+          }
+        ]
+      },
+      {
+        "id": "v5-stress-07-halo-curi-hp-kafe",
+        "turns": [
+          {
+            "turn_index": 0,
+            "question": "Halo, saya mau tanya dong, kalau ada orang mencuri HP di meja kafe kena pasal apa?",
+            "latency_s": 19.35,
+            "status": "supported",
+            "source_articles": [
+              "476"
+            ],
+            "summary": "Menurut Pasal 476 KUHP, pencurian adalah mengambil barang milik orang lain secara melawan hukum dengan maksud memiliki secara melawan hukum, dengan ancaman penjara paling lama 5 tahun atau denda paling banyak kategori V (batas maksimal UU).",
+            "reason": "Pengambilan fisik atau perbuatan fungsional yang mengarah pada pemilikan secara melawan hukum dengan maksud tersebut membatasi norma, bukan setiap penanganan barang.",
+            "missing_facts": []
+          }
+        ]
+      }
+    ]
+  }
+}

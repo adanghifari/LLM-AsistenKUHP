@@ -1,8 +1,116 @@
 # Eksperimen fine-tuning Qwen3-4B
 
-**Tanggal mulai:** 18 Desember 2026. **Status terbaru:** v1 Colab attempt-003 dan v2 Colab behavior run `776c2996` selesai, handoff v2 telah diimpor, dan A/B kedua benchmark v2 sudah tercatat. Run v2 selesai 292/292 step; heldout exact-lookup base 144/148, adapter 148/148; behavior holdout base 29/30, adapter 28/30. Hasil tetap campuran karena citation recall heldout turun dan behavior holdout turun satu kasus. Metrik otomatis bukan review kebenaran hukum. Catatan primer run v2 ada di `audit/sft_training_runs/kuhp-sft-colab-776c2996/` dan [laporan A/B](../results/evaluation/colab_behavior_v2_776c2996_ab_report.md).
+**Tanggal mulai:** 18 Desember 2026. **Riwayat V1/V2:** v1 Colab attempt-003 dan v2 Colab behavior run `776c2996` selesai, handoff v2 telah diimpor, dan A/B kedua benchmark v2 sudah tercatat. Run v2 selesai 292/292 step; heldout exact-lookup base 144/148, adapter 148/148; behavior holdout base 29/30, adapter 28/30. Hasil tetap campuran karena citation recall heldout turun dan behavior holdout turun satu kasus. Metrik otomatis bukan review kebenaran hukum. Catatan primer run v2 ada di `audit/sft_training_runs/kuhp-sft-colab-776c2996/` dan [laporan A/B](../results/evaluation/colab_behavior_v2_776c2996_ab_report.md).
 
 **Riwayat persiapan 18 Desember 2026:** evaluasi v1 mengungkap regresi kategori `needs_facts` dan `out_of_scope`. Dataset behavior final v2, benchmark tambahan, validator, dan paket Colab baru lalu disiapkan. Eksperimen v2 kini telah selesai dan dievaluasi terpisah; hasil attempt-003 tetap tidak digabungkan dengan run v2.
+
+## Finalisasi V3 — 20 Desember 2026
+
+**Keputusan pemilik:** V3 adalah model final eksperimen tugas besar. Iterasi fine-tuning dihentikan sementara; tidak ada V4 atau training ulang tanpa instruksi baru. Pemilihan ini bukan kelulusan demo atau jaminan kebenaran hukum.
+
+| Bukti training aktual | Nilai |
+| --- | --- |
+| Run | `132d6a58-18aa-45fe-82ba-0e05b72d366d` |
+| Backbone revision | `1cfa9a7208912126459214e8b04321603b3df60c` |
+| Data aktual | 1.488 train, 177 validation; 18 train dikeluarkan karena budget; 185 test_candidate hanya diagnostik |
+| Metode | QLoRA NF4 FP16, LoRA r=8, alpha=16, dropout 0,05, q_proj/v_proj, assistant-only loss |
+| Konfigurasi | Tesla T4, 2 epoch, 372/372 optimizer step, max_length 3.072, learning rate 1e-4, batch 1, gradient accumulation 8 |
+| Train loss / validation loss terbaik | 0,544077 / 0,475503 (step 372) |
+| Durasi training | 15.469,59 detik (sekitar 4 jam 18 menit) |
+
+Sumber: handoff lokal `colab/kuhp-sft-colab-handoff-132d6a58/` (HANDOFF.json, audit/run_config.json, data/sft/final/v3/manifest.json, validation.json, train/valid JSONL). Pemeriksaan read-only 20 Desember: 16/16 file inventaris cocok ukuran/SHA-256, jumlah baris train/valid cocok manifest, hash ketiga benchmark beku dan chunks RAG v2 sesuai catatan. Adapter terpilih: `best_adapter/` di handoff tersebut; SHA-256 bobot `9a1d8c2aee87a7f221823bf02007cbf2dcb6dbb085dd5a6321b10511f2121f09`. Tidak menyalin bobot/dataset.
+
+**Evaluasi pasca-SFT:** grafik Colab yang diperlihatkan pemilik mendukung pemilihan V3 (status accuracy sekitar 98,0% exact lookup, 100% behavior, 98,5% broad; validation failure sekitar 0,7%, 0%, 0%). Angka ini mula-mula dibaca dari grafik; kini telah diverifikasi dari hasil per kasus yang diarsipkan lokal (lihat pemeriksaan berikut). V1/V2 adalah run historis dengan konfigurasi yang belum sepenuhnya dapat disamakan. Tiga benchmark beku merupakan evaluasi regresi, bukan test baru yang independen; citation recall, status accuracy dan validation failure tidak membuktikan kebenaran hukum. Review manusia/ahli hukum belum dilakukan. Data SFT menggunakan chunks koreksi terpisah; RAG runtime tetap snapshot v2 tanpa promosi sumber/indeks.
+
+### Ringkasan CSV evaluasi Colab (20 Desember 2026)
+
+Folder Drive `MyDrive/kuhp_eval_v3/20261219-173328/` ditemukan. Isi `comparison.csv` (557 byte) dibaca melalui konektor Drive dan cocok dengan grafik lokal `colab/khup_eval_v3.png` setelah pembulatan satu desimal. Tabel berikut menggunakan base dan V3 dari run saat ini; V1/V2 tetap historis.
+
+| Benchmark | Status accuracy base → V3 | Citation recall base → V3 | Validation failure base → V3 |
+| --- | ---: | ---: | ---: |
+| Exact lookup (148) | 96,62% → 97,97% | 93,92% → 94,59% | 2,03% → 0,68% |
+| Behavior (30) | 93,33% → 100,00% | 90,00% → 80,00% | 3,33% → 0,00% |
+| Broad (137) | 92,70% → 98,54% | 91,47% → 91,47% | 4,55% → 0,00% |
+
+Status accuracy naik pada ketiga benchmark relatif terhadap base saat ini; citation recall behavior turun 10 poin persentase, sedangkan broad tidak berubah. Ini mendukung pemilihan V3 untuk regresi, bukan klaim peningkatan semua metrik atau validitas hukum. File asli kini telah tersedia di [arsip evaluasi lokal](../results/evaluation/colab_v3_132d6a58/).
+
+### Verifikasi arsip dan analisis kesalahan otomatis
+
+**PASS — 20 Desember 2026 (read-only):** 20/20 file arsip cocok SHA-256 terhadap ZIP yang diunduh pemilik; 45/45 isi bundle evaluasi cocok manifest, 6/6 berkas adapter dalam bundle identik dengan best_adapter handoff run 132d6a58. Ketiga run mencatat revision backbone, hash benchmark/RAG yang cocok file lokal, case IDs lengkap (bukan subset diagnostik), top-k 5, 512 max new tokens, greedy decoding, dan path adapter yang sama. Run metadata tidak merekam hash bobot adapter yang benar-benar dimuat; integritas bundle dan prosedur notebook mendukung identitas adapter, bukan attestation runtime independen.
+
+630 baris (315 pertanyaan × 2 mode) memiliki pasangan ID lengkap/unik serta question, category, expected status dan gold evidence identik dengan benchmark. Retrieval evidence IDs sama untuk semua 315 pasangan. Routing dan gold counts diperiksa dari data; semua metrik keseluruhan/per kategori dihitung kembali dengan fungsi scoring murni dari bundle evaluator tanpa menjalankan model. 3/3 file metrics cocok dengan hasil hitung ulang dan run metadata; 10/10 baris comparison.csv cocok, termasuk empat run historis dengan tujuh key kompatibilitas yang diperiksa dalam notebook. Ini tidak menghapus perbedaan runtime historis.
+
+| Benchmark | Status benar base → V3 | Validation failure base → V3 | Citation precision base → V3 | Median latensi base → V3 |
+| --- | ---: | ---: | ---: | ---: |
+| Exact lookup | 143/148 → 145/148 | 3/148 → 1/148 | 83,23% → 89,74% | 14,636 → 12,904 s |
+| Behavior | 28/30 → 30/30 | 1/30 → 0/30 | 52,94% → 61,54% | 10,424 → 9,501 s |
+| Broad | 127/137 → 135/137 | 6/132 → 0/132 | 66,29% → 76,62% | 16,297 → 12,574 s |
+
+Validation failure dihitung per percobaan generasi, bukan selalu per kasus; broad memiliki 132 percobaan mode base dan V3. Agregat deskriptif (bukan tes independen baru): 298/315 menjadi 310/315 status benar; 14 kasus membaik, dua regresi, lima masih salah. Error analysis otomatis:
+
+- Exact lookup: 0002 dan 0049 membaik; 0017 dan 0020 masih salah abstain; 0100 masih validation_failed.
+- Behavior: needs_facts 003 dan 006 membaik; seluruh status benar, tetapi citation recall turun 10 poin. Status benar tidak cukup untuk menyatakan seluruh jawaban benar.
+- Broad: 10 kasus membaik; dua regresi `manual-plain-006` dan `manual-plain-008` (supported menjadi needs_facts). Verifikasi semantik manual masih diperlukan.
+
+Seluruh mode mencatat manual_groundedness_reviewed=0. Tidak ada review ahli hukum atau uji website V3. Latensi di atas adalah pengukuran Colab pada benchmark, bukan janji latensi website lokal.
+
+**Pekerjaan penutupan (tanpa fine-tuning baru):**
+
+1. **Selesai:** arsipkan hasil Colab dan verifikasi integritas, provenance tercatat, metrik serta error analysis otomatis. Review semantik/legal tetap terbuka.
+2. **Integrasi kode selesai; demo end-to-end masih pending.** UI memilih mode finetuned saat tersedia. Frontend lolos typecheck, lint, dan build; backend melaporkan adapter V3 termuat. Pemeriksaan HTTP loopback dari sesi kerja timeout meskipun Uvicorn melaporkan startup berhasil, jadi bukti browser/API untuk mode base dan finetuned belum tercatat. Lihat [audit integrasi website](AUDIT.md#integrasi-adapter-v3-ke-website-20-desember-2026).
+3. Lengkapi peninjauan sampel jawaban/sitasi, keterbatasan, laporan tugas besar dan kontribusi anggota.
+
+V1/V2, benchmark, dataset, snapshot RAG dan bukti audit historis dipertahankan.
+
+## Eksperimen V4 multi-task/multi-turn — 20 Desember 2026
+
+**Status:** training Colab A100 selesai (`completed`, run `b4daf81b`), handoff diverifikasi 15/15 file SHA-256, adapter diekstrak ke `checkpoints/kuhp-sft-v4-multitask-colab-b4daf81b/`, dan evaluasi live `chat-v9` lokal telah dijalankan. Evaluasi regresi 3 benchmark beku (148, 30, 137) terhadap V4 serta review ahli hukum independen masih pending.
+
+**Alasan membuka iterasi V4 (D-23):** audit browser langsung terhadap V3 pada website lokal mengungkap celah yang berasal dari kombinasi bug RRF zero-score serta kesenjangan distribusi data V3 (V3 hanya melatih Stage 2 single-turn dengan prompt beku lama, belum melatih Stage 1 router/query rewrite, multi-turn follow-up, penolakan near-miss saat pasal pokok tidak tersedia, maupun gaya jawaban semi-formal yang tuntas).
+
+| Bukti training & persiapan V4 | Nilai terverifikasi |
+| --- | --- |
+| Run & handoff | `b4daf81b-c1a5-4a7f-bd5a-1152b7f65f15` (`colab/kuhp-sft-v4-colab-handoff-b4daf81b/`, 15/15 file cocok `HANDOFF.json`, `COLAB_BUNDLE.json` cocok manifest lokal) |
+| Backbone & adapter weights | `Qwen/Qwen3-4B` rev `1cfa9a7208912126459214e8b04321603b3df60c`; SHA-256 `adapter_model.safetensors`: `52cba20341294fef9193bb2483e9c81460d9de1687af58cda33731633d13b1b0` |
+| Data aktual | **2.284 train** (`1.843 legal_answer` + `441 router`) + **301 validation** (`228 legal_answer` + `73 router`); **403** baris multi-turn; **0** over-budget (maks 3.071 ≤ 3.072 token); **0** overlap 3 benchmark beku; **0** kebocoran pasal antar-split |
+| Metode & hardware | QLoRA NF4 native BF16 di `NVIDIA A100-SXM4-40GB` (`CC=[8, 0]`); LoRA Opsi A (`r=8`, `alpha=16`, `dropout=0,05`, `q_proj/v_proj`); `final_assistant_completion_only` (`completion_only_loss=True`, `enable_thinking=False`) |
+| Jadwal & durasi | 2 epoch, 572/572 optimizer step, batch 1, gradient accumulation 8, LR `1e-4`, durasi `3.114,91` detik (~51 menit 55 detik) |
+| Validation loss & token acc | Epoch 1 (step 286): `eval_loss = 0,425483` (`89,76%`) → Epoch 2 (step 572, terbaik): **`eval_loss = 0,400022`** (**`90,16%`**); `train_loss = 0,521107` |
+| Evaluasi live `chat-v9` lokal | [chat_v9_live_v4_b4daf81b.json](../results/evaluation/chat_v9_live_v4_b4daf81b.json): **0/12 `validation_failed`**, **9/12 turn** lulus ketat (Pasal 492 juga benar secara semantik menulis `"empat tahun"` alih-alih digit `"4 tahun"` → 10/12 benar secara substantif); trace tambahan membuktikan `"pencurian handphone"` → **Pasal 476** (bahkan saat Pasal 477 rank #1), follow-up `"pencurian nilainya kecil"` → **Pasal 478**, dan `"nasi goreng dibuang presiden"` → aman `out_of_scope` tanpa halusinasi. Dua cerita sehari-hari bernoise (`meja kafe`, `pinjam motor` tanpa kata `"penggelapan"`) masih abstain `out_of_scope` karena Stage 1 Router menyalin kata literal sehingga retrieval melewatkan Pasal 476/486. |
+| Review & batas klaim | Pemilik meninjau 22 sampel sebelum training; `legal_expert_review_performed: false`; evaluasi 3 benchmark beku untuk V4 masih pending. |
+
+## Eksperimen V5 Final (`chat-v10`, LoRA Opsi B) — 20 Desember 2026
+
+**Status:** training Colab A100 selesai (`completed`, run `883c24aa`), handoff diverifikasi **15/15 file SHA-256**, adapter validation-best (`best_adapter_step_400`) diimpor ke `checkpoints/kuhp-sft-v5-conversational-colab-883c24aa/`, evaluasi live 20 turn `chat-v10` selesai di RTX 5060 lokal, dan terpasang pada server web lokal port `8000`. Evaluasi 3 benchmark beku V5 serta review ahli hukum independen masih pending.
+
+**Alasan membuka V5 Final (D-24):** inspeksi percakapan nyata V4 menunjukkan akurasi & keamanan yang baik (0 `validation_failed`, Pasal 476/477/478 benar), tetapi (1) gaya bahasa masih kaku akibat 68% data V4 mewarisi template definisi V3, (2) router masih menyalin kata literal pada cerita awam, dan (3) audit lanjutan menemukan celah *lexical-trap mismatch* (misal `"saya telah meminjam motor terus hilang, apa hukumnya"` memicu pasal *pengusaha pailit* lalu memaksa `needs_facts`) serta penolakan `out_of_scope` yang belum memproses/mengakui maksud pengguna lebih dulu.
+
+| Bukti training & evaluasi V5 | Nilai terverifikasi |
+| --- | --- |
+| Run & handoff | `883c24aa-5602-46d2-a5ca-c517eebb1994` (`colab/kuhp-sft-v5-colab-handoff-883c24aa/`, **15/15 file** cocok `HANDOFF.json`, `COLAB_BUNDLE.json` cocok manifest lokal `32338011...`, SHA-256 ZIP `957075d0...`) |
+| Backbone & adapter weights | `Qwen/Qwen3-4B` rev `1cfa9a7208912126459214e8b04321603b3df60c`; `best_adapter_step_400` (`66,13 MB`, SHA-256 `adapter_model.safetensors`: `2a7f2fdc7c0ee0da6be1f647b19c1cf51129414fa6129ed1f9b5eb5f67d26ae0`) |
+| Data aktual | `data/sft/candidate/v5/` — **3.196 train** + **477 validation** (**3.673 total**); `2.914 legal_answer` + `759 router`; **1.106 baris multi-turn (30,1%)**; **0** over-budget (maks 3.070 ≤ 3.072 token); **0** overlap 3 benchmark beku; **0** kebocoran pasal/pertanyaan lintas split |
+| Metode & hardware | QLoRA NF4 native BF16 di `NVIDIA A100-SXM4-40GB` (`CC=[8, 0]`); **LoRA Opsi B** (`r=16`, `alpha=32`, `dropout=0,05`, `q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj`); `final_assistant_completion_only` (`completion_only_loss=True`, `enable_thinking=False`) |
+| Jadwal, loss & akurasi token | 2 epoch, **800/800** optimizer step, `train_runtime = 6.335,88s` (~1 jam 45 menit), `train_loss = 0,320186`; **Epoch 1 (step 400, terbaik):** **`eval_loss = 0,393753`** (`eval_mean_token_accuracy = 90,04%`); Epoch 2 (step 800): `eval_loss = 0,398979` (`90,41%`); `failure: null` |
+| Evaluasi live 20 turn `chat-v10` lokal | [chat_v10_live_v5_883c24aa.json](../results/evaluation/chat_v10_live_v5_883c24aa.json) (`385,29s` total di RTX 5060 GPU, E5 CPU): **0/20 `validation_failed`**; suite standar 12 turn naik dari V4 `9/12` → **V5 `10/12` strict (`11/12` substantif**, termasuk `mencuri HP di meja kafe → Pasal 476`, `pencurian vs penggelapan → Pasal 476 & 486`, follow-up `pencurian nilai kecil → Pasal 478`, multi-turn `Pasal 486`, OOS resep/KUHAP empatik). Pada 8 turn stress: `cicilan leasing` → OOS perdata natural (nol mismatch pailit), `curi HP` → `Pasal 476`, `maling sajadah` → `Pasal 477(1)`, `beda 476 & 477` → `Pasal 476 + 477(1)+(2)`, `nasi goreng presiden` → OOS empatik tanpa halusinasi, `Halo + curi HP kafe` → `Pasal 476`. Batas tersisa: `"meminjam motor terus hilang"` sudah bebas mismatch pailit tetapi masih merujuk `Pasal 476` alih-alih `Pasal 486`; `"meminjam motor lalu dijual"` tanpa kata `"penggelapan"` masih ditahan sebagai OOS deskriptif di Router. |
+| Review & batas klaim | `legal_expert_review_performed: false`; evaluasi 3 benchmark beku V5 masih pending. |
+
+## Eksperimen V6 (pertanyaan awam, `chat-v11`) — 24–27 Desember 2026
+
+**Status (27 Desember 2026):** training Colab selesai (`completed`, run `34977143-1d4b-447b-9c27-2a5c49ce195b`, 744 step, `best_adapter` step 700, `best_validation_loss = 0,414609`), handoff ZIP (`SHA-256 e251cd96...`) terverifikasi **32/32 file** (ukuran, SHA-256, revision `Qwen3-4B`, hash RAG v2, dan SHA-256 system prompt `chat-v11` identik), metadata audit diarsipkan ke `audit/sft_training_runs/kuhp-sft-v6-colab-34977143/`, dan adapter terintegrasi ke website lokal melalui `scripts/start_v6_web.py`. Evaluasi kuantitatif `lay_dev_v1`/`lay_final_v1`, pemilihan di antara 3 eval adapter (`step_400`/`step_700`/`step_744`), dan review ahli hukum independen masih pending. Alasan dan aturan ada di [D-26](DECISIONS.md) dan [D-27 s.d. D-29](DECISIONS.md).
+
+| Bagian | Nilai |
+| --- | --- |
+| Run & handoff | `34977143-1d4b-447b-9c27-2a5c49ce195b`; selesai 744 step, 3 eval adapter tersimpan (`step_700` `eval_loss=0,414609`, `step_744` `0,415241`, `step_400` `0,422455`). Handoff `colab/kuhp-sft-v6-colab-handoff-34977143/` (diabaikan Git) lulus 32/32 file; metadata audit tersimpan di `audit/sft_training_runs/kuhp-sft-v6-colab-34977143/`. |
+| Data | `data/sft/candidate/v6/`: **2.975 train** (2.174 `legal_answer` + 801 `router`) + **410 validation** (305 + 105). 3.085 baris berasal dari V5 yang dibersihkan dan 300 baris (150 jawaban + 150 router) dari tabel tim. |
+| Tabel tim | `data/sft/source/v6/lay_qa_team_v1.jsonl`, diimpor dari `Pertanyaan_KUHP_200.xlsx` (SHA-256 `987d3318…`, tercatat di `lay_qa_team_v1_manifest.json`). Menurut file itu, isinya ditulis AI dan belum ditinjau ahli hukum. Dibuang: 25 baris yang maknanya terlalu mirip soal tes awam, 5 baris lain yang kasusnya sama dengan giliran tes (`lay_test_overlap_review.json`), 3 baris yang klaim penentunya tidak ada di teks pasal (no. 59, 94, 142), dan 17 baris `needs_facts` yang pernyataannya hanya "tergantung/belum bisa dipastikan" tanpa aturan. 150 sisanya lolos validator aplikasi; 27 pasangan baris–giliran tes yang memakai titik penentu yang sama (cerita berbeda) dicatat di `build_report.json` agar hasil tes itu dapat dibaca terpisah. |
+| Pembersihan V5 | 6 baris dibuang karena mirip soal tes awam atau soal benchmark lama; 643 ringkasan kehilangan kalimat template; 802 alasan template (dipakai untuk ≥ 3 pasal) dikosongkan; 132 penolakan identik dan 449 permintaan kutipan (semua bentuk kalimat; sisa 100 train/15 validation) dibuang; 429 kueri router buatan generator diganti pertanyaannya tanpa pembuka "Kalau bahas hal lain," (permintaan kutipan menjadi "kutipan Pasal N"); 1.819 konteks ditambah hasil `search_many` sampai 5 chunk (7 dibatasi panjang token; 72 baris yang menyebut bagian pasal tidak tersedia tidak diberi chunk dari pasal itu); 1 baris ditolak validator aplikasi. |
+| Pemeriksaan | `scripts/validate_sft_v6.py`: 100% baris lolos validator aplikasi; 0 soal benchmark lama, termasuk yang mirip kata (≥ 0,6); 0 pasal benchmark lama kecuali 476, 478, 487, 494, 79, dan 262 yang diizinkan D-26; 0 pasal di train dan validation sekaligus; 0 soal yang mirip tes awam; 0 filler V5 tersisa; token maksimum 3.583 dari 3.584. |
+| Konfigurasi | Qwen3-4B dari base model, QLoRA NF4, LoRA r=16/alpha=32/dropout 0,05 pada 7 modul, LR 1e-4, batch 1 × akumulasi 8, maksimal 2 epoch (744 step aktual), max length 3.584, loss hanya pada jawaban akhir. Checkpoint tiap 50 step, validation tiap 100 step, berhenti setelah 3 validation tanpa perbaikan, dan 3 adapter terbaik disimpan. |
+| Paket | `colab/kuhp_colab_v6_bundle.zip` (48 file), `colab/colab_finetune_qwen3_4b_v6.ipynb`, dan [panduan](../colab/V6_RUN_GUIDE.md). Simulasi lokal dengan `rank_bm25` dan `sentence_transformers` diblokir: `prepare_sft_v6_colab.py` dan `train.py --preflight-only` berstatus PASS. |
+| Uji live lokal (`chat-v11`, 27 Des 2026) | [chat_v11_live_v6_34977143.json](../results/evaluation/chat_v11_live_v6_34977143.json) (`lay_index=True`, `reranker=False`, puncak VRAM `2,74 GB`): pencurian HP → Pasal 476 alami (bebas phrasing janggal V5), pinjam motor lalu dijual → Pasal 486, pencurian ringan Rp300 ribu → Pasal 478, perbandingan Pasal 476 & 477, sapaan/identitas/`nasgor_oos` lulus. Batas terbuka: follow-up sangat pendek `"5 tahun ya?"` terkena `validation_failed` (tanpa bobot reranker), `"pinjam motor terus hilang"` dijawab `supported` Pasal 486/487 alih-alih `needs_facts`, dan redaksi OOS cicilan leasing masih agak canggung. |
+| Kurva training & metrik visual | Dihasilkan deterministik oleh [plot_training_curves.py](../scripts/plot_training_curves.py): [v6_34977143_training_curve.png](../results/evaluation/training_curves/v6_34977143_training_curve.png) (3 panel: train/val loss, token accuracy, grad norm & LR pada NVIDIA L4 selama `6j 31m 34d`), [v3_to_v6_loss_comparison.png](../results/evaluation/training_curves/v3_to_v6_loss_comparison.png), dan [v3_to_v6_metrics_summary.json](../results/evaluation/training_curves/v3_to_v6_metrics_summary.json). |
+| Pemilihan & penerimaan | Satu dari 3 adapter rencananya dipilih dengan `lay_dev_v1`, lalu base/V3/V4/V5/V6 dibandingkan pada `lay_final_v1` (masih pending; saat ini demo memakai `best_adapter` step 700 dengan `eval_loss` terendah). |
 
 ## Data dan model yang dibekukan
 

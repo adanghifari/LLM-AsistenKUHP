@@ -67,11 +67,11 @@ function writeChatQueryId(conversationId: string | null, replace: boolean = fals
 }
 
 function pickDefaultMode(available: Mode[]): Mode | null {
-  if (available.includes("base")) {
-    return "base";
-  }
   if (available.includes("finetuned")) {
     return "finetuned";
+  }
+  if (available.includes("base")) {
+    return "base";
   }
   if (available.includes("source_only")) {
     return "source_only";

@@ -1,0 +1,53 @@
+{
+  "dataset_id": "kuhp-sft-v3-reviewed",
+  "version": "3",
+  "status": "ready_for_training",
+  "training_ready": true,
+  "readiness_scope": "Technical owner-delegated-AI experiment; not legal approval or independent evaluation.",
+  "approval_mode": "owner_delegated_ai",
+  "owner_accepted_ai_review": true,
+  "human_review_performed": false,
+  "legal_expert_review_performed": false,
+  "tokenizer_and_template": {
+    "id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+    "tokenizer_json_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config_sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101",
+    "trl_version": "1.20.0",
+    "transformers_version": "5.27.1",
+    "training_template_sha256": "1907918feb7afcf18fac8db1a419985b4773ac434e353cfae91b1949dcbf592b",
+    "assistant_only_loss_supported": true,
+    "assistant_end_token_trained": true,
+    "system_prompt_sha256": "91777efddc5158519af74d8491576dc036feb039029e31550b4b03852aab04d2"
+  },
+  "files": {
+    "train.jsonl": {
+      "sha256": "f208ab1633ec22d3578f6fc3c56454a07b1a1e2e0d3884e09d85f981f2b6edc7",
+      "record_count": 1488
+    },
+    "valid.jsonl": {
+      "sha256": "27f6dfb8e438ac85ef60bd1b932b4c6e1c19bc3bb9212d6092c6393c71245c0e",
+      "record_count": 177
+    }
+  },
+  "token_budget": {
+    "trainer_max_length": 3072,
+    "measurement": "Pinned tokenizer/template, untruncated chat, nonzero assistant masks; full records excluded over budget."
+  },
+  "provenance": {
+    "system_prompt_sha256": "f1964a0ba71463129e4c4b4b24664677c497a68684e8dc8bbc376938afa6f2d6",
+    "rag_chunks_sha256": "1aaf5ec7810897be3a70b37e20522cacc679bf591a69778c497eda710b53f16d",
+    "candidate_manifest_sha256": "28c013e958679c0fefa1539e17d411957b7a89268eae29b7568f534615908c1a",
+    "candidate_validation_sha256": "18b35e4c2bf9a28c4664cfd2c0aedb3b02bcfeedab22a91d5c6143d5516dd921",
+    "rag_chunks_path": "data/rag/v3_sft/chunks.jsonl"
+  },
+  "heldout_test": {
+    "benchmark_path": "data/eval/benchmark_v2_sft_holdout.jsonl",
+    "benchmark_manifest_path": "data/eval/benchmark_v2_sft_holdout_manifest.json",
+    "record_count": 148,
+    "use_for_training_or_checkpoint_selection": false,
+    "use": "legacy regression only; not newly independent"
+  },
+  "independent_legal_review": false,
+  "independent_test_available": false
+}

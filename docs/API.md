@@ -1,8 +1,8 @@
 # Kontrak API website v1
 
-**Status:** kontrak endpoint dan DTO dipakai oleh website lokal. Orkestrasi `chat-v8` sudah diuji terbatas dengan Qwen nyata; hasil parsial dan batasnya ada di [AUDIT.md](AUDIT.md#22-routing-semantik-dan-query-rewrite-llm-chat-v8).
+**Status:** kontrak endpoint dan DTO dipakai oleh website lokal. Orkestrasi aktif adalah `chat-v11`, yang menambah field `legal_basis` pada AnswerDTO ([D-25](DECISIONS.md)). Sebelumnya, orkestrasi diperbarui ke `chat-v10` (`max_new_tokens=512`, `out_of_scope` alami tervalidasi, multi-pasal exact lookup, metadata pasal di riwayat chat, perbaikan RRF zero-score) tanpa mengubah skema endpoint maupun DTO v1; hasil audit V4 dan persiapan V5 tercatat di [AUDIT.md](AUDIT.md#persiapan-eksperimen-v5-final-chat-v10-lora-opsi-b-20-desember-2026).
 
-**Pembaruan:** 17 Desember 2026.
+**Pembaruan:** 20 Desember 2026.
 
 **Acuan:** [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_MODEL.md](DATA_MODEL.md), [AI_BEHAVIOR.md](AI_BEHAVIOR.md).
 
@@ -72,6 +72,7 @@ Field ConversationSummary ditambah `messages: Message[]` urut sequence ascending
 - state: `pending | completed | failed`; ID pesan asisten/answer hanya terisi pada completed, error hanya pada failed.
 - error: null atau {code, message}; detail teknis tidak diekspos.
 - started_at null sampai worker mulai; finished_at null selama pending.
+- `progress_phase`: `preparing | understanding | retrieving | generating | validating | null`. Field respons tambahan, hanya berisi tahap operasional aktual untuk turn pending yang sedang aktif. Nilai `null` pada turn terminal atau bila tahap tidak tersedia. Disediakan pada polling turn dan `ConversationDetail.active_turn`; tidak diterima dari browser, tidak menyimpan teks model, dan tidak mengubah state/domain status. Tahap disimpan sementara dalam memori worker, bukan SQLite. Polling dapat melewati tahap yang selesai dalam kurang dari satu interval; tidak ada jaminan semua tahap tampil pada setiap pertanyaan.
 - failed merupakan kegagalan teknis. completed dengan status domain validation_failed/out_of_scope tetap jawaban terminal yang valid sebagai respons aplikasi.
 
 **AnswerDTO**
@@ -82,6 +83,8 @@ Field ConversationSummary ditambah `messages: Message[]` urut sequence ascending
 | summary, reason | string; reason boleh kosong |
 | missing_facts | string[] |
 | sources | SourceDTO[] dari registri backend; boleh kosong sesuai status |
+| legal_basis | Hanya pada supported/needs_facts; daftar `{evidence_id, article, citation_label, legal_status, sanctions[], fines[]}` untuk sumber yang memuat ancaman. `sanctions` berisi `{label, paragraph, text, condition}`; `fines` berisi `{category, maximum, text, source_label, source_evidence_id}`. Semua isinya disalin backend dari teks sumber, bukan dari model. Jawaban lama tidak memiliki field ini |
+| statute_quotes | Opsional; terisi hanya pada `supported`/`needs_facts` ketika pertanyaan meminta bunyi/isi/teks/rumusan pasal. Daftar `{evidence_id, article, citation_label, locator_label, legal_status, text}` yang disalin verbatim oleh backend dari bukti `statute_article` terpilih untuk ditampilkan langsung di bagian utama UI (bukan parafrase model) |
 | snapshot_date | Tanggal korpus yang digunakan |
 | model_mode | Mode yang diminta dan benar-benar digunakan |
 | model_revision | Revision/config model atau null untuk source_only |
@@ -91,7 +94,7 @@ Field ConversationSummary ditambah `messages: Message[]` urut sequence ascending
 | context_truncated | boolean, menandai riwayat tidak seluruhnya masuk prompt |
 | clarification_origin | application, model, atau null; application untuk klarifikasi rujukan tanpa klaim hukum |
 
-Dalam mode `base`/`finetuned`, satu generasi router menentukan maksud secara semantik. Sapaan, pertanyaan identitas/kemampuan asisten, dan permintaan di luar cakupan selesai tanpa retrieval; pertanyaan hukum memakai kueri hasil rewrite, retrieval, lalu generasi kedua untuk jawaban berbukti. `small_talk` dan `assistant_info` tidak mengembalikan sumber; jawaban hukum tetap memerlukan bukti yang lolos validasi. Nomor pasal yang hanya disisipkan model ke query tidak memaksa exact lookup; nomor yang disebut pengguna atau diselesaikan dari rujukan riwayat tetap dipertahankan. `source_only` tidak memanggil model dan tetap mengembalikan kandidat retrieval.
+Dalam mode `base`/`finetuned`, satu generasi router menentukan maksud secara semantik. Sapaan dan pertanyaan identitas/kemampuan asisten selesai tanpa retrieval; penolakan luar cakupan dicek ulang dengan pencarian; pertanyaan hukum memakai kueri hasil rewrite, retrieval, lalu generasi kedua untuk jawaban berbukti. `small_talk` dan `assistant_info` tidak mengembalikan sumber; jawaban hukum tetap memerlukan bukti yang lolos validasi. Nomor pasal yang hanya disisipkan model ke query tidak memaksa exact lookup; nomor yang disebut pengguna atau diselesaikan dari rujukan riwayat tetap dipertahankan. `source_only` tidak memanggil model dan tetap mengembalikan kandidat retrieval.
 
 **SourceDTO**
 

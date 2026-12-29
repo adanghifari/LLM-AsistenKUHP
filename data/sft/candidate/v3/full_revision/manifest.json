@@ -1,0 +1,109 @@
+{
+  "dataset_id": "kuhp_sft_v3_full_candidate_revision",
+  "status": "draft_pending_semantic_token_review",
+  "training_ready": false,
+  "count": 2000,
+  "baseline_manifest_sha256": "a6fc657532ed80c9cf8dcfa171367b4bc1b71900a6aa548b044762f3c0ca3657",
+  "snapshot_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "split_assignment_sha256": "b24b162e2fb79e734880c76115c599634d6f5b5d5022ad1cb4c8d055144b9d3f",
+  "original_flags": 266,
+  "resolved_static_flags": 266,
+  "remaining_static_flags": 0,
+  "semantic_cards_sha256": "0e805a7137031e0708088ca23776689eb9eef5d091944bfea6e1bc08d4f4b2b5",
+  "repairs_sha256": "c7ff04d082a7a791146a6b8cede174da8d0e75eeb69ae4ff8c215f426de2af81",
+  "repair_actions": [
+    {
+      "action": "add_explicit_reference",
+      "count": 19
+    },
+    {
+      "action": "bounded_clause_rewrite",
+      "count": 170
+    },
+    {
+      "action": "reselect_in_same_split",
+      "count": 247
+    },
+    {
+      "action": "semantic_card",
+      "count": 81
+    }
+  ],
+  "files": {
+    "train.jsonl": {
+      "sha256": "97e2024a9fbf54082066c3c9b48d5b1e906d889a67647d852fea8e7500dfbe9a",
+      "count": 1600,
+      "bytes": 17767721
+    },
+    "validation.jsonl": {
+      "sha256": "c82ae3b6b54e4a99260ef36cdcb0ef6e71783d821fba7e80afe83f49e54a7517",
+      "count": 200,
+      "bytes": 2208129
+    },
+    "test_candidate.jsonl": {
+      "sha256": "0cada2e7d7ef407c3b2ee1e829cba1fd44ff2385beb907ee4853c728d498eb18",
+      "count": 200,
+      "bytes": 2138757
+    }
+  },
+  "split_summary": {
+    "test_candidate": {
+      "rows": 200,
+      "article_groups": 78,
+      "gold_groups": 40,
+      "plain_explicit": 26,
+      "context_blocks": 513,
+      "prompt_variants": {}
+    },
+    "validation": {
+      "rows": 200,
+      "article_groups": 60,
+      "gold_groups": 52,
+      "plain_explicit": 11,
+      "context_blocks": 513,
+      "prompt_variants": {}
+    },
+    "train": {
+      "rows": 1600,
+      "article_groups": 263,
+      "gold_groups": 249,
+      "plain_explicit": 86,
+      "context_blocks": 4430,
+      "prompt_variants": {}
+    }
+  },
+  "category_counts": {
+    "test_candidate": {
+      "hypothetical_scenario": 18,
+      "conceptual_explanation": 25,
+      "article_comparison": 13,
+      "plain_language": 44,
+      "insufficient_evidence": 19,
+      "exact_article_lookup": 50,
+      "incomplete_facts": 31
+    },
+    "validation": {
+      "hypothetical_scenario": 18,
+      "conceptual_explanation": 25,
+      "article_comparison": 13,
+      "plain_language": 44,
+      "insufficient_evidence": 19,
+      "exact_article_lookup": 50,
+      "incomplete_facts": 31
+    },
+    "train": {
+      "hypothetical_scenario": 150,
+      "conceptual_explanation": 200,
+      "article_comparison": 100,
+      "plain_language": 350,
+      "insufficient_evidence": 150,
+      "exact_article_lookup": 400,
+      "incomplete_facts": 250
+    }
+  },
+  "prompt_variants": 1,
+  "semantic_review": "partial authored cards and bounded deterministic rewrites; not full human or legal review",
+  "token_validation": false,
+  "runtime_validator_executed": false,
+  "test_frozen": false
+}

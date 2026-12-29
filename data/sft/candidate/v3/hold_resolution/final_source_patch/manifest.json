@@ -1,0 +1,56 @@
+{
+  "status": "corrected_draft_not_active_index_rebuild_and_upstream_sync_pending",
+  "training_ready": false,
+  "source_pdf_sha256": "975fc86cfa63204ee21810cb7a99918c3a16b5fd47e58dadd9562c5ff3f1dfa0",
+  "base_rag_manifest_sha256": "b5607c7eff75cfdaa2d7d14109a32014959540792ca41ff35ca6f0742e0dfbd8",
+  "base_sft_manifest_sha256": "d4b6818eac2806d4f9cca033788b7d5659ae34be163d4a69a87e56613a304945",
+  "base_hold_manifest_sha256": "3c91379f9477630ceb7fe3beed3fd59b4ebc5a008db0a00e7b4290a16b9e0372",
+  "base_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "corrected_chunks_sha256": "aeea4f91cf32b985c499b0adf589782cb28a604f472d8c70df2790a7149051c6",
+  "unchanged_snapshot_files": {
+    "current_explanations.jsonl": "1d45de94b2392a5997a234cbacf65b889b5401c051a8f9a5d6f7da264174ed25",
+    "legal_effects.jsonl": "e7d9462741fca2bab40ea0be0097b07f635297fc711a66f1114a1f253861efdf"
+  },
+  "corrected_articles": 4,
+  "chunk_text_changes": 4,
+  "chunk_records_updated_including_sibling_hashes": 7,
+  "index_rebuilt": false,
+  "active_snapshot_unchanged": true,
+  "hold_records_reviewed": 16,
+  "source_hold_remaining_in_corrected_draft": 0,
+  "source_hold_remaining_in_active_snapshot": 5,
+  "context_records_rebased": 56,
+  "overlay_record_count": 67,
+  "non_hold_context_only_records": 51,
+  "deferred_non_hold_target_flags": 9,
+  "virtual_sft_split_hashes": {
+    "train.jsonl": {
+      "count": 1600,
+      "sha256_if_materialized": "85a88f19d228a6efab9bb033abdf16a168dab04cbbefcec6aa5a96a48b7dcef7"
+    },
+    "validation.jsonl": {
+      "count": 200,
+      "sha256_if_materialized": "cf43f36a7867ea8bcd7fb69b93d1ac7d351ec661f1f24241ff675a40b95530e7"
+    },
+    "test_candidate.jsonl": {
+      "count": 200,
+      "sha256_if_materialized": "a671818f35f310b44ab5abb23aacacadfc85836b599d5226dc8e5b44ce9c96be"
+    }
+  },
+  "virtual_sft_rebase_rule": "Apply overlay by id to semantic_revision; set snapshot_chunks_sha256 to corrected_chunks_sha256 for ALL rows; serialize using line() in apply.py. Never train this draft.",
+  "split_counts": {
+    "train": 1600,
+    "validation": 200,
+    "test_candidate": 200
+  },
+  "exact_question_duplicates": 0,
+  "human_or_legal_review": false,
+  "files": {
+    "current_articles.corrected.jsonl": "85800f282f86137d4a5f13e245e1833ec60e7cd2b9f179970c0f67656573bbf8",
+    "chunks.corrected.jsonl": "aeea4f91cf32b985c499b0adf589782cb28a604f472d8c70df2790a7149051c6",
+    "source_patch_ledger.jsonl": "0d5bc4af423c06bdb9bc65810dd150f50618167bdf4f845d2e20c2b9d84ab4b0",
+    "record_overlay.corrected.jsonl": "157c3d468479f87499beed6325c17925d3deeeb4e55cd31008ecebacf612b55d",
+    "hold_closure_ledger.jsonl": "c2f90e4d552c183c6c14f7cf064105ece273764522ed450b7cf15589abef870f",
+    "deferred_target_flags.jsonl": "c2e65e85abae8af1323b2b5da36d384d0abcef59e703a5272bd0961587d7f9f6"
+  }
+}

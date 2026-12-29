@@ -1,0 +1,35 @@
+{
+  "benchmark_id": "lay_dev_v1",
+  "status": "frozen",
+  "frozen_on": "2026-12-24",
+  "purpose": "Pipeline tuning and checkpoint choice. Do not report as the final result.",
+  "cases_sha256": "d8b069b8d043f2bba46398b6ddff7c08b8dd674a9c363501cd38e841519951c2",
+  "case_count": 51,
+  "turn_count": 58,
+  "categories": {
+    "harta_benda": 14,
+    "nyawa_tubuh_kebebasan": 7,
+    "kesusilaan_keluarga": 3,
+    "ketertiban_umum": 5,
+    "kehormatan_privasi_siber": 5,
+    "dokumen_uang_jabatan": 5,
+    "aturan_umum": 5,
+    "luar_cakupan": 6,
+    "obrolan": 1
+  },
+  "kinds": {
+    "cerita_awam": 17,
+    "butuh_fakta": 6,
+    "kontras": 6,
+    "ancaman": 6,
+    "norma_umum": 4,
+    "luar_cakupan": 6,
+    "obrolan": 1,
+    "lanjutan": 5
+  },
+  "corpus_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "authoring": "AI-written lay questions, checked against the corpus text by a separate AI reviewer.",
+  "human_review_performed": false,
+  "legal_expert_review_performed": false,
+  "training_use_allowed": false
+}

@@ -4,13 +4,32 @@ Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan l
 
 ## Dokumentasi utama
 
-- [PRD dan batas produk](docs/PRD.md)
+- [PRD dan batas produk](docs/PRD.md) · [kesiapan tugas besar](docs/KESIAPAN_TUGAS_BESAR.md)
 - [Panduan pengembangan dan demo website](docs/DEVELOPMENT.md)
 - [Arsitektur](docs/ARCHITECTURE.md) · [kontrak API](docs/API.md) · [model data](docs/DATA_MODEL.md)
 - [Audit website](docs/AUDIT.md) · [prosedur pengujian](docs/TESTING.md)
 - [Kesiapan fine-tuning](docs/PRE_FINETUNING_READINESS.md) · [riwayat Dataset RAG](docs/RAG_DATASET.md)
 
-## Status proyek — 18 Desember 2026
+## Integrasi V6 (`chat-v11`, run `34977143`) — 27 Desember 2026
+
+- **Integrasi penuh V6 di atas runtime `chat-v11`:** handoff `colab/kuhp-sft-v6-colab-handoff-34977143/` terverifikasi **32/32 file** (ukuran & SHA-256 cocok; run `34977143-1d4b-447b-9c27-2a5c49ce195b`, 744 step, `best_adapter` step 700, `best_validation_loss = 0,4146`, 2.975 train + 410 valid, revision `Qwen3-4B` & hash RAG v2 cocok). System prompt `legal_answer` dan `router` runtime `chat-v11` **identik SHA-256** dengan konfigurasi training V6.
+- **Fitur web & launcher tergabung:** menyatukan alur `chat-v11` (`lay_index`, `legal_basis`, `statute_quotes`, `claim_checks`, 1x auto-repair validasi, `prefill_chunk_size=512`, reranker opsional `bge-reranker-v2-m3`) dengan launcher [start_v6_web.py](scripts/start_v6_web.py) (tanpa menyalin bobot, default `KUHP_EMBED_DEVICE=cpu`, DB terpisah `var/demo_v6.sqlite3`), flag `--turn-timeout` (default CLI `180s`, launcher V6 `600s`), serta indikator tahap pemrosesan aktual (`Turn.progress_phase`) di UI. Rincian keputusan ada di [D-25 s.d. D-29](docs/DECISIONS.md) dan panduan di [demo adapter V6](docs/DEVELOPMENT.md#demo-adapter-v6-chat-v11-run-34977143).
+
+## Status proyek — 20 Desember 2026
+
+- **Eksperimen V5 Final (`chat-v10`, LoRA Opsi B, run `883c24aa` selesai & terpasang aktif):** Training Colab A100 BF16 selesai `800/800` step (~1 jam 45m), `best_adapter_step_400` mencapai **`eval_loss = 0,3938`** (`eval_mean_token_accuracy = 90,04%`; lebih baik dari V4 `0,4000` dan V3 `0,4755`), handoff **15/15 file SHA-256** terverifikasi dan diimpor ke `checkpoints/kuhp-sft-v5-conversational-colab-883c24aa/`. Evaluasi live 20 turn `chat-v10` lokal ([chat_v10_live_v5_883c24aa.json](results/evaluation/chat_v10_live_v5_883c24aa.json)) mencatat **0/20 `validation_failed`**, suite standar naik ke **10/12 strict (11/12 substantif)** (termasuk `mencuri HP di meja kafe → Pasal 476`, `maling sajadah → Pasal 477(1)`, `beda Pasal 476 & 477`, OOS empatik natural untuk `cicilan leasing`, `resep`, `KUHAP`, dan `nasi goreng presiden` tanpa halusinasi maupun mismatch pailit). Evaluasi 3 benchmark beku V5 dan review ahli hukum masih pending.
+- **Eksperimen fine-tuning V4 (`chat-v9`, run `b4daf81b` selesai di Colab A100):** Working tree memuat perbaikan matematis RRF (`hybrid_retrieval.py`), orkestrasi semi-formal `chat-v9` (`max_new_tokens=512`), trainer multi-task/multi-turn `final_assistant_completion_only` (LoRA Opsi A `r=8, alpha=16, q_proj/v_proj`), dan adapter V4 hasil run Colab `b4daf81b` (`572/572` step, A100 BF16, 51m 55s, `eval_loss` `0,4255 → 0,4000`, `eval_mean_token_accuracy 90,16%`, handoff 15/15 file terverifikasi di `checkpoints/kuhp-sft-v4-multitask-colab-b4daf81b/`). Evaluasi live `chat-v9` lokal ([chat_v9_live_v4_b4daf81b.json](results/evaluation/chat_v9_live_v4_b4daf81b.json)) mencatat **0 `validation_failed`**, lulus pada sapaan/identitas, Pasal 492, multi-turn follow-up ke Pasal 478, pencurian HP → Pasal 476, serta OOS/edge-case tanpa halusinasi; paket evaluasi 3 benchmark V4 tersedia di [colab/kuhp_colab_eval_v4.zip](colab/kuhp_colab_eval_v4.zip) & [colab/colab_evaluate_v4.ipynb](colab/colab_evaluate_v4.ipynb). Lihat [catatan eksperimen V4/V5](docs/FINETUNING_EXPERIMENT.md#eksperimen-v4-multi-taskmulti-turn--20-desember-2026) dan [audit V4/V5](docs/AUDIT.md#audit-browser-langsung-v3-dan-persiapan-paket-colab-v4-20-desember-2026).
+- **Model terlatih terakhir: Qwen3-4B + adapter V3.** Pemilik memilih run Colab `132d6a58` (best step 372) sebagai baseline terlatih V3. Training selesai 372/372 step, 2 epoch, 1.488 train + 177 validation setelah 18 train dikeluarkan karena batas 3.072 token. Handoff 16/16 file cocok ukuran dan SHA-256. Evaluasi V3 telah diarsipkan di [results/evaluation/colab_v3_132d6a58](results/evaluation/colab_v3_132d6a58/): 20/20 file cocok ZIP; 630 baris base/adapter, seluruh metrics dan 10 baris comparison.csv terverifikasi. Status accuracy exact lookup 145/148, behavior 30/30, broad 135/137; citation recall behavior turun dari 90% ke 80%. Website sudah diubah agar memilih finetuned sebagai mode awal saat adapter tersedia. Lihat [catatan integrasi & audit V3/V4](docs/AUDIT.md#integrasi-adapter-v3-ke-website-20-desember-2026) dan [catatan eksperimen](docs/FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026). V1/V2 dipertahankan sebagai pembanding; snapshot RAG v2 tetap aktif.
+
+### Riwayat persiapan hingga 19 Desember 2026
+
+- **Paket eksekusi Colab V3:** [panduan langkah pengguna](colab/V3_RUN_GUIDE.md) dan notebook/bundle V3 tersedia. Tujuh target kompatibilitas diperbaiki; kedua fungsi validator produksi lulus pada 1.868 record. Tokenisasi dan persetujuan review AI dilakukan di gate Colab sebelum smoke/training yang dijalankan pengguna; belum ada training V3. Final V1/V2 dan snapshot/indeks aktif tidak dipromosikan.
+
+- **Status kandidat V3 terbaru:** [review P2 dan pengecualian P1](data/sft/candidate/v3/p2_revision/README.md) selesai pada level draf AI. Seluruh 265 P2 ditelaah: 67 direvisi, 188 dipertahankan, 10 dikeluarkan. Bersama 99 hold P1 dan 23 konsumen sumber bermasalah lainnya, total 132 record dikeluarkan; kandidat virtual tersisa 1.868. Patch incremental dan ledger tersedia; snapshot/final/index tetap. Review hukum independen, token, retrieval/runtime serta overlap benchmark lama belum selesai; `training_ready=false`. Catatan iterasi V3 di bawah adalah riwayat.
+
+- **Revisi semantik P0 V3:** [`semantic_revision`](data/sft/candidate/v3/semantic_revision/README.md) adalah iterasi kandidat 2.000 record berdasarkan review 331 P0: 319 target direvisi, 202 pertanyaan diperbarui, 16 ID masih hold (12 tidak diubah dan 4 target diperbaiki tetapi chunk ditahan). 1.669 non-P0 tidak berubah. Belum siap training; review independen, 1.100 flag non-P0, token dan test candidate belum selesai.
+
+- **Kandidat Q&A SFT V3:** `data/sft/candidate/v3/p0_rewrite/` berisi kandidat 2.000 record setelah 331 pertanyaan terpotong ditulis ulang berdasarkan evidence RAG terpilih. Semua contoh masih `pending_review`; token belum divalidasi, review manusia/ahli hukum dan 1.100 flag non-P0 belum selesai. Bukan `final/v3` atau `ready_for_training`; lihat [catatan kandidat](data/sft/candidate/v3/p0_rewrite/README.md).
 
 - **Dataset RAG KUHP:** snapshot v2 dan indeks tersedia di data/rag/v2/ (623 pasal, 937 penjelasan, 5 efek hukum, 1.929 chunk). Validator paket sumber PASS. Pemeriksaan sumber tercatat single-pass; ini bukan jaminan bebas kesalahan hukum atau seluruh hukum pidana Indonesia.
 - **Backbone:** Qwen3-4B lokal, revision 1cfa9a7208912126459214e8b04321603b3df60c, sudah berjalan untuk inferensi 4-bit NF4 pada RTX 5060 Laptop 8 GB.
@@ -19,10 +38,11 @@ Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan l
 - **Pemisahan evaluasi:** 148 contoh test diubah menjadi benchmark A/B data/eval/benchmark_v2_sft_holdout.jsonl; 55 artikel test tidak muncul di train/validasi. Benchmark broad v1 memiliki 137 kasus dari 95 pasal dan tidak overlap dengan semua split SFT.
 - **Baseline utama historis sebelum fine-tuning:** Qwen3-4B base + RAG meraih 143/148 (96,62%) status benar pada heldout; retrieval gold 148/148, satu validation failure, empat jawaban keliru abstain sebagai `out_of_scope`. Pada run pasangan A/B terbaru, base mendapat 144/148; metadata run historis tidak cukup untuk menyamakan keduanya, sehingga pembanding utama adapter adalah angka pasangan 144/148. Rincian ada di `results/evaluation/benchmark_v2_sft_holdout_baseline_report.md` dan laporan A/B.
 - **Benchmark broad:** versi v1 berisi 137 kasus untuk cakupan perilaku tambahan. Run historis mencatat 15/137 status benar dan 121 validation_failed dengan pipeline/batas 320 token lama; run base guardfix2 terpisah mencatat 129/137. Pada pasangan A/B terbaru base mendapat 126/137 dan adapter 124/137. Angka dari run terpisah tidak digabungkan karena konfigurasi/prompt/provenance berbeda; rincian pasangan ada di laporan A/B.
-- **Website lokal:** frontend React/Vite dan backend FastAPI/SQLite telah tergabung. Working tree memakai `chat-v8`: LLM menafsirkan maksud dan menulis query sebelum retrieval; sapaan, pertanyaan tentang asisten, dan topik di luar cakupan tidak menjalankan retrieval; pertanyaan hukum memakai generasi kedua untuk jawaban berbukti. Smoke test offline Qwen menunjukkan percakapan dan follow-up tanpa pola gate sapaan, tetapi ringkasan unsur hukum masih kadang terlalu padat. Pemeriksaan terarah lulus 20 tes chat, 28 tes guardrail, serta typecheck, lint, dan build frontend. Ini bukan benchmark atau review hukum; submit chat melalui browser belum diuji ulang. Evaluasi A/B adapter selesai; demo UI dengan adapter dan review manusia masih perlu dilengkapi. Rincian serta batas bukti ada di [docs/AUDIT.md](docs/AUDIT.md).
+- **Website lokal (riwayat 19 Desember):** frontend React/Vite dan backend FastAPI/SQLite telah tergabung. Saat itu working tree memakai `chat-v8`: LLM menafsirkan maksud dan menulis query sebelum retrieval; sapaan, pertanyaan tentang asisten, dan topik di luar cakupan tidak menjalankan retrieval; pertanyaan hukum memakai generasi kedua untuk jawaban berbukti. Smoke test offline Qwen menunjukkan percakapan dan follow-up tanpa pola gate sapaan, tetapi ringkasan unsur hukum masih kadang terlalu padat. Pemeriksaan terarah lulus 20 tes chat, 28 tes guardrail, serta typecheck, lint, dan build frontend. Ini bukan benchmark atau review hukum; submit chat melalui browser belum diuji ulang. Evaluasi A/B adapter selesai; demo UI dengan adapter dan review manusia masih perlu dilengkapi. Rincian serta batas bukti ada di [docs/AUDIT.md](docs/AUDIT.md).
 - **Fine-tuning v1 (riwayat):** Colab attempt-003 selesai pada 296/296 step setelah resume dari checkpoint-44. Hasil A/B berpasangan: heldout 146/148 vs base 144/148, broad v1 124/137 vs base 126/137. Detail ada di [laporan v1](results/evaluation/finetuning_colab_52bedf0b_ab_report.md).
 - **Fine-tuning behavior v2:** handoff run `776c2996-f250-4229-8543-0b542ceebb82` selesai 292/292 step, adapter best step 292 telah diimpor. Heldout exact-lookup: 148/148 status cocok vs base 144/148; citation recall turun dari 94,59% ke 86,49%. Behavior holdout 30 kasus: 28/30 vs base 29/30; `needs_facts` sama-sama 9/10, `out_of_scope` 19/20 vs 20/20, dengan satu adapter validation failure karena evidence tak relevan. Hasil campuran ini bukan bukti peningkatan hukum menyeluruh. Lihat [laporan A/B v2](results/evaluation/colab_behavior_v2_776c2996_ab_report.md), [laporan eksperimen](docs/FINETUNING_EXPERIMENT.md), [panduan Colab](colab/README.md), dan [audit](docs/AUDIT.md).
-- **Langkah tugas besar berikutnya:** review manusia/ahli hukum atas sampel jawaban dan sitasi, lalu uji adapter lewat UI dan simpan bukti demo. Adapter v2 belum ditetapkan sebagai model default. Benchmark behavior v2 hanya 30 kasus dan tidak cukup untuk klaim statistik luas.
+- **Langkah tugas besar berikutnya (riwayat 20 Desember):** review manusia/ahli hukum atas sampel jawaban dan sitasi, lalu uji adapter lewat UI dan simpan bukti demo. V3 saat itu dipilih sebagai model final eksperimen; default CLI tetap tanpa adapter sampai integrasi runtime diverifikasi. Benchmark behavior v2 hanya 30 kasus dan tidak cukup untuk klaim statistik luas.
+- **Arsip catatan persiapan V3:** [overlay `hold_resolution`](data/sft/candidate/v3/hold_resolution/README.md), [draf koreksi P0 terisolasi](data/sft/candidate/v3/hold_resolution/final_source_patch/README.md), [review P1/P2](data/sft/candidate/v3/p1_p2_review/README.md), dan [review individual P1](data/sft/candidate/v3/p1_revision/README.md) tetap disimpan sebagai riwayat audit V3 tanpa mempromosikan snapshot aktif.
 
 Bobot model dan PDF sumber tidak masuk Git. Dataset dan indeks RAG sudah dibundel; clone repo ini tidak membutuhkan clone repo dataset tambahan.
 
@@ -31,23 +51,25 @@ Bobot model dan PDF sumber tidak masuk Git. Dataset dan indeks RAG sudah dibunde
 ~~~mermaid
 flowchart TD
     A[PDF dan sumber hukum] --> B[Ekstraksi dan audit sumber]
-    B --> C[Dataset RAG KUHP + indeks]
+    B --> C[Dataset RAG KUHP v2 + indeks]
     C --> D[Pertanyaan pengguna]
-    D --> E[Qwen3-4B menafsirkan maksud dan menulis query]
-    E -->|Pertanyaan hukum| F[Retrieval bukti]
-    F --> G[Qwen3-4B menyusun jawaban dari bukti]
-    E -->|Percakapan/meta/luar-cakupan| H[Respons tanpa retrieval]
-    G --> I[Validator dan registri sumber]
-    I --> J[Jawaban, klarifikasi, atau fallback berbukti]
+    D --> E["Qwen3-4B router: maksud & query"]
+    E -->|Pertanyaan hukum| F["Retrieval hybrid + lay_index (+ reranker opsional)"]
+    F --> G["Qwen3-4B jawaban dari bukti (+ 1x repair)"]
+    E -->|Percakapan / meta| H[Respons tanpa retrieval]
+    E -->|Luar cakupan| I["Cek ulang sumber (bila reranker aktif)"]
+    I -->|Tidak relevan| H
+    I -->|Relevan| G
+    G --> J["Validator, legal_basis, statute_quotes & registri sumber"]
+    J --> K[Jawaban, klarifikasi, atau fallback berbukti]
 
-    H[QnA sumber 2.012 baris] --> I[Kurasi deterministik ke snapshot aktif]
-    I --> J[Validasi seluruh baris dan split per pasal]
-    J --> K[Train 1.165 + validation 161]
-    J --> L[Heldout 148; tidak untuk training]
-    L --> M[Baseline base + RAG]
-    K --> N[QLoRA setelah tahap persiapan]
-    N --> O[Base vs adapter pada benchmark, RAG, prompt, dan parameter yang sama]
-    M --> O
+    S1[QnA sumber & kurasi V1–V6] --> S2[Validasi & split per pasal]
+    S2 --> S3["Train 2.975 + valid 410 (V6)"]
+    S2 --> S4[Benchmark beku & tes awam]
+    S4 --> S5[Baseline base + RAG]
+    S3 --> S6[QLoRA NF4 di Colab]
+    S6 --> S7[Perbandingan base vs adapter]
+    S5 --> S7
 ~~~
 
 Dataset RAG memasok sumber hukum saat menjawab. Dataset SFT melatih perilaku keluaran dengan konteks dan bukti; ia tidak menggantikan RAG atau memperbarui hukum di luar snapshot.
@@ -61,27 +83,27 @@ Demo hanya mencakup materi yang tersedia di Dataset RAG KUHP snapshot v2. Sistem
 ~~~
 app.py                            UI Gradio lokal (jalur lama)
 data/rag/v2/                      Dataset RAG KUHP aktif dan indeks
+data/retrieval/lay_v1/            Indeks istilah awam per pasal (chat-v11)
 data/sft/source/v1/               Q&A asal 2.012 baris dan provenance
-data/sft/candidate/v1/            kandidat lama, disimpan sebagai arsip
-data/sft/candidate/v2/            hasil kurasi terhadap snapshot RAG aktif
-data/sft/final/v1/                dataset asli yang dipakai run Colab terdahulu
-data/sft/final/v2/                dataset behavior yang dipakai pada run Colab v2
-data/eval/                        broad, exact-lookup, dan behavior benchmark
-src/kuhp_assistant/               retrieval, prompt, validasi, model, dan backend web
-web/                               frontend chat React + TypeScript + Vite
-docs/                              PRD, arsitektur, keamanan, demo, audit, kesiapan ML
-scripts/                           build/validate dataset, evaluasi, preflight, training
-audit/sft_curation_v2/            report, ledger pengecualian, validasi, iterasi
-docs/PRE_FINETUNING_READINESS.md        status dan gerbang pra-finetuning
-docs/PRD.md                             kebutuhan dan batas produk
-docs/RAG_DATASET.md                     konteks persiapan Dataset RAG
+data/sft/source/v6/               Tabel pertanyaan awam tim (200 baris) & audit overlap
+data/sft/candidate/v1..v6/        Kandidat kurasi SFT V1 hingga V6 (aktif: v6)
+data/sft/final/v1..v2/            Dataset final historis V1/V2
+data/eval/                        Benchmark beku (148, 30, 137) dan set awam lay_v1
+src/kuhp_assistant/               Retrieval, reranker, prompt chat-v11, validasi, model, backend web
+web/                              Frontend chat React + TypeScript + Vite
+docs/                             PRD, arsitektur, keamanan, demo, audit, kesiapan ML
+scripts/                          Build/validate dataset, launcher V6, evaluasi, preflight, training
+audit/sft_training_runs/          Arsip metadata run & handoff Colab (V1–V6)
+docs/PRE_FINETUNING_READINESS.md  Status dan gerbang pra-finetuning
+docs/PRD.md                       Kebutuhan dan batas produk
+docs/RAG_DATASET.md               Konteks persiapan Dataset RAG
 ~~~
 
 ## Model dan library
 
 - Backbone lokal: Qwen3-4B, revision dipatok pada manifest.
-- Retrieval: BM25 + intfloat/multilingual-e5-small + NumPy.
-- Fine-tuning yang direncanakan: QLoRA NF4 melalui PyTorch, Transformers, Datasets, TRL, PEFT, Accelerate, dan bitsandbytes.
+- Retrieval: BM25 + intfloat/multilingual-e5-small + istilah awam per pasal, diurutkan BAAI/bge-reranker-v2-m3 (opsional).
+- Fine-tuning yang digunakan: QLoRA NF4 melalui PyTorch, Transformers, Datasets, TRL, PEFT, Accelerate, dan bitsandbytes.
 - UI lama dan grafik: Gradio dan Matplotlib.
 - Website lokal: React, TypeScript, Vite, FastAPI, dan SQLite.
 
@@ -100,7 +122,10 @@ Unduh bobot ke direktori lokal yang diabaikan Git:
 ~~~powershell
 hf download intfloat/multilingual-e5-small --revision 614241f622f53c4eeff9890bdc4f31cfecc418b3 --local-dir .models/multilingual-e5-small
 hf download Qwen/Qwen3-4B --revision 1cfa9a7208912126459214e8b04321603b3df60c --local-dir .models/Qwen3-4B
+hf download BAAI/bge-reranker-v2-m3 --revision 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e --local-dir .models/bge-reranker-v2-m3
 ~~~
+
+Reranker (sekitar 2,3 GB unduhan, 1,1 GB VRAM) sangat memengaruhi ketepatan pencarian. Tanpa bobot ini website tetap berjalan, tetapi urutan sumber lebih lemah dan penolakan router tidak dicek ulang.
 
 Data dan indeks RAG sudah dibundel, jadi tidak perlu membangun ulang indeks untuk demo.
 
@@ -125,7 +150,7 @@ $env:PYTHONPATH = "src"
 .\.venv\Scripts\python.exe -m kuhp_assistant.web --port 8000
 ~~~
 
-Buka http://127.0.0.1:8000/. Langkah setup lengkap, konfigurasi, troubleshooting, dan batas demo ada di [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Jalur Gradio lama tetap tersedia melalui app.py.
+Untuk demo V6 (`chat-v11`, run `34977143`), gunakan launcher [scripts/start_v6_web.py](scripts/start_v6_web.py) sesuai [panduan demo adapter V6](docs/DEVELOPMENT.md#demo-adapter-v6-chat-v11-run-34977143). Untuk demo V3 historis, ikuti [panduan adapter V3](docs/DEVELOPMENT.md#demo-model-final-v3-historis). Buka http://127.0.0.1:8000/. Langkah setup lengkap, konfigurasi, troubleshooting, dan batas demo ada di [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). Jalur Gradio lama tetap tersedia melalui app.py.
 
 ## Evaluasi A/B
 
@@ -143,6 +168,8 @@ Perintah baseline heldout:
 Setelah adapter tersedia, evaluator menerima argumen --adapter dengan path folder adapter dan merekam mode base serta finetuned secara berpasangan. Grafik dibuat dengan scripts/plot_evaluation.py dari file metrics berpasangan.
 
 ## Gerbang dan bukti fine-tuning
+
+Bagian ini merekam prosedur historis V2; tidak perlu menjalankan ulang training.
 
 1. `data/sft/final/v2/` dan `data/eval/benchmark_v2_behavior_holdout.jsonl` harus lolos pemeriksaan hash, schema, token, prompt, evidence, dan pemisahan pasal.
 2. Heldout exact-lookup 148 kasus tetap tidak dipakai untuk training/pemilihan checkpoint; benchmark behavior baru menjadi evaluasi tambahan.

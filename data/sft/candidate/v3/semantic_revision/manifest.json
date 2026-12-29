@@ -1,0 +1,55 @@
+{
+  "dataset_id": "kuhp_sft_v3_p0_semantic_revision",
+  "status": "draft_blocked_pending_semantic_and_source_review",
+  "training_ready": false,
+  "count": 2000,
+  "source_manifest_sha256": "385ae6f0a96d060335571b7a8b87fb4b8aea1a2a35897f7ad9cbb7cfdfa90539",
+  "source_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "source_change_ledger_sha256": "0ed77e125fac01b801fdeb40a22876485b577796dd6bfc9725e45d541d567d54",
+  "category_counts": {
+    "plain_language": 4,
+    "conceptual_explanation": 144,
+    "incomplete_facts": 183
+  },
+  "dispositions": {
+    "revised_pending_review": 315,
+    "hold_unchanged": 12,
+    "revised_source_hold": 4
+  },
+  "revised_records": 319,
+  "hold_records": 16,
+  "non_p0_records_changed": 0,
+  "exact_question_duplicates": 0,
+  "token_validation": false,
+  "runtime_validator_executed": false,
+  "human_or_legal_review": false,
+  "split_counts": {
+    "train": 1600,
+    "validation": 200,
+    "test_candidate": 200
+  },
+  "files": {
+    "train.jsonl": {
+      "sha256": "8da0fc70b1ad1ff83f7b53668ecd82ddfca6f6bfa6738ebaf375d2fe7b9fa893",
+      "count": 1600,
+      "bytes": 17718141
+    },
+    "validation.jsonl": {
+      "sha256": "41875b323d6018742469ca117e511ffb0be4473d647461e4590df1d0982d38e9",
+      "count": 200,
+      "bytes": 2201787
+    },
+    "test_candidate.jsonl": {
+      "sha256": "bcca920a67bff69a424f56538b4fa39e7a9a6a66753ab61f1d63503a0356165e",
+      "count": 200,
+      "bytes": 2137843
+    }
+  },
+  "semantic_changes_sha256": "6317d4c3acc9ca47d4ea39a05db31ac4491632cba75ed77806a2deea7edb31ff",
+  "hold_worklist_sha256": "80d393aa6a5136ced8794e4eda874c8e9bb85a339be5355755eb3a06a1b6c5d6",
+  "notes": [
+    "Only P0 ledger IDs are considered. 12 unchanged holds remain in draft splits; four revised targets retain source holds. Never train on these draft files.",
+    "All existing evidence, context, prompts, metadata, status labels, split membership and IDs remain unchanged except for the intended question and assistant target fields.",
+    "Test candidate remains unfrozen; do not use for checkpoint selection. No tokenizer or model used."
+  ]
+}

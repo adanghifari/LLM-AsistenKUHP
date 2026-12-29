@@ -1,0 +1,321 @@
+{
+  "dataset_manifest_sha256": "b294ad98ede151d84dab07de93475fc9ba8982df2f720c03e5a946dcc3944633",
+  "records": 2000,
+  "flags": [
+    {
+      "Name": "P0_incomplete_question",
+      "Count": 331
+    },
+    {
+      "Name": "P1_comparison_without_curated_relation",
+      "Count": 106
+    },
+    {
+      "Name": "P1_generic_missing_fact_only",
+      "Count": 162
+    },
+    {
+      "Name": "P1_missing_facts_not_individually_authored",
+      "Count": 268
+    },
+    {
+      "Name": "P1_non_exact_contains_full_source_excerpt",
+      "Count": 944
+    },
+    {
+      "Name": "P1_question_contains_answer_clause",
+      "Count": 117
+    },
+    {
+      "Name": "P1_reselected_non_exact_quote",
+      "Count": 157
+    },
+    {
+      "Name": "P1_scenario_template_no_individual_facts",
+      "Count": 151
+    },
+    {
+      "Name": "P1_withheld_gold_question_contains_source_hint",
+      "Count": 102
+    },
+    {
+      "Name": "P2_added_reference_needs_relevance_review",
+      "Count": 19
+    },
+    {
+      "Name": "P2_plain_language_explicit_article",
+      "Count": 123
+    },
+    {
+      "Name": "P2_same_gold_same_category",
+      "Count": 215
+    },
+    {
+      "Name": "P2_test_article_seen_in_legacy_benchmark",
+      "Count": 192
+    },
+    {
+      "Name": "P2_test_gold_id_seen_in_legacy_benchmark",
+      "Count": 181
+    }
+  ],
+  "split": [
+    {
+      "split": "train",
+      "count": 1600,
+      "p0": 274,
+      "p1_only": 646,
+      "p2_only": 188,
+      "no_heuristic_flag": 492,
+      "flags": [
+        {
+          "Name": "P0_incomplete_question",
+          "Count": 274
+        },
+        {
+          "Name": "P1_comparison_without_curated_relation",
+          "Count": 80
+        },
+        {
+          "Name": "P1_generic_missing_fact_only",
+          "Count": 120
+        },
+        {
+          "Name": "P1_missing_facts_not_individually_authored",
+          "Count": 213
+        },
+        {
+          "Name": "P1_non_exact_contains_full_source_excerpt",
+          "Count": 742
+        },
+        {
+          "Name": "P1_question_contains_answer_clause",
+          "Count": 95
+        },
+        {
+          "Name": "P1_reselected_non_exact_quote",
+          "Count": 90
+        },
+        {
+          "Name": "P1_scenario_template_no_individual_facts",
+          "Count": 116
+        },
+        {
+          "Name": "P1_withheld_gold_question_contains_source_hint",
+          "Count": 80
+        },
+        {
+          "Name": "P2_added_reference_needs_relevance_review",
+          "Count": 19
+        },
+        {
+          "Name": "P2_plain_language_explicit_article",
+          "Count": 86
+        },
+        {
+          "Name": "P2_same_gold_same_category",
+          "Count": 215
+        }
+      ]
+    },
+    {
+      "split": "validation",
+      "count": 200,
+      "p0": 37,
+      "p1_only": 84,
+      "p2_only": 10,
+      "no_heuristic_flag": 69,
+      "flags": [
+        {
+          "Name": "P0_incomplete_question",
+          "Count": 37
+        },
+        {
+          "Name": "P1_comparison_without_curated_relation",
+          "Count": 13
+        },
+        {
+          "Name": "P1_generic_missing_fact_only",
+          "Count": 19
+        },
+        {
+          "Name": "P1_missing_facts_not_individually_authored",
+          "Count": 28
+        },
+        {
+          "Name": "P1_non_exact_contains_full_source_excerpt",
+          "Count": 93
+        },
+        {
+          "Name": "P1_question_contains_answer_clause",
+          "Count": 17
+        },
+        {
+          "Name": "P1_reselected_non_exact_quote",
+          "Count": 4
+        },
+        {
+          "Name": "P1_scenario_template_no_individual_facts",
+          "Count": 17
+        },
+        {
+          "Name": "P1_withheld_gold_question_contains_source_hint",
+          "Count": 11
+        },
+        {
+          "Name": "P2_plain_language_explicit_article",
+          "Count": 11
+        }
+      ]
+    },
+    {
+      "split": "test_candidate",
+      "count": 200,
+      "p0": 20,
+      "p1_only": 105,
+      "p2_only": 67,
+      "no_heuristic_flag": 8,
+      "flags": [
+        {
+          "Name": "P0_incomplete_question",
+          "Count": 20
+        },
+        {
+          "Name": "P1_comparison_without_curated_relation",
+          "Count": 13
+        },
+        {
+          "Name": "P1_generic_missing_fact_only",
+          "Count": 23
+        },
+        {
+          "Name": "P1_missing_facts_not_individually_authored",
+          "Count": 27
+        },
+        {
+          "Name": "P1_non_exact_contains_full_source_excerpt",
+          "Count": 109
+        },
+        {
+          "Name": "P1_question_contains_answer_clause",
+          "Count": 5
+        },
+        {
+          "Name": "P1_reselected_non_exact_quote",
+          "Count": 63
+        },
+        {
+          "Name": "P1_scenario_template_no_individual_facts",
+          "Count": 18
+        },
+        {
+          "Name": "P1_withheld_gold_question_contains_source_hint",
+          "Count": 11
+        },
+        {
+          "Name": "P2_plain_language_explicit_article",
+          "Count": 26
+        },
+        {
+          "Name": "P2_test_article_seen_in_legacy_benchmark",
+          "Count": 192
+        },
+        {
+          "Name": "P2_test_gold_id_seen_in_legacy_benchmark",
+          "Count": 181
+        }
+      ]
+    }
+  ],
+  "duplicate_gold_groups": 107,
+  "duplicate_gold_excess": 108.0,
+  "reselected_by_category": [
+    {
+      "Name": "article_comparison",
+      "Count": 24
+    },
+    {
+      "Name": "conceptual_explanation",
+      "Count": 28
+    },
+    {
+      "Name": "exact_article_lookup",
+      "Count": 73
+    },
+    {
+      "Name": "hypothetical_scenario",
+      "Count": 15
+    },
+    {
+      "Name": "incomplete_facts",
+      "Count": 30
+    },
+    {
+      "Name": "plain_language",
+      "Count": 60
+    }
+  ],
+  "exact_lookup": 500,
+  "oos_context": [
+    {
+      "Name": "test_candidate/0",
+      "Count": 4
+    },
+    {
+      "Name": "test_candidate/2",
+      "Count": 3
+    },
+    {
+      "Name": "test_candidate/3",
+      "Count": 4
+    },
+    {
+      "Name": "test_candidate/4",
+      "Count": 4
+    },
+    {
+      "Name": "test_candidate/5",
+      "Count": 4
+    },
+    {
+      "Name": "train/0",
+      "Count": 30
+    },
+    {
+      "Name": "train/2",
+      "Count": 24
+    },
+    {
+      "Name": "train/3",
+      "Count": 32
+    },
+    {
+      "Name": "train/4",
+      "Count": 32
+    },
+    {
+      "Name": "train/5",
+      "Count": 32
+    },
+    {
+      "Name": "validation/0",
+      "Count": 4
+    },
+    {
+      "Name": "validation/2",
+      "Count": 3
+    },
+    {
+      "Name": "validation/3",
+      "Count": 4
+    },
+    {
+      "Name": "validation/4",
+      "Count": 4
+    },
+    {
+      "Name": "validation/5",
+      "Count": 4
+    }
+  ]
+}

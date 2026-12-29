@@ -1,0 +1,156 @@
+{
+  "dataset_id": "kuhp-sft-v4-multitask",
+  "version": "4",
+  "prompt_version": "chat-v9",
+  "loss_mask_mode": "final_assistant_completion_only",
+  "rag_chunks_path": "data/rag/v2/chunks.jsonl",
+  "rag_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "skipped_v3_rows": {
+    "chunk_text_diff_from_active_v2": 31,
+    "cross_split_article_conflict": 5
+  },
+  "breakdown": {
+    "train": {
+      "total": 2284,
+      "by_task_type": {
+        "legal_answer": 1843,
+        "router": 441
+      },
+      "by_answerability": {
+        "out_of_scope": 401,
+        "supported": 1253,
+        "legal": 324,
+        "needs_facts": 259,
+        "small_talk": 33,
+        "assistant_info": 14
+      },
+      "by_question_type": {
+        "insufficient_evidence": 144,
+        "article_comparison": 76,
+        "router_legal_single_v3": 160,
+        "incomplete_facts": 232,
+        "multi_turn_topic_shift": 165,
+        "near_miss_hard_negative": 90,
+        "conceptual_explanation": 190,
+        "router_legal_multiturn": 14,
+        "insufficient_evidence_top5": 40,
+        "hypothetical_scenario": 144,
+        "router_small_talk": 28,
+        "multi_turn_needs_facts_resolution": 2,
+        "plain_language": 317,
+        "exact_article_lookup": 380,
+        "router_legal_multiturn_v3": 100,
+        "router_out_of_scope": 70,
+        "router_assistant_info": 14,
+        "router_legal_single": 50,
+        "multi_turn_variant_shift": 6,
+        "multi_turn_oos_shift": 55,
+        "router_small_talk_post_legal": 5,
+        "multi_turn_multi_turn_oos": 2
+      },
+      "multi_turn_rows": 349
+    },
+    "validation": {
+      "total": 301,
+      "by_task_type": {
+        "legal_answer": 228,
+        "router": 73
+      },
+      "by_answerability": {
+        "supported": 146,
+        "needs_facts": 34,
+        "small_talk": 6,
+        "legal": 50,
+        "out_of_scope": 62,
+        "assistant_info": 3
+      },
+      "by_question_type": {
+        "exact_article_lookup": 43,
+        "incomplete_facts": 29,
+        "router_small_talk": 4,
+        "router_small_talk_post_legal": 2,
+        "router_legal_multiturn_v3": 16,
+        "router_legal_single_v3": 24,
+        "conceptual_explanation": 23,
+        "plain_language": 36,
+        "insufficient_evidence_top5": 8,
+        "router_out_of_scope": 14,
+        "article_comparison": 6,
+        "insufficient_evidence": 18,
+        "multi_turn_variant_shift": 1,
+        "multi_turn_topic_shift": 24,
+        "multi_turn_oos_shift": 8,
+        "near_miss_hard_negative": 14,
+        "hypothetical_scenario": 17,
+        "router_legal_multiturn": 2,
+        "multi_turn_needs_facts_resolution": 1,
+        "router_legal_single": 8,
+        "router_assistant_info": 3
+      },
+      "multi_turn_rows": 54
+    }
+  },
+  "validation": {
+    "prompt_version": "chat-v9",
+    "system_prompt_sha256_by_task": {
+      "router": "a55603d1e67887d7f7bd88c22870e3659a9294d819a04ca571b87b6513d2d454",
+      "legal_answer": "638265765c2ec04adbf402221667edc456adb3d4545e5f84dfa56d8ad5b2987e"
+    },
+    "production_function_checks": {
+      "validate_model_output": 2071,
+      "validate_chat_model_output": 2071,
+      "validate_intent_route": 514,
+      "validate_chat_model_output_conversational": 56,
+      "negative_control_invented_evidence": 1,
+      "negative_control_small_talk_legal_claim": 1
+    },
+    "unique_source_articles": 296,
+    "split_article_leakage": 0,
+    "benchmark_overlap": {
+      "counts": {
+        "train": {
+          "records": 2284,
+          "article": 0,
+          "gold": 0,
+          "question": 0,
+          "context": 0,
+          "any": 0
+        },
+        "valid": {
+          "records": 301,
+          "article": 0,
+          "gold": 0,
+          "question": 0,
+          "context": 0,
+          "any": 0
+        }
+      },
+      "benchmark_hashes": {
+        "benchmark_v1_frozen.jsonl": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f",
+        "benchmark_v2_sft_holdout.jsonl": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+        "benchmark_v2_behavior_holdout.jsonl": "c26a2c3b8055effbb9a6e4ef25bf8c51042bc2060a3880bad45df029d4ba70bd"
+      }
+    }
+  },
+  "token_stats": {
+    "measured_locally": true,
+    "max_length": 3072,
+    "excluded_over_budget": 0,
+    "by_split": {
+      "train": {
+        "count": 2284,
+        "min": 893,
+        "median": 2236,
+        "max": 3071
+      },
+      "validation": {
+        "count": 301,
+        "min": 894,
+        "median": 2214,
+        "max": 3046
+      }
+    }
+  },
+  "status": "candidate_pending_owner_sample_review",
+  "training_ready": false
+}

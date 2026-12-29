@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "bundle_id": "kuhp-sft-qwen3-4b-colab-v3-reviewed",
+  "source": {
+    "commit": null,
+    "working_tree_dirty": true
+  },
+  "model": {
+    "repo_id": "Qwen/Qwen3-4B",
+    "revision": "1cfa9a7208912126459214e8b04321603b3df60c"
+  },
+  "training_data": {
+    "final_manifest": "data/sft/final/v3/manifest.json",
+    "source_chunks": "data/rag/v3_sft/chunks.jsonl",
+    "counts_before_token_filter": {
+      "train": 1506,
+      "validation": 177,
+      "test_candidate": 185
+    }
+  },
+  "files": [
+    {
+      "path": "data/eval/benchmark_v1_frozen.jsonl",
+      "size_bytes": 125258,
+      "sha256": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f"
+    },
+    {
+      "path": "data/eval/benchmark_v1_frozen_manifest.json",
+      "size_bytes": 2524,
+      "sha256": "8169b76ba3858044f8e8bfb5222228870125e2918a2bdad6c5ca74453ac0d296"
+    },
+    {
+      "path": "data/eval/benchmark_v2_behavior_holdout.jsonl",
+      "size_bytes": 19332,
+      "sha256": "c26a2c3b8055effbb9a6e4ef25bf8c51042bc2060a3880bad45df029d4ba70bd"
+    },
+    {
+      "path": "data/eval/benchmark_v2_behavior_holdout_manifest.json",
+      "size_bytes": 2372,
+      "sha256": "81c5a0b1cc4786505429b294a5032993caae66160eebcfe5c8fde0a5d5e7f8ef"
+    },
+    {
+      "path": "data/eval/benchmark_v2_sft_holdout.jsonl",
+      "size_bytes": 159725,
+      "sha256": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988"
+    },
+    {
+      "path": "data/eval/benchmark_v2_sft_holdout_manifest.json",
+      "size_bytes": 2110,
+      "sha256": "20412ed685318d664900dcd12b06dfedb29cd67203258684fb32a07302dd6320"
+    },
+    {
+      "path": "data/rag/v3_sft/chunks.jsonl",
+      "size_bytes": 3107643,
+      "sha256": "1aaf5ec7810897be3a70b37e20522cacc679bf591a69778c497eda710b53f16d"
+    },
+    {
+      "path": "data/sft/candidate/v3/colab_preparation/diagnostic_routing.jsonl",
+      "size_bytes": 40633,
+      "sha256": "b0b755e4d3c62e90268cefdc4920d3bdd7b9e76e18f144120e88b4c29c96a61a"
+    },
+    {
+      "path": "data/sft/candidate/v3/colab_preparation/field_patch.jsonl",
+      "size_bytes": 6959,
+      "sha256": "efae68bb57a27b7635f390eb0e37d758d1af6f2432d5bcd5e9c500a462f4c2a0"
+    },
+    {
+      "path": "data/sft/candidate/v3/colab_preparation/manifest.json",
+      "size_bytes": 489,
+      "sha256": "2f2f29124726c848692f6e63a3bb46ab9e954d11466d59ff4281f81106430262"
+    },
+    {
+      "path": "data/sft/candidate/v3/colab_preparation/validation.json",
+      "size_bytes": 1683,
+      "sha256": "c26a494ea728090d11a5ef71763edb920a0205d358a14c70a16d127061e8d0fb"
+    },
+    {
+      "path": "data/sft/candidate/v3_colab/manifest.json",
+      "size_bytes": 7789,
+      "sha256": "28c013e958679c0fefa1539e17d411957b7a89268eae29b7568f534615908c1a"
+    },
+    {
+      "path": "data/sft/candidate/v3_colab/system_prompt.txt",
+      "size_bytes": 4930,
+      "sha256": "f1964a0ba71463129e4c4b4b24664677c497a68684e8dc8bbc376938afa6f2d6"
+    },
+    {
+      "path": "data/sft/candidate/v3_colab/test_candidate.jsonl",
+      "size_bytes": 1952868,
+      "sha256": "7e8cb4fca67926fd379d6b72dd1c56882b8c94d1cc2627151fd2773a938f12d9"
+    },
+    {
+      "path": "data/sft/candidate/v3_colab/train.jsonl",
+      "size_bytes": 16412797,
+      "sha256": "22cc44327541460554d607aeec73821fb49d354fdd3bcfff1ce7c6c460bd79c0"
+    },
+    {
+      "path": "data/sft/candidate/v3_colab/validation.jsonl",
+      "size_bytes": 1887608,
+      "sha256": "9f5baa624c24df557625f5a47a733e8b2f0f56e884636f703ae2618838c80ecd"
+    },
+    {
+      "path": "data/sft/final/v2/manifest.json",
+      "size_bytes": 48845,
+      "sha256": "a3c0031dcd0606145935e66fee52e22a8de888aa39e5dedf05d7bcb760f3af55"
+    },
+    {
+      "path": "requirements-colab.txt",
+      "size_bytes": 225,
+      "sha256": "15c23bad21ddd5d916cdaec758aee66058c09969f8724a883b6f5f68ece8ba96"
+    },
+    {
+      "path": "requirements.lock",
+      "size_bytes": 1814,
+      "sha256": "ba0afddda945e7cdd563f2957e1c1fb349f3db2695a49c9c7a4ccd22e5779a47"
+    },
+    {
+      "path": "scripts/prepare_sft_v3_colab.py",
+      "size_bytes": 7429,
+      "sha256": "43dc5e0017ff3341139881af9ae7be9af080fd0f900dbc34a2ce2aae61a6c42c"
+    },
+    {
+      "path": "scripts/resume_compatibility.json",
+      "size_bytes": 573,
+      "sha256": "56d45c34cfa1551619a6f75e6b61f1b4a1f2499e1d618e7844308b6a9d09d648"
+    },
+    {
+      "path": "scripts/sft_v3_common.py",
+      "size_bytes": 4975,
+      "sha256": "6fe8f5ef4e6fcf475a736ee09abdb2cc933fe271ed58744129b63262c1b4b8a6"
+    },
+    {
+      "path": "scripts/train.py",
+      "size_bytes": 43709,
+      "sha256": "72134556a7ab53043b743ad53f28550ef7e17d02c94cf60923855c810f6c9bd0"
+    },
+    {
+      "path": "src/kuhp_assistant/__init__.py",
+      "size_bytes": 44,
+      "sha256": "c43fbf9a6016266cdc4e587d175c66fe9c87b0819d346323d451e47f4b208f52"
+    },
+    {
+      "path": "src/kuhp_assistant/chat_engine.py",
+      "size_bytes": 55079,
+      "sha256": "1c1831ca1a81baddbc5508f71d21afb1ae583842593bf677a433133c10059a7c"
+    },
+    {
+      "path": "src/kuhp_assistant/corpus.py",
+      "size_bytes": 2262,
+      "sha256": "1eb667fa479d3c14c256e6525f1859a443d2b1f3871560dc0bfdb8a057a39730"
+    },
+    {
+      "path": "src/kuhp_assistant/engine.py",
+      "size_bytes": 11303,
+      "sha256": "2d526b87738a314d104f4c54e5ea923fafc71702a2ba8937c46c2d394256cbb9"
+    },
+    {
+      "path": "src/kuhp_assistant/hybrid_retrieval.py",
+      "size_bytes": 5382,
+      "sha256": "0b4ea7985dc37345e68ad56900e1bede2f66eb61cf3d57d9a4dc1c224cab11a7"
+    },
+    {
+      "path": "src/kuhp_assistant/model.py",
+      "size_bytes": 9731,
+      "sha256": "3e4f46fc0146d0268ed88c6ee9c315060ad75225f3489372556245ffc0e91224"
+    },
+    {
+      "path": "src/kuhp_assistant/rag_snapshot.py",
+      "size_bytes": 7633,
+      "sha256": "0c4fb7d1d2cdb8c6bf54259f7684dfad9dfb1c08287f0e3ecdb9a8ff7be52c05"
+    },
+    {
+      "path": "src/kuhp_assistant/retrieval.py",
+      "size_bytes": 5368,
+      "sha256": "1c83f03b8306243746353ecced83d3fd735eaa1511703bd9a70d94280479c69f"
+    },
+    {
+      "path": "src/kuhp_assistant/snapshot_engine.py",
+      "size_bytes": 3983,
+      "sha256": "bbc3a124f0e4f65f0de2e9bc3f13dab66d56d3c620cfd6b4dbd2ebc8b9cca715"
+    },
+    {
+      "path": "src/kuhp_assistant/web/__init__.py",
+      "size_bytes": 50,
+      "sha256": "bcedcc4f117261411b03220b1f7ce2f5f624320a1e659f7b578e4c56442a1f4f"
+    },
+    {
+      "path": "src/kuhp_assistant/web/__main__.py",
+      "size_bytes": 1658,
+      "sha256": "3944c1c0e2f66d71c39731271838192a1a62d3f6406fe277e12257bd6ac479bc"
+    },
+    {
+      "path": "src/kuhp_assistant/web/app.py",
+      "size_bytes": 12614,
+      "sha256": "95849f829000db749a14491e3472488a5a1142c186d6e2006d98d7cda1553c6a"
+    },
+    {
+      "path": "src/kuhp_assistant/web/config.py",
+      "size_bytes": 2061,
+      "sha256": "1fd5dd41c1c3b75399e4380aaf876b3af9e4114c23b0bd7922429866206a7f18"
+    },
+    {
+      "path": "src/kuhp_assistant/web/repository.py",
+      "size_bytes": 33352,
+      "sha256": "905e27db7f76c85b5cfc735bf14bbd9a97de011ce1e21e6d05cbc92788954c45"
+    },
+    {
+      "path": "src/kuhp_assistant/web/schemas.py",
+      "size_bytes": 2551,
+      "sha256": "d40442921dfe9d6ad0e376b4e82f6454521fdf4336d024a3b96b07ad11d113e7"
+    },
+    {
+      "path": "src/kuhp_assistant/web/security.py",
+      "size_bytes": 6618,
+      "sha256": "798cb5fd198d092820c7dd2f0aa261ab9747ec294f146facfc01e10cc9ab7699"
+    },
+    {
+      "path": "src/kuhp_assistant/web/service.py",
+      "size_bytes": 21553,
+      "sha256": "abdbe9ab37633d99d04eea6adcee1a80a046aca688b00be8aed6e164fc270a3c"
+    },
+    {
+      "path": "src/kuhp_assistant/web/worker.py",
+      "size_bytes": 10260,
+      "sha256": "066a52139deba5437eb875a12abad02b0088bcf9fd6e5d72e65ee22d3a9e27eb"
+    }
+  ]
+}

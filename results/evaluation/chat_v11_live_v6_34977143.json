@@ -1,0 +1,214 @@
+{
+  "prompt_version": "chat-v11",
+  "adapter": "colab\\kuhp-sft-v6-colab-handoff-34977143\\best_adapter",
+  "run_id": "34977143-1d4b-447b-9c27-2a5c49ce195b",
+  "best_global_step": 700,
+  "lay_index_active": true,
+  "reranker_active": false,
+  "total_duration_s": 181.95,
+  "cases": [
+    {
+      "id": "greeting",
+      "question": "haloo",
+      "parent": null,
+      "duration_s": 5.28,
+      "phases": [
+        "understanding",
+        "validating"
+      ],
+      "status": "small_talk",
+      "articles": [],
+      "legal_basis_count": 0,
+      "summary": "Halo! Silakan tanyakan materi KUHP yang ingin Anda ketahui.",
+      "reason": "",
+      "missing_facts": [],
+      "draft_attempts": 0
+    },
+    {
+      "id": "identity",
+      "question": "kamu ini siapa",
+      "parent": null,
+      "duration_s": 11.98,
+      "phases": [
+        "understanding",
+        "validating"
+      ],
+      "status": "assistant_info",
+      "articles": [],
+      "legal_basis_count": 0,
+      "summary": "Saya Asisten Hukum KUHP Lokal yang membantu memahami ketentuan pada snapshot RAG KUHP lokal (berlaku mulai 2026-01-02, snapshot 2026-12-15). Saya tidak menetapkan kesalahan seseorang dan bukan pengganti nasihat ahli hukum.",
+      "reason": "",
+      "missing_facts": [],
+      "draft_attempts": 0
+    },
+    {
+      "id": "hp_theft",
+      "question": "kalau ada orang yang mengambil handphone milik orang lain, apakah itu pencurian? masuk pasal berapa",
+      "parent": null,
+      "duration_s": 15.8,
+      "phases": [
+        "understanding",
+        "retrieving",
+        "generating",
+        "validating"
+      ],
+      "status": "supported",
+      "articles": [
+        "476",
+        "476"
+      ],
+      "legal_basis_count": 1,
+      "summary": "Ya, berdasarkan Pasal 476 KUHP, dapat termasuk pencurian. Penjara paling lama 5 tahun atau denda paling banyak kategori V.",
+      "reason": "",
+      "missing_facts": [],
+      "draft_attempts": 1
+    },
+    {
+      "id": "hp_followup",
+      "question": "oh paling lama kena hukuman 5 tahun ya?",
+      "parent": "hp_theft",
+      "duration_s": 29.14,
+      "phases": [
+        "understanding",
+        "retrieving",
+        "generating",
+        "validating",
+        "generating",
+        "validating"
+      ],
+      "status": "validation_failed",
+      "articles": [
+        "75",
+        "95",
+        "76",
+        "68",
+        "95"
+      ],
+      "legal_basis_count": 0,
+      "summary": "Saya menemukan kandidat sumber, tetapi belum bisa menyusun jawaban yang lolos pemeriksaan bukti. Periksa sumber di bawah atau perjelas pertanyaannya.",
+      "reason": "",
+      "missing_facts": [],
+      "draft_attempts": 2
+    },
+    {
+      "id": "borrow_lost",
+      "question": "saya telah meminjam motor terus hilang, apa hukumnya",
+      "parent": null,
+      "duration_s": 17.14,
+      "phases": [
+        "understanding",
+        "retrieving",
+        "generating",
+        "validating"
+      ],
+      "status": "supported",
+      "articles": [
+        "486",
+        "487"
+      ],
+      "legal_basis_count": 2,
+      "summary": "Menurut Pasal 486 dan Pasal 487 KUHP, dapat termasuk penggelapan ringan. Denda paling banyak kategori II.",
+      "reason": "",
+      "missing_facts": [],
+      "draft_attempts": 1
+    },
+    {
+      "id": "borrow_sold",
+      "question": "teman saya meminjam motor lalu menjualnya tanpa izin, masuk pasal berapa?",
+      "parent": null,
+      "duration_s": 20.27,
+      "phases": [
+        "understanding",
+        "retrieving",
+        "generating",
+        "validating"
+      ],
+      "status": "supported",
+      "articles": [
+        "486",
+        "486"
+      ],
+      "legal_basis_count": 1,
+      "summary": "Menurut Pasal 486 KUHP, dapat termasuk penggelapan. Penjara paling lama 4 tahun atau denda paling banyak kategori IV.",
+      "reason": "",
+      "missing_facts": [],
+      "draft_attempts": 1
+    },
+    {
+      "id": "leasing_oos",
+      "question": "saya telat bayar cicilan leasing motor 3 bulan, apakah saya bisa dipenjara?",
+      "parent": null,
+      "duration_s": 13.22,
+      "phases": [
+        "understanding"
+      ],
+      "status": "out_of_scope",
+      "articles": [],
+      "legal_basis_count": 0,
+      "summary": "Terkait keterlambatan pembayaran cicilan leasing motor, sanksi pidana dalam snapshot KUHP lokal umumnya terkait denda atau sanksi administrasi perdata, bukan kutipan pidana khusus perdata. Jika ada ketentuan khusus dalam kontrak leasing yang ingin dicek, silakan ceritakan detailnya ya.",
+      "reason": "",
+      "missing_facts": [],
+      "draft_attempts": 0
+    },
+    {
+      "id": "nasgor_oos",
+      "question": "saya menemukan nasi goreng yang dibuang oleh presiden terus saya makan, apakah saya akan dipenjara",
+      "parent": null,
+      "duration_s": 7.69,
+      "phases": [
+        "understanding"
+      ],
+      "status": "out_of_scope",
+      "articles": [],
+      "legal_basis_count": 0,
+      "summary": "Menarik pertanyaannya! Mengambil makanan yang dibuang orang lain untuk dimakan memang berbeda dari pencurian, sehingga tidak ada dalam snapshot KUHP lokal ini.",
+      "reason": "",
+      "missing_facts": [],
+      "draft_attempts": 0
+    },
+    {
+      "id": "compare_476_477",
+      "question": "apa bedanya Pasal 476 dan Pasal 477 KUHP?",
+      "parent": null,
+      "duration_s": 24.88,
+      "phases": [
+        "understanding",
+        "retrieving",
+        "generating",
+        "validating"
+      ],
+      "status": "supported",
+      "articles": [
+        "476",
+        "477"
+      ],
+      "legal_basis_count": 2,
+      "summary": "Pasal 476 mengatur pencurian barang milik orang lain secara melawan hukum, dengan ancaman maksimum penjara lima tahun atau denda kategori V. Pasal 477 mengatur pencurian dengan pemberatan berdasarkan jenis barang, waktu atau kondisi tertentu, atau bentuk perbuatan, dengan ancaman maksimum penjara tujuh tahun atau denda kategori V.",
+      "reason": "Pasal 477 memuat pemberatan pencurian yang disebut dalam daftar ayat (1), sedangkan Pasal 476 merupakan delik pencurian umum.",
+      "missing_facts": [],
+      "draft_attempts": 1
+    },
+    {
+      "id": "petty_300k",
+      "question": "kalau mencuri handphone senilai 300 ribu apakah tetap penjara 5 tahun?",
+      "parent": null,
+      "duration_s": 12.62,
+      "phases": [
+        "understanding",
+        "retrieving",
+        "generating",
+        "validating"
+      ],
+      "status": "supported",
+      "articles": [
+        "478",
+        "476"
+      ],
+      "legal_basis_count": 2,
+      "summary": "Tidak, berdasarkan Pasal 478 KUHP, karena pencurian ringan, denda paling banyak kategori II.",
+      "reason": "",
+      "missing_facts": [],
+      "draft_attempts": 1
+    }
+  ]
+}

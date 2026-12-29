@@ -10,8 +10,6 @@ import re
 import os
 from pathlib import Path
 
-from rank_bm25 import BM25Okapi
-
 from .corpus import Article
 
 
@@ -69,6 +67,8 @@ class SemanticIndex:
 
 class Retriever:
     def __init__(self, articles: list[Article], semantic_threshold: float | None = None):
+        from rank_bm25 import BM25Okapi
+
         self.articles = articles
         self.documents = [tokens(f"{article.topic} {article.text}") for article in articles]
         self.bm25 = BM25Okapi(self.documents)

@@ -37,6 +37,9 @@ web/.vite/
 *.pt
 *.pth
 
+# Extracted V6 handoff archive (duplicate tokenizers/train JSONL; audit metadata archived under audit/sft_training_runs/)
+colab/kuhp-sft-v6-colab-handoff-*/
+
 # OS junk
 .DS_Store
 Thumbs.db

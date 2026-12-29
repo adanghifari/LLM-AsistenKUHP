@@ -1,0 +1,325 @@
+{
+  "description": "Team rows compared with every turn of lay_dev_v1 and lay_final_v1 for the same situation and the same deciding point. same_case rows are dropped from V6; same_deciding_point rows are kept (they teach the rule on a different story) and are listed so results on those test turns can be read separately.",
+  "method": "Two AI reviewers each read half of the team table against all test turns (25 December 2026); no human review.",
+  "team_table_sha256": "0cde66e3f6edc9f328a59b7b30a1aa797d73260b5f36ec1e6da21c65c2cd4a0d",
+  "pairs": [
+    {
+      "team_row": 10,
+      "test_turn": "lintas-29#3",
+      "strength": "same_deciding_point",
+      "why": "offender returns the item/money after being caught; returning does not end the criminal case"
+    },
+    {
+      "team_row": 11,
+      "test_turn": "lintas-08#1",
+      "strength": "same_deciding_point",
+      "why": "neighbour takes ornamental plant from victim's terrace in daytime, value over petty limit; ordinary theft and its penalty"
+    },
+    {
+      "team_row": 13,
+      "test_turn": "harta-14#1",
+      "strength": "same_case",
+      "why": "roommate/kos-mate knows PIN, secretly transfers money from victim's phone to own account; transfer counts as taking"
+    },
+    {
+      "team_row": 14,
+      "test_turn": "harta-01#1",
+      "strength": "same_case",
+      "why": "neighbour taps electricity behind owner's back; deciding point that electricity counts as goods that can be stolen"
+    },
+    {
+      "team_row": 21,
+      "test_turn": "harta-30#1",
+      "strength": "same_deciding_point",
+      "why": "cheap item (300k) taken from inside a house, 'cheap so petty theft?'; house excludes petty theft"
+    },
+    {
+      "team_row": 21,
+      "test_turn": "lintas-08#2",
+      "strength": "same_deciding_point",
+      "why": "item worth 300k taken from victim's home, 'murah berarti pencurian ringan ya?'; home location rules out petty theft"
+    },
+    {
+      "team_row": 22,
+      "test_turn": "harta-30#1",
+      "strength": "same_deciding_point",
+      "why": "cheap item (under 500k) taken from inside a house; house location excludes petty theft"
+    },
+    {
+      "team_row": 36,
+      "test_turn": "harta-25#1",
+      "strength": "same_deciding_point",
+      "why": "item taken without permission, taker claims 'only borrowing'; deciding point intent to own despite borrow excuse"
+    },
+    {
+      "team_row": 42,
+      "test_turn": "harta-30#1",
+      "strength": "same_deciding_point",
+      "why": "cheap item taken from a closed yard with a house; location excludes petty theft"
+    },
+    {
+      "team_row": 42,
+      "test_turn": "lintas-08#2",
+      "strength": "same_deciding_point",
+      "why": "cheap item taken from a fenced/closed yard of a house; whether the closed yard rules out petty theft"
+    },
+    {
+      "team_row": 44,
+      "test_turn": "harta-27#1",
+      "strength": "same_deciding_point",
+      "why": "shopper pockets cheap item and leaves minimarket without paying; petty theft is fine-only, no prison"
+    },
+    {
+      "team_row": 53,
+      "test_turn": "harta-30#1",
+      "strength": "same_deciding_point",
+      "why": "cheap item taken outside a house (office); not a house so petty theft applies, the market-stall half of the test"
+    },
+    {
+      "team_row": 55,
+      "test_turn": "harta-27#1",
+      "strength": "same_deciding_point",
+      "why": "shoplifting a cheap item from a shop, whether only a warning/fine; petty theft fine only"
+    },
+    {
+      "team_row": 58,
+      "test_turn": "harta-30#1",
+      "strength": "same_deciding_point",
+      "why": "cheap item taken from a stall (lapak) while seller busy; stall not a house so petty theft"
+    },
+    {
+      "team_row": 65,
+      "test_turn": "harta-27#1",
+      "strength": "same_deciding_point",
+      "why": "cheap cosmetic shoplifted from a store counter; petty theft, fine only"
+    },
+    {
+      "team_row": 107,
+      "test_turn": "harta-24#1",
+      "strength": "same_deciding_point",
+      "why": "impostor claims an official role to get money handed over; fraud by false position"
+    },
+    {
+      "team_row": 112,
+      "test_turn": "lintas-29#2",
+      "strength": "same_deciding_point",
+      "why": "friend's investment business that never existed: fraud under 492 (known)"
+    },
+    {
+      "team_row": 123,
+      "test_turn": "harta-07#1",
+      "strength": "same_deciding_point",
+      "why": "unpaid personal loan: not fraud unless there was deceit when borrowing"
+    },
+    {
+      "team_row": 123,
+      "test_turn": "lintas-01#1",
+      "strength": "same_case",
+      "why": "friend borrows money for a business, business fails, cannot repay; no deceit, so civil, not fraud"
+    },
+    {
+      "team_row": 123,
+      "test_turn": "lintas-29#1",
+      "strength": "same_deciding_point",
+      "why": "business loss or failure with money not returned; not fraud without initial deceit"
+    },
+    {
+      "team_row": 127,
+      "test_turn": "harta-24#1",
+      "strength": "same_deciding_point",
+      "why": "impostor with a false profession talks a grandmother into paying for a sham service; fraud by false position"
+    },
+    {
+      "team_row": 129,
+      "test_turn": "lintas-30#1",
+      "strength": "same_case",
+      "why": "hit by a neighbour over a petty dispute, lip torn, three days off work; penganiayaan biasa 466"
+    },
+    {
+      "team_row": 129,
+      "test_turn": "orang-13#1",
+      "strength": "same_deciding_point",
+      "why": "punched, lip split; ringan vs biasa depends on whether it stops the victim working"
+    },
+    {
+      "team_row": 132,
+      "test_turn": "orang-14#1",
+      "strength": "same_deciding_point",
+      "why": "argument, kick with no intent to kill, victim dies; 466(3), not 458"
+    },
+    {
+      "team_row": 133,
+      "test_turn": "lintas-30#2",
+      "strength": "same_deciding_point",
+      "why": "punch swung but did not land: attempted penganiayaan biasa is not punished, 466(5)"
+    },
+    {
+      "team_row": 143,
+      "test_turn": "orang-14#1",
+      "strength": "same_case",
+      "why": "victim hit, falls and dies, attacker only meant to hurt; penganiayaan causing death, not murder (known)"
+    },
+    {
+      "team_row": 147,
+      "test_turn": "lintas-30#1",
+      "strength": "same_deciding_point",
+      "why": "punched, swelling, two days unable to work; penganiayaan biasa, not ringan"
+    },
+    {
+      "team_row": 150,
+      "test_turn": "orang-10#1",
+      "strength": "same_deciding_point",
+      "why": "ordinary vs serious assault (permanent disability), with the penalty difference"
+    },
+    {
+      "team_row": 155,
+      "test_turn": "harta-15#1",
+      "strength": "same_deciding_point",
+      "why": "theft made easier by a calamity (flood evacuation); aggravated under 477"
+    },
+    {
+      "team_row": 156,
+      "test_turn": "harta-15#1",
+      "strength": "same_case",
+      "why": "passers-by take the victim's goods at a road accident; aggravated theft during an accident (known)"
+    },
+    {
+      "team_row": 157,
+      "test_turn": "harta-34#1",
+      "strength": "same_deciding_point",
+      "why": "house burglary at 2 a.m. (night, inside a dwelling) under 477 (known)"
+    },
+    {
+      "team_row": 157,
+      "test_turn": "lintas-08#3",
+      "strength": "same_deciding_point",
+      "why": "theft from a home at 2 a.m. while the household sleeps: night aggravation"
+    },
+    {
+      "team_row": 158,
+      "test_turn": "harta-34#1",
+      "strength": "same_deciding_point",
+      "why": "house window forced open to steal; entry by force makes it aggravated theft"
+    },
+    {
+      "team_row": 163,
+      "test_turn": "harta-34#1",
+      "strength": "same_case",
+      "why": "burglar forces open a house door or window at night to take goods; maximum penalty"
+    },
+    {
+      "team_row": 164,
+      "test_turn": "harta-34#1",
+      "strength": "same_deciding_point",
+      "why": "break-in at 3 a.m. taking electronics; night burglary aggravation (known)"
+    },
+    {
+      "team_row": 165,
+      "test_turn": "harta-15#1",
+      "strength": "same_deciding_point",
+      "why": "taking goods during a market fire; theft during a calamity is aggravated under 477"
+    },
+    {
+      "team_row": 167,
+      "test_turn": "lintas-08#1",
+      "strength": "same_deciding_point",
+      "why": "stranger enters a closed but unlocked fenced yard and takes an item; closed-yard factor decides 476 vs 477"
+    },
+    {
+      "team_row": 167,
+      "test_turn": "lintas-08#3",
+      "strength": "same_case",
+      "why": "item taken from a fenced yard of a house at night; night in a closed yard is 477"
+    },
+    {
+      "team_row": 169,
+      "test_turn": "harta-02#1",
+      "strength": "same_deciding_point",
+      "why": "motorbike lent to a friend, then sold; borrowed-then-sold is penggelapan, not theft"
+    },
+    {
+      "team_row": 169,
+      "test_turn": "harta-29#1",
+      "strength": "same_deciding_point",
+      "why": "theft or penggelapan? Decided by whether the item was already lawfully held (lent vs snatched)"
+    },
+    {
+      "team_row": 170,
+      "test_turn": "harta-02#1",
+      "strength": "same_case",
+      "why": "goods entrusted to a friend during a move, then kept or sold; penggelapan, not theft (known)"
+    },
+    {
+      "team_row": 175,
+      "test_turn": "harta-02#1",
+      "strength": "same_deciding_point",
+      "why": "laptop lent to a student, then sold; lawful possession then sale means penggelapan"
+    },
+    {
+      "team_row": 176,
+      "test_turn": "harta-02#1",
+      "strength": "same_case",
+      "why": "pet entrusted to an acquaintance during a trip home, then sold; entrusted-then-sold means penggelapan"
+    },
+    {
+      "team_row": 183,
+      "test_turn": "harta-02#1",
+      "strength": "same_deciding_point",
+      "why": "bike used by a neighbour in the kos, then sold; turns on handed-over vs taken"
+    },
+    {
+      "team_row": 185,
+      "test_turn": "harta-27#1",
+      "strength": "same_deciding_point",
+      "why": "shoplifting from a store: light or heavy depends on value vs the 478 limit"
+    },
+    {
+      "team_row": 186,
+      "test_turn": "harta-27#1",
+      "strength": "same_deciding_point",
+      "why": "cheap item stolen: does value under the petty-theft limit mean only a fine (478)"
+    },
+    {
+      "team_row": 186,
+      "test_turn": "lintas-08#2",
+      "strength": "same_deciding_point",
+      "why": "item under Rp500k: petty theft only if not in a house or closed yard"
+    },
+    {
+      "team_row": 192,
+      "test_turn": "lintas-29#1",
+      "strength": "same_deciding_point",
+      "why": "money for a joint business with a friend not returned: fraud or penggelapan (known)"
+    },
+    {
+      "team_row": 193,
+      "test_turn": "orang-14#1",
+      "strength": "same_deciding_point",
+      "why": "fight where the opponent dies: is it murder? Answer turns on intent to kill vs to hurt"
+    },
+    {
+      "team_row": 195,
+      "test_turn": "orang-14#1",
+      "strength": "same_deciding_point",
+      "why": "beating ends in death; 15 years vs 7 depends on intent to kill vs to hurt"
+    },
+    {
+      "team_row": 196,
+      "test_turn": "harta-34#1",
+      "strength": "same_deciding_point",
+      "why": "TV stolen from a house, how many years; answer turns on night and forced entry"
+    },
+    {
+      "team_row": 199,
+      "test_turn": "orang-13#1",
+      "strength": "same_case",
+      "why": "single blow in a quarrel, minor injury: ringan or biasa (known)"
+    },
+    {
+      "team_row": 200,
+      "test_turn": "orang-13#1",
+      "strength": "same_deciding_point",
+      "why": "hit once with minor effect: ringan vs biasa, decided by pain or work impediment"
+    }
+  ]
+}

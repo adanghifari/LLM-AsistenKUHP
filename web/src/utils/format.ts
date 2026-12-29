@@ -2,8 +2,11 @@ import type {
   AnswerDTO,
   AnswerStatus,
   ComponentStatus,
+  FineCategoryDTO,
+  LegalBasisDTO,
   Mode,
   SourceDTO,
+  StatuteQuoteDTO,
 } from "../types/api";
 
 const VALID_ANSWER_STATUSES: ReadonlySet<string> = new Set<AnswerStatus>([
@@ -125,6 +128,25 @@ export function formatSourceCitationLine(source: SourceDTO): string {
   return `- ${source.citation_label} (${source.locator_label}, ${pages})${urlPart}`;
 }
 
+export function legalBasisOf(answer: AnswerDTO): LegalBasisDTO[] {
+  return Array.isArray(answer.legal_basis) ? answer.legal_basis : [];
+}
+
+export function statuteQuotesOf(answer: AnswerDTO): StatuteQuoteDTO[] {
+  return Array.isArray(answer.statute_quotes) ? answer.statute_quotes : [];
+}
+
+/** Each fine category once, even when several cited articles use it. */
+export function fineCategoriesOf(basis: readonly LegalBasisDTO[]): FineCategoryDTO[] {
+  const byCategory = new Map<string, FineCategoryDTO>();
+  for (const item of basis) {
+    for (const fine of item.fines) {
+      byCategory.set(fine.category, fine);
+    }
+  }
+  return Array.from(byCategory.values());
+}
+
 export function formatCopyableAnswer(answer: AnswerDTO): string {
   if (answer.status === "small_talk" || answer.status === "assistant_info") {
     return answer.summary;
@@ -134,6 +156,13 @@ export function formatCopyableAnswer(answer: AnswerDTO): string {
     "",
     answer.summary,
   ];
+  const quotes = statuteQuotesOf(answer);
+  if (quotes.length > 0) {
+    lines.push("", "Bunyi pasal:");
+    for (const quote of quotes) {
+      lines.push(`[${quote.citation_label}]`, quote.text);
+    }
+  }
   if (answer.reason.trim()) {
     lines.push("", `Alasan: ${answer.reason}`);
   }
@@ -141,6 +170,17 @@ export function formatCopyableAnswer(answer: AnswerDTO): string {
     lines.push("", "Yang perlu dipastikan:");
     for (const item of answer.missing_facts) {
       lines.push(`- ${item}`);
+    }
+  }
+  const basis = legalBasisOf(answer);
+  if (basis.length > 0) {
+    lines.push("", "Ancaman pidana menurut teks pasal:");
+    for (const sanction of basis.flatMap((item) => item.sanctions)) {
+      const condition = sanction.condition ? ` (${sanction.condition})` : "";
+      lines.push(`- ${sanction.label}: ${sanction.text}${condition}`);
+    }
+    for (const fine of fineCategoriesOf(basis)) {
+      lines.push(`- ${fine.text} (${fine.source_label})`);
     }
   }
   if (answer.sources.length > 0) {

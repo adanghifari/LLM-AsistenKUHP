@@ -1,0 +1,35 @@
+{
+  "benchmark_id": "lay_final_v1",
+  "status": "frozen",
+  "frozen_on": "2026-12-24",
+  "purpose": "Final comparison only. Do not tune prompts, search, data, or checkpoints on it.",
+  "cases_sha256": "0eae2184132c54680c005d458547b9255d355c3a8814562684aa9f89a0d0f75b",
+  "case_count": 101,
+  "turn_count": 117,
+  "categories": {
+    "harta_benda": 27,
+    "nyawa_tubuh_kebebasan": 14,
+    "kesusilaan_keluarga": 9,
+    "ketertiban_umum": 7,
+    "kehormatan_privasi_siber": 9,
+    "dokumen_uang_jabatan": 11,
+    "aturan_umum": 9,
+    "luar_cakupan": 12,
+    "obrolan": 3
+  },
+  "kinds": {
+    "cerita_awam": 33,
+    "butuh_fakta": 11,
+    "kontras": 11,
+    "ancaman": 9,
+    "norma_umum": 11,
+    "luar_cakupan": 12,
+    "obrolan": 3,
+    "lanjutan": 11
+  },
+  "corpus_chunks_sha256": "701e005823489aba3ca8d9a376f3368cccd684f2fa4e1175da57de01e7fd9ffe",
+  "authoring": "AI-written lay questions, checked against the corpus text by a separate AI reviewer.",
+  "human_review_performed": false,
+  "legal_expert_review_performed": false,
+  "training_use_allowed": false
+}

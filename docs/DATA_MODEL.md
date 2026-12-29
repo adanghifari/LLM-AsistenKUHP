@@ -47,9 +47,11 @@ stateDiagram-v2
 
 SQLite memakai WAL, busy_timeout 5.000 ms dan transaksi singkat; tidak memegang write lock selama retrieval/inferensi. Koneksi tidak dibagikan lintas thread. Pembacaan tetap tersedia selama pekerjaan AI berlangsung. Hanya satu proses server boleh menggunakan lifecycle worker ini.
 
+Tahap pemrosesan aktual (`Turn.progress_phase`) bersifat sementara di memori worker selama turn berstatus `pending` dan tidak disimpan ke SQLite maupun memerlukan migrasi skema.
+
 ## 4. Isi jawaban dan provenance
 
-answer_json menyimpan seluruh AnswerDTO dari [API.md](API.md), termasuk salinan teks dan metadata bukti yang ditampilkan, efek terkait, tanggal snapshot, hash chunk, identitas model/adaptor, prompt_version dan context_truncated. Simpan sumber yang ditampilkan pada jawaban itu, bukan seluruh korpus.
+answer_json menyimpan seluruh AnswerDTO dari [API.md](API.md), termasuk salinan teks dan metadata bukti yang ditampilkan, efek terkait, tanggal snapshot, hash chunk, identitas model/adaptor, prompt_version dan context_truncated. Simpan sumber yang ditampilkan pada jawaban itu, bukan seluruh korpus. Jawaban sebelum `chat-v11` tidak memiliki `legal_basis`; UI tidak menampilkan bagian ancaman untuk jawaban tersebut.
 
 Tidak menyimpan prompt lengkap, raw JSON model yang ditolak, tensor, token stream, atau riwayat hasil retrieval yang tidak ditampilkan sebagai bagian riwayat chat. Artefak evaluasi terkontrol memiliki jalur sendiri sesuai PRD dan tidak dihasilkan otomatis dari chat pengguna.
 

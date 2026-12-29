@@ -1,0 +1,8 @@
+{
+  "source_file": "Pertanyaan_KUHP_200.xlsx",
+  "source_sha256": "987d3318d2bb26bc667a9cd7a710cec19ebb70048d16117056da27171b777061",
+  "rows": 200,
+  "table_sha256": "0cde66e3f6edc9f328a59b7b30a1aa797d73260b5f36ec1e6da21c65c2cd4a0d",
+  "authoring": "Supplied by the project team; the file states that its questions and answers were written by AI and not reviewed by a legal expert.",
+  "human_review_performed": false
+}

@@ -1,0 +1,41 @@
+{
+  "p2_reviewed": 265,
+  "p2_decisions": {
+    "retained": 188,
+    "revised": 67,
+    "excluded": 10
+  },
+  "excluded_p1": 99,
+  "excluded_p2": 10,
+  "excluded_source_dependencies": 23,
+  "excluded_total": 132,
+  "candidate_records": 1868,
+  "split_counts": {
+    "train": 1506,
+    "validation": 177,
+    "test_candidate": 185
+  },
+  "p2_exclusion_reasons": {
+    "source_quality": 8,
+    "incomplete_relevant_exception_context": 2
+  },
+  "checks": [
+    "265 decisions accounted for",
+    "patch replay fingerprints",
+    "context/source hashes and prompt inclusion",
+    "P2 literal quote match",
+    "unique surviving questions",
+    "article split isolation",
+    "unchanged non-P2 survivors",
+    "equivalent duplicate representatives survive",
+    "no known source-quality dependencies remain"
+  ],
+  "training_ready": false,
+  "independent_legal_review": false,
+  "pending": [
+    "independent legal review",
+    "token budget validation",
+    "retrieval/runtime evaluation",
+    "legacy benchmark overlap resolution"
+  ]
+}

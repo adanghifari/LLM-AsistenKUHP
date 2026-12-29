@@ -1,8 +1,12 @@
 # PRD — Asisten Hukum KUHP Lokal
 
-**Status (19 Desember 2026):** Dataset RAG KUHP v2 tersedia. Dataset behavior final v2 berisi 1.165 train dan 161 validation; run Colab QLoRA selesai pada 292/292 step dan adapter telah diimpor. A/B berpasangan mendapat 148/148 vs 144/148 pada heldout exact-lookup, tetapi 28/30 vs 29/30 pada behavior holdout; citation recall heldout turun. Hasilnya campuran dan bukan bukti kebenaran hukum. Kurasi dataset/benchmark memakai `owner_delegated_ai`; review manusia/ahli hukum belum dilakukan. Website lokal dan dokumentasi operasi tersedia; demo browser terbaru dengan adapter belum dibuktikan. Kontribusi empat anggota belum tercatat lengkap.
-**Versi:** 0.7
-**Pembaruan:** 19 Desember 2026
+**Status terkini (27 Desember 2026):** iterasi fine-tuning telah berlanjut hingga **V6 (`chat-v11`, run `34977143`, 744 step, `best_adapter` step 700, `best_validation_loss = 0,4146`)** yang terverifikasi 32/32 file dan terintegrasi ke website lokal melalui `scripts/start_v6_web.py` (dengan indikator proses aktual `Turn.progress_phase`, `--turn-timeout`, `legal_basis`, `statute_quotes`, dan 162/162 unit test lulus). Evaluasi kuantitatif `lay_dev_v1`/`lay_final_v1`, review ahli hukum, dan **matriks kontribusi 4 anggota kelompok** masih terbuka dan perlu dilengkapi tim sebelum penyerahan akhir. Rincian eksperimen V3–V6 ada di [FINETUNING_EXPERIMENT.md](FINETUNING_EXPERIMENT.md) dan bukti pemeriksaan di [AUDIT.md](AUDIT.md).
+
+**Riwayat status (20 Desember 2026):** model final eksperimen tugas besar sempat ditetapkan ke V3 oleh pemilik; training Colab selesai 372/372 step (1.488 train, 177 validation). Output evaluasi Colab telah diarsipkan dan diverifikasi lokal (630 baris, seluruh metrics dan CSV cocok); demo V3 dan review hukum belum diverifikasi saat itu. Kebutuhan produk tetap. [Bukti dan batas V3](FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
+
+**Riwayat status (19 Desember 2026):** Dataset RAG KUHP v2 tersedia. Dataset behavior final v2 berisi 1.165 train dan 161 validation; run Colab QLoRA selesai pada 292/292 step dan adapter telah diimpor. A/B berpasangan mendapat 148/148 vs 144/148 pada heldout exact-lookup, tetapi 28/30 vs 29/30 pada behavior holdout; citation recall heldout turun. Hasilnya campuran dan bukan bukti kebenaran hukum. Kurasi dataset/benchmark memakai `owner_delegated_ai`; review manusia/ahli hukum belum dilakukan. Website lokal dan dokumentasi operasi tersedia; demo browser terbaru dengan adapter belum dibuktikan. Kontribusi empat anggota belum tercatat lengkap.
+**Versi:** 0.8
+**Pembaruan:** 27 Desember 2026
 **Pemilik:** Kelompok tugas besar (4 anggota)
 
 ## 1. Ringkasan produk
@@ -17,7 +21,7 @@ Proyek juga harus memenuhi tugas besar: menyiapkan dataset kustom, melakukan fin
 
 Panduan proyek yang digunakan sebagai dasar PRD adalah Panduan Proyek 2 - Local LLM.docx yang diberikan tim; dokumen tersebut tidak dibundel di repo.
 
-| Komponen penilaian | Bobot | Bukti yang harus tersedia | Status bukti repo (19 Des 2026) |
+| Komponen penilaian | Bobot | Bukti yang harus tersedia | Status bukti historis repo (19 Des 2026) |
 | --- | ---: | --- | --- |
 | Tutorial | 25% | README/laporan langkah demi langkah, arsitektur, tangkapan layar, cara mengatasi kesalahan | Panduan setup website, Colab, notebook, arsitektur, error handling, dan screenshot tersedia. Screenshot UI yang ada menunjukkan base/versi yang diuji sebelumnya; demo browser adapter untuk versi terbaru belum direkam. |
 | Dataset | 20% | Dataset kustom bersih yang memenuhi kebutuhan jumlah untuk kasus, format JSONL/tokenized, analisis dan proses pemeriksaan data | `final/v2`: 1.165 train + 161 validation, JSONL, validator deterministik PASS, analisis split dan pengecualian tercatat. Panduan tidak menyebut angka minimum tertentu. Contoh behavior direview `owner_delegated_ai`, bukan manusia/ahli hukum; kualitas semantik dan lisensi sumber masih perlu perhatian. |

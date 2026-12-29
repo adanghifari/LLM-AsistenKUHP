@@ -1,0 +1,472 @@
+{
+  "status": "static_review_completed_semantic_review_and_revision_pending",
+  "training_ready": false,
+  "worklist_records": 1100,
+  "supplemental_records": 6,
+  "p0_excluded": 331,
+  "priorities": {
+    "P2": 265,
+    "P1": 835
+  },
+  "disposition_counts": [
+    {
+      "priority": "P1",
+      "name": "blocking_source_or_exact_overlap",
+      "count": 7
+    },
+    {
+      "priority": "P1",
+      "name": "rewrite_recommended",
+      "count": 828
+    },
+    {
+      "priority": "P2",
+      "name": "blocking_source_or_exact_overlap",
+      "count": 2
+    },
+    {
+      "priority": "P2",
+      "name": "manual_semantic_or_design_review",
+      "count": 263
+    },
+    {
+      "priority": "supplemental",
+      "name": "blocking_source_or_exact_overlap",
+      "count": 6
+    }
+  ],
+  "category_counts": [
+    {
+      "priority": "P1",
+      "name": "article_comparison",
+      "count": 106
+    },
+    {
+      "priority": "P1",
+      "name": "conceptual_explanation",
+      "count": 64
+    },
+    {
+      "priority": "P1",
+      "name": "hypothetical_scenario",
+      "count": 151
+    },
+    {
+      "priority": "P1",
+      "name": "incomplete_facts",
+      "count": 85
+    },
+    {
+      "priority": "P1",
+      "name": "insufficient_evidence",
+      "count": 102
+    },
+    {
+      "priority": "P1",
+      "name": "plain_language",
+      "count": 327
+    },
+    {
+      "priority": "P2",
+      "name": "article_comparison",
+      "count": 4
+    },
+    {
+      "priority": "P2",
+      "name": "conceptual_explanation",
+      "count": 11
+    },
+    {
+      "priority": "P2",
+      "name": "exact_article_lookup",
+      "count": 130
+    },
+    {
+      "priority": "P2",
+      "name": "hypothetical_scenario",
+      "count": 14
+    },
+    {
+      "priority": "P2",
+      "name": "incomplete_facts",
+      "count": 21
+    },
+    {
+      "priority": "P2",
+      "name": "plain_language",
+      "count": 85
+    },
+    {
+      "priority": "supplemental",
+      "name": "exact_article_lookup",
+      "count": 6
+    }
+  ],
+  "split_counts": [
+    {
+      "priority": "P1",
+      "name": "test_candidate",
+      "count": 105
+    },
+    {
+      "priority": "P1",
+      "name": "train",
+      "count": 646
+    },
+    {
+      "priority": "P1",
+      "name": "validation",
+      "count": 84
+    },
+    {
+      "priority": "P2",
+      "name": "test_candidate",
+      "count": 67
+    },
+    {
+      "priority": "P2",
+      "name": "train",
+      "count": 188
+    },
+    {
+      "priority": "P2",
+      "name": "validation",
+      "count": 10
+    },
+    {
+      "priority": "supplemental",
+      "name": "train",
+      "count": 5
+    },
+    {
+      "priority": "supplemental",
+      "name": "validation",
+      "count": 1
+    }
+  ],
+  "issue_counts": [
+    {
+      "priority": "P1",
+      "name": "added_reference_relevance",
+      "count": 9
+    },
+    {
+      "priority": "P1",
+      "name": "comparison_relation_not_explained",
+      "count": 106
+    },
+    {
+      "priority": "P1",
+      "name": "confirmed_source_boundary_artifact",
+      "count": 3
+    },
+    {
+      "priority": "P1",
+      "name": "empty_case_template",
+      "count": 30
+    },
+    {
+      "priority": "P1",
+      "name": "explicit_article_in_plain_language",
+      "count": 61
+    },
+    {
+      "priority": "P1",
+      "name": "generic_concept_prompt",
+      "count": 28
+    },
+    {
+      "priority": "P1",
+      "name": "generic_missing_fact",
+      "count": 85
+    },
+    {
+      "priority": "P1",
+      "name": "hypothetical_without_individual_facts",
+      "count": 151
+    },
+    {
+      "priority": "P1",
+      "name": "legacy_benchmark_overlap",
+      "count": 105
+    },
+    {
+      "priority": "P1",
+      "name": "question_contains_answer",
+      "count": 165
+    },
+    {
+      "priority": "P1",
+      "name": "repeated_generic_reason",
+      "count": 718
+    },
+    {
+      "priority": "P1",
+      "name": "same_article_ayat_reference_coverage",
+      "count": 187
+    },
+    {
+      "priority": "P1",
+      "name": "same_gold_category_cluster",
+      "count": 50
+    },
+    {
+      "priority": "P1",
+      "name": "stale_target_source_artifact",
+      "count": 4
+    },
+    {
+      "priority": "P1",
+      "name": "verbatim_nonlookup_target",
+      "count": 616
+    },
+    {
+      "priority": "P1",
+      "name": "withheld_gold_prompt_hint",
+      "count": 102
+    },
+    {
+      "priority": "P2",
+      "name": "added_reference_relevance",
+      "count": 4
+    },
+    {
+      "priority": "P2",
+      "name": "exact_quote_mismatch_after_source_patch",
+      "count": 2
+    },
+    {
+      "priority": "P2",
+      "name": "explicit_article_in_plain_language",
+      "count": 62
+    },
+    {
+      "priority": "P2",
+      "name": "legacy_benchmark_overlap",
+      "count": 67
+    },
+    {
+      "priority": "P2",
+      "name": "repeated_generic_reason",
+      "count": 72
+    },
+    {
+      "priority": "P2",
+      "name": "same_gold_category_cluster",
+      "count": 139
+    },
+    {
+      "priority": "P2",
+      "name": "stale_target_source_artifact",
+      "count": 2
+    },
+    {
+      "priority": "supplemental",
+      "name": "confirmed_source_boundary_artifact",
+      "count": 3
+    },
+    {
+      "priority": "supplemental",
+      "name": "exact_quote_mismatch_after_source_patch",
+      "count": 3
+    },
+    {
+      "priority": "supplemental",
+      "name": "stale_target_source_artifact",
+      "count": 3
+    }
+  ],
+  "confirmed_observation_counts": [
+    {
+      "priority": "P1",
+      "name": "added_reference_relevance",
+      "count": 0
+    },
+    {
+      "priority": "P1",
+      "name": "comparison_relation_not_explained",
+      "count": 106
+    },
+    {
+      "priority": "P1",
+      "name": "confirmed_source_boundary_artifact",
+      "count": 3
+    },
+    {
+      "priority": "P1",
+      "name": "empty_case_template",
+      "count": 30
+    },
+    {
+      "priority": "P1",
+      "name": "explicit_article_in_plain_language",
+      "count": 0
+    },
+    {
+      "priority": "P1",
+      "name": "generic_concept_prompt",
+      "count": 28
+    },
+    {
+      "priority": "P1",
+      "name": "generic_missing_fact",
+      "count": 85
+    },
+    {
+      "priority": "P1",
+      "name": "hypothetical_without_individual_facts",
+      "count": 110
+    },
+    {
+      "priority": "P1",
+      "name": "legacy_benchmark_overlap",
+      "count": 0
+    },
+    {
+      "priority": "P1",
+      "name": "question_contains_answer",
+      "count": 165
+    },
+    {
+      "priority": "P1",
+      "name": "repeated_generic_reason",
+      "count": 0
+    },
+    {
+      "priority": "P1",
+      "name": "same_article_ayat_reference_coverage",
+      "count": 0
+    },
+    {
+      "priority": "P1",
+      "name": "same_gold_category_cluster",
+      "count": 0
+    },
+    {
+      "priority": "P1",
+      "name": "stale_target_source_artifact",
+      "count": 4
+    },
+    {
+      "priority": "P1",
+      "name": "verbatim_nonlookup_target",
+      "count": 616
+    },
+    {
+      "priority": "P1",
+      "name": "withheld_gold_prompt_hint",
+      "count": 102
+    },
+    {
+      "priority": "P2",
+      "name": "added_reference_relevance",
+      "count": 0
+    },
+    {
+      "priority": "P2",
+      "name": "exact_quote_mismatch_after_source_patch",
+      "count": 2
+    },
+    {
+      "priority": "P2",
+      "name": "explicit_article_in_plain_language",
+      "count": 0
+    },
+    {
+      "priority": "P2",
+      "name": "legacy_benchmark_overlap",
+      "count": 0
+    },
+    {
+      "priority": "P2",
+      "name": "repeated_generic_reason",
+      "count": 0
+    },
+    {
+      "priority": "P2",
+      "name": "same_gold_category_cluster",
+      "count": 0
+    },
+    {
+      "priority": "P2",
+      "name": "stale_target_source_artifact",
+      "count": 2
+    },
+    {
+      "priority": "supplemental",
+      "name": "confirmed_source_boundary_artifact",
+      "count": 3
+    },
+    {
+      "priority": "supplemental",
+      "name": "exact_quote_mismatch_after_source_patch",
+      "count": 3
+    },
+    {
+      "priority": "supplemental",
+      "name": "stale_target_source_artifact",
+      "count": 3
+    }
+  ],
+  "exact_quote_mismatches": [
+    "sft-v3-train-exact_article_lookup-0167",
+    "sft-v3-train-exact_article_lookup-0317",
+    "sft-v3-train-exact_article_lookup-0209",
+    "sft-v3-train-exact_article_lookup-0220",
+    "sft-v3-train-exact_article_lookup-0288"
+  ],
+  "cluster_count": 107,
+  "cluster_members": 215,
+  "cluster_same_summary_pairs": 39,
+  "cluster_high_similarity_pairs_ge_085": 7,
+  "possible_heading_chunk_ids": [
+    "rag-v2:article:453:ayat-2:part-2",
+    "rag-v2:article:471:ayat-3:part-3",
+    "rag-v2:article:620:body:part-1"
+  ],
+  "benchmark_overlap": {
+    "all_200_test_candidate_article": 192,
+    "all_200_test_candidate_gold": 181,
+    "all_200_test_candidate_exact_question": 0,
+    "all_train_exact_legacy_question": 0
+  },
+  "split_overlap": [
+    {
+      "a": "train",
+      "b": "validation",
+      "source_article_overlap": 0,
+      "gold_overlap": 0
+    },
+    {
+      "a": "train",
+      "b": "test_candidate",
+      "source_article_overlap": 0,
+      "gold_overlap": 0
+    },
+    {
+      "a": "validation",
+      "b": "test_candidate",
+      "source_article_overlap": 0,
+      "gold_overlap": 0
+    }
+  ],
+  "benchmark_sha256": {
+    "benchmark_v1_frozen.jsonl": "48291b60face4b1f78b3614e4759d9fa7e312f6da7b349700edaeacff7e4922f",
+    "benchmark_v2_sft_holdout.jsonl": "636b92ed6bd77b2329f316a941c5d8a7c00627e375b3937ceabc3c7fddeff988",
+    "benchmark_v2_behavior_holdout.jsonl": "c26a2c3b8055effbb9a6e4ef25bf8c51042bc2060a3880bad45df029d4ba70bd"
+  },
+  "source_manifest_sha256": "f523a6fed26d5acd9a28e5dadbe2b19ff4f3cb6fa353da9ce26754c21c2f7f5f",
+  "worklist_sha256": "989c29ac4387c77dd86364a70045e0f7215c1324d0d16252ce1eb4c213c74bba",
+  "original_audit_metrics_sha256": "295f86e6994766099aca0e26b9166f1c5ddefc21dadb99e4d9e2fad725f2ccb7",
+  "exact_duplicate_questions": 0,
+  "all_2000_candidate_virtual_hashes_verified": true,
+  "runtime_validator_executed": false,
+  "human_or_legal_review": false,
+  "files": {
+    "review_ledger.jsonl": "1347b150006fd8194239e7f377bf4b9c04343cd0128571b3f562ba20324d6221",
+    "supplemental_source_review.jsonl": "6671e3e816813f6578eeadec049f8fe5fa88ab05e0ff41e563f55deaf6cea43f",
+    "same_gold_clusters.jsonl": "dc8b9f661a4615401302bcc8b78ecfeee1ee6a025590036cd842f05702e9535c",
+    "reference_review.jsonl": "e1f424f1a905f0cc4c68c1dd7dd932843ef9e493c30ee0fa87f8555887831a88",
+    "visual_source_findings.jsonl": "ed312526f3317372a3d2c84f8b1a111ab2f1ddf899f71d3ca2a6a7e129682321"
+  }
+}

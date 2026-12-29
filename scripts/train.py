@@ -9,6 +9,7 @@ import json
 import math
 import os
 import platform
+import shutil
 import subprocess
 import sys
 import time
@@ -160,6 +161,26 @@ def top_level_output_hashes(directory: Path) -> dict[str, str]:
     }
 
 
+def evaluation_losses(log_history: list[dict[str, object]]) -> dict[int, float]:
+    """Validation loss per optimizer step. The history is part of every checkpoint, so it survives a resume."""
+    return {
+        int(entry["step"]): float(entry["eval_loss"])  # type: ignore[arg-type]
+        for entry in log_history
+        if "eval_loss" in entry and "step" in entry
+    }
+
+
+def evaluations_since_best(losses: dict[int, float]) -> int:
+    """How many evaluations have passed since the lowest finite validation loss."""
+    ordered = [losses[step] if math.isfinite(losses[step]) else math.inf for step in sorted(losses)]
+    return len(ordered) - 1 - ordered.index(min(ordered)) if ordered else 0
+
+
+def best_steps(losses: dict[int, float], keep: int) -> list[int]:
+    finite = [step for step in losses if math.isfinite(losses[step])]
+    return sorted(finite, key=lambda step: (losses[step], step))[:keep]
+
+
 def require_nonempty_jsonl(path: Path, label: str) -> None:
     if not path.is_file():
         raise SystemExit(
@@ -176,6 +197,8 @@ def main() -> None:
     parser.add_argument("--train", type=Path, default=FINAL_SFT / "train.jsonl")
     parser.add_argument("--valid", type=Path, default=FINAL_SFT / "valid.jsonl")
     parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
+    parser.add_argument("--rag-chunks", type=Path, default=ROOT / "data/rag/v2/chunks.jsonl",
+                        help="Read-only source chunks bound by the selected dataset manifest.")
     parser.add_argument("--output", type=Path, default=ROOT / "checkpoints" / "kuhp-sft-behavior-v2")
     parser.add_argument(
         "--audit-dir",
@@ -185,11 +208,37 @@ def main() -> None:
     parser.add_argument("--epochs", type=float, default=2.0)
     parser.add_argument("--max-length", type=int, default=1024)
     parser.add_argument("--max-steps", type=int, default=-1, help="Use 2 for a quick end-to-end smoke run")
+    parser.add_argument("--lora-rank", type=int, default=LORA_RANK, help="LoRA rank r (default 8; 16 for Option B)")
+    parser.add_argument("--lora-alpha", type=int, default=LORA_ALPHA, help="LoRA alpha (default 16; 32 for Option B)")
+    parser.add_argument(
+        "--lora-target-modules",
+        type=str,
+        default=",".join(LORA_TARGET_MODULES),
+        help="Comma-separated LoRA target modules (default q_proj,v_proj)",
+    )
     parser.add_argument(
         "--save-steps",
         type=int,
         default=0,
         help="Save resumable checkpoints every N optimizer steps; 0 saves at each epoch for full runs.",
+    )
+    parser.add_argument(
+        "--eval-steps",
+        type=int,
+        default=0,
+        help="Evaluate every N optimizer steps; 0 evaluates at each epoch. Needs --save-steps.",
+    )
+    parser.add_argument(
+        "--early-stopping-patience",
+        type=int,
+        default=0,
+        help="Stop after this many evaluations in a row without a lower validation loss; 0 never stops early.",
+    )
+    parser.add_argument(
+        "--keep-eval-adapters",
+        type=int,
+        default=0,
+        help="Keep the N evaluated adapters with the lowest validation loss as eval_adapter_step_<step>.",
     )
     parser.add_argument(
         "--resume-from-checkpoint",
@@ -205,12 +254,23 @@ def main() -> None:
 
     if args.epochs <= 0:
         raise SystemExit("--epochs must be positive.")
+    if args.lora_rank <= 0 or args.lora_alpha <= 0:
+        raise SystemExit("--lora-rank and --lora-alpha must be positive.")
+    lora_target_modules = [m.strip() for m in args.lora_target_modules.split(",") if m.strip()]
+    if not lora_target_modules:
+        raise SystemExit("--lora-target-modules must specify at least one target module.")
     if args.max_steps == 0 or args.max_steps < -1:
         raise SystemExit("--max-steps must be -1 (all epochs) or a positive step count.")
     if args.save_steps < 0:
         raise SystemExit("--save-steps must be zero (epoch saves) or a positive step count.")
     if args.max_steps > 0 and args.save_steps:
         raise SystemExit("--save-steps is for full runs; smoke runs do not save Trainer checkpoints.")
+    if min(args.eval_steps, args.early_stopping_patience, args.keep_eval_adapters) < 0:
+        raise SystemExit("--eval-steps, --early-stopping-patience, and --keep-eval-adapters cannot be negative.")
+    if args.eval_steps and not args.save_steps:
+        raise SystemExit("--eval-steps needs --save-steps so that an interrupted run can resume.")
+    if (args.early_stopping_patience or args.keep_eval_adapters) and not args.eval_steps:
+        raise SystemExit("--early-stopping-patience and --keep-eval-adapters need --eval-steps.")
     if args.resume_from_checkpoint and args.max_steps > 0:
         raise SystemExit("Smoke runs cannot resume from a Trainer checkpoint.")
 
@@ -227,7 +287,14 @@ def main() -> None:
     if args.max_length != final_manifest.get("token_budget", {}).get("trainer_max_length"):
         raise SystemExit("Trainer max_length differs from the validated final SFT dataset.")
     expected_system_prompt_sha256 = final_manifest.get("provenance", {}).get("system_prompt_sha256")
-    if not isinstance(expected_system_prompt_sha256, str):
+    system_prompt_hashes_by_task = final_manifest.get("provenance", {}).get("system_prompt_sha256_by_task")
+    use_multi_prompt = isinstance(system_prompt_hashes_by_task, dict) and bool(system_prompt_hashes_by_task)
+    loss_mask_mode = final_manifest.get("token_budget", {}).get("loss_mask_mode") or "assistant_only_loss"
+    if loss_mask_mode not in {"assistant_only_loss", "final_assistant_completion_only"}:
+        raise SystemExit(f"Unsupported loss_mask_mode in final manifest: {loss_mask_mode}")
+    if not args.rag_chunks.is_file() or sha256_file(args.rag_chunks) != final_manifest.get("provenance", {}).get("rag_chunks_sha256"):
+        raise SystemExit("RAG chunks hash differs from final SFT provenance.")
+    if not use_multi_prompt and not isinstance(expected_system_prompt_sha256, str):
         raise SystemExit("Final SFT manifest has no system-prompt hash.")
     for split, path in (("train", args.train), ("valid", args.valid)):
         split_meta = final_manifest.get("files", {}).get(path.name, {})
@@ -244,10 +311,28 @@ def main() -> None:
                 raise SystemExit(f"{split} JSONL line {line_number} has invalid split/review metadata.")
             if row.get("target_token_count", args.max_length + 1) > args.max_length:
                 raise SystemExit(f"{split} JSONL line {line_number} exceeds max_length.")
-            if [message.get("role") for message in row.get("messages", [])] != ["system", "user", "assistant"]:
+            roles = [message.get("role") for message in row.get("messages", [])]
+            if loss_mask_mode == "final_assistant_completion_only":
+                valid_roles = (
+                    len(roles) >= 3
+                    and len(roles) % 2 == 1
+                    and roles[0] == "system"
+                    and all(role == "user" for role in roles[1::2])
+                    and all(role == "assistant" for role in roles[2::2])
+                )
+            else:
+                valid_roles = roles == ["system", "user", "assistant"]
+            if not valid_roles:
                 raise SystemExit(f"{split} JSONL line {line_number} has an invalid chat schema.")
             system_prompt = row["messages"][0].get("content")
-            if not isinstance(system_prompt, str) or hashlib.sha256(system_prompt.encode("utf-8")).hexdigest() != expected_system_prompt_sha256:
+            if use_multi_prompt:
+                task_type = row.get("task_type")
+                expected_hash = system_prompt_hashes_by_task.get(task_type)
+                if not isinstance(expected_hash, str):
+                    raise SystemExit(f"{split} JSONL line {line_number} has unknown task_type: {task_type}")
+            else:
+                expected_hash = expected_system_prompt_sha256
+            if not isinstance(system_prompt, str) or hashlib.sha256(system_prompt.encode("utf-8")).hexdigest() != expected_hash:
                 raise SystemExit(f"{split} JSONL line {line_number} system prompt differs from final manifest.")
             rows.append(row)
         if len(rows) != split_meta.get("record_count"):
@@ -266,9 +351,17 @@ def main() -> None:
         "model_snapshot_manifest_sha256": model_manifest_hash,
         "final_manifest_sha256": sha256_file(manifest_path),
         "system_prompt_sha256": expected_system_prompt_sha256,
+        "system_prompt_sha256_by_task": system_prompt_hashes_by_task if use_multi_prompt else None,
+        "loss_mask_mode": loss_mask_mode,
         "train_records": final_manifest["files"]["train.jsonl"]["record_count"],
         "valid_records": final_manifest["files"]["valid.jsonl"]["record_count"],
         "max_length": args.max_length,
+        "lora": {
+            "r": args.lora_rank,
+            "alpha": args.lora_alpha,
+            "dropout": LORA_DROPOUT,
+            "target_modules": lora_target_modules,
+        },
         "training_started": False,
     }
     if args.preflight_only:
@@ -326,7 +419,7 @@ def main() -> None:
     }
     heldout_cases_path = ROOT / final_manifest["heldout_test"]["benchmark_path"]
     heldout_manifest_path = ROOT / final_manifest["heldout_test"]["benchmark_manifest_path"]
-    rag_chunks_path = ROOT / "data" / "rag" / "v2" / "chunks.jsonl"
+    rag_chunks_path = args.rag_chunks.resolve()
     if sha256_file(rag_chunks_path) != final_manifest.get("provenance", {}).get("rag_chunks_sha256"):
         raise SystemExit("Active RAG chunks hash differs from final SFT provenance.")
     run_config: dict[str, object] = {
@@ -341,6 +434,7 @@ def main() -> None:
             "train": recorded_path(args.train),
             "valid": recorded_path(args.valid),
             "manifest": recorded_path(manifest_path),
+            "rag_chunks": recorded_path(rag_chunks_path),
             "output": recorded_path(output_dir),
             "audit_dir": recorded_path(audit_dir),
             "epochs": args.epochs,
@@ -371,7 +465,9 @@ def main() -> None:
             "model_revision": model_revision,
             "model_snapshot_manifest_sha256": model_manifest_hash,
             "training_template_sha256": final_manifest["tokenizer_and_template"]["training_template_sha256"],
-            "system_prompt_sha256": final_manifest["provenance"]["system_prompt_sha256"],
+            "system_prompt_sha256": final_manifest["provenance"].get("system_prompt_sha256"),
+            "system_prompt_sha256_by_task": final_manifest["provenance"].get("system_prompt_sha256_by_task"),
+            "loss_mask_mode": loss_mask_mode,
             "train_records": final_manifest["files"]["train.jsonl"]["record_count"],
             "valid_records": final_manifest["files"]["valid.jsonl"]["record_count"],
             "heldout_records": final_manifest["heldout_test"]["record_count"],
@@ -393,10 +489,10 @@ def main() -> None:
                 "model_load_dtype": None,
             },
             "lora": {
-                "r": LORA_RANK,
-                "alpha": LORA_ALPHA,
+                "r": args.lora_rank,
+                "alpha": args.lora_alpha,
                 "dropout": LORA_DROPOUT,
-                "target_modules": LORA_TARGET_MODULES,
+                "target_modules": lora_target_modules,
                 "bias": "none",
                 "task_type": "CAUSAL_LM",
             },
@@ -405,6 +501,9 @@ def main() -> None:
                 "max_steps": args.max_steps,
                 "max_length": args.max_length,
                 "checkpoint_save_steps": args.save_steps,
+                "evaluation_every_steps": args.eval_steps,
+                "early_stopping_patience": args.early_stopping_patience,
+                "keep_eval_adapters": args.keep_eval_adapters,
                 "per_device_train_batch_size": TRAIN_BATCH_SIZE,
                 "per_device_eval_batch_size": EVAL_BATCH_SIZE,
                 "gradient_accumulation_steps": GRADIENT_ACCUMULATION_STEPS,
@@ -414,7 +513,9 @@ def main() -> None:
                 "warmup_steps": None,
                 "logging_steps": 1,
                 "seed": SEED,
-                "assistant_only_loss": True,
+                "loss_mask_mode": loss_mask_mode,
+                "assistant_only_loss": loss_mask_mode == "assistant_only_loss",
+                "completion_only_loss": loss_mask_mode == "final_assistant_completion_only",
                 "report_to": "none",
             },
         },
@@ -508,6 +609,9 @@ def main() -> None:
             "num_train_epochs",
             "max_length",
             "checkpoint_save_steps",
+            "evaluation_every_steps",
+            "early_stopping_patience",
+            "keep_eval_adapters",
             "per_device_train_batch_size",
             "gradient_accumulation_steps",
             "learning_rate",
@@ -515,6 +619,8 @@ def main() -> None:
         ):
             if existing_training.get(key) != expected_training.get(key):
                 raise SystemExit(f"Cannot resume: training setting {key} differs from the recorded run.")
+        if existing_config.get("configuration", {}).get("lora") != run_config["configuration"]["lora"]:
+            raise SystemExit("Cannot resume: LoRA configuration differs from the recorded run.")
         if existing_config.get("run_kind") != "full" or existing_config.get("status") == "completed":
             raise SystemExit("Only an incomplete full-training run can be resumed.")
         trainer_state = json.loads((resume_checkpoint / "trainer_state.json").read_text(encoding="utf-8"))
@@ -678,14 +784,28 @@ def main() -> None:
             )
         persist_run_config()
         lora = LoraConfig(
-            r=LORA_RANK,
-            lora_alpha=LORA_ALPHA,
+            r=args.lora_rank,
+            lora_alpha=args.lora_alpha,
             lora_dropout=LORA_DROPOUT,
-            target_modules=LORA_TARGET_MODULES,
+            target_modules=lora_target_modules,
             bias="none",
             task_type="CAUSAL_LM",
         )
         dataset = load_dataset("json", data_files={"train": str(args.train), "validation": str(args.valid)})
+        use_completion_only = loss_mask_mode == "final_assistant_completion_only"
+        if use_completion_only:
+            def _to_prompt_completion(example: dict[str, object]) -> dict[str, object]:
+                msgs = example["messages"]  # type: ignore[index]
+                return {
+                    "prompt": msgs[:-1],
+                    "completion": msgs[-1:],
+                    "chat_template_kwargs": {"enable_thinking": False},
+                }
+
+            dataset = dataset.map(
+                _to_prompt_completion,
+                remove_columns=dataset["train"].column_names,
+            )
         is_smoke = args.max_steps > 0
         gradient_accumulation_steps = 1 if is_smoke else GRADIENT_ACCUMULATION_STEPS
         updates_per_epoch = math.ceil(
@@ -720,8 +840,8 @@ def main() -> None:
             learning_rate=LEARNING_RATE,
             warmup_steps=warmup_steps,
             logging_steps=1,
-            eval_strategy="no" if is_smoke else "epoch",
-            eval_steps=None,
+            eval_strategy="no" if is_smoke else "steps" if args.eval_steps else "epoch",
+            eval_steps=args.eval_steps or None,
             save_strategy=save_strategy,
             save_steps=args.save_steps if args.save_steps else None,
             save_total_limit=3 if args.save_steps else 2,
@@ -729,7 +849,8 @@ def main() -> None:
             metric_for_best_model="eval_loss" if load_best_model_at_end else None,
             bf16=compute_dtype == torch.bfloat16,
             fp16=compute_dtype == torch.float16,
-            assistant_only_loss=True,
+            assistant_only_loss=not use_completion_only,
+            completion_only_loss=True if use_completion_only else None,
             report_to="none",
             seed=SEED,
         )
@@ -790,7 +911,31 @@ def main() -> None:
                         current_session["best_validation_loss"] = float(eval_loss)
                         current_session["best_global_step"] = state.global_step
                         persist_run_config()
+                losses = evaluation_losses(state.log_history)
+                if args.keep_eval_adapters:
+                    keep_best_eval_adapters(losses, state.global_step, kwargs.get("model") or trainer.model)
+                if args.early_stopping_patience and evaluations_since_best(losses) >= args.early_stopping_patience:
+                    run_config["trainer"]["stopped_early_at_step"] = state.global_step
+                    persist_run_config()
+                    control.should_training_stop = True
                 return control
+
+        def keep_best_eval_adapters(losses, step, active_model) -> None:
+            """Validation loss is only a filter; the dev suite picks one of the kept adapters."""
+            wanted = best_steps(losses, args.keep_eval_adapters)
+            if step in wanted:
+                folder = output_dir / f"eval_adapter_step_{step}"
+                active_model.save_pretrained(str(folder))
+                tokenizer.save_pretrained(str(folder))
+            for folder in output_dir.glob("eval_adapter_step_*"):
+                if int(folder.name.rsplit("_", 1)[1]) not in wanted:
+                    shutil.rmtree(folder)
+            run_config["trainer"]["eval_adapters"] = [
+                {"step": kept, "eval_loss": losses[kept], "directory": recorded_path(folder)}
+                for kept in wanted
+                if (folder := output_dir / f"eval_adapter_step_{kept}").is_dir()
+            ]
+            persist_run_config()
 
         trainer = SFTTrainer(
             model=model,

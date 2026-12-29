@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "note": "Extracted directly from Colab training_log.json and run_config.json for V3-V6. V1/V2 are archived separately due to different 1,024-token context and loss masking.",
+  "runs": [
+    {
+      "version": "V3",
+      "run_id": "132d6a58-18aa-45fe-82ba-0e05b72d366d",
+      "status": "completed",
+      "gpu": "Tesla T4",
+      "train_records": 1488,
+      "valid_records": 177,
+      "max_length": 3072,
+      "loss_mask_mode": "assistant_only",
+      "lora_r": 8,
+      "lora_alpha": 16,
+      "lora_target_modules": [
+        "q_proj",
+        "v_proj"
+      ],
+      "total_steps": 372,
+      "best_global_step": 372,
+      "initial_train_loss": 1.36273,
+      "final_step_train_loss": 0.374574,
+      "mean_train_loss": 0.544077,
+      "best_eval_loss": 0.475503,
+      "best_eval_token_accuracy": 0.881166,
+      "final_train_token_accuracy": 0.896733,
+      "train_runtime_seconds": 15469.59,
+      "train_runtime_human": "4j 17m 50d",
+      "eval_checkpoints": [
+        {
+          "step": 186,
+          "epoch": 1.0,
+          "eval_loss": 0.501721,
+          "eval_mean_token_accuracy": 0.877499
+        },
+        {
+          "step": 372,
+          "epoch": 2.0,
+          "eval_loss": 0.475503,
+          "eval_mean_token_accuracy": 0.881166
+        }
+      ]
+    },
+    {
+      "version": "V4",
+      "run_id": "b4daf81b-c1a5-4a7f-bd5a-1152b7f65f15",
+      "status": "completed",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "train_records": 2284,
+      "valid_records": 301,
+      "max_length": 3072,
+      "loss_mask_mode": "final_assistant_completion_only",
+      "lora_r": null,
+      "lora_alpha": null,
+      "lora_target_modules": [],
+      "total_steps": 572,
+      "best_global_step": 572,
+      "initial_train_loss": 1.410337,
+      "final_step_train_loss": 0.150637,
+      "mean_train_loss": 0.521107,
+      "best_eval_loss": 0.400022,
+      "best_eval_token_accuracy": 0.901586,
+      "final_train_token_accuracy": 0.958634,
+      "train_runtime_seconds": 3097.68,
+      "train_runtime_human": "51m 38d",
+      "eval_checkpoints": [
+        {
+          "step": 286,
+          "epoch": 1.0,
+          "eval_loss": 0.425483,
+          "eval_mean_token_accuracy": 0.897639
+        },
+        {
+          "step": 572,
+          "epoch": 2.0,
+          "eval_loss": 0.400022,
+          "eval_mean_token_accuracy": 0.901586
+        }
+      ]
+    },
+    {
+      "version": "V5",
+      "run_id": "883c24aa-5602-46d2-a5ca-c517eebb1994",
+      "status": "completed",
+      "gpu": "NVIDIA A100-SXM4-40GB",
+      "train_records": 3196,
+      "valid_records": 477,
+      "max_length": 3072,
+      "loss_mask_mode": "final_assistant_completion_only",
+      "lora_r": null,
+      "lora_alpha": null,
+      "lora_target_modules": [],
+      "total_steps": 800,
+      "best_global_step": 400,
+      "initial_train_loss": 2.069306,
+      "final_step_train_loss": 0.158707,
+      "mean_train_loss": 0.320186,
+      "best_eval_loss": 0.393753,
+      "best_eval_token_accuracy": 0.900371,
+      "final_train_token_accuracy": 0.957291,
+      "train_runtime_seconds": 6335.88,
+      "train_runtime_human": "1j 45m 36d",
+      "eval_checkpoints": [
+        {
+          "step": 400,
+          "epoch": 1.0,
+          "eval_loss": 0.393753,
+          "eval_mean_token_accuracy": 0.900371
+        },
+        {
+          "step": 800,
+          "epoch": 2.0,
+          "eval_loss": 0.398979,
+          "eval_mean_token_accuracy": 0.904088
+        }
+      ]
+    },
+    {
+      "version": "V6",
+      "run_id": "34977143-1d4b-447b-9c27-2a5c49ce195b",
+      "status": "completed",
+      "gpu": "NVIDIA L4",
+      "train_records": 2975,
+      "valid_records": 410,
+      "max_length": 3584,
+      "loss_mask_mode": "final_assistant_completion_only",
+      "lora_r": 16,
+      "lora_alpha": 32,
+      "lora_target_modules": [
+        "down_proj",
+        "gate_proj",
+        "k_proj",
+        "o_proj",
+        "q_proj",
+        "up_proj",
+        "v_proj"
+      ],
+      "total_steps": 744,
+      "best_global_step": 700,
+      "initial_train_loss": 1.95434,
+      "final_step_train_loss": 0.144225,
+      "mean_train_loss": 0.361297,
+      "best_eval_loss": 0.414609,
+      "best_eval_token_accuracy": 0.897216,
+      "final_train_token_accuracy": 0.950907,
+      "train_runtime_seconds": 23494.09,
+      "train_runtime_human": "6j 31m 34d",
+      "eval_checkpoints": [
+        {
+          "step": 100,
+          "epoch": 0.2689,
+          "eval_loss": 0.495017,
+          "eval_mean_token_accuracy": 0.878523
+        },
+        {
+          "step": 200,
+          "epoch": 0.5378,
+          "eval_loss": 0.440962,
+          "eval_mean_token_accuracy": 0.88936
+        },
+        {
+          "step": 300,
+          "epoch": 0.8067,
+          "eval_loss": 0.425307,
+          "eval_mean_token_accuracy": 0.891387
+        },
+        {
+          "step": 400,
+          "epoch": 1.0753,
+          "eval_loss": 0.422455,
+          "eval_mean_token_accuracy": 0.896033
+        },
+        {
+          "step": 500,
+          "epoch": 1.3442,
+          "eval_loss": 0.426724,
+          "eval_mean_token_accuracy": 0.89542
+        },
+        {
+          "step": 600,
+          "epoch": 1.6131,
+          "eval_loss": 0.422752,
+          "eval_mean_token_accuracy": 0.895732
+        },
+        {
+          "step": 700,
+          "epoch": 1.882,
+          "eval_loss": 0.414609,
+          "eval_mean_token_accuracy": 0.897216
+        },
+        {
+          "step": 744,
+          "epoch": 2.0,
+          "eval_loss": 0.415241,
+          "eval_mean_token_accuracy": 0.897909
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    "results/evaluation/training_curves/v6_34977143_training_curve.png",
+    "results/evaluation/training_curves/v3_to_v6_loss_comparison.png"
+  ]
+}

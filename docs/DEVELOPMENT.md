@@ -57,14 +57,17 @@ Konfigurasi diimplementasikan oleh [WebConfig](../src/kuhp_assistant/web/config.
 | `KUHP_RAG_INDEX_DIR` | `data/rag/v2/index` |
 | `KUHP_EMBED_MODEL` | `.models/multilingual-e5-small` |
 | `KUHP_EMBED_DEVICE` | `cpu` (menghemat VRAM untuk `Qwen3-4B`) |
+| `KUHP_RERANK_MODEL` | `.models/bge-reranker-v2-m3` (opsional; tanpa bobot ini, `search_many` tetap berjalan memakai hybrid + `lay_index`) |
+| `KUHP_RERANK_DEVICE` | `auto` (memilih `cuda` bila VRAM ≥ 5,5 GiB, selain itu `cpu`) |
 | `KUHP_CHAT_DB` | `var/chat.sqlite3` (diselesaikan relatif terhadap root repo) |
 | `--model` | `.models/Qwen3-4B` (wajib direktori lokal valid) |
 | `--adapter` | Tidak ada default (`None`); mode `finetuned` nonaktif kecuali path adapter valid disertakan |
 | `--source-only` | Tidak memuat LLM; hanya mengaktifkan mode `source_only` (kandidat sumber) |
 | `--dev` | Mengaktifkan `/api/docs`, `/api/openapi.json`, dan tambahan origin `http://127.0.0.1:5173` (proxy Vite); **jangan dipakai untuk demo** |
 | `--port` | `8000` (bind tetap ke loopback `127.0.0.1`) |
+| `--turn-timeout` | Batas total pemrosesan satu pertanyaan, integer positif dalam detik; default CLI umum `180`, default launcher demo V6 `600` |
 
-Server tidak mengunduh model otomatis saat start dan tidak membuka bind `0.0.0.0`. Batas timeout satu turn adalah `180 s` dengan slot worker tunggal.
+Server tidak mengunduh model otomatis saat start dan tidak membuka bind `0.0.0.0`. Batas timeout default satu turn adalah `180 s` dengan slot worker tunggal dan dapat dikonfigurasi melalui `--turn-timeout`. Nilainya berlaku untuk keseluruhan turn termasuk routing, retrieval, generasi jawaban, dan perbaikan validasi.
 
 ## 3. Langkah menjalankan website, mode development, dan pengujian
 
@@ -90,6 +93,68 @@ $env:PYTHONPATH = "src"
 ~~~powershell
 $env:KUHP_CHAT_DB = "var/demo_sandbox.sqlite3"
 ~~~
+
+### Demo adapter V6 (`chat-v11`, run `34977143`)
+
+Handoff `colab/kuhp-sft-v6-colab-handoff-34977143/` berisi hasil training Colab V6 yang sudah selesai (744 step; gunakan `best_adapter` step 700, `best_validation_loss = 0,4146`). Runtime `chat-v11` pada checkout ini memakai system prompt `legal_answer` dan `router` yang SHA-256-nya identik dengan konfigurasi training V6.
+
+Periksa integritas handoff dan prasyarat lokal terlebih dahulu (tanpa memuat model atau menjalankan server):
+
+~~~powershell
+.\.venv\Scripts\python.exe -B scripts/start_v6_web.py --check-only
+~~~
+
+Jalankan demo website V6 (memakai `best_adapter` langsung, DB terpisah `var/demo_v6.sqlite3`, `KUHP_EMBED_DEVICE=cpu` secara default, timeout `600` detik):
+
+~~~powershell
+.\.venv\Scripts\python.exe -B scripts/start_v6_web.py
+~~~
+
+Untuk menyesuaikan batas waktu atau port:
+
+~~~powershell
+.\.venv\Scripts\python.exe -B scripts/start_v6_web.py --port 8000 --turn-timeout 600
+~~~
+
+Catatan opsional: jika bobot `BAAI/bge-reranker-v2-m3` belum dipasang di `.models/bge-reranker-v2-m3/model.safetensors`, launcher tetap berjalan normal menggunakan pencarian hybrid + indeks istilah awam (`data/retrieval/lay_v1`), tanpa cross-encoder reranking maupun cek ulang penolakan router.
+
+### Demo model final V5 (`chat-v10`, LoRA Opsi B)
+
+Setelah prasyarat model lokal, embedding, environment Python, dan build frontend tersedia, jalankan website dengan adapter validation-best V5 (`best_adapter_step_400`, `eval_loss = 0,3938`) pada folder checkpoint lokal:
+
+~~~powershell
+$env:PYTHONPATH = "src"
+$env:KUHP_EMBED_DEVICE = "cpu"
+$adapter = "checkpoints/kuhp-sft-v5-conversational-colab-883c24aa"
+$expectedAdapterHash = "2a7f2fdc7c0ee0da6be1f647b19c1cf51129414fa6129ed1f9b5eb5f67d26ae0"
+$adapterModel = Join-Path $adapter "adapter_model.safetensors"
+if (!(Test-Path $adapterModel)) { throw "Adapter V5 belum tersedia: $adapterModel" }
+if ((Get-FileHash $adapterModel -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expectedAdapterHash) {
+    throw "Hash bobot adapter V5 tidak cocok dengan handoff 883c24aa."
+}
+.\.venv\Scripts\python.exe -m kuhp_assistant.web --model .models/Qwen3-4B --adapter $adapter --port 8000
+~~~
+
+### Demo model final V3 (historis)
+
+Setelah prasyarat model lokal, embedding, environment Python dan build frontend tersedia, gunakan adapter validation-best V3 pada folder checkpoint lokal:
+
+~~~powershell
+$env:PYTHONPATH = "src"
+$env:KUHP_CHAT_DB = "var/demo_v3.sqlite3"
+$adapter = "checkpoints/kuhp-sft-v3-reviewed-colab-132d6a58/best_adapter"
+$expectedAdapterHash = "9a1d8c2aee87a7f221823bf02007cbf2dcb6dbb085dd5a6321b10511f2121f09"
+$adapterModel = Join-Path $adapter "adapter_model.safetensors"
+if (!(Test-Path $adapterModel)) { throw "Adapter V3 belum tersedia: $adapterModel" }
+if ((Get-FileHash $adapterModel -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expectedAdapterHash) {
+    throw "Hash bobot adapter V3 tidak cocok dengan handoff 132d6a58."
+}
+.\.venv\Scripts\python.exe -m kuhp_assistant.web --adapter $adapter --port 8000
+~~~
+
+Buka http://127.0.0.1:8000/ dan tunggu health menunjukkan `finetuned` tersedia. UI memilih mode terlatih sebagai mode awal bila adapter berhasil dimuat; mode `base` tetap bisa dipilih untuk perbandingan. Gunakan pertanyaan sintetis yang sama untuk kedua mode, periksa sumber dan follow-up, lalu rekam bukti demo. Jalankan hanya satu proses model pada satu waktu.
+
+Branch Git menyertakan metadata/tokenizer V3 tetapi tidak melacak `adapter_model.safetensors`. Untuk komputer baru, ambil bobot dari handoff resmi `132d6a58`, verifikasi SHA-256 `9a1d8c2aee87a7f221823bf02007cbf2dcb6dbb085dd5a6321b10511f2121f09`, lalu letakkan bersama berkas adapter lain di path checkpoint di atas. Bobot lokal saat ini sudah cocok dengan hash handoff. Lihat [status final V3](FINETUNING_EXPERIMENT.md#finalisasi-v3--20-desember-2026).
 
 **B. Mode development frontend (`Vite` hot-reload):**
 
