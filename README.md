@@ -4,7 +4,8 @@ Proyek tugas besar membangun asisten informasi KUHP berbahasa Indonesia dengan l
 
 ## Dokumentasi utama
 
-- [PRD dan batas produk](docs/PRD.md) · [kesiapan tugas besar](docs/KESIAPAN_TUGAS_BESAR.md)
+- [Tutorial lengkap tugas besar (step-by-step)](TUTORIAL.md) · [kesiapan tugas besar](docs/KESIAPAN_TUGAS_BESAR.md)
+- [PRD dan batas produk](docs/PRD.md)
 - [Panduan pengembangan dan demo website](docs/DEVELOPMENT.md)
 - [Arsitektur](docs/ARCHITECTURE.md) · [kontrak API](docs/API.md) · [model data](docs/DATA_MODEL.md)
 - [Audit website](docs/AUDIT.md) · [prosedur pengujian](docs/TESTING.md)
